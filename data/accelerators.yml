@@ -14,7 +14,7 @@
 #
 # Origin:          Domestic | Foreign  (derived from which maker field is set)
 # Workload:        Training | Inference | Both | Edge | Automotive
-# Foundry:         SMIC | TSMC | Samsung | Intel | unknown
+# Foundry:         SMIC | TSMC | Samsung | unknown
 # Evidence grade:  filing | official | operator | press | inferred  (inferred needs an inference_note)
 #
 # Key facts for the entry grade: specs, fabrication, mass_production_date.
@@ -89,19 +89,20 @@ accelerators:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        The part the first wave of Chinese public computing centres ran on, so far as the
-        reporting shows: this dataset links one such site to it, the Wuhan AI Computing
-        Centre, and at inferred grade rather than on any statement naming the chip there.
-        The link runs through the system name. Huawei's own Atlas 900 material says that
+        The part this dataset links, by inference, to one early Chinese public computing
+        centre: the Wuhan AI Computing Centre, at inferred grade rather than on any
+        statement naming the chip at that site. The link runs through the system name.
+        Huawei's own Atlas 900 material, published in October 2019, says the Atlas 900
         cluster "integrates thousands of in-house developed Ascend 910 processors", so a
         2021 site described only as an Atlas 900 cluster resolves to this SKU and not to a
-        later one; that is Huawei's account of its own product, published in a sponsored
-        post, and the factory entry records it as such. How many other centres bought the
-        system is not something the sources here establish. The entry also marks what
-        export controls changed at the foundry: this part was made at TSMC, and Huawei was
-        reported in 2025 to be producing its successors at SMIC, though a TechInsights
-        teardown found TSMC die inside a sampled 910C package, so the break is in where
-        Huawei can order, not in what every shipped package contains.
+        later one. That is Huawei's account of its own product, in a sponsored post, and
+        it is about the product rather than about Wuhan; the factory entry records the
+        chain that way. How many centres bought the system is not something the sources
+        here establish. The entry also marks what export controls changed at the foundry:
+        this part was made at TSMC, and Huawei was reported in 2025 to be producing its
+        successors at SMIC, though a TechInsights teardown found TSMC die inside a sampled
+        910C package, so the break is in where Huawei can order, not in what every shipped
+        package contains.
       performance_claims: >-
         Huawei said at the 2019 launch that the chip was about twice as fast as rival AI
         accelerators on ResNet-50 training and that, in Eric Xu's words, "without a doubt,
@@ -117,6 +118,9 @@ accelerators:
       - url: "https://www.tomshardware.com/tech-industry/semiconductors/huaweis-ascend-and-kunpeng-progress-shows-how-china-is-rebuilding-an-ai-compute-stack-under-sanctions"
         title: "Huawei's Ascend and Kunpeng progress shows how China is rebuilding an AI compute stack under sanctions"
         date: "2025-12-31"
+      - url: "https://www.notebookcheck.net/TSMC-die-and-Samsung-memory-confirmed-in-Huawei-910C-set-to-replace-Nvidia-AI-chips.1130790.0.html"
+        title: "TSMC die and Samsung memory confirmed in Huawei 910C"
+        date: "2025-10-03"
 
   - id: ascend-910c
     name_en: "Ascend 910C"
@@ -387,8 +391,11 @@ accelerators:
         inference. The Institute for Progress argued in April 2025 that the H20 is about
         20 per cent faster than the banned H100 at inference while being far weaker at
         pre-training, which is the whole difficulty: a rule written to stop frontier
-        training licensed a part that serves Chinese inference demand well. That argument
-        is the Institute's, and this tracker records it as theirs.
+        training licensed a part that serves Chinese inference demand well. The argument
+        is the Institute's and this tracker records it as theirs, but the 20 per cent
+        figure is not: its footnotes 5 and 19 cite SemiAnalysis (Dylan Patel, Daniel
+        Nishball and Myron Xie, 9 November 2023), so that figure is SemiAnalysis's
+        estimate at one remove, and no measurement was made here.
       fabrication_note: >-
         No fabrication block: no source consulted names a foundry or a process node for
         this SKU, and inferring one from the Hopper architecture would be a guess dressed
