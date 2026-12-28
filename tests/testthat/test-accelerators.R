@@ -47,7 +47,7 @@ test_that("generated accelerator pages voice claims and keep notes outside them"
   expect_match(c910, "Notebookcheck reported: TSMC has said", fixed = TRUE)
   expect_match(c910, "**Tracker's note:** From Notebookcheck, 3 October 2025", fixed = TRUE)
   expect_match(c910, "fabs-china.pranaykotas.com/design-firms/hisilicon.html", fixed = TRUE)
-  expect_match(c910, "No date recorded", fixed = TRUE)
+  expect_match(c910, "## Mass Production\n\nNo date recorded.\n\n**Tracker's note:**", fixed = TRUE)
   expect_false(grepl("sparsity", c910, fixed = TRUE))
 
   # The inferred factory link carries its derivation

@@ -69,21 +69,21 @@ def test_block_without_any_grade_is_rejected():
 # ---- entry_grade ----
 
 def test_entry_grade_is_weakest_key_fact():
-    e = {"status": {"evidence_grade": "official"}, "compute": {"evidence_grade": "press"},
-         "accelerators": [{"evidence_grade": "filing"}], "investment": {"evidence_grade": "filing"}}
+    e = {"status": {"value": 1, "evidence_grade": "official"}, "compute": {"value": 1, "evidence_grade": "press"},
+         "accelerators": [{"value": 1, "evidence_grade": "filing"}], "investment": {"value": 1, "evidence_grade": "filing"}}
     assert entry_grade(e, FACTORY_KEY_FACTS) == "press"
 
 
 def test_entry_grade_ignores_power_and_utilisation():
-    e = {"status": {"evidence_grade": "official"}, "compute": {"evidence_grade": "official"},
-         "accelerators": [{"evidence_grade": "official"}], "investment": {"evidence_grade": "official"},
-         "power": {"evidence_grade": "inferred", "inference_note": "x"},
+    e = {"status": {"value": 1, "evidence_grade": "official"}, "compute": {"value": 1, "evidence_grade": "official"},
+         "accelerators": [{"value": 1, "evidence_grade": "official"}], "investment": {"value": 1, "evidence_grade": "official"},
+         "power": {"value": 1, "evidence_grade": "inferred", "inference_note": "x"},
          "utilisation": {"state": "Unknown", "evidence_grade": "press"}}
     assert entry_grade(e, FACTORY_KEY_FACTS) == "official"
 
 
 def test_missing_key_fact_is_not_graded_as_filing():
-    e = {"status": {"evidence_grade": "official"}}          # no compute, accelerators, investment
+    e = {"status": {"value": 1, "evidence_grade": "official"}}          # no compute, accelerators, investment
     assert entry_grade(e, FACTORY_KEY_FACTS) == "official"
     assert any("missing key fact" in w for w in warnings_for(e))
 
@@ -93,7 +93,7 @@ def test_entry_grade_is_none_when_no_key_fact_is_graded():
 
 
 def test_entry_grade_takes_weakest_within_an_accelerator_list():
-    e = {"accelerators": [{"evidence_grade": "official"}, {"evidence_grade": "inferred",
+    e = {"accelerators": [{"value": 1, "evidence_grade": "official"}, {"value": 1, "evidence_grade": "inferred",
                                                            "inference_note": "x"}]}
     assert entry_grade(e, FACTORY_KEY_FACTS) == "inferred"
 
@@ -354,25 +354,25 @@ def test_every_shipped_flops_figure_declares_its_sparsity():
 # ---- accelerators: the entry grade ----
 
 def test_accelerator_entry_grade_is_weakest_key_fact():
-    e = {"specs": {"evidence_grade": "operator"},
-         "fabrication": {"evidence_grade": "filing"},
-         "mass_production_date": {"value": None, "evidence_grade": "press"}}
+    e = {"specs": {"value": 1, "evidence_grade": "operator"},
+         "fabrication": {"value": 1, "evidence_grade": "filing"},
+         "mass_production_date": {"value": "2024-01-01", "evidence_grade": "press"}}
     assert entry_grade(e, vd.ACCELERATOR_KEY_FACTS) == "press"
 
 
-def test_accelerator_entry_grade_counts_a_graded_block_with_a_null_value():
-    """mass_production_date carries value: null where only a month was reported; the
-    block still carries a grade and must still count towards the badge."""
-    e = {"specs": {"evidence_grade": "official"},
-         "mass_production_date": {"value": None, "evidence_grade": "inferred",
-                                  "inference_note": "x"}}
-    assert entry_grade(e, vd.ACCELERATOR_KEY_FACTS) == "inferred"
+@pytest.mark.parametrize("empty", [{"value": None, "evidence_grade": "press", "note": "n"},
+                                   {"evidence_grade": "press", "note": "n"}])
+def test_a_block_that_states_no_value_does_not_count_towards_the_grade(empty):
+    specs = {"peak_flops_p": 1, "evidence_grade": "operator"}
+    e = {"specs": specs, "mass_production_date": empty}
+    assert entry_grade(e, vd.ACCELERATOR_KEY_FACTS) == "operator"
+    assert entry_grade({"mass_production_date": empty}, vd.ACCELERATOR_KEY_FACTS) is None
 
 
 def test_accelerator_entry_grade_ignores_an_absent_fabrication_block():
     """Three of the five seed entries name no foundry; an absent block must not be
     read as well evidenced, and must not drag the badge down either."""
-    e = {"specs": {"evidence_grade": "operator"},
+    e = {"specs": {"value": 1, "evidence_grade": "operator"},
          "mass_production_date": {"value": None, "evidence_grade": "operator"}}
     assert entry_grade(e, vd.ACCELERATOR_KEY_FACTS) == "operator"
     _reset()

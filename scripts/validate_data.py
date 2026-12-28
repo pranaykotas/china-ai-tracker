@@ -208,18 +208,31 @@ def check_qualifier(label: str, block: dict | None, field: str, key: str, figure
         err(label, f"{field}.{key} is set but {field}.{figure} is empty")
 
 
+# Keys that describe a claim without stating one
+GRADE_METADATA = {"evidence_grade", "inference_note", "claimant", "note"}
+
+
+def states_nothing(block: dict) -> bool:
+    """`value: null`, or, with no `value` key, nothing but the grade and its annotations."""
+    if "value" in block:
+        return block["value"] is None
+    return all(v is None for k, v in block.items() if k not in GRADE_METADATA)
+
+
 def entry_grade(entry: dict, key_facts: list[str]) -> str | None:
     """The weakest grade carried by the entry's key facts, or None if none carries one.
 
     A key fact that is absent entirely contributes nothing — it is reported as a
     missing-key-fact warning instead, never silently treated as well evidenced.
+    A block that states no value contributes nothing either.
     """
     grades = []
     for field in key_facts:
         value = entry.get(field)
         blocks = value if isinstance(value, list) else [value]
         for block in blocks:
-            if isinstance(block, dict) and block.get("evidence_grade") in EVIDENCE_GRADES:
+            if (isinstance(block, dict) and block.get("evidence_grade") in EVIDENCE_GRADES
+                    and not states_nothing(block)):
                 grades.append(block["evidence_grade"])
     if not grades:
         return None

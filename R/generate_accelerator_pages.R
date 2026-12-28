@@ -125,14 +125,11 @@ fabrication_section <- function(a) {
              tracker_note(a$fabrication_note))
 }
 
-# A block can carry a grade and a note but no date; the grade still counts
+# A block with no date states nothing, so it shows no grade
 mass_production_section <- function(a) {
   stated <- if (!is.na(a$mass_production_date)) {
     graded_claim_html(format(a$mass_production_date, "%d %B %Y"), a$mass_production_grade,
                       a$mass_production_claimant, a$mass_production_inference_note)
-  } else if (!is.na(a$mass_production_grade)) {
-    paste("No date recorded. Grade given to this gap, which counts towards the entry grade:",
-          evidence_grade_badge_html(a$mass_production_grade))
   } else {
     "No date recorded."
   }

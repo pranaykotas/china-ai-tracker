@@ -222,6 +222,15 @@ MODEL_KEY_FACTS       <- c("weights", "params_total", "trained_on", "release_dat
 LAB_KEY_FACTS         <- c("funding", "valuation", "compute_disclosed")
 APPLICATION_KEY_FACTS <- c("claimed_effect")
 
+# ---- TRUE for a block that states nothing: `value: null`, or, with no `value`
+# key, nothing but the grade and its annotations. Matches the Python validator. ----
+GRADE_METADATA <- c("evidence_grade", "inference_note", "claimant", "note")
+
+states_nothing <- function(block) {
+  if ("value" %in% names(block)) return(is.null(block[["value"]]))
+  all(vapply(block[setdiff(names(block), GRADE_METADATA)], is.null, logical(1)))
+}
+
 # ---- Weakest grade among an entry's key facts (NA when none is graded) ----
 # Mirrors entry_grade() in scripts/validate_data.py. A missing key fact
 # contributes nothing; it is never treated as well evidenced.
@@ -232,7 +241,7 @@ entry_grade <- function(entry, key_facts) {
     # A YAML sequence reads as an unnamed list, a mapping as a named one
     blocks <- if (is.list(value) && is.null(names(value))) value else list(value)
     for (block in blocks) {
-      if (!is.list(block)) next
+      if (!is.list(block) || states_nothing(block)) next
       grade <- block[["evidence_grade"]]
       if (!is.null(grade) && grade %in% GRADE_ORDER) grades <- c(grades, grade)
     }

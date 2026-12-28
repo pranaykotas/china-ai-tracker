@@ -13,23 +13,23 @@ yaml_file <- function(lines) {
 # ---- Entry grade ----
 
 test_that("entry grade takes the weakest key fact", {
-  e <- list(status = list(evidence_grade = "official"),
-            compute = list(evidence_grade = "press"),
-            accelerators = list(list(evidence_grade = "filing")),
-            investment = list(evidence_grade = "filing"))
+  e <- list(status = list(value = 1, evidence_grade = "official"),
+            compute = list(value = 1, evidence_grade = "press"),
+            accelerators = list(list(value = 1, evidence_grade = "filing")),
+            investment = list(value = 1, evidence_grade = "filing"))
   expect_equal(entry_grade(e, FACTORY_KEY_FACTS), "press")
 })
 
 test_that("a missing key fact does not improve the grade", {
-  e <- list(status = list(evidence_grade = "press"))
+  e <- list(status = list(value = 1, evidence_grade = "press"))
   expect_equal(entry_grade(e, FACTORY_KEY_FACTS), "press")
 })
 
 test_that("every item of a list-valued key fact counts, and non-key facts do not", {
-  e <- list(status = list(evidence_grade = "official"),
-            accelerators = list(list(evidence_grade = "filing"),
-                                list(evidence_grade = "inferred")),
-            power = list(evidence_grade = "inferred"))
+  e <- list(status = list(value = 1, evidence_grade = "official"),
+            accelerators = list(list(value = 1, evidence_grade = "filing"),
+                                list(value = 1, evidence_grade = "inferred")),
+            power = list(value = 1, evidence_grade = "inferred"))
   expect_equal(entry_grade(e, FACTORY_KEY_FACTS), "inferred")
   e$accelerators <- NULL
   expect_equal(entry_grade(e, FACTORY_KEY_FACTS), "official")
@@ -38,8 +38,19 @@ test_that("every item of a list-valued key fact counts, and non-key facts do not
 test_that("an entry with no graded key fact has no grade", {
   expect_identical(entry_grade(list(id = "x"), FACTORY_KEY_FACTS), NA_character_)
   # Scalars and unknown grades contribute nothing, as in the Python validator
-  e <- list(status = "Operational", compute = list(evidence_grade = "rumour"))
+  e <- list(status = "Operational", compute = list(value = 1, evidence_grade = "rumour"))
   expect_identical(entry_grade(e, FACTORY_KEY_FACTS), NA_character_)
+})
+
+test_that("a block that states no value does not count towards the grade", {
+  specs <- list(peak_flops_p = 1, evidence_grade = "operator")
+  for (empty in list(list(value = NULL, evidence_grade = "press", note = "n"),
+                     list(evidence_grade = "press", note = "n"))) {
+    expect_equal(entry_grade(list(specs = specs, mass_production_date = empty),
+                             ACCELERATOR_KEY_FACTS), "operator")
+    expect_identical(entry_grade(list(mass_production_date = empty), ACCELERATOR_KEY_FACTS),
+                     NA_character_)
+  }
 })
 
 # ---- Agreement with scripts/validate_data.py ----
@@ -165,14 +176,14 @@ test_that("the accelerator seed data loads and keeps the sparsity flag", {
   expect_equal(df$latest_source_date[df$id == "mtt-s4000"], as.Date("2023-12-20"))
 })
 
-test_that("a graded block with a null value loads as missing, keeping its grade", {
+test_that("a graded block with a null value loads as missing and leaves the entry ungraded", {
   path <- yaml_file(c("factories:", "  - id: a", "    status:",
                       "      value: null", "      evidence_grade: press",
                       "    sources:", "      - url: https://example.org", "        date: null"))
   df <- load_factories(path)
   expect_true(is.na(df$status))
   expect_equal(df$status_grade, "press")
-  expect_equal(df$entry_grade, "press")
+  expect_identical(df$entry_grade, NA_character_)
   expect_true(is.na(df$latest_source_date))
 })
 
