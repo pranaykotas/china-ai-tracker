@@ -11,9 +11,6 @@ models <- load_models("data/models.yml")
 if (!dir.exists("accelerators")) dir.create("accelerators")
 remove_orphan_pages("accelerators", accelerators$id)
 
-SITE_URL <- "https://ai-china.pranaykotas.com"
-yaml_safe <- function(s) gsub('"', "", s)
-
 template <- '---
 title: "{title}"
 subtitle: "{maker} | {origin} accelerator"
@@ -99,18 +96,6 @@ format:
 <a href="../accelerators.html" class="btn btn-primary">Back to Accelerators</a>
 '
 
-# ---- The explanation attached to a block is this tracker's, so it sits
-# outside the claimant's voice ----
-tracker_note <- function(note) {
-  if (is.na(note) || !nzchar(note)) "" else paste0("**Tracker's note:** ", trimws(note))
-}
-
-# ---- Paragraphs, dropping the empty ones ----
-paragraphs <- function(...) {
-  parts <- c(...)
-  paste(parts[nzchar(parts)], collapse = "\n\n")
-}
-
 fabrication_section <- function(a) {
   claim <- function(label, text) {
     if (is.na(text)) return(paste0("- **", label, ":** Not recorded"))
@@ -167,15 +152,6 @@ model_list <- function(sku) {
     m <- models[i, ]
     paste("-", graded_claim_html(glue("[{m$name_en}](/models/{m$id}.html)"), m$trained_on_grade,
                                  m$trained_on_claimant, m$trained_on_inference_note))
-  }, character(1))
-  paste(lines, collapse = "\n")
-}
-
-source_lines <- function(sources) {
-  if (length(sources) == 0) return("*No sources linked yet.*")
-  lines <- vapply(sources, function(s) {
-    date <- if (is.null(s$date)) "" else paste0(" (", format(as.Date(s$date), "%d %b %Y"), ")")
-    paste0("- [", s$title, "](", s$url, ")", date)
   }, character(1))
   paste(lines, collapse = "\n")
 }

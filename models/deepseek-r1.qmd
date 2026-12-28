@@ -37,6 +37,10 @@ R1 was built on the V3 base, but DeepSeek published no training hardware for it,
 
 **Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
 
+**Tracker's note on the release date:** Epoch AI's notable-models dataset gives 20 January 2025. The model card gives no release date for the weights; the companion paper is shown on that page as published on 22 January 2025.
+
+**Tracker's note on the weights:** The model card states that the code repository and the model weights are both under the MIT License, that the series supports commercial use, and that distillation for training other models is allowed.
+
 ## What It Is
 
 A reasoning model released with downloadable weights under the MIT License.

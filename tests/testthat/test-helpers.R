@@ -72,7 +72,9 @@ python_constants <- function(source) {
 
 test_that("grade ladder and key facts match the Python validator", {
   py <- python_constants(readLines(testthat::test_path("../../scripts/validate_data.py")))
-  expect_true(all(c("GRADE_ORDER", "GRADE_METADATA", "FACTORY_KEY_FACTS", "ACCELERATOR_KEY_FACTS") %in% names(py)))
+  expect_true(all(c("GRADE_ORDER", "GRADE_METADATA", "FACTORY_KEY_FACTS",
+                    "ACCELERATOR_KEY_FACTS", "MODEL_KEY_FACTS", "LAB_KEY_FACTS",
+                    "APPLICATION_KEY_FACTS") %in% names(py)))
   for (name in names(py)) expect_identical(get(name), py[[name]], info = name)
 })
 

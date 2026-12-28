@@ -27,15 +27,17 @@ The one release in this dataset that a developer says was pre-trained on a named
 | | |
 |---|---|
 | **Developer** | <a href="/labs/xingchen-agi-lab.html">Xingchen AGI Lab</a> |
-| **Released** | China Telecom says: 23 November 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
-| **Weights** | China Telecom says: Open (Apache 2.0) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
-| **Parameters** | China Telecom says: 285B parameters in total, 17B activated per token <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
+| **Released** | Xingchen AGI Lab says: 23 November 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
+| **Weights** | Xingchen AGI Lab says: Open (Apache 2.0) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
+| **Parameters** | Xingchen AGI Lab says: 285B parameters in total, 17B activated per token <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Architecture** | MoE |
 | **Modality** | Text |
-| **Trained on** | China Telecom says: [Ascend 910C](/accelerators/ascend-910c.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
+| **Trained on** | Xingchen AGI Lab says: [Ascend 910C](/accelerators/ascend-910c.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Last verified** | 28 Dec 2026 |
 
 **Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+
+**Tracker's note on the release date:** The repository README gives 2026-11-23 as the open-source date. The repository is published by China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd.
 
 ## What It Is
 
@@ -43,7 +45,7 @@ A 285-billion-parameter mixture-of-experts model with 17 billion parameters acti
 
 ## Training Hardware
 
-China Telecom says: [Ascend 910C](/accelerators/ascend-910c.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Xingchen AGI Lab says: [Ascend 910C](/accelerators/ascend-910c.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 **Tracker's note:** The repository README states "8,192 Ascend 910C chips + MindSpore training framework", and the technical report puts the figure at 8,192 Ascend 910C cards with pretraining infrastructure built on MindSpore HyperParallel. This is the only domestic SKU disclosure in the dataset specific enough to resolve to an entry in accelerators.yml.
 
@@ -51,11 +53,11 @@ China Telecom says: [Ascend 910C](/accelerators/ascend-910c.html) <span class="s
 
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
-- China Telecom says: MMLU-Pro: 85.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - Tracker's note: The README marks unlabelled scores as self-evaluated.
-- China Telecom says: GPQA Diamond: 89.34 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-- China Telecom says: AIME 2026: 92 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-- China Telecom says: SWE-Bench Pro V2 (Hard51): 74.5 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+- Xingchen AGI Lab says: MMLU-Pro: 85.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+    - **Tracker's note:** The README marks unlabelled scores as self-evaluated.
+- Xingchen AGI Lab says: GPQA Diamond: 89.34 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+- Xingchen AGI Lab says: AIME 2026: 92 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+- Xingchen AGI Lab says: SWE-Bench Pro V2 (Hard51): 74.5 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Distribution
 

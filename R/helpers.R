@@ -207,6 +207,46 @@ truncate_text <- function(s, max_chars = 260) {
 }
 
 # =============================================================================
+# Page generators: shared by every R/generate_*_pages.R script
+# =============================================================================
+
+# ---- The canonical site URL, used to build absolute social-card paths ----
+SITE_URL <- "https://ai-china.pranaykotas.com"
+
+# ---- Strip quotes that would close a YAML front-matter string early ----
+yaml_safe <- function(s) gsub('"', "", s)
+
+# ---- The explanation attached to a block is this tracker's, so it sits
+# outside the claimant's voice ----
+tracker_note <- function(note) {
+  if (is.na(note) || !nzchar(note)) "" else paste0("**Tracker's note:** ", trimws(note))
+}
+
+# ---- Paragraphs, dropping the empty ones ----
+paragraphs <- function(...) {
+  parts <- c(...)
+  paste(parts[nzchar(parts)], collapse = "\n\n")
+}
+
+# ---- A named-vector lookup that falls back instead of stopping on a missing name.
+# `map[[key]]` raises "subscript out of bounds", which `%||%` never sees, so a
+# dangling id would crash a generator rather than fall back to the id itself. ----
+name_or <- function(map, key, fallback = key) {
+  if (is.null(key) || is.na(key) || !key %in% names(map)) return(fallback)
+  unname(map[[key]])
+}
+
+# ---- An entry's sources[] list as a markdown bullet list ----
+source_lines <- function(sources) {
+  if (length(sources) == 0) return("*No sources linked yet.*")
+  lines <- vapply(sources, function(s) {
+    date <- if (is.null(s$date)) "" else paste0(" (", format(as.Date(s$date), "%d %b %Y"), ")")
+    paste0("- [", s$title, "](", s$url, ")", date)
+  }, character(1))
+  paste(lines, collapse = "\n")
+}
+
+# =============================================================================
 # Evidence grade
 # =============================================================================
 
@@ -584,7 +624,7 @@ model_trained_on_html <- function(m, accelerators_df) {
   if (length(ids) == 0) return("Not disclosed")
   names_by_id <- setNames(accelerators_df$name_en, accelerators_df$id)
   links <- vapply(ids, function(id) {
-    shown <- names_by_id[[id]] %||% id
+    shown <- name_or(names_by_id, id)
     paste0("[", shown, "](/accelerators/", id, ".html)")
   }, character(1))
   graded_claim_html(paste(links, collapse = ", "), m$trained_on_grade,
@@ -602,7 +642,7 @@ benchmark_claims_html <- function(claims) {
                                          claim$inference_note %||% NA))
     # The caveat on a score is this tracker's, so it sits outside the claimant's voice
     if (!is.null(claim$note) && nzchar(trimws(claim$note))) {
-      line <- paste0(line, "\n    - Tracker's note: ", trimws(claim$note))
+      line <- paste0(line, "\n    - **Tracker's note:** ", trimws(claim$note))
     }
     line
   }, character(1))
@@ -615,7 +655,7 @@ model_index_table <- function(df, accelerators_df, labs_df) {
   rows <- lapply(seq_len(nrow(df)), function(i) {
     m <- df[i, ]
     zh <- if (is.na(m$name_zh) || m$name_zh == m$name_en) "" else paste0("<br/>", m$name_zh)
-    developer <- lab_names[[m$developer_id]] %||% m$developer_id
+    developer <- name_or(lab_names, m$developer_id)
     data.frame(
       Model = paste0('<a href="models/', m$id, '.html">', m$name_en, "</a>", zh),
       Developer = paste0('<a href="labs/', m$developer_id, '.html">', developer, "</a>"),

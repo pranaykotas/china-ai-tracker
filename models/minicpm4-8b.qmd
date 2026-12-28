@@ -37,6 +37,8 @@ Epoch AI carries no row for this release, so it is one of the entries that shows
 
 **Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
 
+**Tracker's note on the release date:** From the changelog on the model card: "[2025.06.06] MiniCPM4 series are released!". The MiniCPM4 report reached arXiv three days later, on 9 June 2025.
+
 ## What It Is
 
 An 8-billion-parameter dense model trained on 8 trillion tokens and intended to run on end devices.

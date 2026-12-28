@@ -1,7 +1,7 @@
 ---
 title: "GLM-4.5"
 subtitle: "Z.ai (Zhipu AI) | released July 2025"
-description: "Z.ai reports one aggregate number across twelve benchmarks rather than the twelve scores, which is why this entry's benchmark block carries a caveat the ot…"
+description: "Z.ai reports one score across twelve benchmarks rather than the twelve results, which is why this entry's benchmark block carries a caveat the others do no…"
 format:
   html:
     open-graph:
@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-Z.ai reports one aggregate number across twelve benchmarks rather than the twelve scores, which is why this entry's benchmark block carries a caveat the others do not. An aggregate the claimant defines cannot be reproduced by a reader.
+Z.ai reports one score across twelve benchmarks rather than the twelve results, which is why this entry's benchmark block carries a caveat the others do not. A score the claimant defines cannot be reproduced by a reader.
 :::
 
 
@@ -37,6 +37,8 @@ Z.ai reports one aggregate number across twelve benchmarks rather than the twelv
 
 **Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
 
+**Tracker's note on the release date:** Epoch AI's notable-models dataset gives 28 July 2025 and credits the model to Z.ai and Tsinghua University jointly. The model card carries no release date.
+
 ## What It Is
 
 A mixture-of-experts language model trained in stages on 23 trillion tokens, with a more compact GLM-4.5-Air released alongside it.
@@ -49,8 +51,8 @@ No accelerator is recorded for this release. That is an absence of evidence abou
 
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
-- Z.ai says: Z.ai's own average across 12 benchmarks (Average score): 63.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - Tracker's note: Z.ai publishes only the aggregate, not the 12 underlying scores, so nothing here can be checked against any single leaderboard. The companion GLM-4.5-Air is given as 59.8 on the same aggregate.
+- Z.ai says: Z.ai's score across 12 benchmarks: 63.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+    - **Tracker's note:** Z.ai publishes this one score and not the 12 underlying results, so nothing here can be checked against any single leaderboard. The companion GLM-4.5-Air is given as 59.8 on the same measure.
 
 ## Distribution
 

@@ -10,9 +10,6 @@ accelerators <- load_accelerators("data/accelerators.yml")
 if (!dir.exists("factories")) dir.create("factories")
 remove_orphan_pages("factories", factories$id)
 
-SITE_URL <- "https://ai-china.pranaykotas.com"
-yaml_safe <- function(s) gsub('"', "", s)
-
 template <- '---
 title: "{title}"
 subtitle: "{operator} | {type}"
@@ -104,15 +101,6 @@ power_lines <- function(f) {
     lines <- c(lines, claim(paste0("a power usage effectiveness (PUE) of ", qualifier, f$pue)))
   }
   if (length(lines) == 0) return("No power figure disclosed.")
-  paste(lines, collapse = "\n")
-}
-
-source_lines <- function(sources) {
-  if (length(sources) == 0) return("*No sources linked yet.*")
-  lines <- vapply(sources, function(s) {
-    date <- if (is.null(s$date)) "" else paste0(" (", format(as.Date(s$date), "%d %b %Y"), ")")
-    paste0("- [", s$title, "](", s$url, ")", date)
-  }, character(1))
   paste(lines, collapse = "\n")
 }
 

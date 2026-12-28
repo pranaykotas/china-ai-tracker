@@ -47,7 +47,8 @@ models:
       claimant: "Epoch AI"
       note: >-
         Epoch AI's notable-models dataset gives 24 December 2024 as the publication date.
-        DeepSeek's own model card and technical report carry no release date.
+        DeepSeek's model card gives no release date for the weights; the companion technical
+        report is shown on that page as published on 27 December 2024.
     weights:
       value: "Open-with-restrictions"
       licence: "DeepSeek Model License"
@@ -124,8 +125,9 @@ models:
       evidence_grade: "press"
       claimant: "Epoch AI"
       note: >-
-        Epoch AI's notable-models dataset gives 20 January 2025. The model card carries no
-        release date, only the citation year.
+        Epoch AI's notable-models dataset gives 20 January 2025. The model card gives no
+        release date for the weights; the companion paper is shown on that page as published
+        on 22 January 2025.
     weights:
       value: "Open"
       licence: "MIT"
@@ -379,15 +381,14 @@ models:
     architecture: "MoE"
     modality: "Text"
     benchmark_claims:
-      - benchmark: "Z.ai's own average across 12 benchmarks"
-        metric: "Average score"
+      - benchmark: "Z.ai's score across 12 benchmarks"
         score: 63.2
         evidence_grade: "operator"
         claimant: "Z.ai"
         note: >-
-          Z.ai publishes only the aggregate, not the 12 underlying scores, so nothing here
+          Z.ai publishes this one score and not the 12 underlying results, so nothing here
           can be checked against any single leaderboard. The companion GLM-4.5-Air is given
-          as 59.8 on the same aggregate.
+          as 59.8 on the same measure.
     distribution:
       channels:
         - "Hugging Face"
@@ -396,9 +397,9 @@ models:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        Z.ai reports one aggregate number across twelve benchmarks rather than the twelve
-        scores, which is why this entry's benchmark block carries a caveat the others do not.
-        An aggregate the claimant defines cannot be reproduced by a reader.
+        Z.ai reports one score across twelve benchmarks rather than the twelve results,
+        which is why this entry's benchmark block carries a caveat the others do not. A score
+        the claimant defines cannot be reproduced by a reader.
       what_it_is: >-
         A mixture-of-experts language model trained in stages on 23 trillion tokens, with a
         more compact GLM-4.5-Air released alongside it.
@@ -479,28 +480,30 @@ models:
     release_date:
       value: "2026-11-23"
       evidence_grade: "operator"
-      claimant: "China Telecom"
-      note: "The repository README gives 2026-11-23 as the open-source date."
+      claimant: "Xingchen AGI Lab"
+      note: >-
+        The repository README gives 2026-11-23 as the open-source date. The repository is
+        published by China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd.
     weights:
       value: "Open"
       licence: "Apache 2.0"
       evidence_grade: "operator"
-      claimant: "China Telecom"
+      claimant: "Xingchen AGI Lab"
     params_total:
       value: 285
       evidence_grade: "operator"
-      claimant: "China Telecom"
+      claimant: "Xingchen AGI Lab"
     params_active:
       value: 17
       evidence_grade: "operator"
-      claimant: "China Telecom"
+      claimant: "Xingchen AGI Lab"
     architecture: "MoE"
     modality: "Text"
     trained_on:
       value:
         - ascend-910c
       evidence_grade: "operator"
-      claimant: "China Telecom"
+      claimant: "Xingchen AGI Lab"
       note: >-
         The repository README states "8,192 Ascend 910C chips + MindSpore training
         framework", and the technical report puts the figure at 8,192 Ascend 910C cards with
@@ -511,20 +514,20 @@ models:
       - benchmark: "MMLU-Pro"
         score: 85.2
         evidence_grade: "operator"
-        claimant: "China Telecom"
+        claimant: "Xingchen AGI Lab"
         note: "The README marks unlabelled scores as self-evaluated."
       - benchmark: "GPQA Diamond"
         score: 89.34
         evidence_grade: "operator"
-        claimant: "China Telecom"
+        claimant: "Xingchen AGI Lab"
       - benchmark: "AIME 2026"
         score: 92
         evidence_grade: "operator"
-        claimant: "China Telecom"
+        claimant: "Xingchen AGI Lab"
       - benchmark: "SWE-Bench Pro V2 (Hard51)"
         score: 74.5
         evidence_grade: "operator"
-        claimant: "China Telecom"
+        claimant: "Xingchen AGI Lab"
     distribution:
       channels:
         - "Hugging Face"

@@ -18,6 +18,12 @@ One entry per release. `developer_id` joins each release to a lab, and `trained_
 
 **Read the grey points as missing evidence, not as a finding.** A release with no disclosed training hardware tells you nothing about what trained it. The chart shades those points explicitly rather than leaving them out, because a timeline that showed only the disclosed runs would imply the rest were Nvidia.
 
+```{r shade-counts, echo=FALSE, results="asis", eval=nrow(models) > 0}
+origin <- model_silicon_origin(models, accelerators)
+cat("The domestic shade rests on ", sum(origin == "Domestic"), " of ", length(origin),
+    " releases, and the foreign shade on ", sum(origin == "Foreign"), ".\n", sep = "")
+```
+
 ```{r cadence, echo=FALSE, warning=FALSE, message=FALSE, fig.width=9, fig.height=4.5, eval=nrow(models) > 0}
 model_cadence_plot(models, accelerators, labs)
 ```

@@ -37,6 +37,10 @@ Alibaba publishes the architecture in detail — 94 layers, 128 experts, 8 of th
 
 **Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
 
+**Tracker's note on the release date:** Epoch AI's notable-models dataset gives 29 April 2025. The model card carries no release date.
+
+**Tracker's note on the weights:** The licence is declared in the model card's own metadata as apache-2.0.
+
 ## What It Is
 
 A mixture-of-experts language model with a native 32,768-token context, extensible to 131,072 tokens with YaRN.

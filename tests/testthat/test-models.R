@@ -120,8 +120,9 @@ test_that("generated model pages voice every claim and keep notes outside them",
 
   expect_match(pages[["minicpm4-8b"]], "Epoch AI carries no row", fixed = TRUE)
   expect_match(pages[["xing4-1-preview"]],
-               "China Telecom says: [Ascend 910C](/accelerators/ascend-910c.html)", fixed = TRUE)
-  expect_match(pages[["glm-4-5"]], "Tracker's note: Z.ai publishes only the aggregate",
+               "Xingchen AGI Lab says: [Ascend 910C](/accelerators/ascend-910c.html)",
+               fixed = TRUE)
+  expect_match(pages[["glm-4-5"]], "**Tracker's note:** Z.ai publishes this one score",
                fixed = TRUE)
   expect_false(grepl("\\bNA\\b", paste(unlist(pages), collapse = "\n")))
 })
@@ -140,4 +141,54 @@ test_that("generated lab pages link releases and say when nothing is sourced", {
   expect_match(pages[["alibaba-qwen"]], "Nobody has sourced this", fixed = TRUE)
   expect_match(pages[["alibaba-qwen"]], "disclosed nothing about the silicon", fixed = TRUE)
   expect_false(grepl("\\bNA\\b", paste(unlist(pages), collapse = "\n")))
+})
+
+test_that("a note on a graded fact travels with the figure onto the page", {
+  pages <- generate_pages()$models
+
+  # A licence that is not uniform and a parameter count the developer never totalled
+  # are only visible to a reader if the note is rendered
+  image <- pages[["glm-image"]]
+  expect_match(image, "**Tracker's note on the weights:** The model card releases the overall model under MIT but keeps the VQ tokenizer",
+               fixed = TRUE)
+  expect_match(image, "**Tracker's note on the parameter counts:** The model card describes a 9-billion-parameter",
+               fixed = TRUE)
+  expect_match(image, "**Tracker's note on the release date:** Global Times reported",
+               fixed = TRUE)
+
+  expect_match(pages[["deepseek-v3"]],
+               "**Tracker's note on the weights:** The model card licenses the code repository under MIT",
+               fixed = TRUE)
+  expect_match(pages[["kimi-k2"]],
+               "**Tracker's note on the weights:** Moonshot states that both the code repository",
+               fixed = TRUE)
+  # A fact with no note renders no note line for it: GLM-4.5's weights block carries
+  # none, and its release-date block does
+  expect_false(grepl("Tracker's note on the weights", pages[["glm-4-5"]], fixed = TRUE))
+  expect_match(pages[["glm-4-5"]], "**Tracker's note on the release date:** Epoch AI",
+               fixed = TRUE)
+})
+
+test_that("an inferred money figure carries its derivation onto the lab page", {
+  dir <- tempfile("site")
+  dir.create(dir)
+  file.copy(testthat::test_path(c("../../R", "../../data")), dir, recursive = TRUE)
+  old <- setwd(dir); on.exit(setwd(old))
+  writeLines(c(
+    "labs:",
+    "  - id: test-lab",
+    "    name_en: Test Lab",
+    "    category: Independent Lab",
+    "    valuation:",
+    "      usd_million: 1200",
+    "      evidence_grade: inferred",
+    "      inference_note: twelve times the disclosed annual revenue",
+    "    sources:",
+    "      - url: https://example.org",
+    "        title: Example"), file.path("data", "labs.yml"), useBytes = TRUE)
+  utils::capture.output(sys.source("R/generate_lab_pages.R", envir = new.env()))
+  page <- paste(readLines(file.path("labs", "test-lab.qmd"), encoding = "UTF-8"),
+                collapse = "\n")
+  expect_match(page, "How this was inferred: twelve times the disclosed annual revenue",
+               fixed = TRUE)
 })

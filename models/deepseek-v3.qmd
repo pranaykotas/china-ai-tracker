@@ -37,6 +37,10 @@ One of three releases in this tracker whose developer named the part it was trai
 
 **Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
 
+**Tracker's note on the release date:** Epoch AI's notable-models dataset gives 24 December 2024 as the publication date. DeepSeek's model card gives no release date for the weights; the companion technical report is shown on that page as published on 27 December 2024.
+
+**Tracker's note on the weights:** The model card licenses the code repository under MIT but says the use of the DeepSeek-V3 Base and Chat models is subject to a separate Model License, so the weights are recorded as open with restrictions rather than as MIT.
+
 ## What It Is
 
 A mixture-of-experts language model pre-trained on 14.8 trillion tokens.

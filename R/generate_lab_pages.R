@@ -12,9 +12,6 @@ factories <- load_factories("data/factories.yml")
 if (!dir.exists("labs")) dir.create("labs")
 remove_orphan_pages("labs", labs$id)
 
-SITE_URL <- "https://ai-china.pranaykotas.com"
-yaml_safe <- function(s) gsub('"', "", s)
-
 template <- '---
 title: "{title}"
 subtitle: "{category} | {releases_plain}"
@@ -77,15 +74,6 @@ format:
 <a href="../labs.html" class="btn btn-primary">Back to Labs</a>
 '
 
-tracker_note <- function(note) {
-  if (is.na(note) || !nzchar(note)) "" else paste0("**Tracker\'s note:** ", trimws(note))
-}
-
-paragraphs <- function(...) {
-  parts <- c(...)
-  paste(parts[nzchar(parts)], collapse = "\n\n")
-}
-
 # ---- Funding and valuation, each with the money alongside whatever was said ----
 money_line <- function(label, text, amount_usd, amount_rmb, as_of, grade, claimant, note) {
   figure <- format_investment(amount_rmb, amount_usd)
@@ -97,7 +85,7 @@ money_line <- function(label, text, amount_usd, amount_rmb, as_of, grade, claima
   # though the claimant said the number twice.
   stated <- if (is.na(text)) figure else text
   dated <- if (is.na(as_of)) "" else paste0(" As of ", format(as_of, "%d %B %Y"), ".")
-  paste0("- **", label, ":** ", graded_claim_html(stated, grade, claimant, NA), dated)
+  paste0("- **", label, ":** ", graded_claim_html(stated, grade, claimant, note), dated)
 }
 
 money_section <- function(l) {
@@ -129,7 +117,7 @@ compute_section <- function(l) {
       ids <- set$ids[!is.na(set$ids) & nzchar(set$ids)]
       if (length(ids) == 0) return("")
       links <- vapply(ids, function(id) {
-        paste0("[", set$names[[id]] %||% id, "](/", set$dir, "/", id, ".html)")
+        paste0("[", name_or(set$names, id), "](/", set$dir, "/", id, ".html)")
       }, character(1))
       paste0("- **", set$label, ":** ", paste(links, collapse = ", "))
     })
@@ -150,15 +138,6 @@ release_list <- function(lab_id) {
     dated <- if (is.na(m$release_date)) "date unrecorded" else format(m$release_date, "%d %b %Y")
     paste0("- [", m$name_en, "](/models/", m$id, ".html), ", dated,
            "\n    - Trained on: ", model_trained_on_html(m, accelerators))
-  }, character(1))
-  paste(lines, collapse = "\n")
-}
-
-source_lines <- function(sources) {
-  if (length(sources) == 0) return("*No sources linked yet.*")
-  lines <- vapply(sources, function(s) {
-    date <- if (is.null(s$date)) "" else paste0(" (", format(as.Date(s$date), "%d %b %Y"), ")")
-    paste0("- [", s$title, "](", s$url, ")", date)
   }, character(1))
   paste(lines, collapse = "\n")
 }

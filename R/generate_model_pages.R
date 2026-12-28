@@ -11,9 +11,6 @@ accelerators <- load_accelerators("data/accelerators.yml")
 if (!dir.exists("models")) dir.create("models")
 remove_orphan_pages("models", models$id)
 
-SITE_URL <- "https://ai-china.pranaykotas.com"
-yaml_safe <- function(s) gsub('"', "", s)
-
 template <- '---
 title: "{title}"
 subtitle: "{developer} | released {released_plain}"
@@ -53,6 +50,8 @@ format:
 
 **Entry grade:** {entry_badge} The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
 
+{fact_notes}
+
 ## What It Is
 
 {what_it_is}
@@ -86,13 +85,19 @@ These are scores as their claimant published them. This tracker has run none of 
 
 # ---- The explanation attached to a block is this tracker's, so it sits
 # outside the claimant's voice ----
-tracker_note <- function(note) {
-  if (is.na(note) || !nzchar(note)) "" else paste0("**Tracker\'s note:** ", trimws(note))
-}
-
-paragraphs <- function(...) {
-  parts <- c(...)
-  paste(parts[nzchar(parts)], collapse = "\n\n")
+# ---- What each graded fact in the table above needs qualifying with. A licence
+# that is not uniform, or a parameter count the developer never totalled, is only
+# visible to a reader if the note travels with the figure. ----
+fact_notes <- function(m) {
+  labels <- c(release_date_note = "release date", weights_note = "weights",
+              params_total_note = "parameter counts",
+              params_active_note = "activated parameters")
+  notes <- vapply(names(labels), function(column) {
+    note <- m[[column]]
+    if (is.na(note) || !nzchar(note)) return("")
+    paste0("**Tracker\'s note on the ", labels[[column]], ":** ", trimws(note))
+  }, character(1))
+  paragraphs(notes)
 }
 
 # A release with no disclosed silicon says nothing about the silicon. It must not
@@ -125,22 +130,13 @@ epoch_section <- function(m) {
   glue("Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `{m$epoch_model_name}`. Epoch rows are independently compiled and cited, and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.")
 }
 
-source_lines <- function(sources) {
-  if (length(sources) == 0) return("*No sources linked yet.*")
-  lines <- vapply(sources, function(s) {
-    date <- if (is.null(s$date)) "" else paste0(" (", format(as.Date(s$date), "%d %b %Y"), ")")
-    paste0("- [", s$title, "](", s$url, ")", date)
-  }, character(1))
-  paste(lines, collapse = "\n")
-}
-
 lab_names <- setNames(labs$name_en, labs$id)
 
 for (i in seq_len(nrow(models))) {
   m <- models[i, ]
   has_zh <- !is.na(m$name_zh) && m$name_zh != m$name_en
   pinyin <- if (is.na(m$name_pinyin)) "" else paste0(" (", m$name_pinyin, ")")
-  developer <- lab_names[[m$developer_id]] %||% m$developer_id
+  developer <- name_or(lab_names, m$developer_id)
 
   page <- glue(template,
     title = yaml_safe(if (has_zh) paste0(m$name_en, " · ", m$name_zh) else m$name_en),
@@ -160,6 +156,7 @@ for (i in seq_len(nrow(models))) {
     trained_on = model_trained_on_html(m, accelerators),
     last_verified = if (is.na(m$last_verified)) "Not recorded" else format(m$last_verified, "%d %b %Y"),
     entry_badge = evidence_grade_badge_html(m$entry_grade),
+    fact_notes = fact_notes(m),
     what_it_is = if (nzchar(m$what_it_is)) m$what_it_is else "Not recorded.",
     trained_on_section = trained_on_section(m),
     benchmarks = benchmark_claims_html(m$benchmark_claims[[1]]),

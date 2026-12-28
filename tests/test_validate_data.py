@@ -573,3 +573,101 @@ def test_legitimate_optional_keys_still_pass():
     assert run_check({"power": {"capacity_mw": 50, "pue": 1.2, "pue_qualifier": "as low as",
                                 "evidence_grade": "press", "claimant": "Caixin",
                                 "note": "n"}}) == []
+
+
+# ---- references between datasets, now that trained_on is a graded block ----
+
+def refs_for(data: dict) -> list[str]:
+    _reset()
+    vd.validate_internal_refs(data)
+    return list(vd.errors)
+
+
+@pytest.mark.parametrize("trained_on", [
+    ["nvidia-h800"],                                             # bare list
+    {"value": ["nvidia-h800"], "evidence_grade": "operator", "claimant": "DeepSeek"},
+])
+def test_trained_on_resolves_in_either_form(trained_on):
+    data = {"accelerators": [{"id": "nvidia-h800"}], "labs": [{"id": "deepseek"}],
+            "models": [{"id": "m", "developer_id": "deepseek", "trained_on": trained_on}]}
+    assert refs_for(data) == []
+
+
+def test_a_dangling_sku_in_a_graded_trained_on_block_is_caught():
+    """The block's `value` holds the ids; reading the block itself reported its keys."""
+    data = {"accelerators": [{"id": "nvidia-h800"}],
+            "models": [{"id": "m", "trained_on": {"value": ["ascend-910z"],
+                                                  "evidence_grade": "operator",
+                                                  "claimant": "X"}}]}
+    errs = refs_for(data)
+    assert errs == ["models/m: trained_on 'ascend-910z' is not an id in accelerators.yml"]
+
+
+def test_a_null_valued_trained_on_block_resolves_nothing_and_errors_on_nothing():
+    data = {"accelerators": [{"id": "nvidia-h800"}],
+            "models": [{"id": "m", "trained_on": {"value": None, "evidence_grade": "press",
+                                                  "claimant": "Global Times"}}]}
+    assert refs_for(data) == []
+
+
+def test_lab_compute_disclosed_links_resolve_both_ways():
+    data = {"accelerators": [{"id": "ascend-910c"}], "factories": [{"id": "wuhan-aicc"}],
+            "labs": [{"id": "good", "compute_disclosed": {"accelerators": ["ascend-910c"],
+                                                          "factories": ["wuhan-aicc"]}},
+                     {"id": "bad", "compute_disclosed": {"accelerators": ["ascend-910z"],
+                                                         "factories": ["atlantis-aicc"]}}]}
+    errs = refs_for(data)
+    assert any("labs/bad: compute_disclosed.accelerators 'ascend-910z'" in e for e in errs)
+    assert any("labs/bad: compute_disclosed.factories 'atlantis-aicc'" in e for e in errs)
+    assert not any("labs/good" in e for e in errs)
+
+
+def test_the_shipped_lab_and_model_links_resolve():
+    _reset()
+    repo = Path(__file__).resolve().parents[1]
+    loaded = {name: vd.load_dataset(str(repo / "data" / f"{name}.yml"), name)
+              for name in ("factories", "accelerators", "labs", "models")}
+    assert vd.validate_internal_refs(loaded) > 0
+    assert vd.errors == []
+
+
+# ---- ungraded blocks the renderers read ----
+
+@pytest.mark.parametrize("entry,fragment", [
+    ({"id": "m", "distribution": {"channels": ["Hugging Face"], "download": 10}},
+     "distribution has an unknown key 'download'"),
+    ({"id": "m", "distribution": {"downloads": -1, "as_of": "2026-01-01"}},
+     "distribution.downloads"),
+    ({"id": "m", "distribution": {"downloads": 10}},
+     "distribution.as_of is empty"),
+])
+def test_a_mistyped_or_undated_distribution_field_is_rejected(entry, fragment):
+    assert any(fragment in e for e in validate_models_data([entry]))
+
+
+@pytest.mark.parametrize("entry,fragment", [
+    ({"id": "l", "location": {"citty": "Beijing"}}, "location has an unknown key 'citty'"),
+    ({"id": "l", "founded": "not-a-date"}, "founded"),
+])
+def test_a_mistyped_lab_location_key_or_founded_date_is_rejected(entry, fragment):
+    assert any(fragment in e for e in validate_labs_data([entry]))
+
+
+# ---- the shipped lab and model datasets ----
+
+def test_seed_labs_and_models_validate_clean():
+    _reset()
+    repo = Path(__file__).resolve().parents[1]
+    vd.validate_labs(str(repo / "data" / "labs.yml"))
+    vd.validate_models(str(repo / "data" / "models.yml"))
+    assert vd.errors == []
+
+
+def test_every_shipped_benchmark_score_is_a_claim_with_a_claimant():
+    repo = Path(__file__).resolve().parents[1]
+    claims = [c for m in vd.load_dataset(str(repo / "data" / "models.yml"), "models")
+              for c in (m.get("benchmark_claims") or [])]
+    assert claims
+    for c in claims:
+        assert c["evidence_grade"] in vd.CLAIMANT_GRADES, c["benchmark"]
+        assert str(c.get("claimant") or "").strip(), c["benchmark"]

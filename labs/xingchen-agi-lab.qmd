@@ -55,7 +55,7 @@ Xingchen AGI Lab says: Training for the 285B-parameter Xing 4 model used 8,192 A
 ## Releases Tracked Here
 
 - [Xing4.1-Preview](/models/xing4-1-preview.html), 23 Nov 2026
-    - Trained on: China Telecom says: [Ascend 910C](/accelerators/ascend-910c.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+    - Trained on: Xingchen AGI Lab says: [Ascend 910C](/accelerators/ascend-910c.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Sources
 

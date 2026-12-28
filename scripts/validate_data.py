@@ -265,6 +265,30 @@ GRADED_BLOCK_KEYS = {
 }
 
 
+# Ungraded blocks the page generators and scripts/fetch_model_stats.py read. These
+# never reach check_block_keys, because that runs off a grade, so a typo in one of
+# them would pass silently into a renderer — the failure the check above exists to
+# close, in the one place the check cannot see.
+PLAIN_BLOCK_KEYS = {
+    "distribution": {"channels", "downloads", "as_of"},
+    "location": {"city", "province", "lat", "lon"},
+}
+
+
+def check_plain_keys(label: str, field: str, block) -> None:
+    """Reject a key nobody declared for an ungraded block the renderer reads."""
+    if block is None:
+        return
+    if not isinstance(block, dict):
+        err(label, f"{field} '{block}' must be a mapping")
+        return
+    allowed = PLAIN_BLOCK_KEYS[field]
+    for key in block:
+        if key not in allowed:
+            err(label, f"{field} has an unknown key '{key}'; allowed: "
+                       f"{', '.join(sorted(allowed))}")
+
+
 def check_block_keys(label: str, field: str, block: dict) -> None:
     """Reject a key nobody declared for this graded block, and an undeclared block.
 
@@ -587,6 +611,8 @@ def validate_lab_entry(lab: dict) -> None:
         check_enum(label, "listing_status", lab.get("listing_status"), LAB_LISTING_STATUS)
     check_sources(label, lab.get("sources"))
     check_date(label, "last_verified", lab.get("last_verified"))
+    check_date(label, "founded", lab.get("founded"))
+    check_plain_keys(label, "location", lab.get("location"))
 
     for field in ("funding", "valuation", "compute_disclosed", "headcount"):
         block = lab.get(field)
@@ -702,10 +728,16 @@ def validate_model_entry(m: dict) -> None:
                        "someone's claim, so it must be graded operator or press and "
                        "name its claimant")
 
+    check_plain_keys(label, "distribution", m.get("distribution"))
     distribution = m.get("distribution") or {}
     for i, channel in enumerate(distribution.get("channels") or []):
         check_enum(label, f"distribution.channels[{i}]", channel, DISTRIBUTION_CHANNEL)
     check_date(label, "distribution.as_of", distribution.get("as_of"))
+    downloads = distribution.get("downloads")
+    if downloads is not None and (not isinstance(downloads, int) or downloads < 0):
+        err(label, f"distribution.downloads '{downloads}' must be a non-negative integer")
+    if downloads is not None and distribution.get("as_of") is None:
+        err(label, "distribution.downloads is set but distribution.as_of is empty")
 
     # Epoch AI's exact Model string, or null where Epoch carries no row for the
     # release. An invented string would join to nothing in scripts/fetch_model_stats.py.
