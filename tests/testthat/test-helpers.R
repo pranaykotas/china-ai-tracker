@@ -173,3 +173,19 @@ test_that("models load whether a fact is bare or a graded block", {
   expect_length(df$trained_on[[3]], 0)
   expect_equal(df$entry_grade, c(NA, "press", NA))
 })
+
+# ---- Deliberate divergences from china-semicon ----
+
+test_that("an idle site looks like neither an announced nor an operational one", {
+  expect_false(status_color("Idle") %in% c(status_color("Announced"), status_color("Operational")))
+  expect_match(status_badge_html("Idle"), "badge-idle")
+  # The class has to be styled, or the badge renders white on nothing
+  scss <- readLines(testthat::test_path("../../styles.scss"))
+  expect_true(any(grepl(".badge-idle", scss, fixed = TRUE)))
+})
+
+test_that("the description fallback names this tracker", {
+  for (empty in list(NA_character_, "")) {
+    expect_equal(social_description(empty), "Part of the China AI Tracker.")
+  }
+})

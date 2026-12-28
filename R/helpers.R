@@ -1,7 +1,8 @@
 # helpers.R — Shared functions for the China AI Tracker
 #
-# The first section is copied unchanged from ../china-semicon/R/helpers.R so that
+# The first section is copied from ../china-semicon/R/helpers.R so that
 # `diff -r ../china-semicon/R R/` reports drift. Change those functions there first.
+# Deliberate differences are marked "DIVERGES from china-semicon".
 library(yaml)
 library(dplyr)
 library(tidyr)
@@ -11,7 +12,7 @@ library(htmltools)
 `%||%` <- function(a, b) if (!is.null(a)) a else b
 
 # =============================================================================
-# Copied unchanged from china-semicon
+# Copied from china-semicon
 # =============================================================================
 
 # ---- Newest source date in an entry's sources[] list (NA when unlisted) ----
@@ -22,8 +23,9 @@ max_source_date <- function(sources) {
 }
 
 # ---- First sentence of the narrative, safe as an og:description meta tag ----
+# DIVERGES from china-semicon: the fallback names this tracker.
 social_description <- function(text, max_chars = 155) {
-  if (is.na(text) || nchar(text) == 0) return("Part of the China Semiconductor Tracker.")
+  if (is.na(text) || nchar(text) == 0) return("Part of the China AI Tracker.")
   sentences <- strsplit(text, "(?<=[.!?])\\s", perl = TRUE)[[1]]
   sentence <- trimws(sentences[1])
   if (nchar(sentence) > max_chars) sentence <- paste0(substr(sentence, 1, max_chars), "…")
@@ -125,6 +127,8 @@ format_investment <- function(rmb_100m, usd_m = NA_real_, short = FALSE) {
 }
 
 # ---- Map status to display colour (unchanged enum from India tracker) ----
+# DIVERGES from china-semicon: adds "Idle" (built, reportedly unused), which is a
+# different claim from "Announced" and must not fall through to its grey.
 status_color <- function(status) {
   switch(status,
     "Operational"        = "#2f6b4a",
@@ -133,6 +137,7 @@ status_color <- function(status) {
     "Announced"          = "#8C8480",
     "On Hold"            = "#a3282d",
     "Cancelled"          = "#a3282d",
+    "Idle"               = "#6A1B9A",
     "#8C8480"
   )
 }
@@ -149,6 +154,7 @@ category_color <- function(category) {
 }
 
 # ---- Render an HTML status badge (unchanged from India tracker) ----
+# DIVERGES from china-semicon: adds "Idle"; .badge-idle is styled in styles.scss.
 status_badge_html <- function(status, detail = "") {
   css_class <- switch(status,
     "Operational"        = "badge-operational",
@@ -157,6 +163,7 @@ status_badge_html <- function(status, detail = "") {
     "Announced"          = "badge-announced",
     "On Hold"            = "badge-onhold",
     "Cancelled"          = "badge-cancelled",
+    "Idle"               = "badge-idle",
     "badge-announced"
   )
   # Escape the tooltip text so a quote or angle bracket in status_detail

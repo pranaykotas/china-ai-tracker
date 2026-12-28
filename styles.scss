@@ -347,3 +347,6 @@ a {
 a:hover {
   color: $primary-dark;
 }
+
+// Built but reportedly unused. Purple keeps it apart from announced and operational.
+.badge-idle { background-color: #6A1B9A; color: #fff; }
