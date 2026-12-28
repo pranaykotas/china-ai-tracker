@@ -35,7 +35,7 @@ The counterweight to the state-backed sites: a hyperscaler's own site, which 量
 | **Location** | Yangquan, Shanxi |
 | **Status** | 量子位 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | 量子位 reported: 4,000 PFLOPS (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
-| **Investment (as reported)** | 量子位 reported: ¥47.08亿元 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
+| **Investment (as reported)** | 量子位 reported: ¥47.08亿元 planned <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Last verified** | 28 Dec 2026 |
 
 **Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among status, compute, accelerators and investment. A fact that is not disclosed does not count towards it. Power and utilisation are graded separately below.

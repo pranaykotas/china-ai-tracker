@@ -1,4 +1,4 @@
-# Tests for factory totals, claim rendering, boundary clipping and the page generator
+# Tests for factory totals, claim rendering, boundary and the page generator
 source(testthat::test_path("../../R/helpers.R"))
 
 test_that("totals exclude cancelled and idle factories", {
@@ -12,18 +12,28 @@ test_that("totals exclude cancelled and idle factories", {
   expect_equal(tot$count, 1)
 })
 
-test_that("each total carries how many in-scope entries disclose the figure", {
-  df <- data.frame(status = c("Operational", "Under Construction", "Cancelled"),
-                   investment_rmb_100m = c(47.08, NA, 25),
-                   investment_usd_million = c(NA_real_, NA, NA),
-                   claimed_flops_p = c(200, 300, 25000))
+test_that("operational and target figures are totalled apart, each with its denominator", {
+  df <- data.frame(status = c("Operational", "Operational", "Under Construction", "Cancelled"),
+                   investment_rmb_100m = c(10, 47.08, NA, 25),
+                   investment_basis = c("spent", "planned", NA, "planned"),
+                   investment_usd_million = c(NA_real_, NA, NA, NA),
+                   claimed_flops_p = c(200, NA, 120000, 25000))
   tot <- factory_totals(df)
-  expect_equal(tot$count, 2)
-  expect_equal(tot$n_investment_rmb_100m, 1)
-  expect_equal(tot$n_claimed_flops_p, 2)
-  # No entry discloses dollars: that is unknown, not zero
-  expect_equal(tot$n_investment_usd_million, 0)
+  expect_equal(tot$count, 3)
+  expect_equal(c(tot$claimed_flops_p, tot$n_claimed_flops_p, tot$count_operational), c(200, 1, 2))
+  expect_equal(c(tot$target_flops_p, tot$n_target_flops_p, tot$count_not_operational), c(120000, 1, 1))
+  expect_equal(c(tot$investment_rmb_100m, tot$n_investment_rmb_100m), c(10, 1))
+  expect_equal(c(tot$planned_investment_rmb_100m, tot$n_planned_investment_rmb_100m), c(47.08, 1))
+  # Nobody discloses dollars: that is unknown, not zero
   expect_true(is.na(tot$investment_usd_million))
+})
+
+test_that("an investment with no stated basis is not counted as committed or spent", {
+  df <- data.frame(status = "Operational", claimed_flops_p = 1, investment_usd_million = NA_real_,
+                   investment_rmb_100m = 5, investment_basis = NA_character_)
+  tot <- factory_totals(df)
+  expect_true(is.na(tot$investment_rmb_100m))
+  expect_equal(tot$planned_investment_rmb_100m, 5)
 })
 
 test_that("a graded claim is voiced, badged and carries any inference note", {
@@ -37,15 +47,13 @@ test_that("a graded claim is voiced, badged and carries any inference note", {
   expect_error(graded_claim_html("x", "press"), "claimant")
 })
 
-test_that("territory China holds and India claims is cut out of the China polygon", {
-  square <- function(x0, x1) sf::st_polygon(list(rbind(c(x0,0), c(x1,0), c(x1,1), c(x0,1), c(x0,0))))
-  china <- sf::st_sf(id = 1, geometry = sf::st_sfc(square(0, 10), crs = 4326))
-  disputed <- sf::st_sf(
-    note_brk = c("Admin. by China; Claimed by India", "Admin. by China; Claimed by Vietnam"),
-    geometry = sf::st_sfc(square(0, 2), square(8, 10), crs = 4326))
-  clipped <- suppressMessages(clip_india_claims(china, disputed))
-  expect_equal(unname(sf::st_bbox(clipped)[c("xmin", "xmax")]), c(2, 10))
-  expect_error(clip_india_claims(china, disputed[2, ]), "disputed")
+test_that("the drawn China boundary contains nothing inside India's official boundary", {
+  old <- setwd(testthat::test_path("../..")); on.exit(setwd(old))
+  b <- suppressMessages(suppressWarnings(load_boundaries()))
+  # Aksai Chin, inside India's official boundary
+  point <- sf::st_sfc(sf::st_point(c(79.3, 35.2)), crs = 4326)
+  expect_true(any(sf::st_intersects(point, b$india, sparse = FALSE)))
+  expect_false(any(sf::st_intersects(point, b$china, sparse = FALSE)))
 })
 
 # ---- The generator, run on the real data in a throwaway directory ----
@@ -71,7 +79,7 @@ test_that("generated profile pages voice press claims and show inference notes",
   expect_match(wuhan, "Not disclosed", fixed = TRUE)
 
   expect_match(pages[["qingyang-unicom-aidc"]], "IT load excludes cooling", fixed = TRUE)
-  expect_match(pages[["yangquan-baidu-aicc"]], "量子位 reported: ¥47.08亿元", fixed = TRUE)
+  expect_match(pages[["yangquan-baidu-aicc"]], "量子位 reported: ¥47.08亿元 planned", fixed = TRUE)
   expect_match(pages[["wuhan-guanggu-aidc"]], "excluded from the investment and compute totals", fixed = TRUE)
   expect_false(grepl("excluded from the investment and compute totals", wuhan, fixed = TRUE))
 })

@@ -42,33 +42,24 @@ stop_on_duplicate_ids <- function(entries, file_label) {
   }
 }
 
-# ---- Cut out of China's polygon the territory China administers and India
-# claims (Aksai Chin, the Shaksgam valley), so no map on this site paints it as
-# Chinese. DIVERGES from china-semicon, which subtracts an India boundary file;
-# this tracker ships none and uses Natural Earth's disputed-areas layer instead.
-# Stops if the layer yields nothing to cut, rather than drawing the raw polygon.
-clip_india_claims <- function(china, disputed) {
-  names(disputed) <- ifelse(names(disputed) == attr(disputed, "sf_column"),
-                            names(disputed), tolower(names(disputed)))
-  claimed <- disputed[grepl("Admin. by China.*Claimed by India", disputed$note_brk), ]
-  if (nrow(claimed) == 0) {
-    stop("No disputed area administered by China and claimed by India: refusing to draw China unclipped")
-  }
-  s2 <- suppressMessages(sf::sf_use_s2(FALSE))
-  on.exit(suppressMessages(sf::sf_use_s2(s2)))
-  claimed_area <- sf::st_union(sf::st_geometry(sf::st_make_valid(claimed)))
-  sf::st_make_valid(sf::st_difference(sf::st_geometry(sf::st_make_valid(china)), claimed_area))
-}
-
-# ---- Load the boundary drawn on every map: mainland China, clipped as above.
-# The disputed-areas layer is downloaded from Natural Earth, so this needs a
-# network. Requires sf and rnaturalearth. DIVERGES from china-semicon. ----
+# ---- Load China's boundary CLIPPED of India's officially claimed territory,
+# and India's own official boundary, for every map on this site. Never draw
+# the raw (unclipped) China polygon: ne_countries()'s China boundary overlaps
+# India's DataMeet boundary by ~41,000 sq km (Aksai Chin, Shaksgam valley) —
+# an opaque China outline drawn over that area would depict Indian territory
+# as Chinese even with India's layer added on top afterward. Clipping first
+# removes the China polygon from that area entirely, so there is nothing left
+# for China's stroke to outline there. Requires library(sf) and
+# library(rnaturalearth) loaded by the caller. ----
 load_boundaries <- function() {
-  china <- rnaturalearth::ne_countries(country = "China", scale = "medium", returnclass = "sf")
-  disputed <- rnaturalearth::ne_download(scale = 10, type = "admin_0_disputed_areas",
-                                         category = "cultural", returnclass = "sf",
-                                         destdir = tempdir())
-  list(china = sf::st_sf(geometry = clip_india_claims(china, disputed)))
+  china_raw <- rnaturalearth::ne_countries(country = "China", scale = "medium", returnclass = "sf")
+  india <- sf::st_read("data/shp/datameet/india-composite.geojson", quiet = TRUE)
+
+  china_v <- sf::st_make_valid(china_raw)
+  india_v <- sf::st_make_valid(india)
+  china_clipped <- sf::st_make_valid(sf::st_difference(china_v, sf::st_union(india_v)))
+
+  list(china = china_clipped, india = india_v)
 }
 
 # ---- Add the clipped China boundary to a leaflet map. ----
@@ -77,7 +68,9 @@ load_boundaries <- function() {
 # of being embedded in every page: identical coordinates, identical
 # L.polygon() call and path options (including the binding's own flattening
 # of multipolygon rings into one polygon), only ~6 MB less HTML per map page.
-# Only China is drawn, clipped as described at load_boundaries above.
+# India is deliberately NOT drawn any more — this is a China map — but the
+# China polygon remains clipped of India's claimed territory (see
+# load_boundaries above), so nothing Indian is ever painted as Chinese.
 add_boundary_layers <- function(map, boundaries = NULL) {
   map$x$options$mapFactory <- htmlwidgets::JS(
     "function(el, options) {
@@ -308,17 +301,44 @@ active_factories <- function(df) {
   df %>% filter(!status %in% c("Cancelled", "Idle"))
 }
 
-# ---- Headline totals over active factories, each with its denominator:
-# `count` entries in scope, `n_<field>` of them disclosing the figure. A total
-# nobody discloses is NA, never zero. ----
-factory_totals <- function(df) {
+# ---- TRUE for an investment figure not stated to be committed or spent. A
+# missing basis counts as planned, so money is never promoted to spent. ----
+planned_investment <- function(df) {
+  if (is.null(df[["investment_basis"]])) return(rep(FALSE, nrow(df)))
+  !df[["investment_basis"]] %in% c("committed", "spent")
+}
+
+# ---- Active factories split into what exists and what is only announced or
+# targeted. The two are never added together. ----
+factory_subsets <- function(df) {
   active <- active_factories(df)
-  totals <- list(count = nrow(active))
-  for (field in c("investment_rmb_100m", "investment_usd_million", "claimed_flops_p")) {
-    values <- as.numeric(active[[field]])
+  operational <- active$status == "Operational"
+  planned <- planned_investment(active)
+  list(
+    active = active,
+    claimed_flops_p = active[operational, ],
+    target_flops_p = active[!operational, ],
+    investment_rmb_100m = active[!planned, ],
+    planned_investment_rmb_100m = active[planned, ],
+    investment_usd_million = active[!planned, ],
+    planned_investment_usd_million = active[planned, ]
+  )
+}
+
+# ---- Headline totals, each with its denominator: `n_<total>` entries disclose
+# it, out of `count` active entries (`count_operational` and
+# `count_not_operational` for compute). A total nobody discloses is NA, never zero. ----
+factory_totals <- function(df) {
+  sets <- factory_subsets(df)
+  totals <- list(count = nrow(sets$active),
+                 count_operational = nrow(sets$claimed_flops_p),
+                 count_not_operational = nrow(sets$target_flops_p))
+  for (name in setdiff(names(sets), "active")) {
+    column <- sub("^planned_", "", sub("^target_", "claimed_", name))
+    values <- as.numeric(sets[[name]][[column]])
     values <- values[!is.na(values)]
-    totals[[field]] <- if (length(values) > 0) sum(values) else NA_real_
-    totals[[paste0("n_", field)]] <- length(values)
+    totals[[name]] <- if (length(values) > 0) sum(values) else NA_real_
+    totals[[paste0("n_", name)]] <- length(values)
   }
   totals
 }
@@ -359,12 +379,12 @@ factory_compute_html <- function(f) {
 factory_investment_html <- function(f) {
   text <- format_investment(f$investment_rmb_100m, f$investment_usd_million)
   if (text == "Not disclosed") return(text)
+  if (planned_investment(f)) text <- paste(text, "planned")
   graded_claim_html(text, f$investment_grade, f$investment_claimant, f$investment_inference_note)
 }
 
 # ---- Whose claims a headline total adds up, badged with the weakest grade ----
-total_basis_html <- function(df, value, prefix) {
-  rows <- active_factories(df)
+total_basis_html <- function(rows, value, prefix) {
   rows <- rows[!is.na(rows[[value]]), ]
   if (nrow(rows) == 0) return("")
   grades <- rows[[paste0(prefix, "_grade")]]
@@ -465,6 +485,7 @@ load_factories <- function(path = "data/factories.yml") {
       investment_rmb_100m    = as.numeric(f$investment$total_rmb_100m %||% NA),
       investment_usd_million = as.numeric(f$investment$total_usd_million %||% NA),
       investment_source      = f$investment$source %||% "Not disclosed",
+      investment_basis       = f$investment$basis %||% NA_character_,
       investment_grade       = f$investment$evidence_grade %||% NA_character_,
       investment_inference_note = f$investment$inference_note %||% NA_character_,
       investment_claimant = f$investment$claimant %||% NA_character_,
