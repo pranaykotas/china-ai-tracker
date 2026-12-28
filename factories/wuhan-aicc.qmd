@@ -17,7 +17,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-An early public-service 智算中心, and a clear instance of the model: People's Daily reported in July 2023 that the Wuhan municipal government led it, that a provincial state investment group and Huawei delivered it, and that its compute is sold to outside firms and research institutes. It is also the clearest case of the build speed that makes Chinese compute figures hard to track. 量子位 reported in July 2021 that prefabricated modular machine rooms took the first phase from groundbreaking to completion in about six months, against the 12 to 18 months it said a conventional build would need. No investment figure has been published for either phase, so the entry carries none.
+An early public-service 智算中心, and a clear instance of the model: People's Daily reported in July 2023 that the Wuhan municipal government led it, that a provincial state investment group and Huawei delivered it, and that its compute is sold to outside firms and research institutes. 量子位 reported in July 2021 that prefabricated modular machine rooms took the first phase from groundbreaking to completion in about six months, against the 12 to 18 months it said a conventional build would need. No investment figure has been published for either phase, so the entry carries none.
 :::
 
 **Chinese name:** 武汉人工智能计算中心 (Wǔhàn Réngōng Zhìnéng Jìsuàn Zhōngxīn)
