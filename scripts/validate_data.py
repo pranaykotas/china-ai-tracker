@@ -150,8 +150,20 @@ def check_sources(label: str, sources) -> None:
 
 
 def load_dataset(path: str, key: str) -> list:
-    """Read one data file and return its top-level entry list (empty if absent)."""
-    return (yaml.safe_load(open(path, encoding="utf-8")) or {}).get(key) or []
+    """Read one data file and return its top-level entry list.
+
+    An empty file is an empty list. A file with content but no `key` is an error:
+    entries under a mistyped key would otherwise vanish from the site unnoticed.
+    """
+    raw = yaml.safe_load(open(path, encoding="utf-8"))
+    if not raw:
+        return []
+    if not isinstance(raw, dict) or key not in raw:
+        message = f"no top-level '{key}' key, so nothing in the file is read"
+        if f"{path}: {message}" not in errors:     # main() reads each file twice
+            err(path, message)
+        return []
+    return raw[key] or []
 
 
 def check_ids(entries: list, file_label: str) -> None:

@@ -415,3 +415,25 @@ def test_seed_factory_sku_links_resolve():
               for name in ("factories", "accelerators")}
     vd.validate_internal_refs(loaded)
     assert vd.errors == []
+
+
+# ---- a present but malformed file ----
+
+@pytest.mark.parametrize("text", ["factory:\n  - id: a\n", "- id: a\n"])
+def test_missing_top_level_key_is_an_error(tmp_path, text):
+    path = tmp_path / "factories.yml"
+    path.write_text(text, encoding="utf-8")
+    _reset()
+    assert vd.load_dataset(str(path), "factories") == []
+    vd.load_dataset(str(path), "factories")          # main() reads each file twice
+    assert len(vd.errors) == 1
+    assert "top-level 'factories'" in vd.errors[0]
+
+
+@pytest.mark.parametrize("text", ["", "# only a comment\n", "factories:\n", "factories: []\n"])
+def test_empty_dataset_is_not_an_error(tmp_path, text):
+    path = tmp_path / "factories.yml"
+    path.write_text(text, encoding="utf-8")
+    _reset()
+    assert vd.load_dataset(str(path), "factories") == []
+    assert vd.errors == []

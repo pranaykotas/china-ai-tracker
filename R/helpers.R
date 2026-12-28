@@ -126,7 +126,7 @@ format_investment <- function(rmb_100m, usd_m = NA_real_, short = FALSE) {
   paste(parts, collapse = " / ")
 }
 
-# ---- Map status to display colour (unchanged enum from India tracker) ----
+# ---- Map status to display colour (India tracker enum, via china-semicon) ----
 # DIVERGES from china-semicon: adds "Idle" (built, reportedly unused), which is a
 # different claim from "Announced" and must not fall through to its grey.
 status_color <- function(status) {
@@ -153,7 +153,7 @@ category_color <- function(category) {
   )
 }
 
-# ---- Render an HTML status badge (unchanged from India tracker) ----
+# ---- Render an HTML status badge (from the India tracker, via china-semicon) ----
 # DIVERGES from china-semicon: adds "Idle"; .badge-idle is styled in styles.scss.
 status_badge_html <- function(status, detail = "") {
   css_class <- switch(status,
@@ -244,7 +244,7 @@ entry_grade <- function(entry, key_facts) {
 # ---- Badge for one grade. The badge-* colour classes are china-semicon's ----
 evidence_grade_badge_html <- function(grade) {
   if (is.null(grade) || is.na(grade)) {
-    return('<span class="status-badge badge-announced evidence-none" title="No key fact carries an evidence grade">Not graded</span>')
+    return('<span class="status-badge evidence-none" title="No key fact carries an evidence grade">Not graded</span>')
   }
   if (!grade %in% GRADE_ORDER) stop("Unknown evidence grade: ", grade)
   css_class <- switch(grade,
@@ -300,7 +300,12 @@ staleness_note_html <- function(last_verified, as_of = Sys.Date()) {
 
 # ---- Read one dataset and flatten it with `row`, a function of one entry ----
 load_dataset <- function(path, key, row) {
-  entries <- if (file.exists(path)) yaml::read_yaml(path)[[key]] else NULL
+  raw <- if (file.exists(path)) yaml::read_yaml(path) else NULL
+  # Content under a mistyped key must not pass for an empty dataset
+  if (length(raw) > 0 && !key %in% names(raw)) {
+    stop(path, " has no top-level '", key, "' key")
+  }
+  entries <- raw[[key]]
   if (length(entries) == 0) return(row(list())[0, ])
   stop_on_duplicate_ids(entries, path)
   bind_rows(lapply(entries, row))
@@ -309,6 +314,21 @@ load_dataset <- function(path, key, row) {
 # ---- A fact may be a bare value or a graded block {value, evidence_grade} ----
 field_value <- function(x) {
   if (is.list(x) && !is.null(names(x))) x[["value"]] else x
+}
+
+# ---- One part of a graded block; NA when the fact is bare or absent ----
+block_part <- function(x, part) {
+  if (is.list(x) && !is.null(names(x))) x[[part]] %||% NA_character_ else NA_character_
+}
+
+# ---- <field>_grade and <field>_inference_note columns for bare-or-graded fields ----
+graded_columns <- function(e, fields) {
+  columns <- list()
+  for (field in fields) {
+    columns[[paste0(field, "_grade")]]          <- block_part(e[[field]], "evidence_grade")
+    columns[[paste0(field, "_inference_note")]] <- block_part(e[[field]], "inference_note")
+  }
+  as_tibble(columns)
 }
 
 # ---- Columns every dataset shares ----
@@ -343,6 +363,7 @@ load_factories <- function(path = "data/factories.yml") {
       hub                    = f$hub %||% NA_character_,
       status                 = f$status$value %||% NA_character_,
       status_grade           = f$status$evidence_grade %||% NA_character_,
+      status_inference_note  = f$status$inference_note %||% NA_character_,
       phases                 = list(f$phases %||% list()),
       claimed_flops_p        = as.numeric(f$compute$claimed_flops_p %||% NA),
       precision              = f$compute$precision %||% NA_character_,
@@ -357,8 +378,10 @@ load_factories <- function(path = "data/factories.yml") {
       investment_usd_million = as.numeric(f$investment$total_usd_million %||% NA),
       investment_source      = f$investment$source %||% "Not disclosed",
       investment_grade       = f$investment$evidence_grade %||% NA_character_,
+      investment_inference_note = f$investment$inference_note %||% NA_character_,
       utilisation            = f$utilisation$state %||% "Unknown",
       utilisation_grade      = f$utilisation$evidence_grade %||% NA_character_,
+      utilisation_inference_note = f$utilisation$inference_note %||% NA_character_,
       what_it_runs           = f$narrative$what_it_runs %||% ""
     ))
   })
@@ -376,6 +399,7 @@ load_accelerators <- function(path = "data/accelerators.yml") {
       mass_production_date    = as.Date(a$mass_production_date$value %||% NA),
       mass_production_grade   = a$mass_production_date$evidence_grade %||% NA_character_,
       mass_production_note    = a$mass_production_date$note %||% NA_character_,
+      mass_production_inference_note = a$mass_production_date$inference_note %||% NA_character_,
       peak_flops_p            = as.numeric(a$specs$peak_flops_p %||% NA),
       precision               = a$specs$precision %||% NA_character_,
       # TRUE means peak_flops_p is not comparable with a dense figure
@@ -386,14 +410,17 @@ load_accelerators <- function(path = "data/accelerators.yml") {
       power_w                 = as.numeric(a$specs$power_w %||% NA),
       specs_grade             = a$specs$evidence_grade %||% NA_character_,
       specs_note              = a$specs$note %||% NA_character_,
+      specs_inference_note    = a$specs$inference_note %||% NA_character_,
       foundry                 = a$fabrication$foundry %||% NA_character_,
       node                    = a$fabrication$node %||% NA_character_,
       fabrication_grade       = a$fabrication$evidence_grade %||% NA_character_,
       fabrication_note        = a$fabrication$note %||% NA_character_,
+      fabrication_inference_note = a$fabrication$inference_note %||% NA_character_,
       fabrication_gap_note    = a$narrative$fabrication_note %||% NA_character_,
       workload                = a$workload %||% NA_character_,
       export_control_status   = a$export_control_status$value %||% NA_character_,
       export_control_grade    = a$export_control_status$evidence_grade %||% NA_character_,
+      export_control_inference_note = a$export_control_status$inference_note %||% NA_character_,
       performance_claims      = a$narrative$performance_claims %||% ""
     ))
   })
@@ -419,7 +446,7 @@ load_models <- function(path = "data/models.yml") {
       params_total     = as.numeric(field_value(m$params_total) %||% NA),
       trained_on       = list(as.character(unlist(field_value(m$trained_on)))),
       epoch_model_name = m$epoch_model_name %||% NA_character_
-    ))
+    ), graded_columns(m, c("release_date", "weights", "params_total", "trained_on")))
   })
 }
 

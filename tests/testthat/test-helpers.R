@@ -44,16 +44,32 @@ test_that("an entry with no graded key fact has no grade", {
 
 # ---- Agreement with scripts/validate_data.py ----
 
+# Read GRADE_ORDER and every *_KEY_FACTS list out of Python source, wrapped or not.
+# Stops on a declaration it cannot read, so a new one is never skipped silently.
+python_constants <- function(source) {
+  source <- gsub("#[^\n]*", "", paste(source, collapse = "\n"))
+  name <- "(GRADE_ORDER|[A-Z_]*KEY_FACTS)"
+  declared <- regmatches(source, gregexpr(paste0("(?m)^", name, "\\b[^=\n]*="), source, perl = TRUE))[[1]]
+  lists <- regmatches(source, gregexpr(paste0("(?m)^", name, "\\b[^=\n]*=\\s*\\[[^\\]]*\\]"), source, perl = TRUE))[[1]]
+  if (length(declared) != length(lists)) stop("A key-fact constant is not written as a [...] list")
+  values <- lapply(lists, function(x) {
+    items <- sub("^[^=]*=", "", x)
+    gsub("[\"']", "", regmatches(items, gregexpr("[\"'][^\"']+[\"']", items))[[1]])
+  })
+  setNames(values, sub("[^A-Z_].*", "", lists))
+}
+
 test_that("grade ladder and key facts match the Python validator", {
-  py <- readLines(testthat::test_path("../../scripts/validate_data.py"))
-  declared <- grep("^(GRADE_ORDER|[A-Z]+_KEY_FACTS) = \\[", py, value = TRUE)
-  names_py <- sub(" = .*", "", declared)
-  expect_true(all(c("GRADE_ORDER", "FACTORY_KEY_FACTS", "ACCELERATOR_KEY_FACTS") %in% names_py))
-  # Any *_KEY_FACTS added to the validator later is picked up automatically
-  for (i in seq_along(declared)) {
-    values <- regmatches(declared[i], gregexpr('"[^"]+"', declared[i]))[[1]]
-    expect_identical(get(names_py[i]), gsub('"', "", values), info = names_py[i])
-  }
+  py <- python_constants(readLines(testthat::test_path("../../scripts/validate_data.py")))
+  expect_true(all(c("GRADE_ORDER", "FACTORY_KEY_FACTS", "ACCELERATOR_KEY_FACTS") %in% names(py)))
+  for (name in names(py)) expect_identical(get(name), py[[name]], info = name)
+})
+
+test_that("a wrapped Python declaration is read, and an unreadable one fails", {
+  wrapped <- c("MODEL_KEY_FACTS = [", "    \"weights\",  # licence", "    'params_total',", "]")
+  expect_identical(python_constants(wrapped),
+                   list(MODEL_KEY_FACTS = c("weights", "params_total")))
+  expect_error(python_constants("LAB_KEY_FACTS = (\"funding\",)"), "not written as")
 })
 
 # ---- Claim voice ----
@@ -188,4 +204,52 @@ test_that("the description fallback names this tracker", {
   for (empty in list(NA_character_, "")) {
     expect_equal(social_description(empty), "Part of the China AI Tracker.")
   }
+})
+
+# ---- Derivations travel with inferred figures ----
+
+test_that("every graded block carries its inference note into the frame", {
+  block <- function(extra) paste0("{", extra, "evidence_grade: inferred, inference_note: why}")
+  factories <- load_factories(yaml_file(c(
+    "factories:", "  - id: a",
+    paste("    status:", block("value: Idle, ")),
+    paste("    compute:", block("")), paste("    power:", block("")),
+    paste("    investment:", block("")), paste("    utilisation:", block("")))))
+  for (f in c("status", "compute", "power", "investment", "utilisation")) {
+    expect_equal(factories[[paste0(f, "_inference_note")]], "why", info = f)
+  }
+  chips <- load_accelerators(yaml_file(c(
+    "accelerators:", "  - id: a",
+    paste("    specs:", block("")), paste("    fabrication:", block("")),
+    paste("    mass_production_date:", block("")),
+    paste("    export_control_status:", block("")))))
+  for (f in c("specs", "fabrication", "mass_production", "export_control")) {
+    expect_equal(chips[[paste0(f, "_inference_note")]], "why", info = f)
+  }
+  models <- load_models(yaml_file(c(
+    "models:", "  - id: a",
+    paste("    release_date:", block("")), paste("    weights:", block("")),
+    paste("    params_total:", block("")), paste("    trained_on:", block("")))))
+  for (f in c("release_date", "weights", "params_total", "trained_on")) {
+    expect_equal(models[[paste0(f, "_grade")]], "inferred", info = f)
+    expect_equal(models[[paste0(f, "_inference_note")]], "why", info = f)
+  }
+})
+
+# ---- A present but malformed file is loud ----
+
+test_that("a file without its expected top-level key stops the loader", {
+  for (i in seq_along(loaders)) {
+    for (lines in list(c("mistyped:", "  - id: a"), c("- id: a"))) {
+      expect_error(loaders[[i]](yaml_file(lines)), paste0("top-level '", keys[i], "'"))
+    }
+    expect_equal(nrow(loaders[[i]](yaml_file("# only a comment"))), 0)
+    expect_equal(nrow(loaders[[i]](yaml_file(paste0(keys[i], ":")))), 0)
+  }
+})
+
+test_that("an ungraded badge is styled apart from a press one", {
+  expect_no_match(evidence_grade_badge_html(NA), "badge-announced")
+  scss <- readLines(testthat::test_path("../../styles.scss"))
+  expect_true(any(grepl(".evidence-none", scss, fixed = TRUE)))
 })

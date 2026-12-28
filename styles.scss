@@ -350,3 +350,6 @@ a:hover {
 
 // Built but reportedly unused. Purple keeps it apart from announced and operational.
 .badge-idle { background-color: #6A1B9A; color: #fff; }
+
+// No key fact is graded. An outline, so it cannot be read as the grey press badge.
+.evidence-none { background-color: transparent; color: $ink-70; border: 1px dashed $ink-50; }
