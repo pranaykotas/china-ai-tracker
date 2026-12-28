@@ -33,8 +33,12 @@
 #   for the release. It is never invented: scripts/fetch_model_stats.py joins on it, and a
 #   wrong string joins to nothing silently.
 #
-# download counts under `distribution` are left for scripts/fetch_model_stats.py; the
-#   channels listed are those the developer's own page points at.
+# hf_repo is the Hugging Face repository (owner/name) cited under sources, or null where
+#   none is cited. scripts/fetch_model_stats.py reads it and writes the 30-day download
+#   count to data/model_stats.yml. distribution.downloads is for hand-entered counts from
+#   channels the script does not read, such as ModelScope.
+#
+# distribution.channels are those the developer's own page points at.
 
 models:
 
@@ -100,6 +104,7 @@ models:
         - "API"
         - "Web app"
     epoch_model_name: "DeepSeek-V3"
+    hf_repo: "deepseek-ai/DeepSeek-V3"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -169,6 +174,7 @@ models:
         - "Hugging Face"
         - "GitHub"
     epoch_model_name: "DeepSeek-R1"
+    hf_repo: "deepseek-ai/DeepSeek-R1"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -216,6 +222,7 @@ models:
       channels:
         - "Hugging Face"
     epoch_model_name: "Qwen3-235B-A22B"
+    hf_repo: "Qwen/Qwen3-235B-A22B"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -259,6 +266,7 @@ models:
         - "Hugging Face"
         - "GitHub"
     epoch_model_name: null
+    hf_repo: "openbmb/MiniCPM4-8B"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -339,6 +347,7 @@ models:
         - "GitHub"
         - "API"
     epoch_model_name: "Kimi K2"
+    hf_repo: "moonshotai/Kimi-K2-Instruct"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -398,6 +407,7 @@ models:
         - "Hugging Face"
         - "GitHub"
     epoch_model_name: "GLM-4.5"
+    hf_repo: "zai-org/GLM-4.5"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -460,6 +470,7 @@ models:
       channels:
         - "Hugging Face"
     epoch_model_name: null
+    hf_repo: "zai-org/GLM-Image"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -538,6 +549,7 @@ models:
         - "ModelScope"
         - "GitHub"
     epoch_model_name: null
+    hf_repo: null
     last_verified: "2026-12-28"
     narrative:
       significance: >-

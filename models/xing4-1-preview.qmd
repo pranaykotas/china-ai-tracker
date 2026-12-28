@@ -65,7 +65,7 @@ These are scores as their claimant published them. This tracker has run none of 
 - ModelScope
 - GitHub
 
-No download count is recorded yet; counts are refreshed by `scripts/fetch_model_stats.py`.
+No download count is recorded for this release.
 
 ## Epoch AI
 
