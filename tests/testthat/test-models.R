@@ -75,9 +75,9 @@ test_that("the model seed data loads with its graded blocks and Epoch join keys"
 test_that("every benchmark claim in the dataset names its claimant and is graded as a claim", {
   claims <- unlist(seed_models$benchmark_claims, recursive = FALSE)
   expect_gt(length(claims), 0)
-  for (c in claims) {
-    expect_true(c$evidence_grade %in% c("operator", "press"), info = c$benchmark)
-    expect_true(nzchar(c$claimant %||% ""), info = c$benchmark)
+  for (claim in claims) {
+    expect_true(claim$evidence_grade %in% c("operator", "press"), info = claim$benchmark)
+    expect_true(nzchar(claim$claimant %||% ""), info = claim$benchmark)
   }
 })
 

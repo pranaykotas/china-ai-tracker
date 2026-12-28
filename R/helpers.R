@@ -547,7 +547,7 @@ model_cadence_plot <- function(models_df, accelerators_df, labs_df = NULL) {
 }
 
 # ---- Parameter counts are stored in billions, so they read the same way across
-# a 8B dense model and a 1,000B MoE one ----
+# an 8B dense model and a 1,000B MoE one ----
 format_params <- function(billions) {
   if (is.na(billions)) return("Not disclosed")
   paste0(format(billions, big.mark = ",", trim = TRUE), "B")
@@ -595,14 +595,14 @@ model_trained_on_html <- function(m, accelerators_df) {
 # in its claimant's voice and badged, and the heading says so. ----
 benchmark_claims_html <- function(claims) {
   if (length(claims) == 0) return("No benchmark score is recorded for this release.")
-  rows <- vapply(claims, function(c) {
-    metric <- if (is.null(c$metric)) "" else paste0(" (", c$metric, ")")
-    text <- paste0(c$benchmark, metric, ": ", c$score)
-    line <- paste("-", graded_claim_html(text, c$evidence_grade, c$claimant %||% NA,
-                                         c$inference_note %||% NA))
+  rows <- vapply(claims, function(claim) {
+    metric <- if (is.null(claim$metric)) "" else paste0(" (", claim$metric, ")")
+    text <- paste0(claim$benchmark, metric, ": ", claim$score)
+    line <- paste("-", graded_claim_html(text, claim$evidence_grade, claim$claimant %||% NA,
+                                         claim$inference_note %||% NA))
     # The caveat on a score is this tracker's, so it sits outside the claimant's voice
-    if (!is.null(c$note) && nzchar(trimws(c$note))) {
-      line <- paste0(line, "\n    - Tracker's note: ", trimws(c$note))
+    if (!is.null(claim$note) && nzchar(trimws(claim$note))) {
+      line <- paste0(line, "\n    - Tracker's note: ", trimws(claim$note))
     }
     line
   }, character(1))
@@ -644,7 +644,7 @@ lab_index_table <- function(df, models_df) {
     data.frame(
       Lab = paste0('<a href="labs/', l$id, '.html">', l$name_en, "</a>", zh),
       Category = l$category,
-      Parent = if (is.na(l$parent_org)) "\u2014" else l$parent_org,
+      Parent = if (is.na(l$parent_org)) "None recorded" else l$parent_org,
       Listing = if (is.na(l$listing_status)) "Not recorded" else l$listing_status,
       Releases = sum(releases == l$id),
       Grade = evidence_grade_badge_html(l$entry_grade),
