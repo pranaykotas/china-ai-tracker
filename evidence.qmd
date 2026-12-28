@@ -12,7 +12,7 @@ Sourcing strength on China's AI sector varies widely. An audited exchange filing
 |---|---|---|
 | `filing` | Exchange filing, prospectus, audited report, Federal Register | Cambricon revenue from annual report |
 | `official` | Government body stating a fact it administers | NDRC on cluster commissioning; MIIT scenario counts |
-| `operator` | The operator or developer stating a fact about itself | Huawei on Ascend 910C performance; a lab's model card |
+| `operator` | The operator or developer stating a fact about itself | Moore Threads on the MTT S4000's memory and power draw; a lab's model card |
 | `press` | Credible journalism, not traceable to a primary document | Reuters on Tencent budget reallocation |
 | `inferred` | Derived by this tracker from other figures | MW estimated from rack count |
 

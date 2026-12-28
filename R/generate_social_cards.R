@@ -226,6 +226,28 @@ for (i in seq_len(nrow(models))) {
 }
 cat("Model cards:", nrow(models), "\n")
 
+# ---- One card for the site itself. The front page is the URL that actually
+# gets shared, and it has no entry to draw a card from. Counted from the data,
+# so the card cannot claim more entries than the site holds. No entry grade:
+# the site is not an entry. ----
+site_out <- "images/cards/site.png"
+written <- c(written, site_out)
+site_counts <- glue("{nrow(factories)} AI factories · {nrow(accelerators)} accelerators · ",
+                    "{nrow(labs)} labs · {nrow(models)} model releases")
+card_hashes[[site_out]] <- text_hash(c("Reference map", "China AI Tracker",
+                                       "China's AI sector above the silicon layer",
+                                       site_counts))
+if (!hashes_only) {
+  agg_png(site_out, W, H, units = "px", res = 96)
+  canvas_setup()
+  draw_text_panel("Reference map", "China AI Tracker",
+                  "China's AI sector above the silicon layer",
+                  site_counts, "", "")
+  draw_map(all_pts)
+  invisible(dev.off())
+  cat("Site card: 1 \n")
+}
+
 # ---- The hash list, sorted the same way on every machine ----
 paths <- sort(names(card_hashes), method = "radix")
 writeLines(paste(paths, unname(card_hashes[paths]), sep = "\t"),

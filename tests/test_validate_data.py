@@ -111,25 +111,49 @@ def test_pingtan_fujian_is_not_mistaken_for_taiwan():
     assert not any("coordinates" in e for e in errs)
 
 
-def test_aksai_chin_is_not_plotted_as_chinese():
-    """A marker is not a polygon: the map clips this area, the validator must too."""
-    errs = validate_one({"location": {"lat": 35.2, "lon": 79.3}})
-    assert any("Aksai Chin" in e for e in errs)
+# A marker is not a polygon: every map clips China of India's official boundary,
+# and the validator tests each coordinate against the same file. Both directions
+# are pinned, because a bounding box failed in both: it let southern Aksai Chin
+# through and rejected places China administers east of the Arunachal line.
 
-
-def test_arunachal_pradesh_is_not_plotted_as_chinese():
-    errs = validate_one({"location": {"lat": 28.0, "lon": 94.0}})
-    assert any("Arunachal Pradesh" in e for e in errs)
+@pytest.mark.parametrize("lat,lon,place", [
+    (35.2, 79.3, "Aksai Chin"),               # the point the R polygon test uses
+    (33.7, 78.9, "southern Aksai Chin"),      # below any box starting at 34.0 N
+    (32.7, 79.45, "Demchok"),
+    (33.9, 78.9, "Pangong"),
+    (36.3, 76.3, "Shaksgam valley"),
+    (35.92, 74.3, "Gilgit"),
+    (28.0, 94.0, "Arunachal Pradesh"),
+])
+def test_coordinates_inside_indias_official_boundary_are_rejected(lat, lon, place):
+    errs = validate_one({"location": {"lat": lat, "lon": lon}})
+    assert any("India's official boundary" in e for e in errs), place
 
 
 @pytest.mark.parametrize("lat,lon,place", [
-    (37.11, 79.93, "Hotan, Xinjiang"),        # north of the Aksai Chin box
-    (33.38, 79.71, "Rutog, Tibet"),           # south of it
-    (29.65, 94.36, "Nyingchi, Tibet"),        # north of the Arunachal box
+    (29.24, 91.77, "Zedang, seat of Shannan city"),
+    (27.99, 91.95, "Cona, Tibet"),
+    (29.22, 94.21, "Mainling, Tibet"),
+    (29.33, 95.33, "Medog, Tibet"),
+    (29.65, 94.36, "Nyingchi, Tibet"),
+    (37.11, 79.93, "Hotan, Xinjiang"),
+    (33.38, 79.71, "Rutog, Tibet"),
 ])
-def test_mainland_places_beside_the_excluded_boxes_pass(lat, lon, place):
+def test_places_china_administers_outside_that_boundary_pass(lat, lon, place):
     errs = validate_one({"location": {"lat": lat, "lon": lon}})
     assert not any("coordinates" in e for e in errs), place
+
+
+def test_every_coordinate_in_the_data_clears_the_boundary_test():
+    """Read from factories.yml, so a new entry is covered without editing this test."""
+    import yaml
+    repo = Path(__file__).resolve().parents[1]
+    with open(repo / "data" / "factories.yml", encoding="utf-8") as f:
+        entries = yaml.safe_load(f)["factories"]
+    assert entries
+    for e in entries:
+        errs = validate_one({"location": e["location"]})
+        assert not any("coordinates" in err for err in errs), e["id"]
 
 
 def test_a_block_holding_only_an_annotation_states_nothing():

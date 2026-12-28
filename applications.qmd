@@ -13,7 +13,7 @@ register <- load_miit_register("data/applications.yml")
 policy <- load_policy("data/policy.yml")
 ```
 
-Layer five, and the layer where the evidence is most often the deployer's own account of itself. Almost everything published about AI in use in China is published by the organisation that built it or bought it. This page keeps the two kinds of material apart: an official count of what the state has designated, then individual deployments, each with the effect it claims and whoever claimed it.
+Layer five. Almost everything published about AI in use in China is published by the organisation that built it or bought it. This page keeps the two kinds of material apart: an official count of what the state has designated, then individual deployments, each with the effect claimed for it and the strength of the evidence.
 
 ## The MIIT Register
 

@@ -24,6 +24,9 @@ website:
   # absolute image paths in the cards below; it matches SITE_URL in R/helpers.R,
   # which the profile-page generators use for their own card images.
   site-url: "https://ai-china.pranaykotas.com"
+  # The default card for the front page and the layer pages. Profile pages set
+  # their own in their front matter (R/generate_*_pages.R) and keep it.
+  image: images/cards/site.png
   open-graph: true
   twitter-card:
     card-style: summary_large_image

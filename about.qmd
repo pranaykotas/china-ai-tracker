@@ -69,7 +69,7 @@ How to read them:
 - `entry_grade` is the weakest [evidence grade](evidence.qmd) among the entry's key facts. Energy hubs and policy instruments have no key facts defined, so theirs is empty.
 - Each claim keeps its own grade and claimant in neighbouring columns, such as `compute_evidence_grade` and `compute_claimant`. A figure graded `operator` or `press` is that claimant's claim, so keep the two together.
 - A figure that is not recorded is `NA` in the CSV files and `null` in the JSON files. It does not mean zero.
-- The `narrative_*` columns are this tracker's own framing of an entry, not a claim by anyone else. They carry no grade and no claimant.
+- The `narrative_*` columns are prose written by this tracker. They have no grade or claimant column of their own, but many repeat claims by others, named in the sentence. Keep that attribution with the text.
 - Compare accelerator peak figures only where `specs_sparsity_enabled` and `specs_precision` match.
 - Some model and lab entries draw on Epoch AI. Those rows carry Epoch AI's citation in `third_party_attribution`, which must travel with them.
 

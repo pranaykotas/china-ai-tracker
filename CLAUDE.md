@@ -89,7 +89,7 @@ Replace when found: Wikipedia, Baidu Baike, Zhihu, 网易号/搜狐号 reposts, 
 
 ## Shared code with china-semicon
 
-Parts of the code started as copies of china-semicon's and have diverged. The only place the two repos are still kept in step is the block of `R/helpers.R` marked as copied from china-semicon: keep those function names and their file path identical, so that a diff against `../china-semicon/R/helpers.R` reports drift there. `scripts/validate_data.py` and the generators have diverged on purpose (both validators and both helper files differ throughout, and no generator shares a filename), so a diff is not a check on them and is no reason to refuse a change. The first time the same bug has to be fixed by hand in both repos, move the shared code into a package.
+Parts of the code started as copies of china-semicon's and have diverged. The only place the two repos are still kept in step is the block of `R/helpers.R` marked as copied from china-semicon: keep those function names and their file path identical, so that a diff against `../china-semicon/R/helpers.R` reports drift there. `scripts/validate_data.py` and the page generators have diverged on purpose (both validators and both helper files differ throughout, and the page generators are named per dataset in each repo), so a diff is not a check on them and is no reason to refuse a change. `R/generate_social_cards.R` carries the same name in both repos but is not held in step either. The first time the same bug has to be fixed by hand in both repos, move the shared code into a package.
 
 ## Pushing
 

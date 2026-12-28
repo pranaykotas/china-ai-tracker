@@ -22,10 +22,13 @@ Run from the repo root:
 Exit code 0 = clean (warnings may still print), 1 = errors found.
 """
 
+import functools
+import json
 import os
 import re
 import sys
 from datetime import date
+from pathlib import Path
 
 import requests
 import yaml
@@ -116,18 +119,41 @@ OFFSHORE_BOXES = {
     "Taiwan": ((21.5, 25.6), (120.0, 122.3)),
 }
 
-# Territory inside the bounding box that lies within India's official boundary.
-# Every map on this site clips China's polygon of exactly this area (see
-# load_boundaries() in R/helpers.R), but a marker is not a polygon: without these
-# boxes an entry at Aksai Chin (~35 N, 79 E) or in Arunachal Pradesh (~28 N, 94 E)
-# would clear the bounding box above and draw a Chinese marker on Indian soil.
-# The boxes stop short of the nearest places China administers on either side —
-# Rutog, Tibet (33.4 N) and Nyingchi, Tibet (29.65 N) — so a real mainland entry
-# is not caught.
-INDIA_OFFICIAL_BOXES = {
-    "Aksai Chin": ((34.0, 36.2), (77.5, 80.6)),
-    "Arunachal Pradesh": ((26.6, 29.4), (91.6, 97.45)),
-}
+# India's official boundary, the same file every map on this site uses to clip
+# China's polygon (load_boundaries() in R/helpers.R). A marker is not a polygon:
+# without this test an entry in Aksai Chin or Arunachal Pradesh would clear the
+# bounding box above and draw a Chinese marker inside India. A bounding box
+# cannot stand in for the boundary — along the Ladakh frontier it either leaks
+# (southern Aksai Chin reaches 33.27 N, Shaksgam 36.3 N) or swallows places
+# China administers east of the line (Zedang, Cona, Mainling, Medog), so the
+# test is point-in-polygon against the boundary itself.
+INDIA_GEOJSON = Path(__file__).resolve().parent.parent / "data/shp/datameet/india-composite.geojson"
+
+
+@functools.lru_cache(maxsize=1)
+def india_polygons() -> list:
+    """Every ring of India's official boundary, as [polygon][ring][point] lists."""
+    out = []
+    for feature in json.loads(INDIA_GEOJSON.read_text(encoding="utf-8"))["features"]:
+        geometry = feature["geometry"]
+        if geometry["type"] == "Polygon":
+            out.append(geometry["coordinates"])
+        else:
+            out += geometry["coordinates"]
+    return out
+
+
+def in_india(lat: float, lon: float) -> bool:
+    """Ray-casting test against India's official boundary."""
+    for poly in india_polygons():
+        inside = False
+        for ring in poly:
+            for (x1, y1, *_), (x2, y2, *_) in zip(ring, ring[1:] + ring[:1]):
+                if (y1 > lat) != (y2 > lat) and lon < (x2 - x1) * (lat - y1) / (y2 - y1) + x1:
+                    inside = not inside
+        if inside:
+            return True
+    return False
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -187,10 +213,8 @@ def check_offshore_exclusions(label: str, loc: dict | None) -> None:
     for place, ((la0, la1), (lo0, lo1)) in OFFSHORE_BOXES.items():
         if la0 <= lat <= la1 and lo0 <= lon <= lo1:
             err(label, f"coordinates ({lat}, {lon}) fall in {place}, not mainland China")
-    for place, ((la0, la1), (lo0, lo1)) in INDIA_OFFICIAL_BOXES.items():
-        if la0 <= lat <= la1 and lo0 <= lon <= lo1:
-            err(label, f"coordinates ({lat}, {lon}) fall in {place}, inside India's "
-                       "official boundary")
+    if in_india(lat, lon):
+        err(label, f"coordinates ({lat}, {lon}) fall inside India's official boundary")
 
 
 def check_enum(label: str, field: str, value, allowed: set) -> None:
