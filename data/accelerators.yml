@@ -84,11 +84,14 @@ accelerators:
     workload: "Training"
     export_control_status:
       value: >-
-        Not a US-origin item, so not itself export-controlled. Tom's Hardware reported in
-        December 2025 that US sanctions forced the Ascend generations after this one onto
-        SMIC's N+1 and N+2 processes; this part was made at TSMC before that.
+        The original Ascend 910 was made on TSMC's 7nm process; sanctions imposed after its
+        launch forced later Ascend generations onto SMIC's N+1 and N+2 processes.
       evidence_grade: "press"
       claimant: "Tom's Hardware"
+      note: >-
+        From Tom's Hardware, 31 December 2025. None of the sources consulted for this entry
+        states whether the Ascend 910 itself is subject to US export controls, so no status
+        is given for it.
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -179,12 +182,16 @@ accelerators:
     workload: "Both"
     export_control_status:
       value: >-
-        Not a US-origin item. What the controls bite on is supply rather than design: AI
-        News reported in April 2025 that SMIC yields remained a concern, and Notebookcheck
-        reported in October 2025 that TSMC said shipments of the dies found in the sampled
-        packages had been halted. Neither source quantifies the effect on output.
+        TSMC has said that production and sales of the chips that reached Huawei despite
+        export restrictions have since been halted.
       evidence_grade: "press"
-      claimant: "AI News and Notebookcheck"
+      claimant: "Notebookcheck"
+      note: >-
+        From Notebookcheck, 3 October 2025, on the TSMC dies found in sampled 910C packages.
+        This tracker's reading is that the controls bear on the supply of this part: AI News
+        reported on 23 April 2025 that yields at SMIC remained a concern. Neither source
+        quantifies the effect on output, and neither states whether the 910C itself is
+        subject to US export controls.
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -317,14 +324,18 @@ accelerators:
     workload: "Both"
     export_control_status:
       value: >-
-        Sold into China and then overtaken by the next rule. The Bureau of Industry and
-        Security rule published on 25 October 2023, effective 17 November 2023, revised
-        ECCN 3A090: it removed the earlier paragraph a and replaced the bit-times-TOPS
-        metric with Total Processing Performance. Lenovo's product guide records the H800
-        PCIe cards as withdrawn from marketing on 31 October 2023. It is listed here
-        because Chinese labs trained on it, not because it can be bought in China.
+        The H800 PCIe cards, offered in China, Hong Kong and Macau, were withdrawn from
+        marketing as of 31 October 2023.
       evidence_grade: "operator"
       claimant: "Lenovo"
+      note: >-
+        From Lenovo's product guide, which does not mention export rules. Separately, the
+        Bureau of Industry and Security rule in the Federal Register (published 25 October
+        2023, effective 17 November 2023; filing grade, listed in sources) removed paragraph
+        a of ECCN 3A090 and replaced bits x TOPS with Total Processing Performance. The rule
+        text is not the source for the withdrawal, and this tracker has not derived the
+        card's classification under it. The entry is kept because Chinese labs trained on
+        the H800.
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -386,15 +397,17 @@ accelerators:
     workload: "Inference"
     export_control_status:
       value: >-
-        Built for the China market after the Bureau of Industry and Security rule of
-        25 October 2023 replaced the earlier metric with Total Processing Performance. The
-        Institute for Progress wrote in April 2025 that the chip was then shippable to
-        China while the H100 was not, and argued the threshold was set in the wrong place.
-        Whether it may be shipped has turned on US policy decisions since, and this entry
-        records no current status. Listed here because Chinese models ran on it, not
-        because its sale is settled.
+        In April 2025 Nvidia disclosed that the US government had informed it that exporting
+        the H20 violates supercomputer end-use restrictions.
       evidence_grade: "press"
       claimant: "The Institute for Progress"
+      note: >-
+        From the editor's note to the Institute's analysis of 15 April 2025, which dates the
+        disclosure to shortly after publication. The body of the analysis, written before
+        it, argued that the performance threshold in the Bureau of Industry and Security
+        rule of 25 October 2023 (Federal Register, listed in sources) was set in the wrong
+        place. US policy on the H20 has changed since, and this entry records no current
+        status. The entry is kept because Chinese models ran on the H20.
     last_verified: "2026-12-28"
     narrative:
       significance: >-

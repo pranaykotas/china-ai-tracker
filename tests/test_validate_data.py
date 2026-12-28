@@ -489,3 +489,15 @@ def test_qualifier_without_its_figure_is_an_error(block, field, figure):
     entry[block][field] = "about"
     entry[block][figure] = None
     assert any(f"{block}.{field}" in e for e in validate_one(entry))
+
+
+def test_attributed_export_control_values_hold_no_tracker_prose():
+    """A value printed as "<claimant> reported: ..." cannot speak for this tracker."""
+    data = vd.yaml.safe_load(open(Path(__file__).resolve().parents[1] / "data" / "accelerators.yml",
+                                  encoding="utf-8"))
+    for a in data["accelerators"]:
+        control = a.get("export_control_status") or {}
+        if control.get("claimant"):
+            text = control["value"].lower()
+            for phrase in ("this entry", "this dataset", "this tracker", "listed here", "neither source"):
+                assert phrase not in text, f"{a['id']}: '{phrase}'"
