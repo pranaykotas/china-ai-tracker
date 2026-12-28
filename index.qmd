@@ -1,6 +1,136 @@
 ---
 title: "China AI Tracker"
 subtitle: "A sourced reference map of China's AI sector above the silicon layer"
+toc: false
 ---
 
-This site is under construction and no data is published yet.
+```{r setup, include=FALSE}
+source("R/helpers.R")
+library(ggplot2)
+
+factories <- load_factories("data/factories.yml")
+accelerators <- load_accelerators("data/accelerators.yml")
+labs <- load_labs("data/labs.yml")
+models <- load_models("data/models.yml")
+energy <- load_energy("data/energy.yml")
+applications <- load_applications("data/applications.yml")
+
+totals <- factory_totals(factories)
+sets <- factory_subsets(factories)
+figure <- function(x, prefix = "") {
+  if (is.na(x)) "Not disclosed" else paste0(prefix, format_number(x))
+}
+denominator <- function(n, of, what) paste0("Disclosed by ", n, " of ", of, " ", what)
+
+# Every count on this page is read from the data at render time
+count <- function(n, one, many) {
+  paste0("[", n, "]{.card-value} ", if (n == 1) one else many)
+}
+
+# One layer of the stack. `counts` is empty for the layer tracked elsewhere.
+layer_card <- function(number, name, href, counts, description, link_text, class = "") {
+  cat("::: {.layer-card ", class, "}\n",
+      "[Layer ", number, "]{.tk-meta}\n\n",
+      "[**[", name, "](", href, ")**]{.layer-name}\n\n",
+      if (length(counts) > 0) paste0(paste(counts, collapse = " · "), "\n\n") else "",
+      description, "\n\n",
+      "[", link_text, "](", href, ")\n",
+      ":::\n\n", sep = "")
+}
+```
+
+Five layers, each depending on the one beneath it. The framing is Jensen Huang's and is explained on the [About](about.qmd#the-five-layers) page. Every entry is sourced and carries an [evidence grade](evidence.qmd), and the data is [free to download](about.qmd#downloads).
+
+```{r stack, echo=FALSE, results="asis"}
+layer_card(5, "Applications", "applications.qmd",
+           count(nrow(applications), "deployment recorded", "deployments recorded"),
+           "Deployed uses of AI, each with the effect claimed for it and who claimed it.",
+           "See the applications")
+
+layer_card(4, "Models", "models.qmd",
+           c(count(nrow(models), "model release", "model releases"),
+             count(nrow(labs), "[developer](labs.qmd)", "[developers](labs.qmd)")),
+           "Releases by Chinese labs, with what each disclosed about weights, parameters and training hardware.",
+           "See the models")
+
+layer_card(3, "Infrastructure", "factories.qmd",
+           count(nrow(factories), "AI factory on record", "AI factories on record"),
+           "Intelligent computing centres (智算中心) and AI data centres.",
+           "See the AI factories")
+
+# Accelerators sit on the join between infrastructure and chips
+cat("::: {.layer-join}\n",
+    "**[Accelerators](accelerators.qmd)**: ", nrow(accelerators),
+    " chip products, domestic and foreign, listed here to link data centres and models to chip makers.\n",
+    ":::\n\n", sep = "")
+
+layer_card(2, "Chips", "https://fabs-china.pranaykotas.com", character(0),
+           "**Not tracked here.** Fabs and chip design firms live in the sibling China Semiconductor Tracker.",
+           "Go to fabs-china.pranaykotas.com \u2197", class = ".layer-sibling")
+
+layer_card(1, "Energy", "energy.qmd",
+           count(nrow(energy), "hub node", "hub nodes"),
+           "National hub nodes of the integrated computing network and the data centre clusters inside them.",
+           "See the energy layer")
+```
+
+## Compute and investment at AI factories
+
+These totals cover `r totals$count` of `r nrow(factories)` AI factories on record; cancelled and idle projects are left out. Each adds only the sites that disclose the figure, so none is an estimate for China. This tracker audits none of them.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-6}
+::: {.summary-card}
+[`r figure(totals$claimed_flops_p)`]{.card-value}
+[PFLOPS claimed at operational sites]{.card-label}
+
+`r denominator(totals$n_claimed_flops_p, totals$count_operational, "sites reported operational")`. Precision is mostly unstated, so the figures may not be like for like.
+
+`r total_basis_html(sets$claimed_flops_p, "claimed_flops_p", "compute")`
+:::
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+::: {.summary-card}
+[`r figure(totals$target_flops_p)`]{.card-value}
+[PFLOPS announced or targeted, not yet operational]{.card-label}
+
+`r denominator(totals$n_target_flops_p, totals$count_not_operational, "sites not yet operational")`. A design or planned figure, not installed capacity.
+
+`r total_basis_html(sets$target_flops_p, "claimed_flops_p", "compute")`
+:::
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+::: {.summary-card}
+[`r figure(totals$investment_rmb_100m, "¥")``r if (!is.na(totals$investment_rmb_100m)) "亿"`]{.card-value}
+[Investment committed or spent, RMB]{.card-label}
+
+`r denominator(totals$n_investment_rmb_100m, totals$count, "sites in scope")`.
+
+`r total_basis_html(sets$investment_rmb_100m, "investment_rmb_100m", "investment")`
+:::
+::::
+
+:::: {.g-col-12 .g-col-md-6}
+::: {.summary-card}
+[`r figure(totals$planned_investment_rmb_100m, "¥")``r if (!is.na(totals$planned_investment_rmb_100m)) "亿"`]{.card-value}
+[Investment planned, RMB]{.card-label}
+
+`r denominator(totals$n_planned_investment_rmb_100m, totals$count, "sites in scope")`. A project plan, not money shown to have been spent.
+
+`r total_basis_html(sets$planned_investment_rmb_100m, "investment_rmb_100m", "investment")`
+:::
+::::
+
+:::::
+
+Dollar figures and the full method are on the [AI factories](factories.qmd) page.
+
+## Model releases
+
+```{r cadence, echo=FALSE, warning=FALSE, message=FALSE, fig.width=9, fig.height=4.5, eval=nrow(models) > 0}
+model_cadence_plot(models, accelerators, labs)
+```
+
+Grey points are releases that disclose no training hardware. That is missing evidence, not a finding about the chips used.

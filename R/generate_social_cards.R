@@ -1,0 +1,223 @@
+# R script to generate OpenGraph/Twitter link-preview cards (1200x630 PNG)
+# for every factory, accelerator, lab, model and application.
+# Run: Rscript R/generate_social_cards.R
+#
+# Cards are Latin-only (pinyin, not hanzi) so rendering is identical on any
+# machine — they are generated locally and COMMITTED, not built in CI.
+# A card travels without the page's evidence badges, so it names the kind of
+# claimant in words.
+source("R/helpers.R")
+library(sf)
+library(rnaturalearth)
+library(dplyr)
+library(glue)
+library(ragg)
+
+W <- 1200; H <- 630
+BG <- "#1B1B21"; PANEL <- "#620d3c"; INK <- "#F2EDE6"; MUTED <- "#A39B94"; DIM <- "#2C2C35"
+ACCENT <- "#f1a222"
+
+boundaries <- load_boundaries()
+
+canvas_setup <- function() {
+  par(mar = c(0, 0, 0, 0), bg = BG, fg = INK)
+  layout(matrix(c(1, 2), 1, 2), widths = c(1.4, 1))
+}
+
+draw_map <- function(points = NULL, highlight = NULL, accent = ACCENT) {
+  par(mar = c(0.2, 0, 0.2, 0.4))
+  # st_geometry: plot a single map, not one subplot per attribute column.
+  # India is not drawn — this is a China map; only the clipped China
+  # silhouette (free of Indian claimed territory) appears.
+  plot(sf::st_geometry(boundaries$china), col = DIM, border = "#4E3A45", axes = FALSE)
+  if (!is.null(points) && nrow(points) > 0) {
+    points(points$lon, points$lat, col = "#8C8480", pch = 16, cex = 0.9)
+  }
+  if (!is.null(highlight) && !anyNA(highlight)) {
+    points(highlight$lon, highlight$lat, col = accent, pch = 16, cex = 2.2)
+    points(highlight$lon, highlight$lat, col = accent, pch = 1, lwd = 2, cex = 4)
+  }
+}
+
+# ---- The right-hand panel for entries with no place on a map: the five-layer
+# stack with the entry's layer lit. Chips are drawn dashed because they live in
+# the sibling tracker; accelerators sit on the join above them. ----
+draw_stack <- function(layer) {
+  par(mar = c(0.2, 0, 0.2, 0.4))
+  plot.new(); plot.window(xlim = c(0, 1), ylim = c(0, 1))
+  layers <- c("Applications", "Models", "Infrastructure", "Chips", "Energy")
+  tops <- c(0.86, 0.72, 0.58, 0.40, 0.26)
+  for (i in seq_along(layers)) {
+    lit <- layers[i] == layer
+    chips <- layers[i] == "Chips"
+    rect(0.08, tops[i] - 0.11, 0.9, tops[i], col = if (lit) PANEL else if (chips) BG else DIM,
+         border = if (lit) ACCENT else "#4E3A45", lty = if (chips) 2 else 1, lwd = if (lit) 2 else 1)
+    label <- if (chips) "Chips (sibling tracker)" else layers[i]
+    text(0.49, tops[i] - 0.055, label, col = if (lit) INK else MUTED, cex = 1.15,
+         font = if (lit) 2 else 1)
+  }
+  if (layer == "Accelerators") {
+    rect(0.08, 0.415, 0.9, 0.455, col = ACCENT, border = NA)
+    text(0.49, 0.435, "Accelerators", col = BG, cex = 0.95, font = 2)
+  }
+}
+
+# ---- Break `label` into at most `max_lines` lines and shrink it until the
+# widest one fits the panel ----
+fit_text <- function(label, cex, font = 1, max_width = 0.9, max_lines = 1) {
+  for (size in seq(cex, cex * 0.4, by = -0.05)) {
+    # strwrap breaks before `width`, so one line needs nchar + 1
+      for (width in seq(nchar(label) + 1, 8)) {
+      lines <- strwrap(label, width = width)
+      if (length(lines) <= max_lines &&
+          max(strwidth(lines, cex = size, font = font)) <= max_width) {
+        return(list(text = paste(lines, collapse = "\n"), cex = size))
+      }
+    }
+  }
+  stop("Card text does not fit: ", label)
+}
+
+draw_line <- function(label, y, cex, col, font = 1, max_lines = 1) {
+  if (is.null(label) || is.na(label) || !nzchar(label)) return(invisible())
+  fitted <- fit_text(label, cex, font, max_lines = max_lines)
+  text(0.05, y, fitted$text, adj = c(0, 0.5), col = col, cex = fitted$cex, font = font)
+}
+
+draw_text_panel <- function(kicker, name, subline, place_line, status_line, grade_line) {
+  plot.new(); plot.window(xlim = c(0, 1), ylim = c(0, 1))
+  rect(0, 0.955, 1, 1, col = PANEL, border = NA)
+  draw_line(toupper(kicker), 0.86, 0.95, MUTED, font = 2)
+  draw_line(name, 0.66, 3.4, INK, font = 2, max_lines = 3)
+  draw_line(subline, 0.40, 1.25, "#D8CFBE", max_lines = 2)
+  draw_line(place_line, 0.31, 1.15, MUTED)
+  draw_line(status_line, 0.22, 1.1, "#C89A2B", font = 3)
+  draw_line(grade_line, 0.15, 0.95, MUTED)
+  draw_line("China AI Tracker · ai-china.pranaykotas.com", 0.06, 0.95, MUTED)
+}
+
+# ---- Join the parts of a line, dropping the unrecorded ones ----
+join_parts <- function(...) {
+  parts <- c(...)
+  paste(parts[!is.na(parts) & nzchar(parts)], collapse = " · ")
+}
+
+make_entity_card <- function(out, kicker, name, subline, place_line, status_line, grade,
+                             right_panel) {
+  agg_png(out, W, H, units = "px", res = 96)
+  canvas_setup()
+  grade_line <- if (is.na(grade)) "Entry not graded" else
+    paste0("Entry grade: ", grade, " (weakest among its key facts)")
+  draw_text_panel(kicker, name, subline, place_line, status_line, grade_line)
+  right_panel()
+  invisible(dev.off())
+}
+
+# ---- Assemble entities ---------------------------------------------------
+factories <- load_factories("data/factories.yml")
+accelerators <- load_accelerators("data/accelerators.yml")
+labs <- load_labs("data/labs.yml")
+models <- load_models("data/models.yml")
+applications <- load_applications("data/applications.yml")
+
+all_pts <- factories[!is.na(factories$lat) & !is.na(factories$lon), c("lat", "lon")]
+lab_names <- setNames(labs$name_en, labs$id)
+
+dir.create("images/cards", recursive = TRUE, showWarnings = FALSE)
+written <- character(0)
+card_path <- function(dataset, id) {
+  path <- paste0("images/cards/", dataset, "-", id, ".png")
+  written <<- c(written, path)
+  path
+}
+
+# Factories
+for (i in seq_len(nrow(factories))) {
+  f <- factories[i, ]
+  make_entity_card(
+    out = card_path("factories", f$id),
+    kicker = glue("AI factory · {f$type}"),
+    name = f$name_en,
+    subline = join_parts(f$name_pinyin),
+    place_line = paste(na.omit(c(f$city, f$province)), collapse = ", "),
+    status_line = card_claim("Status", f$status, f$status_grade),
+    grade = f$entry_grade,
+    right_panel = function() draw_map(all_pts, data.frame(lat = f$lat, lon = f$lon))
+  )
+}
+cat("Factory cards:", nrow(factories), "\n")
+
+# Accelerators
+for (i in seq_len(nrow(accelerators))) {
+  a <- accelerators[i, ]
+  maker <- if (is.na(a$maker_name_en)) a$maker_external else a$maker_name_en
+  make_entity_card(
+    out = card_path("accelerators", a$id),
+    kicker = glue("Accelerator · {a$origin}"),
+    name = a$name_en,
+    subline = join_parts(maker, a$name_pinyin),
+    place_line = join_parts(if (!is.na(a$workload)) paste("Workload:", a$workload)),
+    status_line = if (is.na(a$announced_date)) "" else
+      paste("Announced", format(a$announced_date, "%B %Y")),
+    grade = a$entry_grade,
+    right_panel = function() draw_stack("Accelerators")
+  )
+}
+cat("Accelerator cards:", nrow(accelerators), "\n")
+
+# Labs
+for (i in seq_len(nrow(labs))) {
+  l <- labs[i, ]
+  releases <- sum(models$developer_id == l$id)
+  make_entity_card(
+    out = card_path("labs", l$id),
+    kicker = glue("Model developer · {l$category}"),
+    name = l$name_en,
+    subline = join_parts(l$name_pinyin),
+    place_line = join_parts(l$city, if (!is.na(l$parent_org)) paste("Parent:", l$parent_org)),
+    status_line = paste(releases, if (releases == 1) "release" else "releases", "tracked here"),
+    grade = l$entry_grade,
+    right_panel = function() draw_stack("Models")
+  )
+}
+cat("Lab cards:", nrow(labs), "\n")
+
+# Models
+for (i in seq_len(nrow(models))) {
+  m <- models[i, ]
+  released <- if (is.na(m$release_date)) NA_character_ else format(m$release_date, "%B %Y")
+  make_entity_card(
+    out = card_path("models", m$id),
+    kicker = "Model release",
+    name = m$name_en,
+    subline = join_parts(name_or(lab_names, m$developer_id)),
+    place_line = card_claim("Weights", m$weights, m$weights_grade),
+    status_line = card_claim("Release date", released, m$release_date_grade),
+    grade = m$entry_grade,
+    right_panel = function() draw_stack("Models")
+  )
+}
+cat("Model cards:", nrow(models), "\n")
+
+# Applications
+for (i in seq_len(nrow(applications))) {
+  a <- applications[i, ]
+  make_entity_card(
+    out = card_path("applications", a$id),
+    kicker = join_parts("Application", a$sector),
+    name = a$name_en,
+    subline = join_parts(if (!is.na(a$deployed_by_en)) paste("Deployed by", a$deployed_by_en)),
+    place_line = join_parts(if (!is.na(a$supplier_en)) paste("Supplier:", a$supplier_en)),
+    status_line = "",
+    grade = a$entry_grade,
+    right_panel = function() draw_stack("Applications")
+  )
+}
+cat("Application cards:", nrow(applications), "\n")
+
+# Delete cards whose entry has gone (a renamed id would otherwise stay published)
+orphans <- setdiff(list.files("images/cards", "\\.png$", full.names = TRUE), written)
+if (length(orphans) > 0) {
+  file.remove(orphans)
+  cat("Removed orphaned cards:", paste(basename(orphans), collapse = ", "), "\n")
+}

@@ -1212,3 +1212,119 @@ policy_index_table <- function(df) {
   names(table)[names(table) == "Summary"] <- "What it says"
   table
 }
+
+# =============================================================================
+# Downloads: flat records for the CSV and JSON exports
+# =============================================================================
+
+# ---- TRUE for a YAML mapping (a named list), FALSE for a sequence or a scalar ----
+is_mapping <- function(x) is.list(x) && !is.null(names(x))
+
+# ---- Nested mappings become prefixed columns (compute_claimed_flops_p), so each
+# figure keeps its grade, claimant and note beside it. Sequences are left whole. ----
+flatten_entry <- function(x, prefix = "") {
+  out <- list()
+  for (name in names(x)) {
+    column <- paste0(prefix, name)
+    value <- x[[name]]
+    # list() around the value keeps a NULL as a NULL, not a deleted element
+    out <- c(out, if (is_mapping(value)) flatten_entry(value, paste0(column, "_"))
+                  else setNames(list(value), column))
+  }
+  out
+}
+
+# ---- The union of the records' names, keeping a column that only some entries
+# have beside its neighbours and not at the far end ----
+merged_columns <- function(records) {
+  columns <- character(0)
+  for (record in records) {
+    after <- 0
+    for (name in names(record)) {
+      if (!name %in% columns) columns <- append(columns, name, after = after)
+      after <- match(name, columns)
+    }
+  }
+  columns
+}
+
+# ---- One record per entry, straight from the YAML so that no loader default
+# stands in for a missing fact. The loader supplies only the entry grade. ----
+export_records <- function(path, key, loader) {
+  # Sequences stay lists, so a one-item list is not written as a bare string
+  raw <- yaml::read_yaml(path, handlers = list(seq = function(x) x))[[key]]
+  loaded <- loader(path)
+  grades <- setNames(loaded$entry_grade, loaded$id)
+  records <- lapply(raw, flatten_entry)
+  columns <- unique(unlist(lapply(records, names)))
+
+  # A fact written as a bare value in one entry and as a graded block in another
+  # belongs in one column, <fact>_value
+  blocks <- columns[paste0(columns, "_evidence_grade") %in% columns |
+                      paste0(columns, "_value") %in% columns]
+  records <- lapply(records, function(r) {
+    for (column in intersect(blocks, names(r))) {
+      if (!is.null(r[[column]])) r[paste0(column, "_value")] <- r[column]
+      r[[column]] <- NULL
+    }
+    r
+  })
+  columns <- merged_columns(records)
+  leading <- intersect(c("id", "name_en", "name_zh", "name_pinyin"), columns)
+  columns <- c(leading, "entry_grade", setdiff(columns, c(leading, "entry_grade")))
+
+  lapply(records, function(r) {
+    grade <- unname(grades[r$id])
+    r["entry_grade"] <- list(if (is.na(grade)) NULL else grade)
+    setNames(lapply(columns, function(column) r[[column]]), columns)
+  })
+}
+
+# ---- One CSV cell: NA when nothing is recorded, lists of names joined, and
+# lists of records (sources, claimed scores) as JSON so their claimants travel ----
+export_cell <- function(value) {
+  if (length(value) == 0 || identical(value, "")) return(NA)
+  if (!is.list(value)) return(value)
+  if (any(vapply(value, is.list, logical(1)))) {
+    return(as.character(jsonlite::toJSON(value, auto_unbox = TRUE, null = "null",
+                                         na = "null", digits = NA)))
+  }
+  paste(unlist(value), collapse = "; ")
+}
+
+export_table <- function(records) {
+  columns <- names(records[[1]])
+  # unlist() keeps a column of numbers numeric, with NA where nothing is recorded
+  cells <- lapply(columns, function(column) {
+    unlist(lapply(records, function(r) export_cell(r[[column]])))
+  })
+  as.data.frame(setNames(cells, columns), check.names = FALSE, stringsAsFactors = FALSE)
+}
+
+# ---- TRUE when a record draws on Epoch AI: it names Epoch as a claimant or
+# cites an epoch.ai source. A note saying Epoch has no row does not count. ----
+uses_epoch <- function(record) {
+  values <- unlist(record)
+  claimants <- values[grepl("claimant$", names(values))]
+  any(claimants == "Epoch AI") || any(grepl("https://epoch.ai/", values, fixed = TRUE))
+}
+
+# ---- Epoch AI's own citation wording, which travels with its figures ----
+epoch_attribution <- function(accessed) {
+  paste0("Figures and statements attributed to Epoch AI are Epoch AI's, under CC BY 4.0 ",
+         "(https://creativecommons.org/licenses/by/4.0/): Epoch AI, 'Data on AI models'. ",
+         "Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' ",
+         "[online resource]. Accessed ", format(as.Date(accessed), "%d %b %Y"),
+         ". Changes made: selected values are quoted in this tracker's entries.")
+}
+
+# ---- A line on a social card says who is making a claim; a card travels without
+# the page's badges ----
+card_claim <- function(label, value, grade) {
+  if (is.null(value) || is.na(value) || !nzchar(value)) return("")
+  lead <- switch(if (is.na(grade)) "none" else grade,
+                 operator = "Operator-stated ", press = "Reported ",
+                 inferred = "Inferred ", none = "Ungraded ", "")
+  text <- paste0(lead, if (nzchar(lead)) tolower(label) else label, ": ", value)
+  paste0(toupper(substr(text, 1, 1)), substring(text, 2))
+}

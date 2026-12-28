@@ -356,3 +356,30 @@ a:hover {
 
 // The derivation shown beside every inferred figure
 .inference-note { display: block; margin-top: 4px; font-size: 0.85em; color: $ink-70; }
+
+/* ── Front page: the five-layer stack ── */
+.layer-card {
+  border: 1px solid $ink-20;
+  border-left: 4px solid $primary;
+  border-radius: 6px;
+  padding: 0.9em 1.3em;
+  margin-bottom: 0.6em;
+  p { margin-bottom: 0.3em; }
+  .layer-name { font-size: 1.3em; }
+  .card-value { font-size: 1.5em; font-weight: 700; color: $primary; font-variant-numeric: tabular-nums; }
+}
+
+// Tracked in the sibling site: dashed and unshaded, so it does not read as ours
+.layer-sibling {
+  border: 2px dashed $ink-50;
+  background: $bg-deep;
+}
+
+.layer-join {
+  border-left: 4px solid $accent;
+  background: $accent-soft;
+  border-radius: 4px;
+  padding: 0.5em 1.3em;
+  margin: 0 1.5em 0.6em;
+  p { margin-bottom: 0; }
+}

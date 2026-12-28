@@ -1,4 +1,48 @@
 ---
 title: "What Changed"
 subtitle: "Every update to the tracker's data, newest first"
+date: last-modified
+description: "Every update to the China AI Tracker's data, newest first — one line per change, linked to its git diff."
 ---
+
+This page is built automatically from the project's version history: each line is one change to the data files. Click a change to see exactly which fields were edited on GitHub.
+
+```{r changes, echo=FALSE, results='asis', warning=FALSE, message=FALSE}
+# Read the git log for commits that touched data/*.yml.
+# %H = full hash, %ad = date, %s = subject line; fields separated by tabs.
+# system2 goes through a shell, so the pattern is quoted for git to expand.
+log_lines <- tryCatch(
+  system2("git", c("log", "--date=short", "--format=%H%x09%ad%x09%s", "--",
+                   shQuote("data/*.yml")),
+          stdout = TRUE, stderr = FALSE),
+  error = function(e) character(0)
+)
+
+if (length(log_lines) == 0) {
+  cat("*Change history is not available in this build.*\n")
+} else {
+  parts <- strsplit(log_lines, "\t", fixed = TRUE)
+  hashes <- vapply(parts, `[`, character(1), 1)
+  dates <- as.Date(vapply(parts, `[`, character(1), 2))
+  # Strip the conventional-commit prefix ("data: ", "fix: ") for readers
+  subjects <- sub("^[a-z]+(\\([^)]*\\))?:\\s*", "", vapply(parts, `[`, character(1), 3))
+
+  repo <- "https://github.com/pranaykotas/china-ai-tracker/commit/"
+
+  # Group by month, newest first
+  months <- format(dates, "%B %Y")
+  for (m in unique(months)) {
+    cat("\n## ", m, "\n\n", sep = "")
+    for (i in which(months == m)) {
+      # Escape square brackets so a subject cannot break the Markdown link
+      subj <- gsub("([][])", "\\\\\\1", subjects[i])
+      cat(sprintf("- **%s** — [%s](%s%s)\n", format(dates[i], "%d %b"), subj, repo, hashes[i]))
+    }
+  }
+}
+```
+
+::: {.callout-tip}
+## Have an update?
+**[Email us](mailto:pranay@takshashila.org.in?subject=China%20AI%20Tracker%20%E2%80%94%20update)** or **[open a GitHub issue](https://github.com/pranaykotas/china-ai-tracker/issues)**. Say which entry, what changed, and where you read it.
+:::
