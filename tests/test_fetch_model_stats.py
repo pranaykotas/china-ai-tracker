@@ -143,18 +143,66 @@ def test_hf_zero_is_a_count(monkeypatch):
     assert fetch_hf_downloads(["o/zero"]) == {"o/zero": 0}
 
 
+def serve_hf(monkeypatch, reply_for_x):
+    """Epoch and repo o/ok answer; repo o/x gets `reply_for_x`, raised if it is an exception."""
+    def get(url, **kwargs):
+        if url == fm.EPOCH_URL:
+            return FakeResponse(CSV)
+        if url == fm.HF_API + "o/ok":
+            return FakeResponse(payload={"downloads": 7})
+        if isinstance(reply_for_x, Exception):
+            raise reply_for_x
+        return reply_for_x
+
+    monkeypatch.setattr(fm.requests, "get", get)
+
+
+TWO_MODELS = [{"id": "a", "epoch_model_name": "DeepSeek-V3", "hf_repo": "o/x"},
+              {"id": "b", "hf_repo": "o/ok"}]
+PREVIOUS = {"as_of": "2026-01-02", "models": {"a": {"epoch": None, "hugging_face": {
+    "repo": "o/x", "downloads": 42, "as_of": "2026-01-01",
+    "evidence_grade": "operator", "claimant": "Hugging Face"}}}}
+
+
 @pytest.mark.parametrize("reply", [
-    FakeResponse(status=503), FakeResponse(payload=["not", "a", "dict"]),
-    FakeResponse(payload={}), FakeResponse(payload={"downloads": "many"}),
+    FakeResponse(status=404),                                    # permanent
+    FakeResponse(payload=["not", "a", "dict"]), FakeResponse(payload={}),
+    FakeResponse(payload={"downloads": "many"}),
+    FakeResponse(status=503),                                    # transient
+    requests.Timeout("timed out"), requests.ConnectionError("refused"),
 ])
-def test_a_failed_hf_fetch_is_loud_and_leaves_the_old_file(tmp_path, monkeypatch, reply):
-    monkeypatch.setattr(fm.requests, "get",
-                        lambda url, **kw: FakeResponse(CSV) if url == fm.EPOCH_URL else reply)
+def test_hf_failure_keeps_the_previous_count_and_exits_non_zero(tmp_path, monkeypatch, reply):
+    serve_hf(monkeypatch, reply)
     out = tmp_path / "model_stats.yml"
-    out.write_text("old")
-    with pytest.raises(RuntimeError, match="o/x"):
-        write_model_stats(str(out), models_file(tmp_path, [{"id": "a", "hf_repo": "o/x"}]))
-    assert out.read_text() == "old"
+    out.write_text(yaml.safe_dump(PREVIOUS))
+    monkeypatch.setattr(fm, "OUT", str(out))
+    monkeypatch.setattr(fm, "MODELS", models_file(tmp_path, TWO_MODELS))
+    monkeypatch.chdir(ROOT)
+    with pytest.raises(SystemExit) as stopped:
+        fm.main()
+    assert stopped.value.code not in (0, None)
+    assert "a (o/x)" in str(stopped.value.code)
+    blocks = yaml.safe_load(out.read_text())["models"]
+    assert blocks["a"]["hugging_face"] == PREVIOUS["models"]["a"]["hugging_face"]
+    assert blocks["a"]["epoch"]["parameters"] == 671e9
+    assert blocks["b"]["hugging_face"]["downloads"] == 7
+    assert blocks["b"]["hugging_face"]["as_of"] == date.today().isoformat()
+
+
+@pytest.mark.parametrize("previous", [
+    None,
+    # a count for a repository that is no longer the entry's is not carried over
+    {"as_of": "2026-01-02", "models": {"a": {"hugging_face": {"repo": "o/old", "downloads": 42}}}},
+])
+def test_hf_failure_with_no_previous_count_says_the_fetch_failed(tmp_path, monkeypatch, previous):
+    serve_hf(monkeypatch, FakeResponse(status=503))
+    out = tmp_path / "model_stats.yml"
+    if previous:
+        out.write_text(yaml.safe_dump(previous))
+    with pytest.raises(fm.HuggingFaceError):
+        write_model_stats(str(out), models_file(tmp_path, TWO_MODELS))
+    block = yaml.safe_load(out.read_text())["models"]["a"]["hugging_face"]
+    assert block["repo"] == "o/x" and block["downloads"] is None and block["fetch_failed"] is True
 
 
 def test_malformed_csv_number_names_the_row():
@@ -175,6 +223,7 @@ def test_stats_block_per_model_with_nulls_and_grades(tmp_path, monkeypatch, caps
     assert blocks["a"]["epoch"]["evidence_grade"] == "press"
     assert blocks["a"]["epoch"]["claimant"] == "Epoch AI"
     assert blocks["a"]["hugging_face"] == {"repo": "zai-org/GLM-4.5", "downloads": 0,
+                                           "as_of": date.today().isoformat(),
                                            "evidence_grade": "operator", "claimant": "Hugging Face"}
     assert blocks["b"] == {"epoch": None, "hugging_face": None}
     assert blocks["c"]["epoch"] is None

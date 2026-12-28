@@ -236,13 +236,19 @@ test_that("agreement and missing values produce no difference", {
   expect_length(epoch_differences(one_model(), list(parameters = 1e9), seed_accelerators), 0)
 })
 
-test_that("Hugging Face's count is named as the platform's own for one repo", {
-  stat <- list(repo = "o/m", downloads = 0, evidence_grade = "operator", claimant = "Hugging Face")
-  line <- hf_downloads_line(stat, as.Date("2026-12-28"))
+test_that("Hugging Face's count is named as the platform's own, dated by its own fetch", {
+  stat <- list(repo = "o/m", downloads = 0, as_of = "2026-01-01",
+               evidence_grade = "operator", claimant = "Hugging Face")
+  line <- hf_downloads_line(stat)
   expect_match(line, paste("Hugging Face says: the platform's own download count for the",
-                           "repository o/m alone was 0 in the 30 days to 28 Dec 2026"))
+                           "repository o/m alone was 0 in the 30 days to 01 Jan 2026"))
   expect_match(line, "evidence-operator")
-  expect_equal(hf_downloads_line(NULL, as.Date("2026-12-28")), "")
+  expect_equal(hf_downloads_line(NULL), "")
+})
+
+test_that("a count that could not be fetched is not reported as unrecorded", {
+  line <- hf_downloads_line(list(repo = "o/m", downloads = NULL, fetch_failed = TRUE))
+  expect_match(line, "could not be fetched")
 })
 
 test_that("hardware matching follows the shared cases", {

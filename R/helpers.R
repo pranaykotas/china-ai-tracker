@@ -654,11 +654,15 @@ epoch_differences <- function(m, stat, accelerators_df) {
 
 # ---- Hugging Face's own 30-day count for one repository, in its voice. The
 # sentence says whose number it is, so the badge cannot read as an endorsement ----
-hf_downloads_line <- function(stat, as_of) {
-  if (is.null(stat$downloads) || is.na(as_of)) return("")
+hf_downloads_line <- function(stat) {
+  if (isTRUE(stat$fetch_failed)) {
+    return(paste0("The Hugging Face download count for the repository ", stat$repo,
+                  " could not be fetched."))
+  }
+  if (is.null(stat$downloads)) return("")
   graded_claim_html(paste0("the platform's own download count for the repository ", stat$repo,
                            " alone was ", format_number(stat$downloads),
-                           " in the 30 days to ", format(as_of, "%d %b %Y")),
+                           " in the 30 days to ", format(as.Date(stat$as_of), "%d %b %Y")),
                     stat$evidence_grade, stat$claimant)
 }
 

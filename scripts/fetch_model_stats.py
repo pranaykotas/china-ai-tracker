@@ -23,6 +23,7 @@ data/model_stats.yml is generated: re-run this script rather than editing it.
 import csv
 import io
 import math
+import os
 import re
 import sys
 from datetime import date
@@ -52,9 +53,14 @@ HEADER = """\
 # this tracker's model entries. Parameter counts are stored as Epoch gives them; the
 # model pages convert them to billions.
 #
-# `hugging_face.downloads` is Hugging Face's own count for that repository, last 30 days.
+# `hugging_face.downloads` is Hugging Face's own count for that repository, in the 30 days
+# to that block's `as_of`.
 # null means not recorded.
 """
+
+
+class HuggingFaceError(RuntimeError):
+    """Raised after the file is written, when any repository could not be read."""
 
 
 def _text(raw):
@@ -126,10 +132,11 @@ def join_on_epoch_name(models: list[dict], rows: list[dict]) -> dict[str, dict]:
     return out
 
 
-def fetch_hf_downloads(repo_ids: list[str]) -> dict[str, int]:
-    """{repo id: downloads in the last 30 days}.
+def fetch_hf_downloads(repo_ids: list[str], errors: dict | None = None) -> dict[str, int]:
+    """{repo id: downloads in the last 30 days}. Each repository is tried once.
 
-    Any failure raises: a count left out would be published as never recorded.
+    A repository that fails is left out and its reason put in `errors`, so one bad
+    repository does not stop the others. With no `errors` to fill, it raises.
     """
     out = {}
     for repo in repo_ids:
@@ -137,13 +144,29 @@ def fetch_hf_downloads(repo_ids: list[str]) -> dict[str, int]:
             r = requests.get(HF_API + repo, headers=UA, timeout=30)
             r.raise_for_status()
             reply = r.json()
+            downloads = reply.get("downloads") if isinstance(reply, dict) else None
+            if type(downloads) is not int:
+                raise ValueError("no numeric download count in the reply")
         except (requests.RequestException, ValueError) as e:
-            raise RuntimeError(f"Hugging Face {repo}: {e}; nothing written") from e
-        downloads = reply.get("downloads") if isinstance(reply, dict) else None
-        if type(downloads) is not int:
-            raise RuntimeError(f"Hugging Face {repo}: no numeric download count in the reply; "
-                               "nothing written")
+            if errors is None:
+                raise HuggingFaceError(f"Hugging Face {repo}: {e}") from e
+            errors[repo] = str(e)
+            continue
         out[repo] = downloads
+    return out
+
+
+def _previous_counts(path: str) -> dict:
+    """{model id: hugging_face block} from the file about to be replaced."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        old = yaml.safe_load(f) or {}
+    out = {}
+    for model_id, block in (old.get("models") or {}).items():
+        hf = block.get("hugging_face")
+        if hf and hf.get("downloads") is not None:
+            out[model_id] = {"as_of": old.get("as_of"), **hf}
     return out
 
 
@@ -211,13 +234,22 @@ def _entries(path: str, key: str) -> list:
 
 
 def write_model_stats(path: str, models_path: str = MODELS) -> None:
-    """Fetch both sources and write one block per model. Nothing is written if either fails."""
+    """Fetch both sources and write one block per model.
+
+    Nothing is written if Epoch fails. If a Hugging Face repository fails, the file is
+    still written, that model keeps its previous count and date, and
+    HuggingFaceError is raised.
+    """
     models = _entries(models_path, "models")
     rows = chinese_rows(fetch_epoch_rows(EPOCH_URL))
     if not rows:
         raise ValueError("Epoch CSV has no China rows; refusing to overwrite the stats")
     epoch = join_on_epoch_name(models, rows)
-    downloads = fetch_hf_downloads([m["hf_repo"] for m in models if m.get("hf_repo")])
+    errors = {}
+    downloads = fetch_hf_downloads([m["hf_repo"] for m in models if m.get("hf_repo")], errors)
+    previous = _previous_counts(path)
+    today = date.today().isoformat()
+    failed = []
 
     blocks = {}
     for m in models:
@@ -227,27 +259,45 @@ def write_model_stats(path: str, models_path: str = MODELS) -> None:
                   file=sys.stderr)
         repo = m.get("hf_repo")
         figures = epoch.get(m["id"])
+        hf = None
+        if repo:
+            hf = {"repo": repo, "downloads": downloads.get(repo), "as_of": today,
+                  "evidence_grade": "operator", "claimant": "Hugging Face"}
+        if repo in errors:
+            failed.append(f"{m['id']} ({repo}): {errors[repo]}")
+            old = previous.get(m["id"])
+            if old and old["repo"] == repo:
+                hf = old
+            else:
+                # Marked, so that the page does not report the count as unrecorded
+                hf.update(as_of=None, fetch_failed=True)
         blocks[m["id"]] = {
             "epoch": None if figures is None else
                      {**figures, "evidence_grade": "press", "claimant": "Epoch AI"},
-            "hugging_face": None if not repo else
-                            {"repo": repo, "downloads": downloads[repo],
-                             "evidence_grade": "operator", "claimant": "Hugging Face"},
+            "hugging_face": hf,
         }
 
     with open(path, "w", encoding="utf-8") as f:
         f.write(HEADER.format(retrieved=date.today().isoformat()))
-        yaml.safe_dump({"as_of": date.today().isoformat(), "models": blocks}, f,
+        yaml.safe_dump({"as_of": today, "models": blocks}, f,
                        sort_keys=False, allow_unicode=True)
+    if failed:
+        raise HuggingFaceError("Hugging Face fetch failed; previous counts kept where there "
+                               "were any. Check hf_repo in data/models.yml.\n  "
+                               + "\n  ".join(failed))
 
 
 def main() -> None:
-    write_model_stats(OUT)
+    failure = None
+    try:
+        write_model_stats(OUT, MODELS)
+    except HuggingFaceError as e:
+        failure = str(e)
     with open(OUT, encoding="utf-8") as f:
         stats = yaml.safe_load(f)["models"]
     epoch = {model_id: b["epoch"] for model_id, b in stats.items() if b["epoch"]}
     matched = len(epoch)
-    counted = sum(b["hugging_face"] is not None for b in stats.values())
+    counted = sum((b["hugging_face"] or {}).get("downloads") is not None for b in stats.values())
     print(f"Wrote {OUT}: {len(stats)} models, {matched} joined to Epoch AI, "
           f"{counted} with a Hugging Face count.")
     chip_names = {a["id"]: a["name_en"] for a in _entries(ACCELERATORS, "accelerators")}
@@ -255,6 +305,8 @@ def main() -> None:
     print(f"{len(found)} disagreement(s) with hand-entered values (the entered value stands).")
     for d in found:
         print(f"  {d['id']}.{d['field']}: entered {d['entered']}, Epoch AI {d['epoch']}")
+    if failure:
+        sys.exit(failure)
 
 
 if __name__ == "__main__":

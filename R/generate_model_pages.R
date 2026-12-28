@@ -121,7 +121,7 @@ distribution_section <- function(m, stat) {
     paste0("Downloads: ", format_number(m$downloads), " as of ",
            format(m$downloads_as_of, "%d %b %Y"), ".")
   }
-  counts <- paragraphs(entered, hf_downloads_line(stat$hugging_face, stats$as_of))
+  counts <- paragraphs(entered, hf_downloads_line(stat$hugging_face))
   if (!nzchar(counts)) counts <- "No download count is recorded for this release."
   paragraphs(paste(lines, collapse = "\n"), counts)
 }
