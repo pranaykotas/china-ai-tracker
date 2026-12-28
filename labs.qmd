@@ -1,5 +1,38 @@
 ---
 title: "Labs"
+subtitle: "The developers that ship China's models, and what each has disclosed"
+description: "A directory of Chinese model developers, with category, parent organisation, releases tracked here, and the strength of the evidence behind each entry."
 ---
 
-Data not yet published.
+```{r setup, include=FALSE}
+source("R/helpers.R")
+library(DT)
+
+labs <- load_labs("data/labs.yml")
+models <- load_models("data/models.yml")
+```
+
+One entry per model developer. The chip designers and fabs belong to the [China Semiconductor Tracker](https://fabs-china.pranaykotas.com); a firm appears here because it ships models, which is why Alibaba is listed as the developer of Qwen and not as a chip designer.
+
+**Most entries here carry no grade.** An entry's grade is the weakest grade among its funding, valuation and disclosed compute, and Chinese model developers publish very little about any of the three. A key fact nobody has sourced is left out of the entry rather than written as a zero, so it contributes nothing to the grade in either direction.
+
+```{r table, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(labs) > 0}
+table_data <- lab_index_table(labs, models)
+col <- function(name) match(name, names(table_data)) - 1  # DataTables counts from 0
+
+datatable(
+  table_data,
+  escape = FALSE,
+  rownames = FALSE,
+  class = "display compact",
+  options = list(
+    pageLength = 25, dom = "ft", scrollX = TRUE,
+    columnDefs = list(
+      list(targets = col("Entry grade"), orderData = col("grade_rank")),
+      list(targets = col("grade_rank"), visible = FALSE, searchable = FALSE)
+    )
+  )
+)
+```
+
+Categories follow the spec: an Independent Lab stands alone, a Tech-Giant Programme sits inside a large technology firm, an Industry Incumbent is an operating business that built a lab, and an Academic/Institute entry is a university or state research body.

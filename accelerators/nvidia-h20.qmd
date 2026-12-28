@@ -78,7 +78,7 @@ No cited source ties this part to a site in this tracker.
 
 ## Models Trained on This Part
 
-No model releases are recorded in this tracker yet.
+No model in this tracker is recorded as trained on this part.
 
 ## Sources
 

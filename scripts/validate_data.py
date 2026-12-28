@@ -53,6 +53,12 @@ FUNDING_SOURCE = {"Central Govt", "Local Govt", "Private", "Foreign", "Not discl
 # them would drive every badge to the same grade.
 FACTORY_KEY_FACTS = ["status", "compute", "accelerators", "investment"]
 ACCELERATOR_KEY_FACTS = ["specs", "fabrication", "mass_production_date"]
+# These two were written first in R/helpers.R, from spec section 6, before any Python
+# counterpart existed. The lists here are copied from there unchanged; a testthat test
+# compares the two files and fails on any drift.
+MODEL_KEY_FACTS = ["weights", "params_total", "trained_on", "release_date"]
+LAB_KEY_FACTS = ["funding", "valuation", "compute_disclosed"]
+APPLICATION_KEY_FACTS = ["claimed_effect"]
 
 # ---- accelerators.yml allowed values ----
 # section_title is read by the page generator, so a mistyped key must not pass
@@ -64,6 +70,18 @@ FOUNDRY = {"SMIC", "TSMC", "Samsung", "unknown"}
 # Foreign makers are tracked by name because they are outside china-semicon's
 # design.yml, which covers Chinese firms only.
 FOREIGN_MAKERS = {"Nvidia", "AMD"}
+
+# ---- labs.yml allowed values ----
+LAB_CATEGORY = {"Independent Lab", "Tech-Giant Programme", "Industry Incumbent",
+                "Academic/Institute"}
+LAB_LISTING_STATUS = {"Private", "Listed", "Subsidiary of a listed parent", "Not disclosed"}
+
+# ---- models.yml allowed values ----
+MODEL_WEIGHTS = {"Open", "Open-with-restrictions", "Closed"}
+MODEL_ARCHITECTURE = {"Dense", "MoE", "Hybrid"}
+MODEL_MODALITY = {"Text", "Code", "Vision-Language", "Image Generation", "Audio",
+                  "Video", "Omni-modal"}
+DISTRIBUTION_CHANNEL = {"Hugging Face", "ModelScope", "GitHub", "API", "Web app"}
 
 # china-semicon publishes its design-firm list as part of its site build. The file
 # is gitignored in that repo, so the published site is the only place to read it.
@@ -96,6 +114,10 @@ def err(label: str, msg: str) -> None:
 
 def warn(label: str, msg: str) -> None:
     warnings.append(f"{label}: {msg}")
+
+
+# Keys that describe a claim without stating one
+GRADE_METADATA = ["evidence_grade", "inference_note", "claimant", "note"]
 
 
 def check_date(label: str, field: str, value, required: bool = False) -> None:
@@ -190,6 +212,7 @@ def check_evidence_grade(label: str, field: str, block: dict) -> None:
     """A claim-bearing block carries a known grade; `inferred` carries its derivation."""
     if not block:
         return
+    check_block_keys(label, field, block)
     grade = block.get("evidence_grade")
     if grade not in EVIDENCE_GRADES:
         err(label, f"{field}.evidence_grade '{grade}' not one of: {', '.join(GRADE_ORDER)}")
@@ -202,6 +225,64 @@ def check_evidence_grade(label: str, field: str, block: dict) -> None:
         err(label, f"{field}.evidence_grade is '{grade}' but there is no claimant")
 
 
+# ---- Unknown keys in a graded block ----
+# Three times a new schema field reached the renderer without the validator knowing
+# it: `claimant`, `investment.basis` with its qualifier pair, and
+# `export_control_status.section_title`. A typo in any of them fails silently (the
+# renderer reads the correctly spelt key, finds nothing, and prints a default) or
+# crashes the render. The list below is the whole schema of every graded block in
+# every dataset: the keys that state something, on top of GRADE_METADATA, which
+# every block may carry. A block whose field name is not listed is an error, so a
+# new graded field cannot reach a page without being declared here first.
+GRADED_BLOCK_KEYS = {
+    # factories.yml
+    "status": {"value"},
+    "compute": {"claimed_flops_p", "precision", "qualifier"},
+    "accelerators": {"sku_id", "count"},
+    "power": {"capacity_mw", "pue", "pue_qualifier"},
+    "investment": {"total_rmb_100m", "total_usd_million", "source", "basis"},
+    "utilisation": {"state"},
+    # accelerators.yml
+    "specs": {"peak_flops_p", "precision", "sparsity_enabled", "memory_gb",
+              "memory_type", "interconnect", "power_w"},
+    "fabrication": {"foundry", "node"},
+    "mass_production_date": {"value"},
+    "export_control_status": {"value", "section_title"},
+    # models.yml
+    "release_date": {"value"},
+    "weights": {"value", "licence", "licence_url"},
+    "params_total": {"value"},
+    "params_active": {"value"},
+    "trained_on": {"value"},
+    "benchmark_claims": {"benchmark", "metric", "score"},
+    # labs.yml
+    "funding": {"value", "usd_million", "rmb_100m", "round", "as_of"},
+    "valuation": {"value", "usd_million", "rmb_100m", "as_of"},
+    "compute_disclosed": {"value", "accelerators", "factories"},
+    "headcount": {"value", "as_of"},
+    # applications.yml
+    "claimed_effect": {"value"},
+}
+
+
+def check_block_keys(label: str, field: str, block: dict) -> None:
+    """Reject a key nobody declared for this graded block, and an undeclared block.
+
+    `field` may carry a list index, as in `accelerators[0]`; the schema is per block
+    type, not per item, so the index is stripped before the lookup.
+    """
+    base = field.split("[")[0]
+    if base not in GRADED_BLOCK_KEYS:
+        err(label, f"{field} is a graded block with no declared key list — add one to "
+                   "GRADED_BLOCK_KEYS in scripts/validate_data.py so its keys are checked")
+        return
+    allowed = GRADED_BLOCK_KEYS[base] | set(GRADE_METADATA)
+    for key in block:
+        if key not in allowed:
+            err(label, f"{field} has an unknown key '{key}'; allowed: "
+                       f"{', '.join(sorted(allowed))}")
+
+
 def check_qualifier(label: str, block: dict | None, field: str, key: str, figure: str) -> None:
     """A qualifier is a known phrase attached to a figure that exists."""
     if not block or block.get(key) is None:
@@ -209,10 +290,6 @@ def check_qualifier(label: str, block: dict | None, field: str, key: str, figure
     check_enum(label, f"{field}.{key}", block[key], QUALIFIER)
     if block.get(figure) is None:
         err(label, f"{field}.{key} is set but {field}.{figure} is empty")
-
-
-# Keys that describe a claim without stating one
-GRADE_METADATA = ["evidence_grade", "inference_note", "claimant", "note"]
 
 
 def states_nothing(block: dict) -> bool:
@@ -493,6 +570,165 @@ def validate_accelerators(path: str = "data/accelerators.yml",
     return len(entries)
 
 
+# ---- labs.yml ----
+
+def validate_lab_entry(lab: dict) -> None:
+    """Check one lab entry. Appends to the module-level errors/warnings."""
+    label = f"labs/{lab.get('id')}"
+
+    if not lab.get("name_en"):
+        err(label, "name_en is missing")
+    if not lab.get("name_zh"):
+        warn(label, "name_zh not yet verified")
+    check_enum(label, "category", lab.get("category"), LAB_CATEGORY)
+    # Absent means nobody here has sourced it, which is not the same claim as a lab
+    # declining to disclose; only a value that is present is checked.
+    if lab.get("listing_status") is not None:
+        check_enum(label, "listing_status", lab.get("listing_status"), LAB_LISTING_STATUS)
+    check_sources(label, lab.get("sources"))
+    check_date(label, "last_verified", lab.get("last_verified"))
+
+    for field in ("funding", "valuation", "compute_disclosed", "headcount"):
+        block = lab.get(field)
+        if isinstance(block, dict):
+            check_evidence_grade(label, field, block)
+            check_date(label, f"{field}.as_of", block.get("as_of"))
+            for money in ("usd_million", "rmb_100m"):
+                amount = block.get(money)
+                if amount is not None and (not isinstance(amount, (int, float)) or amount < 0):
+                    err(label, f"{field}.{money} '{amount}' must be a non-negative number")
+        elif block is not None:
+            err(label, f"{field} '{block}' must be a graded block {{value, evidence_grade}}")
+
+    headcount = (lab.get("headcount") or {}).get("value")
+    if headcount is not None and (not isinstance(headcount, int) or headcount <= 0):
+        err(label, f"headcount.value '{headcount}' must be a positive integer")
+
+    if not (lab.get("narrative") or {}).get("significance"):
+        warn(label, "narrative.significance is missing")
+    for field in LAB_KEY_FACTS:
+        if lab.get(field) in (None, [], {}):
+            warn(label, f"missing key fact '{field}' — entry grade is based on the rest")
+
+
+def validate_labs(path: str = "data/labs.yml") -> int:
+    """Validate every lab entry; returns the entry count, as validate_factories does."""
+    entries = load_dataset(path, "labs")
+    check_ids(entries, path)
+    for lab in entries:
+        validate_lab_entry(lab)
+    return len(entries)
+
+
+# ---- models.yml ----
+
+def _graded_value(block):
+    """The value a field states, whether it is bare or a graded block."""
+    return block.get("value") if isinstance(block, dict) else block
+
+
+def check_not_future(label: str, field: str, value) -> None:
+    """A model cannot be released after today. Spec section 9 asks for this by name."""
+    if value is None:
+        return
+    try:
+        released = value if isinstance(value, date) else date.fromisoformat(str(value))
+    except ValueError:
+        return                                   # already reported by check_date
+    if released > date.today():
+        err(label, f"{field} '{value}' is in the future")
+
+
+def validate_model_entry(m: dict) -> None:
+    """Check one model entry. Appends to the module-level errors/warnings."""
+    label = f"models/{m.get('id')}"
+
+    if not m.get("name_en"):
+        err(label, "name_en is missing")
+    if not m.get("developer_id"):
+        err(label, "developer_id is missing — a release with no developer joins nothing")
+    check_sources(label, m.get("sources"))
+    check_date(label, "last_verified", m.get("last_verified"))
+    check_enum(label, "architecture", m.get("architecture") or "Dense", MODEL_ARCHITECTURE)
+    check_enum(label, "modality", m.get("modality") or "Text", MODEL_MODALITY)
+
+    # release_date, weights, params_total, params_active and trained_on may each be a
+    # bare value or a graded block; the key facts among them carry a grade in practice.
+    for field in ("release_date", "weights", "params_total", "params_active", "trained_on"):
+        block = m.get(field)
+        if isinstance(block, dict):
+            check_evidence_grade(label, field, block)
+
+    release = _graded_value(m.get("release_date"))
+    check_date(label, "release_date.value", release)
+    check_not_future(label, "release_date", release)
+
+    weights = _graded_value(m.get("weights"))
+    if weights is not None:
+        check_enum(label, "weights.value", weights, MODEL_WEIGHTS)
+    if weights in ("Open", "Open-with-restrictions") and not (
+            m.get("weights") or {}).get("licence"):
+        warn(label, "weights are open but no licence is named")
+
+    for field in ("params_total", "params_active"):
+        count = _graded_value(m.get(field))
+        if count is not None and (not isinstance(count, (int, float)) or count <= 0):
+            err(label, f"{field} '{count}' must be a positive number of billions of parameters")
+    total, active = (_graded_value(m.get("params_total")),
+                     _graded_value(m.get("params_active")))
+    if isinstance(total, (int, float)) and isinstance(active, (int, float)) and active > total:
+        err(label, f"params_active '{active}' exceeds params_total '{total}'")
+
+    trained_on = _graded_value(m.get("trained_on"))
+    if trained_on is not None and not isinstance(trained_on, list):
+        err(label, f"trained_on '{trained_on}' must be a list of accelerator ids")
+
+    # A claimed score is its claimant's claim, never a measurement this tracker made,
+    # so every one carries a grade and a claimant. check_evidence_grade enforces the
+    # claimant on operator and press; nothing else may grade a leaderboard score.
+    for i, claim in enumerate(m.get("benchmark_claims") or []):
+        field = f"benchmark_claims[{i}]"
+        if not isinstance(claim, dict):
+            err(label, f"{field} must be a graded block {{benchmark, score, evidence_grade}}")
+            continue
+        check_evidence_grade(label, field, claim)
+        if not claim.get("benchmark"):
+            err(label, f"{field} has no benchmark name")
+        if claim.get("score") is None:
+            err(label, f"{field} has no score")
+        if claim.get("evidence_grade") not in CLAIMANT_GRADES:
+            err(label, f"{field}.evidence_grade is "
+                       f"'{claim.get('evidence_grade')}'; a benchmark score is always "
+                       "someone's claim, so it must be graded operator or press and "
+                       "name its claimant")
+
+    distribution = m.get("distribution") or {}
+    for i, channel in enumerate(distribution.get("channels") or []):
+        check_enum(label, f"distribution.channels[{i}]", channel, DISTRIBUTION_CHANNEL)
+    check_date(label, "distribution.as_of", distribution.get("as_of"))
+
+    # Epoch AI's exact Model string, or null where Epoch carries no row for the
+    # release. An invented string would join to nothing in scripts/fetch_model_stats.py.
+    epoch = m.get("epoch_model_name")
+    if epoch is not None and (not isinstance(epoch, str) or not epoch.strip()):
+        err(label, f"epoch_model_name '{epoch}' must be Epoch AI's exact Model string or null")
+
+    if not (m.get("narrative") or {}).get("significance"):
+        warn(label, "narrative.significance is missing")
+    for field in MODEL_KEY_FACTS:
+        if m.get(field) in (None, [], {}):
+            warn(label, f"missing key fact '{field}' — entry grade is based on the rest")
+
+
+def validate_models(path: str = "data/models.yml") -> int:
+    """Validate every model entry; returns the entry count, as validate_factories does."""
+    entries = load_dataset(path, "models")
+    check_ids(entries, path)
+    for m in entries:
+        validate_model_entry(m)
+    return len(entries)
+
+
 # ---- references between datasets in this repo ----
 
 def validate_internal_refs(data: dict) -> int:
@@ -507,12 +743,14 @@ def validate_internal_refs(data: dict) -> int:
         return None if entries is None else {e.get("id") for e in entries}
 
     accelerator_ids, lab_ids, energy_ids = ids_in("accelerators"), ids_in("labs"), ids_in("energy")
+    factory_ids = ids_in("factories")
     checked = 0
 
     for m in data.get("models") or []:
         label = f"models/{m.get('id')}"
+        # trained_on is a graded block, so the ids are under its `value`
         if accelerator_ids is not None:
-            for sku in m.get("trained_on") or []:
+            for sku in _graded_value(m.get("trained_on")) or []:
                 checked += 1
                 if sku not in accelerator_ids:
                     err(label, f"trained_on '{sku}' is not an id in accelerators.yml")
@@ -521,6 +759,23 @@ def validate_internal_refs(data: dict) -> int:
             checked += 1
             if developer not in lab_ids:
                 err(label, f"developer_id '{developer}' is not an id in labs.yml")
+
+    # A lab's compute_disclosed block links to the parts and sites it is known to use
+    for lab in data.get("labs") or []:
+        label = f"labs/{lab.get('id')}"
+        disclosed = lab.get("compute_disclosed") or {}
+        if accelerator_ids is not None:
+            for sku in disclosed.get("accelerators") or []:
+                checked += 1
+                if sku not in accelerator_ids:
+                    err(label, f"compute_disclosed.accelerators '{sku}' is not an id in "
+                               "accelerators.yml")
+        if factory_ids is not None:
+            for site in disclosed.get("factories") or []:
+                checked += 1
+                if site not in factory_ids:
+                    err(label, f"compute_disclosed.factories '{site}' is not an id in "
+                               "factories.yml")
 
     for f in data.get("factories") or []:
         label = f"factories/{f.get('id')}"
@@ -539,13 +794,15 @@ def validate_internal_refs(data: dict) -> int:
     return checked
 
 
-# Datasets are validated only when their file exists. labs.yml, models.yml,
-# energy.yml and applications.yml arrive in later work; until then the
-# validator passes on the files that are here.
+# Datasets are validated only when their file exists. energy.yml and
+# applications.yml arrive in later work; until then the validator passes on the
+# files that are here.
 DATASETS = [
     # name, path, validator, whether it needs china-semicon's design-firm ids
     ("factories", "data/factories.yml", validate_factories, False),
     ("accelerators", "data/accelerators.yml", validate_accelerators, True),
+    ("labs", "data/labs.yml", validate_labs, False),
+    ("models", "data/models.yml", validate_models, False),
 ]
 
 

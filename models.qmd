@@ -1,5 +1,50 @@
 ---
 title: "Models"
+subtitle: "Releases by Chinese labs, and what each one disclosed about the silicon it was trained on"
+description: "A release timeline and sortable table of Chinese model releases, with weights, parameters, the accelerator each was trained on where disclosed, and the strength of the evidence behind each."
 ---
 
-Data not yet published.
+```{r setup, include=FALSE}
+source("R/helpers.R")
+library(DT)
+library(ggplot2)
+
+models <- load_models("data/models.yml")
+labs <- load_labs("data/labs.yml")
+accelerators <- load_accelerators("data/accelerators.yml")
+```
+
+One entry per release. `developer_id` joins each release to a lab, and `trained_on` joins it to an accelerator SKU where the developer named one. Most do not.
+
+**Read the grey points as missing evidence, not as a finding.** A release with no disclosed training hardware tells you nothing about what trained it. The chart shades those points explicitly rather than leaving them out, because a timeline that showed only the disclosed runs would imply the rest were Nvidia.
+
+```{r cadence, echo=FALSE, warning=FALSE, message=FALSE, fig.width=9, fig.height=4.5, eval=nrow(models) > 0}
+model_cadence_plot(models, accelerators, labs)
+```
+
+```{r table, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(models) > 0}
+table_data <- model_index_table(models, accelerators, labs)
+col <- function(name) match(name, names(table_data)) - 1  # DataTables counts from 0
+hidden <- c("released_on", "params", "grade_rank")
+
+datatable(
+  table_data,
+  escape = FALSE,
+  rownames = FALSE,
+  class = "display compact",
+  options = list(
+    pageLength = 25, dom = "ft", scrollX = TRUE,
+    order = list(list(col("released_on"), "desc")),
+    columnDefs = list(
+      list(targets = col("Released"), orderData = col("released_on")),
+      list(targets = col("Parameters"), orderData = col("params")),
+      list(targets = col("Entry grade"), orderData = col("grade_rank")),
+      list(targets = unname(vapply(hidden, col, numeric(1))), visible = FALSE, searchable = FALSE)
+    )
+  )
+)
+```
+
+Parameter counts are in billions. The entry grade is the weakest grade among an entry's weights, total parameters, training hardware and release date. The ladder, strongest first, is filing, official, operator, press, inferred.
+
+Benchmark scores live on each release's own page and are recorded as claims, with their claimant named. This tracker runs no benchmarks and verifies none.

@@ -1,0 +1,222 @@
+# China AI Tracker — Layer 4a: model developers
+# Source of truth. Every claim-bearing block carries an evidence_grade.
+#
+# One entry per model developer. A lab is here because it ships models, not because it
+#   makes chips: the chip firms belong to the China Semiconductor Tracker
+#   (../china-semicon, fabs-china.pranaykotas.com). Alibaba appears here as the developer
+#   of Qwen, and nowhere in accelerators.yml, even though its T-Head unit designs silicon.
+#
+# Category:        Independent Lab | Tech-Giant Programme | Industry Incumbent | Academic/Institute
+# Listing status:  Private | Listed | Subsidiary of a listed parent | Not disclosed
+#                  The field is absent where nobody has sourced it. Absent is not the same
+#                  claim as "Not disclosed", which says the lab itself declined to say.
+# Evidence grade:  filing | official | operator | press | inferred  (inferred needs an inference_note)
+#
+# Key facts for the entry grade: funding, valuation, compute_disclosed. A key fact nobody
+#   has sourced is left out of the entry entirely rather than written as an empty block:
+#   an absent key fact contributes nothing to the grade, and the validator reports it as
+#   missing. Several labs here therefore carry no entry grade at all, which is the honest
+#   result — Chinese model developers publish very little about their money, and almost
+#   nothing that an exchange filing supports.
+#
+# compute_disclosed records what a lab has said about the silicon it trains on, and links
+#   to accelerators.yml ids where the disclosure names a SKU. A disclosure that names only
+#   a server model or "Ascend NPUs" links to nothing: this file joins on SKUs, and a server
+#   name cannot be resolved to one without inventing the part inside it.
+#
+# usd_million and rmb_100m hold money; rmb_100m is ¥亿, matching factories.yml.
+
+labs:
+
+  - id: deepseek
+    name_en: "DeepSeek"
+    name_zh: "深度求索"
+    name_pinyin: "Shēndù Qiúsuǒ"
+    category: "Independent Lab"
+    compute_disclosed:
+      value: >-
+        DeepSeek-V3 was trained on a cluster equipped with 2,048 NVIDIA H800 GPUs, eight
+        per node connected by NVLink and NVSwitch, with InfiniBand between nodes.
+      accelerators:
+        - nvidia-h800
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+      note: >-
+        This is a disclosure about the cluster that trained one model, not about the firm's
+        installed base, which DeepSeek has never published. Nothing here says what DeepSeek
+        trains on now.
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        DeepSeek's V3 technical report names the training cluster, the interconnect and the
+        GPU-hour cost. It is the fullest hardware disclosure in this file: the two other
+        labs that name a part, Moonshot and the Xingchen AGI Lab, give the part without the
+        hours.
+      what_it_builds: >-
+        The DeepSeek-V3 and DeepSeek-R1 lines, released with downloadable weights.
+    sources:
+      - url: "https://arxiv.org/abs/2412.19437"
+        title: "DeepSeek-V3 Technical Report"
+      - url: "https://huggingface.co/deepseek-ai/DeepSeek-R1"
+        title: "deepseek-ai/DeepSeek-R1 model card, Hugging Face"
+
+  - id: moonshot-ai
+    name_en: "Moonshot AI"
+    name_zh: "月之暗面"
+    name_pinyin: "Yuè Zhī Àn Miàn"
+    category: "Independent Lab"
+    compute_disclosed:
+      value: >-
+        Kimi K2 was trained on a cluster equipped with NVIDIA H800 GPUs, each node holding
+        2 TB of RAM and 8 GPUs connected by NVLink and NVSwitch.
+      accelerators:
+        - nvidia-h800
+      evidence_grade: "operator"
+      claimant: "Moonshot AI"
+      note: >-
+        Moonshot's Kimi K2 report names the GPU model but no total GPU count, so the size of
+        the cluster is not recorded here. It says training can run on any number of nodes
+        that is a multiple of 32, which bounds nothing.
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        Moonshot publishes a technical report with each Kimi release, and those reports are
+        the only reason this tracker can say anything about the silicon behind the line.
+      what_it_builds: >-
+        The Kimi series, including the trillion-parameter K2 mixture-of-experts model.
+    sources:
+      - url: "https://arxiv.org/abs/2507.20534"
+        title: "Kimi K2: Open Agentic Intelligence"
+      - url: "https://huggingface.co/moonshotai/Kimi-K2-Instruct"
+        title: "moonshotai/Kimi-K2-Instruct model card, Hugging Face"
+
+  - id: zai
+    name_en: "Z.ai (Zhipu AI)"
+    name_zh: "智谱"
+    name_pinyin: "Zhìpǔ"
+    category: "Independent Lab"
+    listing_status: "Listed"
+    valuation:
+      usd_million: 7100
+      as_of: "2026-01-08"
+      evidence_grade: "press"
+      claimant: "Caixin"
+      value: >-
+        Zhipu AI's shares rose in their Hong Kong trading debut on 8 January 2026, trading
+        8.43% above the HK$116.20 offering price at HK$126 in the morning session and
+        valuing the company at about HK$55.5 billion, or $7.1 billion.
+      note: >-
+        A first-morning market capitalisation is a price, not an audited figure, and it is
+        the only openable valuation for any lab in this file. The rest carry none.
+    compute_disclosed:
+      value: >-
+        GLM-Image was trained end to end on Ascend Atlas 800T A2 hardware using the
+        MindSpore AI framework.
+      accelerators: []
+      evidence_grade: "press"
+      claimant: "Global Times"
+      note: >-
+        Atlas 800T A2 is a Huawei training server, not an accelerator SKU. This file joins
+        on SKUs, and neither the report nor Z.ai's model card names the part inside those
+        servers, so no accelerator id is linked.
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        Z.ai is the one developer in this file whose money can be read off a market price
+        rather than a briefing, because it listed in Hong Kong in January 2026. It has also
+        said in public that a flagship release was trained on Huawei hardware, without
+        naming the part, which is where this tracker's silicon join runs out.
+      what_it_builds: >-
+        The GLM series, including the GLM-4.5 language models and the GLM-Image generator.
+    sources:
+      - url: "https://arxiv.org/abs/2508.06471"
+        title: "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models"
+        date: "2025-08-08"
+      - url: "https://huggingface.co/zai-org/GLM-4.5"
+        title: "zai-org/GLM-4.5 model card, Hugging Face"
+      - url: "https://www.caixinglobal.com/2026-01-08/chinas-zhipu-ai-jumps-in-hong-kong-debut-102401610.html"
+        title: "China's Zhipu AI Jumps in Hong Kong Debut"
+        date: "2026-01-08"
+      - url: "https://www.globaltimes.cn/page/202601/1353199.shtml"
+        title: "Zhipu AI open-sources advanced multimodal model trained on Huawei Ascend chips"
+        date: "2026-01-14"
+
+  - id: alibaba-qwen
+    name_en: "Alibaba Qwen"
+    name_zh: "通义千问"
+    name_pinyin: "Tōngyì Qiānwèn"
+    category: "Tech-Giant Programme"
+    parent_org: "Alibaba"
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        Alibaba carries more rows than any other Chinese organisation in Epoch AI's
+        notable-models dataset — 38 of them when this entry was checked, against 11 for
+        DeepSeek. It is also the developer about which this file records least: Alibaba
+        publishes model cards and licences but no training hardware, and the programme has
+        no finances of its own to read.
+      what_it_builds: >-
+        The Qwen open-weight series, released under Apache 2.0.
+    sources:
+      - url: "https://huggingface.co/Qwen/Qwen3-235B-A22B"
+        title: "Qwen/Qwen3-235B-A22B model card, Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-28"
+
+  - id: modelbest
+    name_en: "ModelBest"
+    name_zh: "面壁智能"
+    name_pinyin: "Miànbì Zhìnéng"
+    category: "Independent Lab"
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        ModelBest builds for the device rather than the data centre, which puts it at the
+        opposite end of this file from the trillion-parameter labs. The MiniCPM4 report is
+        credited to the "MiniCPM Team" and the weights are published on Hugging Face under
+        the OpenBMB organisation.
+      what_it_builds: >-
+        The MiniCPM series of small models intended to run on end devices.
+    sources:
+      - url: "https://arxiv.org/abs/2506.07900"
+        title: "MiniCPM4: Ultra-Efficient LLMs on End Devices"
+        date: "2025-06-09"
+      - url: "https://huggingface.co/openbmb/MiniCPM4-8B"
+        title: "openbmb/MiniCPM4-8B model card, Hugging Face"
+
+  - id: xingchen-agi-lab
+    name_en: "Xingchen AGI Lab"
+    name_zh: "星辰"
+    name_pinyin: "Xīngchén"
+    category: "Industry Incumbent"
+    parent_org: "China Telecom"
+    location:
+      city: "Beijing"
+    compute_disclosed:
+      value: >-
+        Training for the 285B-parameter Xing 4 model used 8,192 Ascend 910C cards, on
+        pretraining infrastructure built on MindSpore HyperParallel.
+      accelerators:
+        - ascend-910c
+      evidence_grade: "operator"
+      claimant: "Xingchen AGI Lab"
+      note: >-
+        This is the only disclosure in the file that names a domestic accelerator SKU rather
+        than a server or a chip family, which is what lets models.yml join a release to
+        ascend-910c.
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        A carrier's in-house lab rather than a start-up, and the one developer here whose
+        own technical report names the domestic part it trained on by SKU. Its weights are
+        published under Apache 2.0 by China Telecom Artificial Intelligence Technology
+        (Beijing) Co., Ltd.
+      what_it_builds: >-
+        The TeleChat lineage and the Xing 4 agentic models.
+    sources:
+      - url: "https://arxiv.org/abs/2611.22115"
+        title: "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks"
+        date: "2026-11-17"
+      - url: "https://github.com/XingChen-AGI/Xing4.1-Preview"
+        title: "XingChen-AGI/Xing4.1-Preview repository README"

@@ -486,6 +486,178 @@ accelerator_index_table <- function(df) {
 }
 
 # =============================================================================
+# Labs and models: graded figures, the silicon join and the cadence chart
+# =============================================================================
+
+# ---- The shades of the cadence chart. "Not disclosed" is an explicit level and
+# never a gap: `trained_on` is empty on most releases, and a chart that simply
+# left those points out, or left them in an unlabelled default colour, would
+# read as though the silicon were known (and, in this field, Nvidia). ----
+SILICON_ORIGIN_LEVELS <- c("Domestic", "Foreign", "Domestic and foreign", "Not disclosed")
+SILICON_ORIGIN_COLOURS <- c("Domestic" = "#620d3c", "Foreign" = "#1565C0",
+                            "Domestic and foreign" = "#6A1B9A",
+                            "Not disclosed" = "#8C8480")
+
+# ---- The origin of the silicon a release was trained on, one value per model ----
+model_silicon_origin <- function(models_df, accelerators_df) {
+  origin_of <- setNames(accelerators_df$origin, accelerators_df$id)
+  origins <- vapply(models_df$trained_on, function(ids) {
+    ids <- ids[!is.na(ids) & nzchar(ids)]
+    if (length(ids) == 0) return("Not disclosed")
+    found <- unique(unname(origin_of[ids]))
+    found <- found[!is.na(found)]
+    if (length(found) == 0) return("Not disclosed")
+    if (length(found) > 1) return("Domestic and foreign")
+    found
+  }, character(1))
+  factor(origins, levels = SILICON_ORIGIN_LEVELS)
+}
+
+# ---- Open-weight release cadence by lab, shaded by the silicon each was trained
+# on. `labs_df` is optional and only relabels the y axis with lab names. ----
+model_cadence_plot <- function(models_df, accelerators_df, labs_df = NULL) {
+  plot_data <- models_df
+  plot_data$origin <- model_silicon_origin(models_df, accelerators_df)
+  label <- plot_data$developer_id
+  if (!is.null(labs_df) && nrow(labs_df) > 0) {
+    matched <- setNames(labs_df$name_en, labs_df$id)[plot_data$developer_id]
+    label <- ifelse(is.na(matched), plot_data$developer_id, unname(matched))
+  }
+  plot_data$lab <- label
+  plot_data <- plot_data[!is.na(plot_data$release_date), ]
+
+  undisclosed <- sum(plot_data$origin == "Not disclosed")
+  caption <- if (nrow(plot_data) == 0) "No dated releases are recorded yet." else {
+    paste0(undisclosed, " of ", nrow(plot_data),
+           " releases here disclose no training hardware at all. Grey is missing ",
+           "evidence, not a finding about the chips used.")
+  }
+
+  ggplot2::ggplot(plot_data, ggplot2::aes(x = release_date, y = lab, colour = origin)) +
+    ggplot2::geom_point(size = 3.4, alpha = 0.9) +
+    ggplot2::scale_colour_manual(values = SILICON_ORIGIN_COLOURS, name = "Silicon disclosed") +
+    ggplot2::scale_x_date(date_labels = "%b %Y") +
+    ggplot2::labs(x = NULL, y = NULL,
+                  title = "Model releases by lab, shaded by the silicon disclosed",
+                  caption = caption) +
+    ggplot2::theme_minimal(base_size = 12) +
+    ggplot2::theme(panel.grid.minor = ggplot2::element_blank(),
+                   plot.caption = ggplot2::element_text(hjust = 0, colour = "#555555"),
+                   legend.position = "top")
+}
+
+# ---- Parameter counts are stored in billions, so they read the same way across
+# a 8B dense model and a 1,000B MoE one ----
+format_params <- function(billions) {
+  if (is.na(billions)) return("Not disclosed")
+  paste0(format(billions, big.mark = ",", trim = TRUE), "B")
+}
+
+# ---- The graded figures shown on a model page. `m` is one row of load_models(). ----
+model_params_html <- function(m) {
+  if (is.na(m$params_total)) return("Not disclosed")
+  text <- paste(format_params(m$params_total), "parameters in total")
+  if (!is.na(m$params_active)) {
+    text <- paste0(text, ", ", format_params(m$params_active), " activated per token")
+  }
+  graded_claim_html(text, m$params_total_grade, m$params_total_claimant,
+                    m$params_total_inference_note)
+}
+
+model_weights_html <- function(m) {
+  if (is.na(m$weights)) return("Not disclosed")
+  licence <- if (is.na(m$weights_licence)) "" else paste0(" (", m$weights_licence, ")")
+  graded_claim_html(paste0(m$weights, licence), m$weights_grade, m$weights_claimant,
+                    m$weights_inference_note)
+}
+
+model_release_html <- function(m) {
+  if (is.na(m$release_date)) return("Not disclosed")
+  graded_claim_html(format(m$release_date, "%d %B %Y"), m$release_date_grade,
+                    m$release_date_claimant, m$release_date_inference_note)
+}
+
+# ---- The silicon join, in the voice of whoever disclosed it ----
+model_trained_on_html <- function(m, accelerators_df) {
+  ids <- m$trained_on[[1]]
+  ids <- ids[!is.na(ids) & nzchar(ids)]
+  if (length(ids) == 0) return("Not disclosed")
+  names_by_id <- setNames(accelerators_df$name_en, accelerators_df$id)
+  links <- vapply(ids, function(id) {
+    shown <- names_by_id[[id]] %||% id
+    paste0("[", shown, "](/accelerators/", id, ".html)")
+  }, character(1))
+  graded_claim_html(paste(links, collapse = ", "), m$trained_on_grade,
+                    m$trained_on_claimant, m$trained_on_inference_note)
+}
+
+# ---- A claimed score is never this tracker's measurement. Every row is printed
+# in its claimant's voice and badged, and the heading says so. ----
+benchmark_claims_html <- function(claims) {
+  if (length(claims) == 0) return("No benchmark score is recorded for this release.")
+  rows <- vapply(claims, function(c) {
+    metric <- if (is.null(c$metric)) "" else paste0(" (", c$metric, ")")
+    text <- paste0(c$benchmark, metric, ": ", c$score)
+    line <- paste("-", graded_claim_html(text, c$evidence_grade, c$claimant %||% NA,
+                                         c$inference_note %||% NA))
+    # The caveat on a score is this tracker's, so it sits outside the claimant's voice
+    if (!is.null(c$note) && nzchar(trimws(c$note))) {
+      line <- paste0(line, "\n    - Tracker's note: ", trimws(c$note))
+    }
+    line
+  }, character(1))
+  paste(rows, collapse = "\n")
+}
+
+# ---- Listing tables ----
+model_index_table <- function(df, accelerators_df, labs_df) {
+  lab_names <- setNames(labs_df$name_en, labs_df$id)
+  rows <- lapply(seq_len(nrow(df)), function(i) {
+    m <- df[i, ]
+    zh <- if (is.na(m$name_zh) || m$name_zh == m$name_en) "" else paste0("<br/>", m$name_zh)
+    developer <- lab_names[[m$developer_id]] %||% m$developer_id
+    data.frame(
+      Model = paste0('<a href="models/', m$id, '.html">', m$name_en, "</a>", zh),
+      Developer = paste0('<a href="labs/', m$developer_id, '.html">', developer, "</a>"),
+      Released = model_release_html(m),
+      Weights = model_weights_html(m),
+      Architecture = if (is.na(m$architecture)) "Not recorded" else m$architecture,
+      Parameters = model_params_html(m),
+      Silicon = model_trained_on_html(m, accelerators_df),
+      Grade = evidence_grade_badge_html(m$entry_grade),
+      released_on = as.numeric(m$release_date),
+      params = m$params_total,
+      grade_rank = match(m$entry_grade, GRADE_ORDER)
+    )
+  })
+  table <- do.call(rbind, rows)
+  renamed <- c(Silicon = "Trained on", Grade = "Entry grade")
+  names(table)[match(names(renamed), names(table))] <- renamed
+  table
+}
+
+lab_index_table <- function(df, models_df) {
+  releases <- if (nrow(models_df) == 0) character(0) else models_df$developer_id
+  rows <- lapply(seq_len(nrow(df)), function(i) {
+    l <- df[i, ]
+    zh <- if (is.na(l$name_zh) || l$name_zh == l$name_en) "" else paste0("<br/>", l$name_zh)
+    data.frame(
+      Lab = paste0('<a href="labs/', l$id, '.html">', l$name_en, "</a>", zh),
+      Category = l$category,
+      Parent = if (is.na(l$parent_org)) "\u2014" else l$parent_org,
+      Listing = if (is.na(l$listing_status)) "Not recorded" else l$listing_status,
+      Releases = sum(releases == l$id),
+      Grade = evidence_grade_badge_html(l$entry_grade),
+      grade_rank = match(l$entry_grade, GRADE_ORDER)
+    )
+  })
+  table <- do.call(rbind, rows)
+  names(table)[names(table) == "Grade"] <- "Entry grade"
+  names(table)[names(table) == "Releases"] <- "Releases tracked"
+  table
+}
+
+# =============================================================================
 # Loaders: one row per entry. An absent or empty file gives zero rows with the
 # same columns, because some datasets do not exist yet. The validator, not the
 # loader, is what catches a file that should be there.
@@ -634,14 +806,38 @@ load_accelerators <- function(path = "data/accelerators.yml") {
   })
 }
 
-# The four datasets below have no file yet; they carry only the columns the spec
+# The two datasets below have no file yet; they carry only the columns the spec
 # names clearly. Add columns when the YAML is written.
 
 load_labs <- function(path = "data/labs.yml") {
   load_dataset(path, "labs", function(l) {
     bind_cols(common_columns(l, LAB_KEY_FACTS), tibble(
-      category = l$category %||% NA_character_
-    ))
+      category              = l$category %||% NA_character_,
+      parent_org            = l$parent_org %||% NA_character_,
+      listing_status        = l$listing_status %||% NA_character_,
+      city                  = l$location$city %||% NA_character_,
+      province              = l$location$province %||% NA_character_,
+      founded               = as.Date(l$founded %||% NA),
+      funding               = field_value(l$funding) %||% NA_character_,
+      funding_usd_million   = as.numeric(l$funding$usd_million %||% NA),
+      funding_rmb_100m      = as.numeric(l$funding$rmb_100m %||% NA),
+      funding_round         = l$funding$round %||% NA_character_,
+      funding_as_of         = as.Date(l$funding$as_of %||% NA),
+      valuation             = field_value(l$valuation) %||% NA_character_,
+      valuation_usd_million = as.numeric(l$valuation$usd_million %||% NA),
+      valuation_rmb_100m    = as.numeric(l$valuation$rmb_100m %||% NA),
+      valuation_as_of       = as.Date(l$valuation$as_of %||% NA),
+      compute_disclosed     = field_value(l$compute_disclosed) %||% NA_character_,
+      compute_accelerators  = list(as.character(unlist(l$compute_disclosed$accelerators))),
+      compute_factories     = list(as.character(unlist(l$compute_disclosed$factories))),
+      headcount             = as.numeric(field_value(l$headcount) %||% NA),
+      headcount_as_of       = as.Date(l$headcount$as_of %||% NA),
+      what_it_builds        = l$narrative$what_it_builds %||% ""
+    ), graded_columns(l, c("funding", "valuation", "compute_disclosed", "headcount")),
+    tibble(funding_note = block_part(l$funding, "note"),
+           valuation_note = block_part(l$valuation, "note"),
+           compute_disclosed_note = block_part(l$compute_disclosed, "note"),
+           headcount_note = block_part(l$headcount, "note")))
   })
 }
 
@@ -652,9 +848,25 @@ load_models <- function(path = "data/models.yml") {
       release_date     = as.Date(field_value(m$release_date) %||% NA),
       weights          = field_value(m$weights) %||% NA_character_,
       params_total     = as.numeric(field_value(m$params_total) %||% NA),
+      weights_licence  = m$weights$licence %||% NA_character_,
+      weights_licence_url = m$weights$licence_url %||% NA_character_,
+      params_active    = as.numeric(field_value(m$params_active) %||% NA),
+      architecture     = m$architecture %||% NA_character_,
+      modality         = m$modality %||% NA_character_,
       trained_on       = list(as.character(unlist(field_value(m$trained_on)))),
-      epoch_model_name = m$epoch_model_name %||% NA_character_
-    ), graded_columns(m, c("release_date", "weights", "params_total", "trained_on")))
+      benchmark_claims = list(m$benchmark_claims %||% list()),
+      channels         = list(as.character(unlist(m$distribution$channels))),
+      downloads        = as.numeric(m$distribution$downloads %||% NA),
+      downloads_as_of  = as.Date(m$distribution$as_of %||% NA),
+      epoch_model_name = m$epoch_model_name %||% NA_character_,
+      what_it_is       = m$narrative$what_it_is %||% ""
+    ), graded_columns(m, c("release_date", "weights", "params_total", "params_active",
+                           "trained_on")),
+    tibble(release_date_note = block_part(m$release_date, "note"),
+           weights_note      = block_part(m$weights, "note"),
+           params_total_note = block_part(m$params_total, "note"),
+           params_active_note = block_part(m$params_active, "note"),
+           trained_on_note   = block_part(m$trained_on, "note")))
   })
 }
 

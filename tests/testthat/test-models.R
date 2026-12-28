@@ -1,0 +1,143 @@
+# Tests for the lab and model datasets, their generators and the cadence chart
+source(testthat::test_path("../../R/helpers.R"))
+library(ggplot2)
+
+# Write a throwaway YAML file for loader tests
+yaml_file <- function(lines) {
+  path <- tempfile(fileext = ".yml")
+  writeLines(lines, path)
+  path
+}
+
+seed_models <- load_models(testthat::test_path("../../data/models.yml"))
+seed_labs <- load_labs(testthat::test_path("../../data/labs.yml"))
+seed_accelerators <- load_accelerators(testthat::test_path("../../data/accelerators.yml"))
+
+test_that("cadence plot shades releases by silicon origin", {
+  p <- model_cadence_plot(seed_models, seed_accelerators)
+  expect_s3_class(p, "ggplot")
+  expect_true("origin" %in% names(p$data))
+  expect_true("Not disclosed" %in% levels(p$data$origin))
+})
+
+test_that("the cadence chart carries all three shades the seed data supports", {
+  p <- model_cadence_plot(seed_models, seed_accelerators, seed_labs)
+  present <- unique(as.character(p$data$origin))
+  expect_true(all(c("Domestic", "Foreign", "Not disclosed") %in% present))
+  # The y axis reads as lab names once labs are supplied, and ids without them
+  expect_true("DeepSeek" %in% p$data$lab)
+  expect_true("deepseek" %in% model_cadence_plot(seed_models, seed_accelerators)$data$lab)
+  # The caption states how many releases disclose nothing, so grey is never read
+  # as a finding about the chips
+  expect_match(p$labels$caption, "disclose no training hardware")
+})
+
+test_that("silicon origin is Not disclosed when trained_on is empty or unresolvable", {
+  chips <- seed_accelerators
+  models <- load_models(yaml_file(c(
+    "models:",
+    "  - id: a",
+    "  - id: b", "    trained_on: [nvidia-h800]",
+    "  - id: c", "    trained_on: [ascend-910c]",
+    "  - id: d", "    trained_on: [nvidia-h800, ascend-910c]")))
+  expect_equal(as.character(model_silicon_origin(models, chips)),
+               c("Not disclosed", "Foreign", "Domestic", "Domestic and foreign"))
+})
+
+# ---- The seed datasets ----
+
+test_that("the lab seed data loads with the expected grades", {
+  expect_equal(nrow(seed_labs), 6)
+  grades <- setNames(seed_labs$entry_grade, seed_labs$id)
+  expect_equal(grades[["deepseek"]], "operator")
+  expect_equal(grades[["zai"]], "press")
+  # Nothing is sourced for these two, so neither is graded — never defaulted upward
+  expect_true(is.na(grades[["alibaba-qwen"]]))
+  expect_true(is.na(grades[["modelbest"]]))
+  expect_equal(seed_labs$compute_accelerators[[which(seed_labs$id == "xingchen-agi-lab")]],
+               "ascend-910c")
+})
+
+test_that("the model seed data loads with its graded blocks and Epoch join keys", {
+  expect_equal(nrow(seed_models), 8)
+  by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
+  expect_equal(by_id("params_total", "deepseek-v3"), 671)
+  expect_equal(by_id("params_active", "kimi-k2"), 32)
+  expect_equal(by_id("epoch_model_name", "deepseek-v3"), "DeepSeek-V3")
+  expect_true(is.na(by_id("epoch_model_name", "xing4-1-preview")))
+  # A params block with a null value states nothing and leaves no figure behind
+  expect_true(is.na(by_id("params_total", "glm-image")))
+  expect_equal(seed_models$trained_on[[which(seed_models$id == "xing4-1-preview")]],
+               "ascend-910c")
+  expect_length(seed_models$trained_on[[which(seed_models$id == "glm-image")]], 0)
+})
+
+test_that("every benchmark claim in the dataset names its claimant and is graded as a claim", {
+  claims <- unlist(seed_models$benchmark_claims, recursive = FALSE)
+  expect_gt(length(claims), 0)
+  for (c in claims) {
+    expect_true(c$evidence_grade %in% c("operator", "press"), info = c$benchmark)
+    expect_true(nzchar(c$claimant %||% ""), info = c$benchmark)
+  }
+})
+
+# ---- The generators, run on the real data in a throwaway directory ----
+
+generate_pages <- function() {
+  dir <- tempfile("site")
+  dir.create(dir)
+  file.copy(testthat::test_path(c("../../R", "../../data")), dir, recursive = TRUE)
+  old <- setwd(dir); on.exit(setwd(old))
+  for (script in c("R/generate_lab_pages.R", "R/generate_model_pages.R")) {
+    utils::capture.output(sys.source(script, envir = new.env()))
+  }
+  read_dir <- function(d) {
+    files <- list.files(d, full.names = TRUE)
+    setNames(lapply(files, function(f) paste(readLines(f, encoding = "UTF-8"), collapse = "\n")),
+             sub("\\.qmd$", "", basename(files)))
+  }
+  list(labs = read_dir("labs"), models = read_dir("models"))
+}
+
+test_that("generated model pages voice every claim and keep notes outside them", {
+  pages <- generate_pages()$models
+  expect_setequal(names(pages), seed_models$id)
+
+  v3 <- pages[["deepseek-v3"]]
+  expect_match(v3, "DeepSeek says: [H800](/accelerators/nvidia-h800.html)", fixed = TRUE)
+  expect_match(v3, "DeepSeek says: MMLU (EM): 88.5", fixed = TRUE)
+  expect_match(v3, "Epoch AI reported: 24 December 2024", fixed = TRUE)
+  expect_match(v3, "**Tracker's note:** The technical report states", fixed = TRUE)
+  expect_match(v3, "`DeepSeek-V3`", fixed = TRUE)
+
+  # An undisclosed training run says so, and is never filled in from what is likely
+  r1 <- pages[["deepseek-r1"]]
+  expect_match(r1, "absence of evidence about the hardware, not a finding about it",
+               fixed = TRUE)
+  expect_false(grepl("H800", r1, fixed = TRUE))
+  # R1 has an Epoch row, so the page joins rather than reporting a gap
+  expect_match(r1, "`DeepSeek-R1`", fixed = TRUE)
+
+  expect_match(pages[["minicpm4-8b"]], "Epoch AI carries no row", fixed = TRUE)
+  expect_match(pages[["xing4-1-preview"]],
+               "China Telecom says: [Ascend 910C](/accelerators/ascend-910c.html)", fixed = TRUE)
+  expect_match(pages[["glm-4-5"]], "Tracker's note: Z.ai publishes only the aggregate",
+               fixed = TRUE)
+  expect_false(grepl("\\bNA\\b", paste(unlist(pages), collapse = "\n")))
+})
+
+test_that("generated lab pages link releases and say when nothing is sourced", {
+  pages <- generate_pages()$labs
+  expect_setequal(names(pages), seed_labs$id)
+
+  expect_match(pages[["deepseek"]], "[DeepSeek-V3](/models/deepseek-v3.html)", fixed = TRUE)
+  expect_match(pages[["deepseek"]], "DeepSeek says: DeepSeek-V3 was trained on a cluster",
+               fixed = TRUE)
+  expect_match(pages[["xingchen-agi-lab"]],
+               "[Ascend 910C](/accelerators/ascend-910c.html)", fixed = TRUE)
+  expect_match(pages[["zai"]], "Caixin reported:", fixed = TRUE)
+  expect_match(pages[["zai"]], "none this tracker can resolve to a SKU", fixed = TRUE)
+  expect_match(pages[["alibaba-qwen"]], "Nobody has sourced this", fixed = TRUE)
+  expect_match(pages[["alibaba-qwen"]], "disclosed nothing about the silicon", fixed = TRUE)
+  expect_false(grepl("\\bNA\\b", paste(unlist(pages), collapse = "\n")))
+})

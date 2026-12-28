@@ -80,7 +80,7 @@ Huawei said at the 2019 launch that the chip was about twice as fast as rival AI
 
 ## Models Trained on This Part
 
-No model releases are recorded in this tracker yet.
+No model in this tracker is recorded as trained on this part.
 
 ## Sources
 

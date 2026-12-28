@@ -516,3 +516,60 @@ def test_attributed_export_control_values_hold_no_tracker_prose():
             text = control["value"].lower()
             for phrase in ("this entry", "this dataset", "this tracker", "listed here", "neither source"):
                 assert phrase not in text, f"{a['id']}: '{phrase}'"
+
+
+# ---- labs.yml and models.yml ----
+
+def validate_models_data(entries: list[dict]) -> list[str]:
+    """Validate a list of model entries as given; return the errors."""
+    _reset()
+    for m in entries:
+        vd.validate_model_entry(m)
+    return list(vd.errors)
+
+
+def validate_labs_data(entries: list[dict]) -> list[str]:
+    """Validate a list of lab entries as given; return the errors."""
+    _reset()
+    for lab in entries:
+        vd.validate_lab_entry(lab)
+    return list(vd.errors)
+
+
+def test_benchmark_claims_require_a_claimant():
+    errs = validate_models_data([{"id": "m", "benchmark_claims": [{"benchmark": "MMLU", "score": 88.1}]}])
+    assert any("claimant" in e for e in errs)
+
+
+def test_model_released_in_the_future_rejected():
+    errs = validate_models_data([{"id": "m", "release_date": "2099-01-01"}])
+    assert any("future" in e for e in errs)
+
+
+# ---- unknown keys in graded blocks, across every dataset ----
+# Three times a new schema field reached the renderer without the validator
+# knowing it (claimant, investment.basis, export_control_status.section_title).
+# A typo in any of them would have failed silently or crashed the render.
+
+@pytest.mark.parametrize("field,block", [
+    ("compute", {"claimed_flops_p": 1, "evidence_grade": "official", "clamant": "NDRC"}),
+    ("investment", {"total_rmb_100m": 1, "evidence_grade": "official", "bassis": "spent"}),
+    ("specs", {"peak_flops_p": 1, "evidence_grade": "official", "memroy_gb": 80}),
+    ("trained_on", {"value": ["x"], "evidence_grade": "official", "clamant": "DeepSeek"}),
+    ("valuation", {"usd_million": 1, "evidence_grade": "official", "as_off": "2026-01-01"}),
+])
+def test_a_mistyped_key_in_a_graded_block_is_rejected(field, block):
+    errs = run_check({field: block})
+    assert any("unknown key" in e for e in errs), errs
+
+
+def test_every_graded_block_field_has_a_declared_key_list():
+    """A graded block whose keys nobody declared cannot be checked, so it is an error."""
+    errs = run_check({"newly_invented_block": {"value": 1, "evidence_grade": "official"}})
+    assert any("no declared key list" in e for e in errs), errs
+
+
+def test_legitimate_optional_keys_still_pass():
+    assert run_check({"power": {"capacity_mw": 50, "pue": 1.2, "pue_qualifier": "as low as",
+                                "evidence_grade": "press", "claimant": "Caixin",
+                                "note": "n"}}) == []

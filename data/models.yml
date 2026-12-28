@@ -1,0 +1,548 @@
+# China AI Tracker — Layer 4b: model releases
+# Source of truth. Every claim-bearing block carries an evidence_grade.
+#
+# One entry per release. developer_id resolves to an id in labs.yml and trained_on to ids
+#   in accelerators.yml; scripts/validate_data.py fails the build on either dangling.
+#
+# Weights:         Open | Open-with-restrictions | Closed, with the licence the developer names
+# Architecture:    Dense | MoE | Hybrid
+# Evidence grade:  filing | official | operator | press | inferred  (inferred needs an inference_note)
+#
+# Key facts for the entry grade: weights, params_total, trained_on, release_date.
+#
+# params_total and params_active are in BILLIONS of parameters (671B = 671), so that an 8B
+#   dense model and a 1,000B mixture-of-experts one read on the same scale.
+#
+# trained_on is the export-controls-relevant field and the one most often empty. It holds
+#   accelerator SKU ids only where a developer disclosed the SKU. Most do not: of the eight
+#   releases here, three carry a SKU. A release with an empty trained_on says nothing about
+#   what trained it, and must never be read as implying Nvidia by omission — which is why
+#   the cadence chart shades those points explicitly as "Not disclosed" and says how many
+#   they are.
+#
+# release_date is a graded block because a release date is rarely the developer's own
+#   published fact: most model cards carry no date at all. Where none does, Epoch AI's
+#   notable-models dataset is the claimant, graded press, per spec section 7.3.
+#
+# benchmark_claims hold scores exactly as the claimant published them, with the claimant
+#   named and the grade attached, and are never presented as verified. The validator rejects
+#   any grade other than operator or press on a score: a leaderboard number a lab publishes
+#   about its own model is that lab's claim, not a measurement this tracker made.
+#
+# epoch_model_name is Epoch AI's exact `Model` string, or null where Epoch carries no row
+#   for the release. It is never invented: scripts/fetch_model_stats.py joins on it, and a
+#   wrong string joins to nothing silently.
+#
+# download counts under `distribution` are left for scripts/fetch_model_stats.py; the
+#   channels listed are those the developer's own page points at.
+
+models:
+
+  - id: deepseek-v3
+    name_en: "DeepSeek-V3"
+    developer_id: deepseek
+    release_date:
+      value: "2024-12-24"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI's notable-models dataset gives 24 December 2024 as the publication date.
+        DeepSeek's own model card and technical report carry no release date.
+    weights:
+      value: "Open-with-restrictions"
+      licence: "DeepSeek Model License"
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+      note: >-
+        The model card licenses the code repository under MIT but says the use of the
+        DeepSeek-V3 Base and Chat models is subject to a separate Model License, so the
+        weights are recorded as open with restrictions rather than as MIT.
+    params_total:
+      value: 671
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+    params_active:
+      value: 37
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value:
+        - nvidia-h800
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+      note: >-
+        The technical report states the training cluster held 2,048 NVIDIA H800 GPUs and
+        that full training took 2.788 million H800 GPU hours. It is the only pre-training
+        run in this tracker for which a developer published both the part and the hours.
+    benchmark_claims:
+      - benchmark: "MMLU"
+        metric: "EM"
+        score: 88.5
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+      - benchmark: "MMLU-Pro"
+        metric: "EM"
+        score: 75.9
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+      - benchmark: "GPQA-Diamond"
+        metric: "Pass@1"
+        score: 59.1
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+        - "API"
+        - "Web app"
+    epoch_model_name: "DeepSeek-V3"
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        One of three releases in this tracker whose developer named the part it was trained
+        on, and the only one whose report also gives the GPU-hour cost. That is a statement
+        about the evidence, not about the model.
+      what_it_is: >-
+        A mixture-of-experts language model pre-trained on 14.8 trillion tokens.
+    sources:
+      - url: "https://arxiv.org/abs/2412.19437"
+        title: "DeepSeek-V3 Technical Report"
+      - url: "https://huggingface.co/deepseek-ai/DeepSeek-V3"
+        title: "deepseek-ai/DeepSeek-V3 model card, Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-28"
+
+  - id: deepseek-r1
+    name_en: "DeepSeek-R1"
+    developer_id: deepseek
+    release_date:
+      value: "2025-01-20"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI's notable-models dataset gives 20 January 2025. The model card carries no
+        release date, only the citation year.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      licence_url: "https://github.com/deepseek-ai/DeepSeek-R1/blob/main/LICENSE"
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+      note: >-
+        The model card states that the code repository and the model weights are both under
+        the MIT License, that the series supports commercial use, and that distillation for
+        training other models is allowed.
+    params_total:
+      value: 671
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+    params_active:
+      value: 37
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+    architecture: "MoE"
+    modality: "Text"
+    benchmark_claims:
+      - benchmark: "AIME 2024"
+        metric: "Pass@1"
+        score: 79.8
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+      - benchmark: "MMLU"
+        metric: "Pass@1"
+        score: 90.8
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+      - benchmark: "Codeforces"
+        metric: "Rating"
+        score: 2029
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+    epoch_model_name: "DeepSeek-R1"
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        R1 was built on the V3 base, but DeepSeek published no training hardware for it, so
+        this entry carries no silicon link while the V3 entry does. The pair is the plainest
+        illustration in this tracker of how little the disclosure of one release implies
+        about the next.
+      what_it_is: >-
+        A reasoning model released with downloadable weights under the MIT License.
+    sources:
+      - url: "https://huggingface.co/deepseek-ai/DeepSeek-R1"
+        title: "deepseek-ai/DeepSeek-R1 model card, Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-28"
+
+  - id: qwen3-235b-a22b
+    name_en: "Qwen3-235B-A22B"
+    name_zh: "通义千问3-235B-A22B"
+    developer_id: alibaba-qwen
+    release_date:
+      value: "2025-04-29"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI's notable-models dataset gives 29 April 2025. The model card carries no
+        release date.
+    weights:
+      value: "Open"
+      licence: "Apache 2.0"
+      evidence_grade: "operator"
+      claimant: "Alibaba"
+      note: "The licence is declared in the model card's own metadata as apache-2.0."
+    params_total:
+      value: 235
+      evidence_grade: "operator"
+      claimant: "Alibaba"
+    params_active:
+      value: 22
+      evidence_grade: "operator"
+      claimant: "Alibaba"
+    architecture: "MoE"
+    modality: "Text"
+    distribution:
+      channels:
+        - "Hugging Face"
+    epoch_model_name: "Qwen3-235B-A22B"
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        Alibaba publishes the architecture in detail — 94 layers, 128 experts, 8 of them
+        activated — and the training hardware not at all. The contrast within a single model
+        card is why trained_on is the field this tracker most often leaves empty.
+      what_it_is: >-
+        A mixture-of-experts language model with a native 32,768-token context, extensible
+        to 131,072 tokens with YaRN.
+    sources:
+      - url: "https://huggingface.co/Qwen/Qwen3-235B-A22B"
+        title: "Qwen/Qwen3-235B-A22B model card, Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-28"
+
+  - id: minicpm4-8b
+    name_en: "MiniCPM4-8B"
+    name_zh: "面壁小钢炮4-8B"
+    developer_id: modelbest
+    release_date:
+      value: "2025-06-06"
+      evidence_grade: "operator"
+      claimant: "ModelBest"
+      note: >-
+        From the changelog on the model card: "[2025.06.06] MiniCPM4 series are released!".
+        The MiniCPM4 report reached arXiv three days later, on 9 June 2025.
+    weights:
+      value: "Open"
+      licence: "Apache 2.0"
+      evidence_grade: "operator"
+      claimant: "ModelBest"
+    params_total:
+      value: 8
+      evidence_grade: "operator"
+      claimant: "ModelBest"
+    architecture: "Dense"
+    modality: "Text"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+    epoch_model_name: null
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        Epoch AI carries no row for this release, so it is one of the entries that shows why
+        this tracker cannot simply mirror Epoch: a model built to run on a Jetson module or
+        a laptop GPU falls below Epoch's notability bar while still mattering to where
+        Chinese models actually get deployed.
+      what_it_is: >-
+        An 8-billion-parameter dense model trained on 8 trillion tokens and intended to run
+        on end devices.
+    sources:
+      - url: "https://arxiv.org/abs/2506.07900"
+        title: "MiniCPM4: Ultra-Efficient LLMs on End Devices"
+        date: "2025-06-09"
+      - url: "https://huggingface.co/openbmb/MiniCPM4-8B"
+        title: "openbmb/MiniCPM4-8B model card, Hugging Face"
+
+  - id: kimi-k2
+    name_en: "Kimi K2"
+    developer_id: moonshot-ai
+    release_date:
+      value: "2025-07-11"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI's notable-models dataset gives 11 July 2025. The model card carries no
+        release date; its changelog begins on 15 July 2025.
+    weights:
+      value: "Open-with-restrictions"
+      licence: "Modified MIT License"
+      evidence_grade: "operator"
+      claimant: "Moonshot AI"
+      note: >-
+        Moonshot states that both the code repository and the model weights are released
+        under a Modified MIT License. This tracker records that as open with restrictions
+        because the modification attaches conditions MIT does not; Epoch AI likewise classes
+        the release as open weights with restricted use.
+    params_total:
+      value: 1000
+      evidence_grade: "operator"
+      claimant: "Moonshot AI"
+    params_active:
+      value: 32
+      evidence_grade: "operator"
+      claimant: "Moonshot AI"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value:
+        - nvidia-h800
+      evidence_grade: "operator"
+      claimant: "Moonshot AI"
+      note: >-
+        Moonshot's report names the GPU model and the node layout but publishes no total GPU
+        count, so the size of the run is not recorded. Epoch AI independently lists the
+        training hardware for this release as NVIDIA H800 SXM5.
+    benchmark_claims:
+      - benchmark: "LiveCodeBench v6"
+        metric: "Pass@1"
+        score: 53.7
+        evidence_grade: "operator"
+        claimant: "Moonshot AI"
+      - benchmark: "SWE-bench Verified, agentic coding, single attempt"
+        metric: "Resolved %"
+        score: 65.8
+        evidence_grade: "operator"
+        claimant: "Moonshot AI"
+      - benchmark: "AIME 2025"
+        metric: "Avg@64"
+        score: 49.5
+        evidence_grade: "operator"
+        claimant: "Moonshot AI"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+        - "API"
+    epoch_model_name: "Kimi K2"
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        One of three releases in this tracker whose developer named the training part.
+        Moonshot's report and Epoch AI's independently compiled row agree on the H800, which
+        is as close to corroboration as this field gets here.
+      what_it_is: >-
+        A trillion-parameter mixture-of-experts model pre-trained on 15.5 trillion tokens,
+        with 32 billion parameters activated per token.
+    sources:
+      - url: "https://arxiv.org/abs/2507.20534"
+        title: "Kimi K2: Open Agentic Intelligence"
+      - url: "https://huggingface.co/moonshotai/Kimi-K2-Instruct"
+        title: "moonshotai/Kimi-K2-Instruct model card, Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-28"
+
+  - id: glm-4-5
+    name_en: "GLM-4.5"
+    developer_id: zai
+    release_date:
+      value: "2025-07-28"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI's notable-models dataset gives 28 July 2025 and credits the model to Z.ai
+        and Tsinghua University jointly. The model card carries no release date.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+    params_total:
+      value: 355
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+    params_active:
+      value: 32
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+    architecture: "MoE"
+    modality: "Text"
+    benchmark_claims:
+      - benchmark: "Z.ai's own average across 12 benchmarks"
+        metric: "Average score"
+        score: 63.2
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          Z.ai publishes only the aggregate, not the 12 underlying scores, so nothing here
+          can be checked against any single leaderboard. The companion GLM-4.5-Air is given
+          as 59.8 on the same aggregate.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+    epoch_model_name: "GLM-4.5"
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        Z.ai reports one aggregate number across twelve benchmarks rather than the twelve
+        scores, which is why this entry's benchmark block carries a caveat the others do not.
+        An aggregate the claimant defines cannot be reproduced by a reader.
+      what_it_is: >-
+        A mixture-of-experts language model trained in stages on 23 trillion tokens, with a
+        more compact GLM-4.5-Air released alongside it.
+    sources:
+      - url: "https://arxiv.org/abs/2508.06471"
+        title: "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models"
+        date: "2025-08-08"
+      - url: "https://huggingface.co/zai-org/GLM-4.5"
+        title: "zai-org/GLM-4.5 model card, Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-28"
+
+  - id: glm-image
+    name_en: "GLM-Image"
+    developer_id: zai
+    release_date:
+      value: "2026-01-14"
+      evidence_grade: "press"
+      claimant: "Global Times"
+      note: >-
+        Global Times reported on 14 January 2026 that Zhipu AI had open-sourced GLM-Image,
+        with Huawei, "on Wednesday"; 14 January 2026 was itself a Wednesday. The model card
+        carries no release date.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The model card releases the overall model under MIT but keeps the VQ tokenizer and
+        ViT weights under their original Apache-2.0 terms, so the release is not uniformly
+        MIT.
+    params_total:
+      value: null
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The model card describes a 9-billion-parameter autoregressive generator and a
+        7-billion-parameter diffusion decoder rather than one figure, and its metadata lists
+        the model size as 7B. No single total is published, so none is given here.
+    architecture: "Hybrid"
+    modality: "Image Generation"
+    trained_on:
+      value: null
+      evidence_grade: "press"
+      claimant: "Global Times"
+      note: >-
+        Global Times reported that Zhipu AI said the model was trained end to end on Ascend
+        Atlas 800T A2 hardware with the MindSpore framework. Atlas 800T A2 is a training
+        server, not an accelerator SKU, and neither the report nor the model card names the
+        part inside it, so this list is empty rather than resolved by inference.
+    distribution:
+      channels:
+        - "Hugging Face"
+    epoch_model_name: null
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        The entry that shows where the silicon join breaks. A developer said in public that
+        a flagship release was trained on Huawei hardware, and this tracker still cannot link
+        it to an accelerator, because what was named was a server and this file joins on
+        parts. Recording the gap is more useful than guessing which part was inside.
+      what_it_is: >-
+        An image generation model pairing an autoregressive generator with a diffusion
+        decoder.
+    sources:
+      - url: "https://huggingface.co/zai-org/GLM-Image"
+        title: "zai-org/GLM-Image model card, Hugging Face"
+      - url: "https://www.globaltimes.cn/page/202601/1353199.shtml"
+        title: "Zhipu AI open-sources advanced multimodal model trained on Huawei Ascend chips"
+        date: "2026-01-14"
+
+  - id: xing4-1-preview
+    name_en: "Xing4.1-Preview"
+    name_zh: "星辰4.1-Preview"
+    developer_id: xingchen-agi-lab
+    release_date:
+      value: "2026-11-23"
+      evidence_grade: "operator"
+      claimant: "China Telecom"
+      note: "The repository README gives 2026-11-23 as the open-source date."
+    weights:
+      value: "Open"
+      licence: "Apache 2.0"
+      evidence_grade: "operator"
+      claimant: "China Telecom"
+    params_total:
+      value: 285
+      evidence_grade: "operator"
+      claimant: "China Telecom"
+    params_active:
+      value: 17
+      evidence_grade: "operator"
+      claimant: "China Telecom"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value:
+        - ascend-910c
+      evidence_grade: "operator"
+      claimant: "China Telecom"
+      note: >-
+        The repository README states "8,192 Ascend 910C chips + MindSpore training
+        framework", and the technical report puts the figure at 8,192 Ascend 910C cards with
+        pretraining infrastructure built on MindSpore HyperParallel. This is the only
+        domestic SKU disclosure in the dataset specific enough to resolve to an entry in
+        accelerators.yml.
+    benchmark_claims:
+      - benchmark: "MMLU-Pro"
+        score: 85.2
+        evidence_grade: "operator"
+        claimant: "China Telecom"
+        note: "The README marks unlabelled scores as self-evaluated."
+      - benchmark: "GPQA Diamond"
+        score: 89.34
+        evidence_grade: "operator"
+        claimant: "China Telecom"
+      - benchmark: "AIME 2026"
+        score: 92
+        evidence_grade: "operator"
+        claimant: "China Telecom"
+      - benchmark: "SWE-Bench Pro V2 (Hard51)"
+        score: 74.5
+        evidence_grade: "operator"
+        claimant: "China Telecom"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "ModelScope"
+        - "GitHub"
+    epoch_model_name: null
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        The one release in this dataset that a developer says was pre-trained on a named
+        domestic accelerator, with no Nvidia hardware involved. That is what the cadence
+        chart's domestic shade rests on, and it rests on a single entry.
+      what_it_is: >-
+        A 285-billion-parameter mixture-of-experts model with 17 billion parameters active
+        per token and a native 1-million-token context, released under Apache 2.0.
+    sources:
+      - url: "https://arxiv.org/abs/2611.22115"
+        title: "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks"
+        date: "2026-11-17"
+      - url: "https://github.com/XingChen-AGI/Xing4.1-Preview"
+        title: "XingChen-AGI/Xing4.1-Preview repository README"

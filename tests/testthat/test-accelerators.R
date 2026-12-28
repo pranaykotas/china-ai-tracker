@@ -59,7 +59,9 @@ test_that("generated accelerator pages voice claims and keep notes outside them"
   # The inferred factory link carries its derivation
   expect_match(pages[["ascend-910"]], "/factories/wuhan-aicc.html", fixed = TRUE)
   expect_match(pages[["ascend-910"]], "so the SKU follows from the system name", fixed = TRUE)
-  expect_match(pages[["ascend-910"]], "No model releases are recorded", fixed = TRUE)
+  # models.yml exists now, so the empty-dataset wording is gone; the first-generation
+  # 910 is simply not named by any release in it
+  expect_match(pages[["ascend-910"]], "No model in this tracker is recorded", fixed = TRUE)
 
   h800 <- pages[["nvidia-h800"]]
   expect_match(h800, "Not comparable with dense figures", fixed = TRUE)
