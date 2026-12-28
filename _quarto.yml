@@ -4,6 +4,7 @@ project:
   render:
     - "*.qmd"
     - "factories/*.qmd"
+    - "accelerators/*.qmd"
     - "!CLAUDE.md"
   # CSV/JSON downloads, boundary files and social cards are written by later
   # build steps and must ship to _site. A pattern that matches nothing is ignored.

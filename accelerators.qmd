@@ -1,5 +1,41 @@
 ---
 title: "Accelerators"
+subtitle: "AI chips, domestic and foreign, that China's models and data centres are built on"
+description: "A sortable table of AI accelerators used in China, with maker, peak compute, memory and the strength of the evidence behind each."
 ---
 
-Data not yet published.
+```{r setup, include=FALSE}
+source("R/helpers.R")
+library(DT)
+
+accelerators <- load_accelerators("data/accelerators.yml")
+```
+
+This table joins the chips to the sites and models that use them. The chip makers and fabs are covered by the [China Semiconductor Tracker](https://fabs-china.pranaykotas.com). Foreign parts are listed because Chinese models and AI data centres were built on them. A listing does not mean the part is on sale in China.
+
+**The two compute columns are not comparable with each other.** A figure that counts structural sparsity can be roughly double the dense figure for the same part.
+
+```{r table, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(accelerators) > 0}
+table_data <- accelerator_index_table(accelerators)
+col <- function(name) match(name, names(table_data)) - 1  # DataTables counts from 0
+hidden <- c("dense_flops", "sparse_flops", "memory_gb", "grade_rank")
+
+datatable(
+  table_data,
+  escape = FALSE,
+  rownames = FALSE,
+  class = "display compact",
+  options = list(
+    pageLength = 25, dom = "ft", scrollX = TRUE,
+    columnDefs = list(
+      list(targets = col("Peak PFLOPS, dense"), orderData = col("dense_flops")),
+      list(targets = col("Peak PFLOPS, with sparsity"), orderData = col("sparse_flops")),
+      list(targets = col("Memory"), orderData = col("memory_gb")),
+      list(targets = col("Entry grade"), orderData = col("grade_rank")),
+      list(targets = unname(vapply(hidden, col, numeric(1))), visible = FALSE, searchable = FALSE)
+    )
+  )
+)
+```
+
+The entry grade is the weakest grade among an entry's specifications, fabrication and mass production date. The ladder, strongest first, is filing, official, operator, press, inferred.

@@ -416,6 +416,67 @@ marker_radius <- function(flops, status) {
 }
 
 # =============================================================================
+# Accelerators: maker links, graded figures and the index table
+# =============================================================================
+
+# ---- Domestic makers link to their china-semicon page; foreign ones are plain text ----
+maker_link <- function(maker_id, maker_external, maker_name_en) {
+  if (is.na(maker_id)) {
+    return(if (is.na(maker_name_en)) maker_external else maker_name_en)
+  }
+  paste0('<a href="https://fabs-china.pranaykotas.com/design-firms/', maker_id, '.html">',
+         maker_name_en, "</a>")
+}
+
+# ---- One figure from the specs block. `a` is one row of load_accelerators(). ----
+accelerator_spec_html <- function(a, text) {
+  graded_claim_html(text, a$specs_grade, a$specs_claimant, a$specs_inference_note)
+}
+
+# A sparsity figure says so in its own text, so it cannot travel without the label
+accelerator_peak_html <- function(a) {
+  if (is.na(a$peak_flops_p)) return("Not recorded")
+  sparsity <- if (isTRUE(a$sparsity_enabled)) ", with structural sparsity enabled" else ""
+  accelerator_spec_html(a, paste0(format_number(a$peak_flops_p), " PFLOPS (", a$precision, sparsity, ")"))
+}
+
+accelerator_memory_html <- function(a) {
+  if (is.na(a$memory_gb)) return("Not recorded")
+  type <- if (is.na(a$memory_type)) "memory" else a$memory_type
+  accelerator_spec_html(a, paste(format_number(a$memory_gb), "GB of", type))
+}
+
+# ---- Listing table. Dense and sparsity figures have separate columns and sort
+# keys, so that sorting can never rank one against the other. ----
+accelerator_index_table <- function(df) {
+  rows <- lapply(seq_len(nrow(df)), function(i) {
+    a <- df[i, ]
+    sparse <- isTRUE(a$sparsity_enabled)
+    peak <- accelerator_peak_html(a)
+    zh <- if (is.na(a$name_zh) || a$name_zh == a$name_en) "" else paste0("<br/>", a$name_zh)
+    data.frame(
+      Name = paste0('<a href="accelerators/', a$id, '.html">', a$name_en, "</a>", zh),
+      Maker = maker_link(a$maker_id, a$maker_external, a$maker_name_en),
+      Origin = a$origin,
+      Workload = a$workload,
+      dense = if (sparse) "Not recorded" else peak,
+      sparse = if (sparse) peak else "\u2014",
+      Memory = accelerator_memory_html(a),
+      Grade = evidence_grade_badge_html(a$entry_grade),
+      # Hidden sort keys
+      dense_flops = if (sparse) NA_real_ else a$peak_flops_p,
+      sparse_flops = if (sparse) a$peak_flops_p else NA_real_,
+      memory_gb = a$memory_gb,
+      grade_rank = match(a$entry_grade, GRADE_ORDER)
+    )
+  })
+  table <- do.call(rbind, rows)
+  renamed <- c(dense = "Peak PFLOPS, dense", sparse = "Peak PFLOPS, with sparsity", Grade = "Entry grade")
+  names(table)[match(names(renamed), names(table))] <- renamed
+  table
+}
+
+# =============================================================================
 # Loaders: one row per entry. An absent or empty file gives zero rows with the
 # same columns, because some datasets do not exist yet. The validator, not the
 # loader, is what catches a file that should be there.
@@ -444,11 +505,12 @@ block_part <- function(x, part) {
   if (is.list(x) && !is.null(names(x))) x[[part]] %||% NA_character_ else NA_character_
 }
 
-# ---- <field>_grade and <field>_inference_note columns for bare-or-graded fields ----
+# ---- <field>_grade, _claimant and _inference_note columns for bare-or-graded fields ----
 graded_columns <- function(e, fields) {
   columns <- list()
   for (field in fields) {
     columns[[paste0(field, "_grade")]]          <- block_part(e[[field]], "evidence_grade")
+    columns[[paste0(field, "_claimant")]]       <- block_part(e[[field]], "claimant")
     columns[[paste0(field, "_inference_note")]] <- block_part(e[[field]], "inference_note")
   }
   as_tibble(columns)
@@ -530,6 +592,7 @@ load_accelerators <- function(path = "data/accelerators.yml") {
       mass_production_date    = as.Date(a$mass_production_date$value %||% NA),
       mass_production_grade   = a$mass_production_date$evidence_grade %||% NA_character_,
       mass_production_note    = a$mass_production_date$note %||% NA_character_,
+      mass_production_claimant = a$mass_production_date$claimant %||% NA_character_,
       mass_production_inference_note = a$mass_production_date$inference_note %||% NA_character_,
       peak_flops_p            = as.numeric(a$specs$peak_flops_p %||% NA),
       precision               = a$specs$precision %||% NA_character_,
@@ -541,16 +604,20 @@ load_accelerators <- function(path = "data/accelerators.yml") {
       power_w                 = as.numeric(a$specs$power_w %||% NA),
       specs_grade             = a$specs$evidence_grade %||% NA_character_,
       specs_note              = a$specs$note %||% NA_character_,
+      specs_claimant          = a$specs$claimant %||% NA_character_,
       specs_inference_note    = a$specs$inference_note %||% NA_character_,
       foundry                 = a$fabrication$foundry %||% NA_character_,
       node                    = a$fabrication$node %||% NA_character_,
       fabrication_grade       = a$fabrication$evidence_grade %||% NA_character_,
       fabrication_note        = a$fabrication$note %||% NA_character_,
+      fabrication_claimant    = a$fabrication$claimant %||% NA_character_,
       fabrication_inference_note = a$fabrication$inference_note %||% NA_character_,
       fabrication_gap_note    = a$narrative$fabrication_note %||% NA_character_,
       workload                = a$workload %||% NA_character_,
       export_control_status   = a$export_control_status$value %||% NA_character_,
       export_control_grade    = a$export_control_status$evidence_grade %||% NA_character_,
+      export_control_claimant = a$export_control_status$claimant %||% NA_character_,
+      export_control_note     = a$export_control_status$note %||% NA_character_,
       export_control_inference_note = a$export_control_status$inference_note %||% NA_character_,
       performance_claims      = a$narrative$performance_claims %||% ""
     ))
