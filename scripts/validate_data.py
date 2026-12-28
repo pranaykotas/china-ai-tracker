@@ -14,7 +14,8 @@ Datasets that do not exist yet are skipped, so the validator is usable
 from the first dataset onwards.
 
 Cross-repo: accelerator maker_id values are resolved against the design-firm
-list china-semicon publishes. That check needs the network; --offline skips it.
+list china-semicon publishes. That check needs the network; --offline skips it,
+and only it. Any other argument is rejected rather than ignored.
 
 Run from the repo root:
     .venv/bin/python scripts/validate_data.py [--offline]
@@ -384,6 +385,14 @@ def validate_accelerator_entry(a: dict, firm_ids: set[str] | None) -> None:
             value = specs.get(field)
             if value is not None and (not isinstance(value, (int, float)) or value <= 0):
                 err(label, f"specs.{field} '{value}' must be a positive number")
+        # A sparsity-enabled figure is about double the dense figure for the same part,
+        # so the two cannot share a field unmarked: a chart would read a sparse H800
+        # as twice a dense Ascend. The flag is what a renderer can act on; a note is not.
+        if specs.get("peak_flops_p") is not None and not isinstance(
+                specs.get("sparsity_enabled"), bool):
+            err(label, "specs.peak_flops_p is set but specs.sparsity_enabled is not true "
+                       "or false — a figure counting structural sparsity is roughly double "
+                       "the dense figure and nothing else in the entry says which it is")
 
     fabrication = a.get("fabrication")
     if fabrication:
@@ -482,8 +491,20 @@ DATASETS = [
 ]
 
 
-def main() -> None:
-    offline = "--offline" in sys.argv[1:]
+def main(argv: list[str] | None = None) -> None:
+    """Validate every dataset present. argv defaults to the real command line.
+
+    Arguments are parsed by hand rather than with argparse, to keep the dependency
+    surface identical to china-semicon's scripts. Unknown arguments are rejected
+    rather than ignored: a mistyped --ofline would otherwise go to the network and
+    read in CI as a pass of an offline run that never happened.
+    """
+    args = sys.argv[1:] if argv is None else argv
+    unknown = [a for a in args if a != "--offline"]
+    if unknown:
+        sys.exit(f"Unknown argument(s): {' '.join(unknown)}\n"
+                 "Usage: validate_data.py [--offline]")
+    offline = "--offline" in args
     counts = {}
     loaded = {}
     for name, path, validator, needs_firm_ids in DATASETS:

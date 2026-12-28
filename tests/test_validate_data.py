@@ -158,7 +158,7 @@ def test_main_skips_datasets_that_do_not_exist_yet(tmp_path, monkeypatch, capsys
     monkeypatch.chdir(tmp_path)
     _reset()
     with pytest.raises(SystemExit) as exc:
-        vd.main()
+        vd.main([])
     assert exc.value.code == 0
     out = capsys.readouterr().out
     assert "No data files found yet" in out
@@ -309,6 +309,93 @@ def test_scalar_export_control_status_rejected():
     vd.validate_accelerator_entry({"id": "x", "maker_external": "Nvidia", "origin": "Foreign",
                                    "export_control_status": "banned"}, None)
     assert any("graded block" in e for e in vd.errors)
+
+
+# ---- accelerators: sparsity-enabled vs dense FLOPS ----
+
+def _specs_entry(specs: dict) -> dict:
+    return {"id": "x", "maker_external": "Nvidia", "origin": "Foreign", "specs": specs}
+
+
+def test_peak_flops_without_a_sparsity_flag_is_an_error():
+    """1,513 TFLOPS with sparsity and 800 TFLOPS dense cannot share a field unmarked."""
+    _reset()
+    vd.validate_accelerator_entry(_specs_entry({"peak_flops_p": 1.513, "precision": "FP16",
+                                                "evidence_grade": "operator"}), None)
+    assert any("sparsity_enabled" in e for e in vd.errors)
+
+
+def test_peak_flops_with_a_sparsity_flag_passes():
+    _reset()
+    vd.validate_accelerator_entry(_specs_entry({"peak_flops_p": 1.513, "precision": "FP16",
+                                                "sparsity_enabled": True,
+                                                "evidence_grade": "operator"}), None)
+    assert not any("sparsity" in e for e in vd.errors)
+
+
+def test_specs_without_any_flops_figure_needs_no_sparsity_flag():
+    """Moore Threads publishes no FLOPS figure at all, so there is nothing to mark."""
+    _reset()
+    vd.validate_accelerator_entry(_specs_entry({"peak_flops_p": None, "precision": "unspecified",
+                                                "memory_gb": 48,
+                                                "evidence_grade": "operator"}), None)
+    assert not any("sparsity" in e for e in vd.errors)
+
+
+def test_every_shipped_flops_figure_declares_its_sparsity():
+    """The rule has to hold across the dataset, not only on a constructed entry."""
+    repo = Path(__file__).resolve().parents[1]
+    for a in vd.load_dataset(str(repo / "data" / "accelerators.yml"), "accelerators"):
+        specs = a.get("specs") or {}
+        if specs.get("peak_flops_p") is not None:
+            assert isinstance(specs.get("sparsity_enabled"), bool), a.get("id")
+
+
+# ---- accelerators: the entry grade ----
+
+def test_accelerator_entry_grade_is_weakest_key_fact():
+    e = {"specs": {"evidence_grade": "operator"},
+         "fabrication": {"evidence_grade": "filing"},
+         "mass_production_date": {"value": None, "evidence_grade": "press"}}
+    assert entry_grade(e, vd.ACCELERATOR_KEY_FACTS) == "press"
+
+
+def test_accelerator_entry_grade_counts_a_graded_block_with_a_null_value():
+    """mass_production_date carries value: null where only a month was reported; the
+    block still carries a grade and must still count towards the badge."""
+    e = {"specs": {"evidence_grade": "official"},
+         "mass_production_date": {"value": None, "evidence_grade": "inferred",
+                                  "inference_note": "x"}}
+    assert entry_grade(e, vd.ACCELERATOR_KEY_FACTS) == "inferred"
+
+
+def test_accelerator_entry_grade_ignores_an_absent_fabrication_block():
+    """Three of the five seed entries name no foundry; an absent block must not be
+    read as well evidenced, and must not drag the badge down either."""
+    e = {"specs": {"evidence_grade": "operator"},
+         "mass_production_date": {"value": None, "evidence_grade": "operator"}}
+    assert entry_grade(e, vd.ACCELERATOR_KEY_FACTS) == "operator"
+    _reset()
+    vd.validate_accelerator_entry(dict(e, id="x", maker_external="Nvidia", origin="Foreign"), None)
+    assert any("missing key fact 'fabrication'" in w for w in vd.warnings)
+
+
+def test_seed_accelerator_entry_grades_are_known_values():
+    repo = Path(__file__).resolve().parents[1]
+    entries = vd.load_dataset(str(repo / "data" / "accelerators.yml"), "accelerators")
+    grades = {a["id"]: entry_grade(a, vd.ACCELERATOR_KEY_FACTS) for a in entries}
+    assert set(grades) == {"ascend-910", "ascend-910c", "mtt-s4000", "nvidia-h800", "nvidia-h20"}
+    assert all(g in vd.EVIDENCE_GRADES for g in grades.values())
+
+
+# ---- the CLI ----
+
+def test_a_mistyped_flag_is_rejected_rather_than_ignored():
+    """--ofline must not quietly become a networked run that CI reads as an offline pass."""
+    _reset()
+    with pytest.raises(SystemExit) as exc:
+        vd.main(["--ofline"])
+    assert "--ofline" in str(exc.value)
 
 
 # ---- the shipped accelerator dataset ----
