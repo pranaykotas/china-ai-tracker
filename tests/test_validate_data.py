@@ -816,3 +816,15 @@ def test_an_applications_file_with_no_register_is_not_an_error(tmp_path):
     _reset()
     vd.validate_applications(str(path))
     assert not any("miit_register" in e for e in vd.errors), vd.errors
+
+
+# ---- models: hf_repo, the Hugging Face join key for scripts/fetch_model_stats.py ----
+
+@pytest.mark.parametrize("repo,ok", [
+    (None, True), ("deepseek-ai/DeepSeek-V3", True),
+    ("https://huggingface.co/deepseek-ai/DeepSeek-V3", False), ("DeepSeek-V3", False), ("", False),
+])
+def test_hf_repo_must_be_owner_slash_name_or_null(repo, ok):
+    _reset()
+    vd.validate_model_entry({"id": "m", "hf_repo": repo})
+    assert any("hf_repo" in e for e in vd.errors) is not ok

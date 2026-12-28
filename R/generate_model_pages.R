@@ -7,6 +7,7 @@ library(glue)
 models <- load_models("data/models.yml")
 labs <- load_labs("data/labs.yml")
 accelerators <- load_accelerators("data/accelerators.yml")
+stats <- load_model_stats()
 
 if (!dir.exists("models")) dir.create("models")
 remove_orphan_pages("models", models$id)
@@ -110,24 +111,30 @@ trained_on_section <- function(m) {
   paragraphs(stated, tracker_note(m$trained_on_note))
 }
 
-distribution_section <- function(m) {
+distribution_section <- function(m, stat) {
   channels <- m$channels[[1]]
   if (length(channels) == 0) return("No distribution channel is recorded for this release.")
   lines <- paste0("- ", channels)
-  counts <- if (is.na(m$downloads)) {
-    "No download count is recorded yet; counts are refreshed by `scripts/fetch_model_stats.py`."
-  } else {
+  # A hand-entered count and Hugging Face's cover different channels or periods,
+  # so both are shown rather than compared
+  entered <- if (is.na(m$downloads)) "" else {
     paste0("Downloads: ", format_number(m$downloads), " as of ",
            format(m$downloads_as_of, "%d %b %Y"), ".")
   }
+  counts <- paragraphs(entered, hf_downloads_line(stat, stats$as_of))
+  if (!nzchar(counts)) counts <- "No download count is recorded for this release."
   paragraphs(paste(lines, collapse = "\n"), counts)
 }
 
-epoch_section <- function(m) {
+epoch_section <- function(m, stat) {
   if (is.na(m$epoch_model_name)) {
     return("Epoch AI carries no row for this release, so its specifications are not cross-checked against the [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv).")
   }
-  glue("Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `{m$epoch_model_name}`. Epoch rows are independently compiled and cited, and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.")
+  joined <- glue("Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `{m$epoch_model_name}`. Epoch rows are independently compiled and cited, and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.")
+  differences <- epoch_differences(m, stat, accelerators)
+  if (length(differences) == 0) return(joined)
+  paragraphs(joined, paste0("Figures that differ, as of ", format(stats$as_of, "%d %b %Y"), ":"),
+             paste(differences, collapse = "\n"))
 }
 
 lab_names <- setNames(labs$name_en, labs$id)
@@ -160,8 +167,8 @@ for (i in seq_len(nrow(models))) {
     what_it_is = if (nzchar(m$what_it_is)) m$what_it_is else "Not recorded.",
     trained_on_section = trained_on_section(m),
     benchmarks = benchmark_claims_html(m$benchmark_claims[[1]]),
-    distribution = distribution_section(m),
-    epoch = epoch_section(m),
+    distribution = distribution_section(m, stats$models[[m$id]]),
+    epoch = epoch_section(m, stats$models[[m$id]]),
     source_links = source_lines(m$sources[[1]])
   )
 

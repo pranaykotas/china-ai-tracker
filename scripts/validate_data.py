@@ -23,6 +23,7 @@ Exit code 0 = clean (warnings may still print), 1 = errors found.
 """
 
 import os
+import re
 import sys
 from datetime import date
 
@@ -41,6 +42,7 @@ FACTORY_TYPE = {"Intelligent Computing Centre", "Hyperscale Cloud AI", "National
 FACTORY_CATEGORY = {"State-Backed", "Private", "JV", "Foreign-Invested"}
 UTILISATION_STATE = {"Reported operating", "Reported idle", "Unknown"}
 PRECISION = {"FP64", "FP32", "FP16", "BF16", "FP8", "INT8", "INT4", "unspecified"}
+HF_REPO = re.compile(r"[\w.-]+/[\w.-]+")
 # A claim in these grades is printed in the claimant's voice, so it must name one
 CLAIMANT_GRADES = {"operator", "press"}
 INVESTMENT_BASIS = {"planned", "committed", "spent"}
@@ -781,6 +783,11 @@ def validate_model_entry(m: dict) -> None:
     epoch = m.get("epoch_model_name")
     if epoch is not None and (not isinstance(epoch, str) or not epoch.strip()):
         err(label, f"epoch_model_name '{epoch}' must be Epoch AI's exact Model string or null")
+
+    # The other join key for that script: the Hugging Face repository, not its URL
+    repo = m.get("hf_repo")
+    if repo is not None and not (isinstance(repo, str) and HF_REPO.fullmatch(repo)):
+        err(label, f"hf_repo '{repo}' must be 'owner/name' or null")
 
     if not (m.get("narrative") or {}).get("significance"):
         warn(label, "narrative.significance is missing")

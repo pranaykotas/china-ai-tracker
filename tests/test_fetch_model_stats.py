@@ -1,0 +1,195 @@
+"""Tests for the model stats fetcher. None of them touches the network:
+requests.get is replaced by a fake that serves a small CSV and HF payloads."""
+
+import shutil
+import sys
+from datetime import date
+from pathlib import Path
+
+import pytest
+import requests
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import fetch_model_stats as fm  # noqa: E402
+from fetch_model_stats import (chinese_rows, fetch_epoch_rows,  # noqa: E402
+                               fetch_hf_downloads, find_disagreements,
+                               join_on_epoch_name, write_model_stats)
+
+HEADER = ("Model,Country (of organization),Publication date,Parameters,Active parameters,"
+          "Training compute (FLOP),Training hardware,Hardware quantity,Open model weights?,Confidence")
+CSV = "\n".join([
+    HEADER,
+    'DeepSeek-V3,China,2024-12-24,671000000000.0,37000000000.0,3.3e+24,NVIDIA H800 SXM5,2048.0,Yes,Confident',
+    'GLM-4.5,"China,China",2025-07-28,355000000000.0,,,,,Yes,Confident',
+    'Other,United States of America,2025-01-01,1.0,,,,,No,Likely',
+])
+
+
+class FakeResponse:
+    def __init__(self, text="", payload=None, status=200):
+        self.content = text.encode("utf-8")
+        self._payload = payload
+        self.status_code = status
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise requests.HTTPError(f"{self.status_code}")
+
+    def json(self):
+        return self._payload
+
+
+def serve(monkeypatch, csv_text=CSV, downloads=None):
+    """Route requests.get to fixtures; unknown Hugging Face repos return 404."""
+    downloads = {"deepseek-ai/DeepSeek-V3": 1000, "zai-org/GLM-4.5": 0} if downloads is None else downloads
+
+    def get(url, **kwargs):
+        if url == fm.EPOCH_URL:
+            return FakeResponse(csv_text)
+        repo = url.removeprefix(fm.HF_API)
+        if repo in downloads:
+            return FakeResponse(payload={"id": repo, "downloads": downloads[repo]})
+        return FakeResponse(status=404)
+
+    monkeypatch.setattr(fm.requests, "get", get)
+
+
+def models_file(tmp_path, models):
+    path = tmp_path / "models.yml"
+    path.write_text(yaml.safe_dump({"models": models}))
+    return str(path)
+
+
+# ---- the brief's tests ----
+
+def test_chinese_rows_filters_on_country():
+    rows = [{"Model": "A", "Country (of organization)": "China"},
+            {"Model": "B", "Country (of organization)": "United States of America"},
+            {"Model": "C", "Country (of organization)": "China,United States of America"}]
+    assert {r["Model"] for r in chinese_rows(rows)} == {"A", "C"}
+
+
+def test_join_is_exact_on_epoch_model_name():
+    models = [{"id": "dsv3", "epoch_model_name": "DeepSeek-V3"}, {"id": "x", "epoch_model_name": None}]
+    rows = [{"Model": "DeepSeek-V3", "Parameters": "671000000000"}]
+    out = join_on_epoch_name(models, rows)
+    assert out["dsv3"]["parameters"] == 671000000000
+    assert "x" not in out
+
+
+def test_fetcher_never_mutates_models_yml(tmp_path, monkeypatch):
+    serve(monkeypatch)
+    monkeypatch.chdir(ROOT)
+    before = (ROOT / "data/models.yml").read_bytes()
+    write_model_stats(str(tmp_path / "model_stats.yml"))
+    assert (ROOT / "data/models.yml").read_bytes() == before
+
+
+def test_as_of_date_is_stamped(tmp_path, monkeypatch):
+    serve(monkeypatch)
+    monkeypatch.chdir(ROOT)
+    out = tmp_path / "model_stats.yml"
+    write_model_stats(str(out))
+    assert yaml.safe_load(out.read_text())["as_of"] == date.today().isoformat()
+
+
+# ---- nulls, shape changes and failures ----
+
+def test_join_does_not_fuzzy_match():
+    models = [{"id": "a", "epoch_model_name": "deepseek-v3"}]
+    assert join_on_epoch_name(models, [{"Model": "DeepSeek-V3"}]) == {}
+
+
+def test_blank_upstream_value_is_none_and_zero_stays_zero():
+    models = [{"id": "a", "epoch_model_name": "M"}]
+    out = join_on_epoch_name(models, [{"Model": "M", "Parameters": "",
+                                       "Training hardware": " ", "Hardware quantity": "0.0"}])
+    assert out["a"]["parameters"] is None
+    assert out["a"]["training_hardware"] is None
+    assert out["a"]["hardware_quantity"] == 0
+
+
+def test_large_counts_are_written_as_floats_for_r(tmp_path, monkeypatch):
+    # R's yaml package reads an integer above 2^31 as NA
+    serve(monkeypatch)
+    out = tmp_path / "model_stats.yml"
+    write_model_stats(str(out), models_file(tmp_path, [{"id": "a", "epoch_model_name": "DeepSeek-V3"}]))
+    assert "parameters: 671000000000.0" in out.read_text()
+
+
+def test_missing_csv_column_is_an_error(monkeypatch):
+    serve(monkeypatch, csv_text="Model,Country (of organization)\nA,China")
+    with pytest.raises(ValueError, match="Parameters"):
+        fetch_epoch_rows(fm.EPOCH_URL)
+
+
+def test_failed_epoch_fetch_leaves_the_old_file(tmp_path, monkeypatch):
+    monkeypatch.setattr(fm.requests, "get", lambda url, **kw: FakeResponse(status=500))
+    out = tmp_path / "model_stats.yml"
+    out.write_text("old")
+    with pytest.raises(requests.HTTPError):
+        write_model_stats(str(out), models_file(tmp_path, [{"id": "a"}]))
+    assert out.read_text() == "old"
+
+
+def test_hf_failure_is_absent_not_zero(monkeypatch, capsys):
+    serve(monkeypatch, downloads={"o/zero": 0})
+    assert fetch_hf_downloads(["o/zero", "o/gone"]) == {"o/zero": 0}
+    assert "o/gone" in capsys.readouterr().err
+
+
+def test_stats_block_per_model_with_nulls(tmp_path, monkeypatch, capsys):
+    serve(monkeypatch)
+    out = tmp_path / "model_stats.yml"
+    write_model_stats(str(out), models_file(tmp_path, [
+        {"id": "a", "epoch_model_name": "GLM-4.5", "hf_repo": "zai-org/GLM-4.5"},
+        {"id": "b", "epoch_model_name": None, "hf_repo": None},
+        {"id": "c", "epoch_model_name": "Misspelt"}]))
+    blocks = yaml.safe_load(out.read_text())["models"]
+    assert blocks["a"]["epoch_row"] is True
+    assert blocks["a"]["active_parameters"] is None
+    assert blocks["a"]["hf_downloads"] == 0
+    assert blocks["b"]["epoch_row"] is False
+    assert blocks["b"]["parameters"] is None and blocks["b"]["hf_downloads"] is None
+    assert blocks["c"]["epoch_row"] is False
+    assert "Misspelt" in capsys.readouterr().err
+
+
+# ---- hand-entered values win; differences are reported ----
+
+CHIPS = {"nvidia-h800": "H800", "ascend-910c": "Ascend 910C"}
+
+
+def block(value):
+    return {"value": value}
+
+
+def test_agreeing_values_report_nothing():
+    models = [{"id": "a", "params_total": block(671), "params_active": block(37),
+               "weights": block("Open-with-restrictions"), "release_date": block("2024-12-24"),
+               "trained_on": block(["nvidia-h800"])}]
+    stats = {"a": {"parameters": 671e9, "active_parameters": 37e9, "open_weights": "Yes",
+                   "publication_date": "2024-12-24", "training_hardware": "NVIDIA H800 SXM5"}}
+    assert find_disagreements(models, stats, CHIPS) == []
+
+
+def test_each_differing_value_is_reported():
+    models = [{"id": "a", "params_total": block(671), "params_active": block(37),
+               "weights": block("Closed"), "release_date": block("2024-12-24"),
+               "trained_on": block(["ascend-910c"])}]
+    stats = {"a": {"parameters": 700e9, "active_parameters": 40e9, "open_weights": "Yes",
+                   "publication_date": "2024-12-26", "training_hardware": "NVIDIA H800 SXM5"}}
+    out = find_disagreements(models, stats, CHIPS)
+    assert [d["field"] for d in out] == ["params_total", "params_active", "weights",
+                                        "release_date", "trained_on"]
+    assert out[0] == {"id": "a", "field": "params_total", "entered": 671, "epoch": 700.0}
+
+
+def test_a_value_missing_on_either_side_is_not_a_disagreement():
+    models = [{"id": "a", "params_total": block(None), "params_active": block(37)}]
+    stats = {"a": {"parameters": 700e9, "active_parameters": None,
+                   "training_hardware": "NVIDIA H800 SXM5"}}
+    assert find_disagreements(models, stats, CHIPS) == []
