@@ -599,6 +599,20 @@ load_model_stats <- function(path = "data/model_stats.yml") {
   list(as_of = as.Date(raw$as_of %||% NA), models = raw$models %||% list())
 }
 
+# ---- Whether the entered accelerator names and Epoch's comma-separated list
+# differ. Names match whole words only, so "910" is not "910C". Mirrors
+# hardware_differs() in scripts/fetch_model_stats.py; both suites read
+# tests/fixtures/hardware_match_cases.yml. ----
+hardware_differs <- function(names, hardware) {
+  words <- function(x) {
+    parts <- strsplit(tolower(x), "[^a-z0-9]+")[[1]]
+    paste0(" ", paste(parts[nzchar(parts)], collapse = " "), " ")
+  }
+  items <- vapply(strsplit(hardware, ",")[[1]], words, character(1))
+  found <- vapply(names, function(n) any(grepl(words(n), items, fixed = TRUE)), logical(1))
+  length(items) != length(names) || !all(found)
+}
+
 # ---- Where a value entered in models.yml and Epoch AI's both exist and differ.
 # The entered value stays the headline; Epoch's is printed in Epoch's voice. The
 # rules mirror find_disagreements() in scripts/fetch_model_stats.py. ----
@@ -631,20 +645,21 @@ epoch_differences <- function(m, stat, accelerators_df) {
   if (length(ids) > 0 && !is.null(hardware)) {
     names_by_id <- setNames(accelerators_df$name_en, accelerators_df$id)
     shown <- vapply(ids, function(id) name_or(names_by_id, id), character(1))
-    found <- vapply(shown, function(n) grepl(tolower(n), tolower(hardware), fixed = TRUE),
-                    logical(1))
-    if (length(strsplit(hardware, ",")[[1]]) != length(shown) || !all(found)) {
+    if (hardware_differs(shown, hardware)) {
       add("Trained on", paste(shown, collapse = ", "), hardware)
     }
   }
   lines
 }
 
-# ---- Hugging Face's own 30-day count, in its voice. A zero is a count; a null is not ----
+# ---- Hugging Face's own 30-day count for one repository, in its voice. The
+# sentence says whose number it is, so the badge cannot read as an endorsement ----
 hf_downloads_line <- function(stat, as_of) {
-  if (is.null(stat$hf_downloads) || is.na(as_of)) return("")
-  graded_claim_html(paste(format_number(stat$hf_downloads), "downloads in the 30 days to",
-                          format(as_of, "%d %b %Y")), "operator", "Hugging Face")
+  if (is.null(stat$downloads) || is.na(as_of)) return("")
+  graded_claim_html(paste0("the platform's own download count for the repository ", stat$repo,
+                           " alone was ", format_number(stat$downloads),
+                           " in the 30 days to ", format(as_of, "%d %b %Y")),
+                    stat$evidence_grade, stat$claimant)
 }
 
 # ---- The graded figures shown on a model page. `m` is one row of load_models(). ----

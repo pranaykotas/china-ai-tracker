@@ -30,4 +30,12 @@ quarto render
 
 ## Licence
 
-The data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You are free to use, share and adapt it with attribution.
+The tracker's own data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You are free to use, share and adapt it with attribution. Two things in `data/model_stats.yml` are not the tracker's own.
+
+The Epoch AI rows in that file, and figures attributed to Epoch AI elsewhere on this site, are Epoch AI's, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+
+> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models'. CC BY 4.0
+
+Date retrieved: the `as_of` date at the top of `data/model_stats.yml` (28 December 2026 for the current file). Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.
+
+The download counts are Hugging Face's own figures, taken from its public model API. This tracker does not license them.

@@ -121,7 +121,7 @@ distribution_section <- function(m, stat) {
     paste0("Downloads: ", format_number(m$downloads), " as of ",
            format(m$downloads_as_of, "%d %b %Y"), ".")
   }
-  counts <- paragraphs(entered, hf_downloads_line(stat, stats$as_of))
+  counts <- paragraphs(entered, hf_downloads_line(stat$hugging_face, stats$as_of))
   if (!nzchar(counts)) counts <- "No download count is recorded for this release."
   paragraphs(paste(lines, collapse = "\n"), counts)
 }
@@ -130,8 +130,8 @@ epoch_section <- function(m, stat) {
   if (is.na(m$epoch_model_name)) {
     return("Epoch AI carries no row for this release, so its specifications are not cross-checked against the [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv).")
   }
-  joined <- glue("Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `{m$epoch_model_name}`. Epoch rows are independently compiled and cited, and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.")
-  differences <- epoch_differences(m, stat, accelerators)
+  joined <- glue("Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `{m$epoch_model_name}`. Epoch rows are independently compiled and cited, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.")
+  differences <- epoch_differences(m, stat$epoch, accelerators)
   if (length(differences) == 0) return(joined)
   paragraphs(joined, paste0("Figures that differ, as of ", format(stats$as_of, "%d %b %Y"), ":"),
              paste(differences, collapse = "\n"))

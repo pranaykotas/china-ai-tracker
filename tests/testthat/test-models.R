@@ -207,9 +207,10 @@ graded_lines <- c(
 
 test_that("model stats load by id and a missing file is empty", {
   stats <- load_model_stats(yaml_file(c(
-    "as_of: '2026-12-28'", "models:", "  a: {parameters: 671000000000.0, hf_downloads: 0}")))
+    "as_of: '2026-12-28'", "models:",
+    "  a: {epoch: {parameters: 671000000000.0}, hugging_face: {downloads: 0}}")))
   expect_equal(stats$as_of, as.Date("2026-12-28"))
-  expect_equal(stats$models$a$parameters, 671e9)
+  expect_equal(stats$models$a$epoch$parameters, 671e9)
   expect_length(load_model_stats(tempfile())$models, 0)
 })
 
@@ -235,10 +236,37 @@ test_that("agreement and missing values produce no difference", {
   expect_length(epoch_differences(one_model(), list(parameters = 1e9), seed_accelerators), 0)
 })
 
-test_that("Hugging Face downloads are attributed and a zero is shown, a null is not", {
-  line <- hf_downloads_line(list(hf_downloads = 0), as.Date("2026-12-28"))
-  expect_match(line, "Hugging Face says: 0 downloads in the 30 days to 28 Dec 2026")
+test_that("Hugging Face's count is named as the platform's own for one repo", {
+  stat <- list(repo = "o/m", downloads = 0, evidence_grade = "operator", claimant = "Hugging Face")
+  line <- hf_downloads_line(stat, as.Date("2026-12-28"))
+  expect_match(line, paste("Hugging Face says: the platform's own download count for the",
+                           "repository o/m alone was 0 in the 30 days to 28 Dec 2026"))
   expect_match(line, "evidence-operator")
-  expect_equal(hf_downloads_line(list(hf_downloads = NULL), as.Date("2026-12-28")), "")
-  expect_equal(hf_downloads_line(NULL, as.Date(NA)), "")
+  expect_equal(hf_downloads_line(NULL, as.Date("2026-12-28")), "")
+})
+
+test_that("hardware matching follows the shared cases", {
+  cases <- yaml::read_yaml(testthat::test_path("../fixtures/hardware_match_cases.yml"))$cases
+  for (case in cases) {
+    expect_identical(hardware_differs(unlist(case$entered), case$epoch), case$differs,
+                     info = paste(paste(case$entered, collapse = "+"), "vs", case$epoch))
+  }
+})
+
+test_that("a generated page keeps the entered headline when a stat disagrees", {
+  root <- normalizePath(testthat::test_path("../.."))
+  work <- tempfile("site")
+  dir.create(work)
+  file.copy(file.path(root, c("R", "data")), work, recursive = TRUE)
+  stats <- yaml::read_yaml(file.path(work, "data/model_stats.yml"))
+  stats$models[["deepseek-v3"]]$epoch$parameters <- 700e9
+  yaml::write_yaml(stats, file.path(work, "data/model_stats.yml"))
+  old <- setwd(work)
+  on.exit(setwd(old))
+  system2(file.path(R.home("bin"), "Rscript"), "R/generate_model_pages.R",
+          stdout = FALSE, stderr = FALSE)
+  page <- paste(readLines("models/deepseek-v3.qmd"), collapse = "\n")
+  expect_match(page, "\\*\\*Parameters\\*\\* \\| DeepSeek says: 671B parameters in total")
+  expect_match(page, "entered here as 671B. Epoch AI reported: 700B")
+  expect_match(page, "creativecommons.org/licenses/by/4.0")
 })

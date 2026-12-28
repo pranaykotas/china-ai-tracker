@@ -44,7 +44,10 @@ class FakeResponse:
 
 def serve(monkeypatch, csv_text=CSV, downloads=None):
     """Route requests.get to fixtures; unknown Hugging Face repos return 404."""
-    downloads = {"deepseek-ai/DeepSeek-V3": 1000, "zai-org/GLM-4.5": 0} if downloads is None else downloads
+    if downloads is None:
+        real = yaml.safe_load((ROOT / "data/models.yml").read_text())["models"]
+        downloads = {m["hf_repo"]: 1000 for m in real if m.get("hf_repo")}
+        downloads["zai-org/GLM-4.5"] = 0
 
     def get(url, **kwargs):
         if url == fm.EPOCH_URL:
@@ -135,13 +138,32 @@ def test_failed_epoch_fetch_leaves_the_old_file(tmp_path, monkeypatch):
     assert out.read_text() == "old"
 
 
-def test_hf_failure_is_absent_not_zero(monkeypatch, capsys):
+def test_hf_zero_is_a_count(monkeypatch):
     serve(monkeypatch, downloads={"o/zero": 0})
-    assert fetch_hf_downloads(["o/zero", "o/gone"]) == {"o/zero": 0}
-    assert "o/gone" in capsys.readouterr().err
+    assert fetch_hf_downloads(["o/zero"]) == {"o/zero": 0}
 
 
-def test_stats_block_per_model_with_nulls(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("reply", [
+    FakeResponse(status=503), FakeResponse(payload=["not", "a", "dict"]),
+    FakeResponse(payload={}), FakeResponse(payload={"downloads": "many"}),
+])
+def test_a_failed_hf_fetch_is_loud_and_leaves_the_old_file(tmp_path, monkeypatch, reply):
+    monkeypatch.setattr(fm.requests, "get",
+                        lambda url, **kw: FakeResponse(CSV) if url == fm.EPOCH_URL else reply)
+    out = tmp_path / "model_stats.yml"
+    out.write_text("old")
+    with pytest.raises(RuntimeError, match="o/x"):
+        write_model_stats(str(out), models_file(tmp_path, [{"id": "a", "hf_repo": "o/x"}]))
+    assert out.read_text() == "old"
+
+
+def test_malformed_csv_number_names_the_row():
+    with pytest.raises(ValueError, match="'M'.*'Parameters'"):
+        join_on_epoch_name([{"id": "a", "epoch_model_name": "M"}],
+                           [{"Model": "M", "Parameters": "lots"}])
+
+
+def test_stats_block_per_model_with_nulls_and_grades(tmp_path, monkeypatch, capsys):
     serve(monkeypatch)
     out = tmp_path / "model_stats.yml"
     write_model_stats(str(out), models_file(tmp_path, [
@@ -149,13 +171,41 @@ def test_stats_block_per_model_with_nulls(tmp_path, monkeypatch, capsys):
         {"id": "b", "epoch_model_name": None, "hf_repo": None},
         {"id": "c", "epoch_model_name": "Misspelt"}]))
     blocks = yaml.safe_load(out.read_text())["models"]
-    assert blocks["a"]["epoch_row"] is True
-    assert blocks["a"]["active_parameters"] is None
-    assert blocks["a"]["hf_downloads"] == 0
-    assert blocks["b"]["epoch_row"] is False
-    assert blocks["b"]["parameters"] is None and blocks["b"]["hf_downloads"] is None
-    assert blocks["c"]["epoch_row"] is False
+    assert blocks["a"]["epoch"]["active_parameters"] is None
+    assert blocks["a"]["epoch"]["evidence_grade"] == "press"
+    assert blocks["a"]["epoch"]["claimant"] == "Epoch AI"
+    assert blocks["a"]["hugging_face"] == {"repo": "zai-org/GLM-4.5", "downloads": 0,
+                                           "evidence_grade": "operator", "claimant": "Hugging Face"}
+    assert blocks["b"] == {"epoch": None, "hugging_face": None}
+    assert blocks["c"]["epoch"] is None
     assert "Misspelt" in capsys.readouterr().err
+
+
+def test_header_credits_epoch(tmp_path, monkeypatch):
+    serve(monkeypatch)
+    out = tmp_path / "model_stats.yml"
+    write_model_stats(str(out), models_file(tmp_path, [{"id": "a"}]))
+    header = out.read_text().split("as_of:")[0]
+    text = " ".join(line.lstrip("# ") for line in header.splitlines())
+    for wanted in ("Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from "
+                   "'https://epoch.ai/data/ai-models'. CC BY 4.0",
+                   f"Date retrieved: {date.today().isoformat()}",
+                   "https://creativecommons.org/licenses/by/4.0/", "Changes:"):
+        assert wanted in text
+
+
+def test_main_prints_a_disagreement(tmp_path, monkeypatch, capsys):
+    serve(monkeypatch, csv_text=CSV.replace("671000000000.0", "700000000000.0"))
+    monkeypatch.chdir(ROOT)
+    monkeypatch.setattr(fm, "OUT", str(tmp_path / "model_stats.yml"))
+    fm.main()
+    assert "deepseek-v3.params_total: entered 671, Epoch AI 700.0" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("case", yaml.safe_load(
+    (ROOT / "tests/fixtures/hardware_match_cases.yml").read_text())["cases"])
+def test_hardware_match_cases(case):
+    assert fm.hardware_differs(case["entered"], case["epoch"]) is case["differs"]
 
 
 # ---- hand-entered values win; differences are reported ----

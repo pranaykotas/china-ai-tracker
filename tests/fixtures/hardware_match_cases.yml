@@ -1,0 +1,12 @@
+# Read by both tests/test_fetch_model_stats.py and tests/testthat/test-models.R, so
+# hardware_differs() cannot diverge between Python and R.
+cases:
+  - {entered: ["H800"], epoch: "NVIDIA H800 SXM5", differs: false}
+  - {entered: ["Ascend 910C"], epoch: "Huawei Ascend 910C", differs: false}
+  - {entered: ["Ascend 910"], epoch: "Huawei Ascend 910C", differs: true}
+  - {entered: ["Ascend 910"], epoch: "Huawei Ascend 910B", differs: true}
+  - {entered: ["Ascend 910C"], epoch: "Huawei Ascend 910", differs: true}
+  - {entered: ["Ascend 910"], epoch: "Huawei Ascend-910", differs: false}
+  - {entered: ["H20"], epoch: "NVIDIA H200 SXM", differs: true}
+  - {entered: ["H800"], epoch: "NVIDIA H800 SXM5,Huawei Ascend 910C", differs: true}
+  - {entered: ["H800", "Ascend 910C"], epoch: "NVIDIA H800 SXM5, Huawei Ascend 910C", differs: false}
