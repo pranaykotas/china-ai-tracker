@@ -872,6 +872,8 @@ def validate_application_entry(a: dict) -> None:
         warn(label, "name_zh not yet verified")
     if a.get("sector") is not None:
         check_enum(label, "sector", a.get("sector"), APPLICATION_SECTOR)
+    else:
+        warn(label, "sector is missing — the page prints 'Not recorded' for it")
     if not a.get("deployed_by_en"):
         warn(label, "deployed_by_en is missing — a deployment with no deployer is an anecdote")
 
@@ -939,8 +941,7 @@ def validate_applications(path: str = "data/applications.yml") -> int:
     check_ids(entries, path)
     for a in entries:
         validate_application_entry(a)
-    raw = yaml.safe_load(open(path, encoding="utf-8")) or {}
-    validate_miit_register(raw.get("miit_register") if isinstance(raw, dict) else None)
+    validate_miit_register(load_dataset(path, "miit_register"))
     return len(entries)
 
 

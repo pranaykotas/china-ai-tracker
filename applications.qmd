@@ -72,7 +72,7 @@ for (i in seq_len(nrow(applications))) {
   a <- applications[i, ]
   zh <- if (is.na(a$name_zh)) "" else paste0(" · ", a$name_zh)
   cat("### ", a$name_en, zh, "\n\n", sep = "")
-  cat("**Sector:** ", a$sector,
+  cat("**Sector:** ", if (is.na(a$sector)) "Not recorded" else a$sector,
       " | **Deployed by:** ", if (is.na(a$deployed_by_en)) "Not recorded" else a$deployed_by_en,
       " | **Supplier:** ", if (is.na(a$supplier_en)) "Not recorded" else a$supplier_en,
       "\n\n", sep = "")
@@ -89,7 +89,7 @@ for (i in seq_len(nrow(applications))) {
 ```{r policy, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(policy) > 0}
 on_applications <- policy[vapply(policy$layers, function(l) "applications" %in% l, logical(1)), ]
 datatable(
-  policy_index_table(on_applications)[, c("Instrument", "Number", "Issued", "What it says")],
+  policy_index_table(on_applications)[, c("Instrument", "Number", "Issuer", "Issued", "What it says")],
   escape = FALSE,
   rownames = FALSE,
   class = "display compact",

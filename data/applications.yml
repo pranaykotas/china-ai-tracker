@@ -172,7 +172,8 @@ applications:
         Drafting work that used to take hours is cut to minutes by the document assistant,
         and consultation-type public requests are answered within seconds
       as_of: "2025-02-19"
-      evidence_grade: "official"
+      evidence_grade: "operator"
+      claimant: "深圳市龙岗区政务服务和数据管理局"
       note: >-
         The district states no baseline, no sample and no measurement method for either
         figure, and names no share of requests handled this way.

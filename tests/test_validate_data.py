@@ -801,3 +801,9 @@ def test_every_shipped_factory_hub_resolves():
     assert any(f.get("hub") for f in data["factories"])
     vd.validate_internal_refs(data)
     assert vd.errors == []
+
+
+def test_register_direction_keys_are_checked():
+    _reset()
+    vd.validate_miit_register({"id": "r", "directions": [{"name_en": "Base", "cuont": 3}]})
+    assert any("unknown key 'cuont'" in e for e in vd.errors), vd.errors

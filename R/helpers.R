@@ -1009,7 +1009,7 @@ energy_targets_html <- function(e) {
   parts <- c()
   if (!is.na(e$pue_max)) {
     qualifier <- if (is.na(e$pue_qualifier)) "no more than" else e$pue_qualifier
-    parts <- c(parts, paste("PUE", qualifier, format(e$pue_max, nsmall = 2)))
+    parts <- c(parts, paste("PUE", qualifier, format(e$pue_max, trim = TRUE)))
   }
   if (!is.na(e$rack_utilisation_min_pct)) {
     parts <- c(parts, paste0("average rack utilisation at least ",
@@ -1114,6 +1114,12 @@ LAYER_NAMES <- c(energy = "Energy", accelerators = "Accelerators",
                  applications = "Applications")
 
 policy_index_table <- function(df) {
+  if (nrow(df) == 0) {
+    return(data.frame(Instrument = character(0), Number = character(0),
+                      Issuer = character(0), Issued = character(0),
+                      Layers = character(0), `What it says` = character(0),
+                      check.names = FALSE))
+  }
   rows <- lapply(seq_len(nrow(df)), function(i) {
     p <- df[i, ]
     zh <- if (is.na(p$name_zh)) "" else paste0("<br/>", p$name_zh)
@@ -1126,8 +1132,7 @@ policy_index_table <- function(df) {
       Layers = paste(vapply(layers, function(l) name_or(LAYER_NAMES, l), character(1)),
                      collapse = ", "),
       Summary = graded_claim_html(p$summary, p$summary_grade, p$summary_claimant,
-                                  p$summary_inference_note),
-      issued_on = as.numeric(p$issued)
+                                  p$summary_inference_note)
     )
   })
   table <- do.call(rbind, rows)

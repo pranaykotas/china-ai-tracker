@@ -89,3 +89,25 @@ test_that("policy instruments load with the layers each one touches", {
   expect_equal(nrow(table_data), 4)
   expect_true(any(grepl("Applications", table_data$Layers)))
 })
+
+test_that("the policy table survives a filter that matches nothing", {
+  empty <- seed_policy[vapply(seed_policy$layers,
+                              function(l) "accelerators" %in% l, logical(1)), ][0, ]
+  table_data <- policy_index_table(empty)
+  expect_equal(nrow(table_data), 0)
+  expect_true(all(c("Instrument", "Issuer", "What it says") %in% names(table_data)))
+})
+
+test_that("a government body reporting on itself is voiced, not asserted", {
+  longgang <- seed_applications[seed_applications$id == "longgang-government-ai", ]
+  expect_equal(longgang$claimed_effect_grade, "operator")
+  expect_match(application_effect_html(longgang),
+               "^深圳市龙岗区政务服务和数据管理局 says:")
+})
+
+test_that("a PUE target renders with the decimals its letter carries", {
+  mongolia <- seed_energy[seed_energy$id == "inner-mongolia-hub", ]
+  expect_match(energy_targets_html(mongolia), "PUE below 1.2[^0-9]")
+  delta <- seed_energy[seed_energy$id == "yangtze-delta-hub", ]
+  expect_match(energy_targets_html(delta), "PUE up to 1.25")
+})

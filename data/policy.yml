@@ -1,3 +1,6 @@
+# `issued` is the date the instrument itself carries, not the date a portal published
+# it; the source's own date is the publication date.
+#
 # Supporting data, not a sixth layer: instruments that act across the layers of
 # the frame. Each entry names the layers it touches, so a reader can see which
 # part of the stack a document is aimed at. Summaries state what the instrument
@@ -35,7 +38,7 @@ policy:
     instrument: "发改数据〔2023〕1779号"
     issuer_en: "NDRC, National Data Administration, Cyberspace Administration of China, MIIT and the National Energy Administration"
     issuer_zh: "国家发展改革委、国家数据局、中央网信办、工业和信息化部、国家能源局"
-    issued: "2023-12-29"
+    issued: "2023-12-25"
     layers: ["energy", "factories"]
     summary:
       value: >-
@@ -50,8 +53,8 @@ policy:
     narrative:
       significance: >-
         The instrument that turned the hub map into a constraint on where compute may be
-        built at all, and the first to tie the siting rule to a green-electricity share.
-        Whether either target was met by the end of 2025 is not recorded here.
+        built at all, and that ties the siting rule to a green-electricity share. Whether
+        either target was met by the end of 2025 is not recorded here.
     sources:
       - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202312/t20231229_1363000.html"
         title: "关于深入实施“东数西算”工程加快构建全国一体化算力网的实施意见（发改数据〔2023〕1779号）"
@@ -69,7 +72,7 @@ policy:
     summary:
       value: >-
         Sets adoption targets: by 2027, deep integration of AI with six priority domains
-        and a penetration rate above 70 per cent for next-generation smart terminals and
+        and an adoption rate above 70 per cent for next-generation smart terminals and
         agents; above 90 per cent by 2030; and entry into a new stage of an intelligent
         economy and society by 2035.
       evidence_grade: "official"
@@ -78,8 +81,8 @@ policy:
       significance: >-
         The only instrument recorded here that reaches every layer of the frame, and the
         one that sets the adoption numbers later documents are written against. Its
-        targets are penetration rates for terminals and agents, which is a different
-        quantity from compute installed or models released.
+        targets are adoption rates for terminals and agents, which is a different quantity
+        from compute installed or models released.
     sources:
       - url: "https://www.gov.cn/gongbao/2025/issue_12266/202509/content_7039598.html"
         title: "国务院关于深入实施“人工智能+”行动的意见（国发〔2025〕11号）"

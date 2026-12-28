@@ -119,8 +119,7 @@ energy:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        The hub covers the country's densest concentration of compute demand, yet its
-        approval letter names one cluster, in Shaoguan rather than in Guangzhou or
+        Its approval letter names one cluster, in Shaoguan rather than in Guangzhou or
         Shenzhen, and sets its boundary at a single industrial zone. Real-time work stays
         near the cities; the rest is to move west.
     sources:
@@ -224,8 +223,9 @@ energy:
       evidence_grade: "official"
     role:
       value: >-
-        Optimises the capacity already built before adding more, and takes on compute
-        demand from the east, principally the Yangtze River Delta and the Greater Bay Area
+        Makes prompt use of the capacity already built and raises how efficiently its
+        resources are used, and takes on compute demand from the east, principally the
+        Yangtze River Delta and the Greater Bay Area
       evidence_grade: "official"
     clusters:
       - name_en: "Gui'an data centre cluster"
@@ -241,9 +241,8 @@ energy:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        The only approval letter of the eight whose first instruction for the cluster is
-        to optimise the capacity already standing and raise how much of it is used, rather
-        than to build more.
+        The only approval letter of the eight that asks its cluster to make prompt use of
+        the capacity already standing and raise how much of it is used.
     sources:
       - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310520.html"
         title: "关于同意贵州省启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1842号）"

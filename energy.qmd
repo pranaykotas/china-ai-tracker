@@ -53,7 +53,7 @@ for (i in seq_len(nrow(energy))) {
 ```{r policy, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(policy) > 0}
 on_energy <- policy[vapply(policy$layers, function(l) "energy" %in% l, logical(1)), ]
 datatable(
-  policy_index_table(on_energy)[, c("Instrument", "Number", "Issued", "What it says")],
+  policy_index_table(on_energy)[, c("Instrument", "Number", "Issuer", "Issued", "What it says")],
   escape = FALSE,
   rownames = FALSE,
   class = "display compact",
