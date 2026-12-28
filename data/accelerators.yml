@@ -8,9 +8,12 @@
 #   tracker publishes. Exactly one of maker_id (a Chinese firm) and maker_external
 #   (a foreign maker) is set on every entry.
 #
-# Foreign SKUs are listed because Chinese models and Chinese AI data centres were
-#   built on them, not because they are on sale in China. Several are export-controlled
-#   and some were withdrawn from the market; each entry says which.
+# Foreign SKUs are listed because they bear on what Chinese labs and sites can run,
+#   not because they are on sale in China. Several are export-controlled and some were
+#   withdrawn from the market; each entry says which. Do not write that models or data
+#   centres "were built on them" unless that entry cites a source saying so: only the
+#   H800 (DeepSeek-V3, per DeepSeek's own report) and the H20 (Tencent, per IFP) carry
+#   any such citation, and the H20's is an installation, not a training run.
 #
 # Origin:          Domestic | Foreign  (derived from which maker field is set)
 # Workload:        Training | Inference | Both | Edge | Automotive
