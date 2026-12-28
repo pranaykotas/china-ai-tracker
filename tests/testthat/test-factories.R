@@ -5,6 +5,7 @@ test_that("totals exclude cancelled and idle factories", {
   df <- data.frame(id = c("a","b","c"),
                    status = c("Operational","Cancelled","Idle"),
                    investment_rmb_100m = c(100, 500, 300),
+                   investment_basis = "spent",
                    claimed_flops_p = c(1000, 5000, 2000))
   tot <- factory_totals(df)
   expect_equal(tot$investment_rmb_100m, 100)
@@ -54,6 +55,32 @@ test_that("the drawn China boundary contains nothing inside India's official bou
   point <- sf::st_sfc(sf::st_point(c(79.3, 35.2)), crs = 4326)
   expect_true(any(sf::st_intersects(point, b$india, sparse = FALSE)))
   expect_false(any(sf::st_intersects(point, b$china, sparse = FALSE)))
+})
+
+test_that("a frame with no basis column counts every figure as planned", {
+  df <- data.frame(status = "Operational", claimed_flops_p = 1,
+                   investment_rmb_100m = 5, investment_usd_million = NA_real_)
+  expect_true(is.na(factory_totals(df)$investment_rmb_100m))
+  expect_equal(factory_totals(df)$planned_investment_rmb_100m, 5)
+})
+
+test_that("a total's basis is worded by grade and refuses an ungraded figure", {
+  rows <- data.frame(x = c(1, 2), x_grade = c("official", "operator"),
+                     x_claimant = c(NA, "Huawei"))
+  text <- total_basis_html(rows, "x", "x")
+  expect_match(text, "Stated by government bodies", fixed = TRUE)
+  expect_match(text, "Claims made by Huawei", fixed = TRUE)
+  expect_false(grepl("reported", text))
+  expect_match(text, "evidence-operator", fixed = TRUE)
+  rows$x_grade <- c("official", NA)
+  expect_error(total_basis_html(rows, "x", "x"), "grade")
+})
+
+test_that("cancelled sites do not shrink the circles of built ones", {
+  r <- marker_radius(c(100, 25000, NA), c("Operational", "Cancelled", "Operational"))
+  expect_equal(r[1], 22)
+  expect_equal(r[c(2, 3)], c(12, 6))
+  expect_equal(marker_radius(numeric(0), character(0)), numeric(0))
 })
 
 # ---- The generator, run on the real data in a throwaway directory ----

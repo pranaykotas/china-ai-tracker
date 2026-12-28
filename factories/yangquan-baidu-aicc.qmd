@@ -1,7 +1,7 @@
 ---
 title: "Baidu Yangquan Intelligent Cloud Computing Centre · 百度阳泉智能云计算中心"
 subtitle: "Baidu | Hyperscale Cloud AI"
-description: "The counterweight to the state-backed sites: a hyperscaler's own site, which 量子位 reported served Baidu's own services from April 2021 and outside customers…"
+description: "The counterweight to the state-backed sites: a hyperscaler's own site, which 量子位 reported was in use from April 2021 and open to outside customers only fro…"
 format:
   html:
     open-graph:
@@ -17,7 +17,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The counterweight to the state-backed sites: a hyperscaler's own site, which 量子位 reported served Baidu's own services from April 2021 and outside customers only from December 2022. 量子位 reported in March 2023 that this was where ERNIE Bot's compute came from, which makes it one of the few Chinese sites publicly tied to a named model. The investment figure is the planned figure as reported, not an audited spend, and the 4 EFLOPS claim has no stated precision, so both are held at press grade.
+The counterweight to the state-backed sites: a hyperscaler's own site, which 量子位 reported was in use from April 2021 and open to outside customers only from December 2022. 量子位 reported in March 2023 that this was where ERNIE Bot's compute came from, which makes it one of the few Chinese sites publicly tied to a named model. The investment figure is the planned figure as reported, not an audited spend, and the 4 EFLOPS claim has no stated precision, so both are held at press grade.
 :::
 
 **Chinese name:** 百度阳泉智能云计算中心 (Bǎidù Yángquán Zhìnéng Yún Jìsuàn Zhōngxīn)

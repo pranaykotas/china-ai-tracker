@@ -128,7 +128,7 @@ def test_bad_status_rejected():
 
 
 def test_idle_status_accepted():
-    errs = validate_one({"status": {"value": "Idle", "evidence_grade": "press"}})
+    errs = validate_one({"status": {"value": "Idle", "evidence_grade": "press", "claimant": "量子位"}})
     assert not any("status" in e for e in errs)
 
 
@@ -437,3 +437,55 @@ def test_empty_dataset_is_not_an_error(tmp_path, text):
     _reset()
     assert vd.load_dataset(str(path), "factories") == []
     assert vd.errors == []
+
+
+# ---- claimant, investment basis and qualifiers ----
+
+@pytest.mark.parametrize("grade", ["operator", "press"])
+def test_operator_and_press_blocks_need_a_claimant(grade):
+    errs = run_check({"status": {"value": "Operational", "evidence_grade": grade}})
+    assert any("claimant" in e for e in errs)
+    assert run_check({"status": {"value": "Operational", "evidence_grade": grade,
+                                 "claimant": "新华社"}}) == []
+
+
+def test_a_block_that_states_no_value_needs_no_claimant():
+    assert run_check({"mass_production_date": {"value": None, "evidence_grade": "press"}}) == []
+
+
+def test_other_grades_need_no_claimant():
+    assert run_check({"status": {"value": "Operational", "evidence_grade": "official"}}) == []
+
+
+def seed_factory(factory_id: str) -> dict:
+    data = vd.yaml.safe_load(open(Path(__file__).resolve().parents[1] / "data" / "factories.yml",
+                                  encoding="utf-8"))
+    return next(f for f in data["factories"] if f["id"] == factory_id)
+
+
+def test_claimant_is_required_on_an_accelerator_link():
+    entry = seed_factory("wuhan-aicc")
+    entry["accelerators"][0] = {"sku_id": "ascend-910", "evidence_grade": "press"}
+    assert any("claimant" in e for e in validate_one(entry))
+
+
+def test_misspelt_investment_basis_is_an_error():
+    entry = seed_factory("yangquan-baidu-aicc")
+    entry["investment"]["basis"] = "commited"
+    assert any("investment.basis" in e for e in validate_one(entry))
+
+
+@pytest.mark.parametrize("block,field", [("compute", "qualifier"), ("power", "pue_qualifier")])
+def test_unknown_qualifier_is_an_error(block, field):
+    entry = seed_factory("yangquan-baidu-aicc")
+    entry[block][field] = "roughly-ish"
+    assert any(f"{block}.{field}" in e for e in validate_one(entry))
+
+
+@pytest.mark.parametrize("block,field,figure", [("compute", "qualifier", "claimed_flops_p"),
+                                                ("power", "pue_qualifier", "pue")])
+def test_qualifier_without_its_figure_is_an_error(block, field, figure):
+    entry = seed_factory("yangquan-baidu-aicc")
+    entry[block][field] = "about"
+    entry[block][figure] = None
+    assert any(f"{block}.{field}" in e for e in validate_one(entry))

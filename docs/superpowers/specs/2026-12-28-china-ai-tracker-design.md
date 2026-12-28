@@ -188,6 +188,14 @@ factories:
     sources: []
 ```
 
+Three fields refine the blocks above, and the validator enforces each:
+
+- `claimant`: who made the claim. Required on every `operator` and `press` block that states a value, in every dataset (a block with an explicit `value: null` states none). Pages print it as "<claimant> says…" or "<claimant> reported…". Name the publication or body that made the claim, not a portal that reposted it.
+- `investment.basis`: `planned` | `committed` | `spent`. Only `committed` and `spent` figures enter the investment total; `planned` figures, and figures with no basis, are totalled separately.
+- `compute.qualifier` and `power.pue_qualifier`: optional wording kept from the source, one of `about`, `at least`, `more than`, `up to`, `as low as`, `below`. Each needs its figure.
+
+Compute is likewise totalled in two parts, operational sites and announced or target figures, which are never added together.
+
 `Idle` as a status and the `utilisation` block exist because a meaningful share of the 2023–24 智算中心 wave was reportedly never built out or sits underused. That is among the most policy-relevant facts in the dataset and also the hardest to source. Handling: `Unknown` is the default and is shown as such; a non-`Unknown` state requires a cited source and will usually be graded `press`.
 
 Cancelled and idle projects stay on record but are excluded from investment and compute totals — announced compute that was never installed is not capacity.

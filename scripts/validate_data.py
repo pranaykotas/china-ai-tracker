@@ -41,6 +41,11 @@ FACTORY_TYPE = {"Intelligent Computing Centre", "Hyperscale Cloud AI", "National
 FACTORY_CATEGORY = {"State-Backed", "Private", "JV", "Foreign-Invested"}
 UTILISATION_STATE = {"Reported operating", "Reported idle", "Unknown"}
 PRECISION = {"FP64", "FP32", "FP16", "BF16", "FP8", "INT8", "INT4", "unspecified"}
+# A claim in these grades is printed in the claimant's voice, so it must name one
+CLAIMANT_GRADES = {"operator", "press"}
+INVESTMENT_BASIS = {"planned", "committed", "spent"}
+# Wording printed before a figure, as in "at least 25,000 PFLOPS"
+QUALIFIER = {"about", "at least", "more than", "up to", "as low as", "below"}
 FUNDING_SOURCE = {"Central Govt", "Local Govt", "Private", "Foreign", "Not disclosed"}
 
 # Entry grade = the weakest grade among these. power and utilisation are
@@ -188,6 +193,19 @@ def check_evidence_grade(label: str, field: str, block: dict) -> None:
         return
     if grade == "inferred" and not str(block.get("inference_note") or "").strip():
         err(label, f"{field}.evidence_grade is 'inferred' but there is no inference_note")
+    # An explicit `value: null` states nothing, so there is no claim to attribute
+    states_nothing = "value" in block and block["value"] is None
+    if grade in CLAIMANT_GRADES and not states_nothing and not str(block.get("claimant") or "").strip():
+        err(label, f"{field}.evidence_grade is '{grade}' but there is no claimant")
+
+
+def check_qualifier(label: str, block: dict | None, field: str, key: str, figure: str) -> None:
+    """A qualifier is a known phrase attached to a figure that exists."""
+    if not block or block.get(key) is None:
+        return
+    check_enum(label, f"{field}.{key}", block[key], QUALIFIER)
+    if block.get(figure) is None:
+        err(label, f"{field}.{key} is set but {field}.{figure} is empty")
 
 
 def entry_grade(entry: dict, key_facts: list[str]) -> str | None:
@@ -304,6 +322,12 @@ def validate_factory_entry(f: dict) -> None:
 
     if status_value in ("Cancelled", "Idle") and not (f.get("narrative") or {}).get("significance"):
         warn(label, f"status '{status_value}' with no narrative explaining what happened")
+
+    check_qualifier(label, f.get("compute"), "compute", "qualifier", "claimed_flops_p")
+    check_qualifier(label, f.get("power"), "power", "pue_qualifier", "pue")
+    basis = (f.get("investment") or {}).get("basis")
+    if basis is not None:
+        check_enum(label, "investment.basis", basis, INVESTMENT_BASIS)
 
 
 def validate_factories(path: str = "data/factories.yml") -> int:

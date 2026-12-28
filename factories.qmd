@@ -94,11 +94,11 @@ popup <- function(f) {
     '<div class="popup-row" style="margin-top:6px;"><a href="factories/', f$id, '.html" class="btn-detail">Full Profile →</a></div></div>'
   )
 }
-pins <- factories
+# A site with no coordinates stays in the table but cannot be drawn
+pins <- factories[!is.na(factories$lat) & !is.na(factories$lon), ]
 pins$popup <- vapply(seq_len(nrow(pins)), function(i) popup(pins[i, ]), character(1))
-pins$color <- unname(vapply(pins$status, status_color, character(1)))
-share <- pins$claimed_flops_p / max(pins$claimed_flops_p, na.rm = TRUE)
-pins$radius <- ifelse(is.na(share), 6, 6 + 16 * sqrt(share))
+pins$color <- unname(vapply(pins$status, status_color, character(1), USE.NAMES = FALSE))
+pins$radius <- marker_radius(pins$claimed_flops_p, pins$status)
 # Largest first, so that a small site is drawn on top of a large one
 pins <- pins[order(-pins$radius), ]
 
@@ -114,19 +114,21 @@ map <- leaflet(options = leafletOptions(minZoom = 3, maxZoom = 10)) %>%
 # Cancelled sites go underneath, so they never hide a working site in the same city
 if (nrow(cancelled) > 0) {
   map <- map %>% addCircleMarkers(
-    data = cancelled, lng = ~lon, lat = ~lat, radius = 12,
+    data = cancelled, lng = ~lon, lat = ~lat, radius = ~radius,
     color = ~color, fillColor = "#ffffff", fillOpacity = 0.6, weight = 2.5, dashArray = "3,3",
     popup = ~popup, popupOptions = popup_opts, label = ~name_en, group = "Cancelled projects"
   )
 }
 
 statuses <- c("Operational", "Under Construction", "Approved", "Announced", "On Hold", "Idle", "Cancelled")
-map %>%
-  addCircleMarkers(
+if (nrow(live) > 0) {
+  map <- map %>% addCircleMarkers(
     data = live, lng = ~lon, lat = ~lat, radius = ~radius,
     color = ~color, fillColor = ~color, fillOpacity = 0.8, weight = 1.5,
     popup = ~popup, popupOptions = popup_opts, label = ~name_en, group = "Other projects"
-  ) %>%
+  )
+}
+map %>%
   addLayersControl(
     overlayGroups = c("Other projects", "Cancelled projects"),
     options = layersControlOptions(collapsed = FALSE)
@@ -140,7 +142,7 @@ map %>%
 
 ## All Sites
 
-```{r table, echo=FALSE, warning=FALSE, message=FALSE}
+```{r table, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(factories) > 0}
 rows <- lapply(seq_len(nrow(factories)), function(i) {
   f <- factories[i, ]
   data.frame(

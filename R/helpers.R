@@ -304,7 +304,7 @@ active_factories <- function(df) {
 # ---- TRUE for an investment figure not stated to be committed or spent. A
 # missing basis counts as planned, so money is never promoted to spent. ----
 planned_investment <- function(df) {
-  if (is.null(df[["investment_basis"]])) return(rep(FALSE, nrow(df)))
+  if (is.null(df[["investment_basis"]])) return(rep(TRUE, nrow(df)))
   !df[["investment_basis"]] %in% c("committed", "spent")
 }
 
@@ -383,16 +383,36 @@ factory_investment_html <- function(f) {
   graded_claim_html(text, f$investment_grade, f$investment_claimant, f$investment_inference_note)
 }
 
-# ---- Whose claims a headline total adds up, badged with the weakest grade ----
+# ---- Whose figures a headline total adds up, worded by grade and badged with
+# the weakest one. Stops on an ungraded figure rather than showing "Not graded". ----
 total_basis_html <- function(rows, value, prefix) {
   rows <- rows[!is.na(rows[[value]]), ]
   if (nrow(rows) == 0) return("")
   grades <- rows[[paste0(prefix, "_grade")]]
-  claimants <- unique(rows[[paste0(prefix, "_claimant")]])
-  claimants <- claimants[!is.na(claimants)]
-  weakest <- GRADE_ORDER[max(match(grades, GRADE_ORDER))]
-  source_text <- if (length(claimants) > 0) paste("Claims reported by", paste(claimants, collapse = ", ")) else "Figures derived or published as graded"
-  paste(source_text, evidence_grade_badge_html(weakest))
+  if (!all(grades %in% GRADE_ORDER)) stop("A figure in a total has no evidence grade: ", value)
+  present <- intersect(GRADE_ORDER, grades)
+  phrases <- vapply(present, function(grade) {
+    if (grade == "filing") return("Figures from filings")
+    if (grade == "official") return("Stated by government bodies")
+    if (grade == "inferred") return("Figures inferred by this tracker")
+    claimants <- unique(rows[[paste0(prefix, "_claimant")]][grades == grade])
+    if (anyNA(claimants)) stop("A ", grade, " figure in a total has no claimant: ", value)
+    verb <- if (grade == "operator") "made" else "reported"
+    paste("Claims", verb, "by", paste(claimants, collapse = ", "))
+  }, character(1))
+  paste(paste(phrases, collapse = "; "), evidence_grade_badge_html(present[length(present)]))
+}
+
+# ---- Map circle radius from claimed compute. Scaled to the largest site that is
+# not cancelled, so a cancelled announcement cannot shrink every built one.
+# Cancelled sites get a fixed ring; an undisclosed figure the smallest circle. ----
+marker_radius <- function(flops, status) {
+  live <- flops[status != "Cancelled" & !is.na(flops)]
+  radius <- rep(6, length(flops))
+  known <- status != "Cancelled" & !is.na(flops)
+  if (length(live) > 0 && max(live) > 0) radius[known] <- 6 + 16 * sqrt(flops[known] / max(live))
+  radius[status == "Cancelled"] <- 12
+  radius
 }
 
 # =============================================================================
