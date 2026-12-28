@@ -549,7 +549,7 @@ models:
         - "ModelScope"
         - "GitHub"
     epoch_model_name: null
-    hf_repo: null
+    hf_repo: "XingChen-AGI/Xing4.1-Preview"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -565,3 +565,5 @@ models:
         date: "2026-11-17"
       - url: "https://github.com/XingChen-AGI/Xing4.1-Preview"
         title: "XingChen-AGI/Xing4.1-Preview repository README"
+      - url: "https://huggingface.co/XingChen-AGI/Xing4.1-Preview"
+        title: "XingChen-AGI/Xing4.1-Preview, Hugging Face"

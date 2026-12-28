@@ -65,7 +65,7 @@ These are scores as their claimant published them. This tracker has run none of 
 - ModelScope
 - GitHub
 
-No download count is recorded for this release.
+Hugging Face says: the platform's own download count for the repository XingChen-AGI/Xing4.1-Preview alone was 10,982 in the 30 days to 28 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 
@@ -75,6 +75,7 @@ Epoch AI carries no row for this release, so its specifications are not cross-ch
 
 - [TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks](https://arxiv.org/abs/2611.22115) (17 Nov 2026)
 - [XingChen-AGI/Xing4.1-Preview repository README](https://github.com/XingChen-AGI/Xing4.1-Preview)
+- [XingChen-AGI/Xing4.1-Preview, Hugging Face](https://huggingface.co/XingChen-AGI/Xing4.1-Preview)
 
 ---
 
