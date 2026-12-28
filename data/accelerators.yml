@@ -342,9 +342,8 @@ accelerators:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        The most consequential foreign SKU in the dataset. DeepSeek says in its
-        DeepSeek-V3 Technical Report of December 2024 that the model is trained on a
-        cluster equipped with 2,048 Nvidia H800 GPUs. Lenovo states that "the differences
+        DeepSeek says in its DeepSeek-V3 Technical Report of December 2024 that the model
+        is trained on a cluster equipped with 2,048 Nvidia H800 GPUs. Lenovo states that "the differences
         between the H100 and H800 are the NVLink interface speed and the FP64
         performance".
     sources:
@@ -412,7 +411,8 @@ accelerators:
         updated on 17 June 2025). The body of the analysis argued that planned H20 orders
         were likely illegal under the existing supercomputer end-use controls (15 CFR
         744.23), and asked for new export controls covering inference chips. This entry
-        records no current status. The entry is kept because Chinese models ran on the H20.
+        records no current status. The entry is kept because the Institute for Progress
+        wrote that Tencent had installed H20s in a facility used to train a large model.
     last_verified: "2026-12-28"
     narrative:
       significance: >-

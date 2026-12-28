@@ -1,7 +1,7 @@
 ---
 title: "H800"
 subtitle: "Nvidia | Foreign accelerator"
-description: "The most consequential foreign SKU in the dataset."
+description: "DeepSeek says in its DeepSeek-V3 Technical Report of December 2024 that the model is trained on a cluster equipped with 2,048 Nvidia H800 GPUs."
 format:
   html:
     open-graph:
@@ -22,7 +22,7 @@ Foreign parts are listed so that a site or model that used one can be linked to 
 
 ::: {.callout-tip}
 ## Why This Matters
-The most consequential foreign SKU in the dataset. DeepSeek says in its DeepSeek-V3 Technical Report of December 2024 that the model is trained on a cluster equipped with 2,048 Nvidia H800 GPUs. Lenovo states that "the differences between the H100 and H800 are the NVLink interface speed and the FP64 performance".
+DeepSeek says in its DeepSeek-V3 Technical Report of December 2024 that the model is trained on a cluster equipped with 2,048 Nvidia H800 GPUs. Lenovo states that "the differences between the H100 and H800 are the NVLink interface speed and the FP64 performance".
 :::
 
 

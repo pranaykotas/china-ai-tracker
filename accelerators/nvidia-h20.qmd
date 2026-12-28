@@ -66,7 +66,7 @@ No date recorded.
 
 The Institute for Progress reported: Shortly after the Institute's analysis was published, Nvidia disclosed that the US government had informed it that the export of H20 chips violates supercomputer end-use restrictions. <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
-**Tracker's note:** From the editor's note to the Institute's analysis of 15 April 2025 (page marked as updated on 17 June 2025). The body of the analysis argued that planned H20 orders were likely illegal under the existing supercomputer end-use controls (15 CFR 744.23), and asked for new export controls covering inference chips. This entry records no current status. The entry is kept because Chinese models ran on the H20.
+**Tracker's note:** From the editor's note to the Institute's analysis of 15 April 2025 (page marked as updated on 17 June 2025). The body of the analysis argued that planned H20 orders were likely illegal under the existing supercomputer end-use controls (15 CFR 744.23), and asked for new export controls covering inference chips. This entry records no current status. The entry is kept because the Institute for Progress wrote that Tencent had installed H20s in a facility used to train a large model.
 
 ## Performance Claims
 
