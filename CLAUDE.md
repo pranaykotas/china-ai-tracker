@@ -49,7 +49,7 @@ Shared fields: `id`, `name_en` / `name_zh` / `name_pinyin`, `location` with `lat
 
 Fields the renderer requires, validated by `scripts/validate_data.py`:
 
-- `claimant`: who made the claim. Required on every `operator` and `press` block stating a value (a block with an explicit `value: null` states none). Pages print "<claimant> says…" or "<claimant> reported…". Name the publication or body that reported it, never a portal that reposted it: 10jqka, 21经济网 and the like carry other papers' stories under their own masthead.
+- `claimant`: who made the claim. Required on every `operator` and `press` block stating a value (a block with an explicit `value: null` states none). Pages print "<claimant> says…" or "<claimant> reported…". Name the publication or body that reported it, never a portal that reposted it. A republished copy often carries the originating paper's byline: read the byline, not the masthead. Where a story is read on a mirror (10jqka, 网易号/搜狐号, or a newspaper site reprinting another paper), the claimant is the paper that wrote it.
 - `investment.basis`: `planned` | `committed` | `spent`. Only `committed` and `spent` enter the investment total; `planned`, and a figure with no basis, are totalled separately. A missing basis counts as planned, so money is never promoted to spent.
 - `compute.qualifier` and `power.pue_qualifier`: optional wording kept from the source — `about`, `at least`, `more than`, `up to`, `as low as`, `below`. Each needs its figure.
 
