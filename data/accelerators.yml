@@ -66,6 +66,7 @@ accelerators:
       interconnect: null
       power_w: 310
       evidence_grade: "press"
+      claimant: "VentureBeat"
       note: >-
         Huawei's launch claims as reported by VentureBeat on 23 August 2019: 256 TFLOPS
         FP16, 512 TOPS INT8, about 310 W. Eric Xu said at the launch that the chip
@@ -75,6 +76,7 @@ accelerators:
       foundry: "TSMC"
       node: "7nm"
       evidence_grade: "press"
+      claimant: "Tom's Hardware"
       note: >-
         Tom's Hardware reported on 31 December 2025 that "the original Ascend 910,
         introduced in 2019, was manufactured on TSMC's 7nm process", and that sanctions
@@ -86,6 +88,7 @@ accelerators:
         December 2025 that US sanctions forced the Ascend generations after this one onto
         SMIC's N+1 and N+2 processes; this part was made at TSMC before that.
       evidence_grade: "press"
+      claimant: "Tom's Hardware"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -149,6 +152,7 @@ accelerators:
       interconnect: "784 GB/s die-to-die"
       power_w: null
       evidence_grade: "press"
+      claimant: "Tom's Hardware"
       note: >-
         Tom's Hardware reported on 5 December 2025 that the 910C "delivers up to 800
         TFLOPS of FP16 performance", carries 128 GB of HBM at 3.2 TB/s, and is a
@@ -162,6 +166,7 @@ accelerators:
       foundry: "SMIC"
       node: "N+2 (7nm-class)"
       evidence_grade: "press"
+      claimant: "AI News"
       note: >-
         AI News reported in April 2025 that SMIC "is producing some of the main components
         for the 910C" on a 7nm-class process and that yields remained a concern. What is
@@ -179,6 +184,7 @@ accelerators:
         reported in October 2025 that TSMC said shipments of the dies found in the sampled
         packages had been halted. Neither source quantifies the effect on output.
       evidence_grade: "press"
+      claimant: "AI News and Notebookcheck"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -229,6 +235,7 @@ accelerators:
       interconnect: "MTLink; 240 GB/s I/O interface bandwidth; PCIe 5.0 x16"
       power_w: 450
       evidence_grade: "operator"
+      claimant: "Moore Threads"
       note: >-
         Moore Threads' own product page gives 48 GB of memory, 768 GB/s of memory
         bandwidth, 240 GB/s of I/O interface bandwidth, PCIe 5.0 x16, MTLink die-to-die
@@ -292,6 +299,7 @@ accelerators:
       interconnect: "NVLink 400 GB/s; PCIe Gen5 x16 at 128 GB/s"
       power_w: 350
       evidence_grade: "operator"
+      claimant: "Lenovo"
       note: >-
         Figures for the PCIe Gen5 80GB card, from Lenovo's ThinkSystem product guide:
         80 GB HBM2e, 2 TB/s of memory bandwidth, 528 fourth-generation Tensor Cores,
@@ -316,6 +324,7 @@ accelerators:
         PCIe cards as withdrawn from marketing on 31 October 2023. It is listed here
         because Chinese labs trained on it, not because it can be bought in China.
       evidence_grade: "operator"
+      claimant: "Lenovo"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -362,6 +371,7 @@ accelerators:
       interconnect: "NVLink up to 900 GB/s"
       power_w: null
       evidence_grade: "press"
+      claimant: "The Institute for Progress"
       note: >-
         From the Institute for Progress analysis of 15 April 2025: "296 TFLOPS of INT8,
         148 TFLOPS of FP16, 74 TFLOPS of TF32, 44 TFLOPS of FP32", and 4th-generation
@@ -384,6 +394,7 @@ accelerators:
         records no current status. Listed here because Chinese models ran on it, not
         because its sale is settled.
       evidence_grade: "press"
+      claimant: "The Institute for Progress"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
