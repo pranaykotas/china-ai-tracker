@@ -101,9 +101,9 @@ jobs:
         run: Rscript R/generate_model_pages.R
 
       - name: Commit refreshed statistics
+        id: commit
         if: ${{ !cancelled() && steps.fetch.outcome == 'success' }}
         env:
-          GH_TOKEN: ${{ github.token }}
           PAGES: ${{ steps.pages.outcome }}
         run: |
           # Never commit a half-written file
@@ -124,8 +124,7 @@ jobs:
           git commit -m "data: refresh Epoch AI and Hugging Face model statistics"
           git pull --rebase
           git push
-          # A push made with the workflow token does not start other workflows
-          gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
 
       - if: steps.cadence.outputs.run == 'true'
         name: Check digest secrets
@@ -183,9 +182,19 @@ jobs:
       # A push made with the workflow token does not start test.yml, so the
       # bot's commit is checked here. A failure leaves the refresh in place.
       - name: Validate the committed data
+        id: validate
         if: ${{ !cancelled() && steps.fetch.outcome == 'success' }}
         run: python scripts/validate_data.py --offline
 
       - name: Run R tests on the committed data
+        id: tests
         if: ${{ !cancelled() && steps.fetch.outcome == 'success' }}
         run: Rscript -e 'testthat::test_dir("tests/testthat")'
+
+      # Only once both checks pass. A push made with the workflow token does not
+      # start other workflows, so the deploy is started here.
+      - name: Deploy the refreshed statistics
+        if: ${{ !cancelled() && steps.commit.outputs.pushed == 'true' && steps.validate.outcome == 'success' && steps.tests.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"

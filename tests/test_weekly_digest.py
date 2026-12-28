@@ -5,6 +5,7 @@ import shutil
 import sys
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -58,7 +59,9 @@ def test_only_a_query_that_both_sources_failed_counts_as_not_checked(monkeypatch
 @pytest.mark.parametrize("source", [_blocked, _quiet])
 def test_a_dead_news_feed_sends_a_warning_and_fails(monkeypatch, tmp_path, source):
     """Nothing reaches Claude, and no "No news" list is emailed."""
-    pytest.importorskip("markdown")
+    # Only the digest workflow installs `markdown`; the warning is plain text either way
+    monkeypatch.setitem(sys.modules, "markdown",
+                        SimpleNamespace(markdown=lambda text, **options: text))
     shutil.copytree(ROOT / "data", tmp_path / "data", ignore=shutil.ignore_patterns("shp"))
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(wd.time, "sleep", lambda s: None)
@@ -74,7 +77,7 @@ def test_a_dead_news_feed_sends_a_warning_and_fails(monkeypatch, tmp_path, sourc
     assert "(FAILED)" in (tmp_path / "data/digest.txt").read_text(encoding="utf-8")
 
 
-def test_the_dead_feed_is_caught_without_the_markdown_package(data, monkeypatch):
+def test_a_dead_feed_says_how_many_searches_failed(data, monkeypatch):
     monkeypatch.setattr(wd.time, "sleep", lambda s: None)
     monkeypatch.setattr(wd, "_google_items", _blocked)
     monkeypatch.setattr(wd, "_bing_items", _blocked)
