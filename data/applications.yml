@@ -76,11 +76,10 @@ applications:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        The deployment in this dataset with the strongest paper trail: a listed company
-        reporting its own coverage in an annual report rather than a press release. It is
-        also the deployment furthest from a laboratory benchmark. The system suggests
-        diagnoses to general practitioners at county level and below, which is where
-        China's health system is thinnest.
+        A listed company reporting its own coverage in an annual report rather than a
+        press release, which is as good as the paper trail gets in this layer. It is also
+        the deployment furthest from a laboratory benchmark: the system suggests diagnoses
+        to general practitioners at county level and below.
       what_it_does: >-
         A clinical decision support system that reads a consultation record and suggests
         diagnoses, flags prescriptions it judges unreasonable, and helps generate the
@@ -113,9 +112,9 @@ applications:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        The deployment that most often stands in for Chinese AI in Western coverage, and
-        the one where the disclosed numbers describe distance and growth rates rather than
-        rides, revenue or cost per ride. What the service costs to run is not disclosed.
+        A deployment with a filing behind it and, even so, a thin set of numbers in it:
+        Baidu discloses distance covered and a growth rate, not rides, revenue or cost per
+        ride. What the service costs to run is not disclosed.
       what_it_does: >-
         Driverless taxis hailed through an app, operating commercially in Chinese cities
         and, since 2026, in Dubai, with road testing in London and Hong Kong.
@@ -148,14 +147,13 @@ applications:
     narrative:
       significance: >-
         An application of models to a setting where the alternative is a person walking
-        underground, which is why the claimed effect is stated as inspection frequency
-        rather than accuracy. It is also the clearest published statement of the limit on
-        this kind of deployment: Huawei says a model trained at one mine does not carry
-        over to another, because the gas and rock-burst conditions differ.
+        underground, which is why the effect claimed for it is stated as inspection
+        frequency rather than accuracy. Every figure on the page is Huawei's own, written
+        up as a customer case study, and the entry is graded accordingly.
       what_it_does: >-
         Vision, graph, multimodal and language models trained at Xinglongzhuang coal mine
-        and applied across coal production — mining, excavation, transport, hoisting and
-        washing — mainly to recognise unsafe conditions on camera feeds.
+        and applied across coal production — mining, excavation, machinery, transport,
+        communications and washing — mainly to recognise unsafe conditions on camera feeds.
     sources:
       - url: "https://e.huawei.com/cn/case-studies/industries/mining/shandong-energy-pangu-2023"
         title: "山东能源集团：盘古矿山大模型（华为案例）"
@@ -183,8 +181,8 @@ applications:
       significance: >-
         A district administration running a 671-billion-parameter model on domestic
         accelerators inside its own network, which is a different proposition from buying
-        an API. It is the clearest published case of the compute layer, the silicon layer
-        and an open-weight release meeting in one deployment.
+        an API. In this dataset it is the one deployment where domestic silicon, an
+        open-weight release and the buyer's own compute meet.
       what_it_does: >-
         DeepSeek-R1 at full size, deployed on Huawei Ascend hardware on the district's
         government extranet in February 2025, as the base for around 40 applications

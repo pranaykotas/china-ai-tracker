@@ -81,10 +81,9 @@ energy:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        The only hub with a cluster that straddles three provincial-level boundaries,
-        which is the point of it: the demonstration zone was created to test
-        cross-boundary coordination, and the data centre cluster was placed inside it.
-        Wuhu, in Anhui, is the second cluster and the cheaper one.
+        The only hub here whose cluster straddles three provincial-level boundaries: the
+        starting area runs across Shanghai, Jiangsu and Zhejiang, inside the delta's
+        integrated development demonstration zone. Wuhu, in Anhui, is its second cluster.
     sources:
       - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202202/t20220216_1315623.html"
         title: "关于同意长三角地区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2022〕211号）"
