@@ -4,6 +4,8 @@ name: Build and Deploy to GitHub Pages
 # repository must not block a deploy. The digest workflow does the refresh.
 # It validates offline for the same reason: test.yml does the cross-repo
 # maker_id check, so an outage of the sibling site cannot block a deploy.
+# A failed validation or R test stops the deploy, and the site already published
+# stays up: stale figures are better than figures that failed their tests.
 
 on:
   push:
@@ -60,8 +62,14 @@ jobs:
             any::rnaturalearthdata
             any::knitr
             any::rmarkdown
+            any::ragg
+            any::testthat
 
       - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2
+
+      # Before the generators, so that the tests see the committed files
+      - name: Run R tests
+        run: Rscript -e 'testthat::test_dir("tests/testthat")'
 
       - name: Generate factory pages
         run: Rscript R/generate_factory_pages.R
