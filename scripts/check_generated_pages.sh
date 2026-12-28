@@ -57,7 +57,10 @@ PY
 
 hashes=$(mktemp)
 Rscript R/generate_social_cards.R --hashes "$hashes" >/dev/null
-changed=$(diff images/card-hashes.tsv "$hashes" || true)
+# A missing or unreadable list must fail too: diff says why on stderr
+status=0
+changed=$(diff images/card-hashes.tsv "$hashes" 2>&1) || status=$?
+if [ "$status" -ne 0 ] && [ -z "$changed" ]; then changed="diff failed with status $status"; fi
 
 failed=0
 if [ -n "$changed" ]; then

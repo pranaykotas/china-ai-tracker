@@ -15,6 +15,17 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import weekly_digest as wd  # noqa: E402
 
 
+def _no_client(**options):
+    raise AssertionError("a test tried to call Claude")
+
+
+@pytest.fixture(autouse=True)
+def no_live_claude(monkeypatch):
+    """No test may make a paid call, even on a machine with a key and the SDK."""
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setitem(sys.modules, "anthropic", SimpleNamespace(Anthropic=_no_client))
+
+
 @pytest.fixture
 def data(monkeypatch):
     monkeypatch.chdir(ROOT)
@@ -67,7 +78,6 @@ def test_a_dead_news_feed_sends_a_warning_and_fails(monkeypatch, tmp_path, sourc
     monkeypatch.setattr(wd.time, "sleep", lambda s: None)
     monkeypatch.setattr(wd, "_google_items", source)
     monkeypatch.setattr(wd, "_bing_items", source)
-    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     with pytest.raises(SystemExit) as stop:
         wd.main()
     assert "No entry was checked" in str(stop.value)
@@ -118,3 +128,89 @@ def test_source_quality_flags_weak_and_old_sources():
     assert "**Only weak sources** (Wikipedia, Baidu Baike, Zhihu, self-media reposts): 1" in report
     assert "old (`labs/old`): newest source 2000-01-01" in report
     assert "energy/hub" not in report
+
+
+def test_prompt_asks_for_a_grade_on_every_change():
+    prompt = wd.SYNTHESIS_PROMPT
+    assert "Every suggested change carries an evidence grade. No exceptions." in prompt
+    assert "- Evidence grade: filing | official | operator | press | inferred" in prompt
+
+
+def test_prompt_and_email_label_edits_as_candidates(monkeypatch):
+    monkeypatch.setitem(sys.modules, "markdown",
+                        SimpleNamespace(markdown=lambda text, **options: text))
+    prompt = wd.SYNTHESIS_PROMPT
+    assert 'Label every suggested edit "candidate: open the source before entering".' in prompt
+    assert "Suggested YAML edit (candidate: open the source before entering)" in prompt
+    assert "only if it appears verbatim in the headline" in prompt
+    # The fixed line stands even when the model's text says nothing of the kind
+    assert "is a candidate: open the source before entering it." in wd.to_html("s", "body")
+
+
+def test_prompt_defines_the_not_checked_section():
+    assert "\n### Not checked\n" in wd.SYNTHESIS_PROMPT
+
+
+def _claude(monkeypatch, stop_reason="end_turn", text="THE DIGEST"):
+    """Stand in for the SDK; returns the list of requests made."""
+    content = [SimpleNamespace(type="text", text=text)] if text else []
+    response = SimpleNamespace(stop_reason=stop_reason, content=content,
+                               usage=SimpleNamespace(input_tokens=1, output_tokens=2))
+    requests_made = []
+
+    class Stream:
+        def __enter__(self):
+            return SimpleNamespace(get_final_message=lambda: response)
+
+        def __exit__(self, *exc):
+            return False
+
+    def stream(**request):
+        requests_made.append(request)
+        return Stream()
+
+    client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(stream=stream)))
+    monkeypatch.setitem(sys.modules, "anthropic",
+                        SimpleNamespace(Anthropic=lambda **options: client))
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-key")
+    return requests_made
+
+
+def _digest_with(data, monkeypatch, failed, headlines=5):
+    """generate_digest over exactly 40 queries, `failed` of them unsearched."""
+    monkeypatch.setattr(wd, "QUERIES", [(f"q{i}", "en") for i in range(40)])
+    monkeypatch.setattr(wd, "build_auto_queries", lambda d: [])
+    monkeypatch.setattr(wd, "fetch_snippets", lambda queries: ("RESULTS", failed, headlines))
+    return wd.generate_digest(data, "2026-01-01")
+
+
+def test_ten_failed_searches_of_forty_still_reach_claude(data, monkeypatch):
+    made = _claude(monkeypatch)
+    digest, problem = _digest_with(data, monkeypatch, failed=10)
+    assert len(made) == 1 and problem is None
+    assert "10 of 40 searches failed" in digest and digest.endswith("THE DIGEST")
+
+
+def test_eleven_failed_searches_of_forty_do_not(data, monkeypatch):
+    made = _claude(monkeypatch)
+    digest, problem = _digest_with(data, monkeypatch, failed=11)
+    assert made == [] and digest == ""
+    assert "11 of 40 searches failed" in problem
+
+
+@pytest.mark.parametrize("stop_reason, text, expected", [
+    ("refusal", "", "declined"),
+    ("max_tokens", "HALF A DIGEST", "cut off"),
+    ("max_tokens", "", "No digest was written"),
+])
+def test_an_incomplete_reply_is_a_problem(data, monkeypatch, stop_reason, text, expected):
+    _claude(monkeypatch, stop_reason, text)
+    digest, problem = _digest_with(data, monkeypatch, failed=0)
+    assert expected in problem
+    assert digest == text
+
+
+@pytest.mark.parametrize("status", ["0", "1"])
+def test_the_email_does_not_vouch_for_checks_still_to_run(data, monkeypatch, status):
+    monkeypatch.setenv("STATS_REFRESH_STATUS", status)
+    assert "had not run when this email was written" in wd.build_stats_section(data)

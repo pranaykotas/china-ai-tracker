@@ -204,6 +204,11 @@ evidence grade for each.
 New instruments or export-control changes. State an evidence grade for each.
 Write "None this fortnight." if there are none.
 
+### Not checked
+
+The ids of tracked entries whose query is marked SEARCH FAILED and that appear
+in no section above. Write "None." if no query failed.
+
 ### No news
 
 The ids of tracked entries that appear in no section above.
@@ -536,7 +541,7 @@ def build_stats_section(data: dict[str, list]) -> str:
     if not status:
         lines.append("Not run as part of this digest.")
     elif status == "0":
-        lines.append("Completed.")
+        lines.append("The fetch completed.")
         warnings = [w.strip() for w in log.splitlines() if w.strip().startswith("warning")]
         if warnings:
             lines += [""] + [f"- {w}" for w in warnings]
@@ -547,6 +552,10 @@ def build_stats_section(data: dict[str, list]) -> str:
                    "It wrote nothing; the earlier figures are unchanged.")
         lines.append(f"**FAILED** (exit status {status}). {outcome}")
         lines += ["", "```", *log.splitlines()[-30:], "```"]
+    if status:
+        lines += ["", "The data checks (validator and R tests) had not run when this email was "
+                      "written. Look at the workflow run for their result: if they failed, the "
+                      "site has not been rebuilt."]
 
     path = "data/model_stats.yml"
     figures = load_yaml(path) if os.path.exists(path) else {}
