@@ -14,6 +14,8 @@
 #   "P" (1 P = 1 PFLOPS) and "E" (1 EFLOPS = 1,000 PFLOPS). Precision is almost never
 #   stated, so it is recorded as "unspecified" rather than assumed to be FP16.
 # Investment: total_rmb_100m in ¥亿 (100 million yuan); total_usd_million in $ million.
+#   `basis` is planned | committed | spent. Only committed or spent money enters the
+#   investment total; a planned figure, or one with no basis, is totalled apart.
 # Coordinates: the centroid of the prefecture-level city named in the sources, not the
 #   site itself. No source consulted published site coordinates, and inventing them
 #   would put a false precision on the map. The city is sourced; the point is not.
@@ -254,6 +256,7 @@ factories:
       total_rmb_100m: 47.08
       total_usd_million: null
       source: "Private"
+      basis: "planned"
       evidence_grade: "press"
       claimant: "量子位"
     utilisation:
@@ -312,6 +315,7 @@ factories:
       total_rmb_100m: 25
       total_usd_million: null
       source: "Private"
+      basis: "planned"
       evidence_grade: "press"
       claimant: "同花顺财经"
     last_verified: "2026-12-28"
