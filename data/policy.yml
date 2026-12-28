@@ -1,5 +1,4 @@
-# `issued` is the date the instrument itself carries, not the date a portal published
-# it; the source's own date is the publication date.
+# `issued` is the date the instrument itself carries, not the date a portal published it.
 #
 # Supporting data, not a sixth layer: instruments that act across the layers of
 # the frame. Each entry names the layers it touches, so a reader can see which
@@ -52,9 +51,10 @@ policy:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        The instrument that turned the hub map into a constraint on where compute may be
-        built at all, and that ties the siting rule to a green-electricity share. Whether
-        either target was met by the end of 2025 is not recorded here.
+        The instrument that turned the hub map into a constraint on where a new large or
+        very large data centre may be built, as a rule not outside a hub node, and that
+        ties the siting rule to a green-electricity share. Whether either target was met
+        by the end of 2025 is not recorded here.
     sources:
       - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202312/t20231229_1363000.html"
         title: "关于深入实施“东数西算”工程加快构建全国一体化算力网的实施意见（发改数据〔2023〕1779号）"

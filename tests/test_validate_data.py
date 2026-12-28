@@ -807,3 +807,12 @@ def test_register_direction_keys_are_checked():
     _reset()
     vd.validate_miit_register({"id": "r", "directions": [{"name_en": "Base", "cuont": 3}]})
     assert any("unknown key 'cuont'" in e for e in vd.errors), vd.errors
+
+
+def test_an_applications_file_with_no_register_is_not_an_error(tmp_path):
+    """The page generator treats the register as optional, so the validator must too."""
+    path = tmp_path / "applications.yml"
+    path.write_text("applications:\n  - id: a\n", encoding="utf-8")
+    _reset()
+    vd.validate_applications(str(path))
+    assert not any("miit_register" in e for e in vd.errors), vd.errors

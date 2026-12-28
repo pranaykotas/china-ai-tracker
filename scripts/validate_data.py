@@ -206,6 +206,16 @@ def load_dataset(path: str, key: str) -> list:
     return raw[key] or []
 
 
+def read_sibling_block(path: str, key: str):
+    """A mapping stored alongside a dataset's entry list, such as applications.yml's
+    miit_register. Its absence is not an error: the page generator treats the block as
+    optional, so load_dataset's missing-key error would stop a build the site survives.
+    """
+    with open(path, encoding="utf-8") as handle:
+        raw = yaml.safe_load(handle)
+    return raw.get(key) if isinstance(raw, dict) else None
+
+
 def check_ids(entries: list, file_label: str) -> None:
     ids = [e.get("id") for e in entries]
     dupes = {i for i in ids if ids.count(i) > 1}
@@ -941,7 +951,7 @@ def validate_applications(path: str = "data/applications.yml") -> int:
     check_ids(entries, path)
     for a in entries:
         validate_application_entry(a)
-    validate_miit_register(load_dataset(path, "miit_register"))
+    validate_miit_register(read_sibling_block(path, "miit_register"))
     return len(entries)
 
 
