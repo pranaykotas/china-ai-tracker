@@ -6,6 +6,15 @@ library(glue)
 
 factories <- load_factories("data/factories.yml")
 accelerators <- load_accelerators("data/accelerators.yml")
+energy <- load_energy("data/energy.yml")
+
+# ---- The 东数西算 hub node a site sits in, where its entry names one. A site with
+# no hub recorded is not a site outside every hub: nobody here has sourced it. ----
+hub_names <- setNames(energy$name_en, energy$id)
+hub_line <- function(hub) {
+  if (is.na(hub)) return("Not recorded")
+  paste0("[", name_or(hub_names, hub), "](/energy.html)")
+}
 
 if (!dir.exists("factories")) dir.create("factories")
 remove_orphan_pages("factories", factories$id)
@@ -45,6 +54,7 @@ format:
 | **Type** | {type} |
 | **Category** | {category} |
 | **Location** | {city}, {province} |
+| **Hub node** | {hub} |
 | **Status** | {status} |
 | **Claimed compute** | {compute} |
 | **Investment (as reported)** | {investment} |
@@ -136,6 +146,7 @@ for (i in seq_len(nrow(factories))) {
     status = factory_status_html(f),
     compute = factory_compute_html(f),
     investment = factory_investment_html(f),
+    hub = hub_line(f$hub),
     last_verified = if (is.na(f$last_verified)) "Not recorded" else format(f$last_verified, "%d %b %Y"),
     entry_badge = evidence_grade_badge_html(f$entry_grade),
     what_it_runs = if (nzchar(f$what_it_runs)) f$what_it_runs else "*Not yet researched.*",

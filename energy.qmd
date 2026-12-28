@@ -1,5 +1,62 @@
 ---
 title: "Energy"
+subtitle: "The eight national hub nodes, the clusters inside them, and the targets each was approved against"
+description: "The 东数西算 national hub nodes and their data centre clusters, with the approval instrument, the starting-area boundary and the efficiency targets set for each."
 ---
 
-Data not yet published.
+```{r setup, include=FALSE}
+source("R/helpers.R")
+library(DT)
+
+energy <- load_energy("data/energy.yml")
+factories <- load_factories("data/factories.yml")
+policy <- load_policy("data/policy.yml")
+```
+
+Layer one of the frame. An entry here is a national hub node of the 全国一体化算力网络 (the national integrated computing network) or a data centre cluster inside one, never an individual power plant. The megawatts drawn by a particular site live on that site's own page in the [AI factories](factories.qmd) layer, and are usually inferred.
+
+Each hub was approved by a reply letter from the NDRC, the Cyberspace Administration of China, MIIT and the National Energy Administration. Those letters are the source for everything on this page. They set the clusters, draw the starting-area boundary, and fix two targets: a cap on power usage effectiveness and a floor on how full the racks must be. **They state no installed capacity and no generation mix, so none is recorded here.** The four hubs approved in December 2021 carry a PUE target below 1.2; the four approved in February 2022 carry one of up to 1.25.
+
+```{r table, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(energy) > 0}
+table_data <- energy_index_table(energy, factories)
+
+datatable(
+  table_data,
+  escape = FALSE,
+  rownames = FALSE,
+  class = "display compact",
+  options = list(pageLength = 10, dom = "ft", scrollX = TRUE)
+)
+```
+
+"Sites tracked" counts the AI factories recorded in *this* tracker that name the hub, not the data centres the hub holds. A hub showing zero is a gap in this dataset, not an empty hub.
+
+## What Each Hub Was Asked To Do
+
+```{r roles, echo=FALSE, results="asis", eval=nrow(energy) > 0}
+for (i in seq_len(nrow(energy))) {
+  e <- energy[i, ]
+  cat("### ", e$name_en, " · ", e$name_zh, "\n\n", sep = "")
+  cat(graded_claim_html(e$role, e$role_grade, e$role_claimant, e$role_inference_note),
+      "\n\n", sep = "")
+  cat("**Designated:** ",
+      graded_claim_html(e$designation, e$designation_grade, e$designation_claimant,
+                        e$designation_inference_note), "\n\n", sep = "")
+  cat(energy_clusters_html(e), "\n\n", sep = "")
+  cat(e$significance, "\n\n", sep = "")
+  cat(source_lines(e$sources[[1]]), "\n\n", sep = "")
+}
+```
+
+## Instruments That Act On This Layer
+
+```{r policy, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(policy) > 0}
+on_energy <- policy[vapply(policy$layers, function(l) "energy" %in% l, logical(1)), ]
+datatable(
+  policy_index_table(on_energy)[, c("Instrument", "Number", "Issued", "What it says")],
+  escape = FALSE,
+  rownames = FALSE,
+  class = "display compact",
+  options = list(pageLength = 10, dom = "t", scrollX = TRUE)
+)
+```

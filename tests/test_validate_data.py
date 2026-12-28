@@ -677,3 +677,127 @@ def test_every_shipped_benchmark_score_is_a_claim_with_a_claimant():
 def test_a_distribution_that_is_not_a_mapping_reports_rather_than_crashes(value):
     errs = validate_models_data([{"id": "m", "distribution": value}])
     assert any("must be a mapping" in e for e in errs)
+
+
+# ---- energy.yml, applications.yml and policy.yml ----
+
+def validate_applications_data(entries: list[dict]) -> list[str]:
+    """Validate a list of application entries as given; return the errors."""
+    _reset()
+    for a in entries:
+        vd.validate_application_entry(a)
+    return list(vd.errors)
+
+
+def validate_energy_data(entries: list[dict]) -> list[str]:
+    """Validate a list of energy entries as given; return the errors."""
+    _reset()
+    for e in entries:
+        vd.validate_energy_entry(e)
+    return list(vd.errors)
+
+
+def validate_policy_data(entries: list[dict]) -> list[str]:
+    """Validate a list of policy entries as given; return the errors."""
+    _reset()
+    for p in entries:
+        vd.validate_policy_entry(p)
+    return list(vd.errors)
+
+
+def test_application_claim_must_carry_a_claimant_and_grade():
+    errs = validate_applications_data([{"id": "a", "claimed_effect": {"text": "90% accuracy"}}])
+    assert any("claimant" in e or "evidence_grade" in e for e in errs)
+
+
+def test_application_sector_must_be_a_known_value():
+    errs = validate_applications_data([{"id": "a", "sector": "Vibes"}])
+    assert any("sector" in e for e in errs)
+
+
+def test_application_effect_dated_in_the_future_is_rejected():
+    errs = validate_applications_data([{"id": "a", "claimed_effect": {
+        "value": "x", "evidence_grade": "press", "claimant": "Caixin", "as_of": "2099-01-01"}}])
+    assert any("as_of" in e for e in errs)
+
+
+def test_an_application_with_no_effect_recorded_warns_rather_than_errors():
+    _reset()
+    vd.validate_application_entry({"id": "a", "sector": "Mining", "name_en": "x",
+                                   "sources": [{"url": "https://e.x/a", "title": "t"}]})
+    assert vd.errors == []
+    assert any("claimed_effect" in w for w in vd.warnings)
+
+
+def test_energy_cluster_keys_are_checked():
+    errs = validate_energy_data([{"id": "h", "clusters": [{"name_en": "C", "stating_area_en": "x"}]}])
+    assert any("unknown key 'stating_area_en'" in e for e in errs), errs
+
+
+def test_energy_blocks_carry_grades():
+    errs = validate_energy_data([{"id": "h", "role": {"value": "takes eastern demand"}}])
+    assert any("role.evidence_grade" in e for e in errs), errs
+
+
+def test_energy_pue_target_outside_the_plausible_range_is_rejected():
+    errs = validate_energy_data([{"id": "h", "targets": {"pue_max": 4.0,
+                                                         "evidence_grade": "official"}}])
+    assert any("pue_max" in e for e in errs), errs
+
+
+def test_energy_entry_needs_at_least_one_province():
+    errs = validate_energy_data([{"id": "h", "name_en": "Hub",
+                                  "sources": [{"url": "https://e.x/a", "title": "t"}]}])
+    assert any("provinces" in e for e in errs), errs
+
+
+def test_policy_layer_must_be_one_of_the_five():
+    errs = validate_policy_data([{"id": "p", "layers": ["energy", "vibes"]}])
+    assert any("layers" in e for e in errs), errs
+
+
+def test_policy_entry_needs_an_instrument_number_and_a_layer():
+    errs = validate_policy_data([{"id": "p", "name_en": "Plan",
+                                  "sources": [{"url": "https://e.x/a", "title": "t"}]}])
+    assert any("instrument" in e for e in errs), errs
+    assert any("layers" in e for e in errs), errs
+
+
+def test_the_miit_register_total_is_a_counted_official_figure():
+    _reset()
+    vd.validate_miit_register({"id": "r", "designated_total": {"value": -3,
+                                                               "evidence_grade": "official"}})
+    assert any("designated_total" in e for e in vd.errors), vd.errors
+
+
+def test_a_register_direction_with_no_name_is_an_error():
+    _reset()
+    vd.validate_miit_register({"id": "r", "directions": [{"count": None}]})
+    assert any("directions[0]" in e for e in vd.errors), vd.errors
+
+
+def test_factory_hub_must_resolve_to_an_energy_entry():
+    data = {"energy": [{"id": "gansu-hub"}],
+            "factories": [{"id": "f", "hub": "gansu-hub"},
+                          {"id": "g", "hub": "mars-hub"}]}
+    errs = refs_for(data)
+    assert len(errs) == 1 and "mars-hub" in errs[0], errs
+
+
+def test_seed_energy_applications_and_policy_validate_clean():
+    _reset()
+    repo = Path(__file__).resolve().parents[1]
+    vd.validate_energy(str(repo / "data" / "energy.yml"))
+    vd.validate_applications(str(repo / "data" / "applications.yml"))
+    vd.validate_policy(str(repo / "data" / "policy.yml"))
+    assert vd.errors == []
+
+
+def test_every_shipped_factory_hub_resolves():
+    _reset()
+    repo = Path(__file__).resolve().parents[1]
+    data = {name: vd.load_dataset(str(repo / "data" / f"{name}.yml"), name)
+            for name in ("factories", "energy")}
+    assert any(f.get("hub") for f in data["factories"])
+    vd.validate_internal_refs(data)
+    assert vd.errors == []

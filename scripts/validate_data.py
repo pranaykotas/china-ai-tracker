@@ -83,6 +83,16 @@ MODEL_MODALITY = {"Text", "Code", "Vision-Language", "Image Generation", "Audio"
                   "Video", "Omni-modal"}
 DISTRIBUTION_CHANNEL = {"Hugging Face", "ModelScope", "GitHub", "API", "Web app"}
 
+# ---- applications.yml allowed values ----
+APPLICATION_SECTOR = {"Healthcare", "Transport", "Mining", "Public Administration",
+                      "Manufacturing", "Energy", "Education", "Finance", "Agriculture",
+                      "Telecoms", "Retail", "Scientific Research"}
+
+# ---- policy.yml allowed values ----
+# The layers of the frame an instrument can act on. policy.yml is supporting data,
+# so "policy" is not itself a layer.
+POLICY_LAYERS = {"energy", "accelerators", "factories", "models", "applications"}
+
 # china-semicon publishes its design-firm list as part of its site build. The file
 # is gitignored in that repo, so the published site is the only place to read it.
 DESIGN_FIRMS_URL = "https://fabs-china.pranaykotas.com/downloads/design-firms.json"
@@ -261,7 +271,14 @@ GRADED_BLOCK_KEYS = {
     "compute_disclosed": {"value", "accelerators", "factories"},
     "headcount": {"value", "as_of"},
     # applications.yml
-    "claimed_effect": {"value"},
+    "claimed_effect": {"value", "as_of"},
+    "designated_total": {"value"},
+    # energy.yml
+    "designation": {"value"},
+    "role": {"value"},
+    "targets": {"pue_max", "pue_qualifier", "rack_utilisation_min_pct"},
+    # policy.yml
+    "summary": {"value"},
 }
 
 
@@ -272,17 +289,25 @@ GRADED_BLOCK_KEYS = {
 PLAIN_BLOCK_KEYS = {
     "distribution": {"channels", "downloads", "as_of"},
     "location": {"city", "province", "lat", "lon"},
+    # energy.yml: a hub's data centre clusters, as the approval letter sets them
+    "clusters": {"name_en", "name_zh", "starting_area_en", "starting_area_zh", "province"},
+    # applications.yml: one heading of the MIIT register
+    "directions": {"name_en", "name_zh", "count"},
 }
 
 
 def check_plain_keys(label: str, field: str, block) -> None:
-    """Reject a key nobody declared for an ungraded block the renderer reads."""
+    """Reject a key nobody declared for an ungraded block the renderer reads.
+
+    As in check_block_keys, `field` may carry a list index (`clusters[0]`); the
+    schema is per block type, so the index is stripped before the lookup.
+    """
     if block is None:
         return
     if not isinstance(block, dict):
         err(label, f"{field} '{block}' must be a mapping")
         return
-    allowed = PLAIN_BLOCK_KEYS[field]
+    allowed = PLAIN_BLOCK_KEYS[field.split("[")[0]]
     for key in block:
         if key not in allowed:
             err(label, f"{field} has an unknown key '{key}'; allowed: "
@@ -763,6 +788,202 @@ def validate_models(path: str = "data/models.yml") -> int:
     return len(entries)
 
 
+# ---- energy.yml ----
+
+def validate_energy_entry(e: dict) -> None:
+    """Check one energy entry. Appends to the module-level errors/warnings.
+
+    An entry is a national hub node or a cluster of them, never a power plant, so
+    there is no single coordinate and no installed capacity to check. Spec section 6
+    names no key facts for this dataset, so no entry grade is derived from it; every
+    claim-bearing block still carries its own grade.
+    """
+    label = f"energy/{e.get('id')}"
+
+    if not e.get("name_en"):
+        err(label, "name_en is missing")
+    if not e.get("name_zh"):
+        warn(label, "name_zh not yet verified")
+
+    provinces = e.get("provinces")
+    if not provinces or not isinstance(provinces, list):
+        err(label, "provinces is missing — a hub node spans provinces, so it carries a "
+                   "list of them rather than one location")
+    else:
+        for i, province in enumerate(provinces):
+            if not isinstance(province, str) or not province.strip():
+                err(label, f"provinces[{i}] '{province}' must be a non-empty name")
+
+    for field in ("designation", "role", "targets"):
+        block = e.get(field)
+        if isinstance(block, dict):
+            check_evidence_grade(label, field, block)
+        elif block is not None:
+            err(label, f"{field} '{block}' must be a graded block {{value, evidence_grade}}")
+
+    clusters = e.get("clusters") or []
+    if not clusters:
+        warn(label, "no clusters[] — the approval letter for a hub names at least one")
+    for i, cluster in enumerate(clusters):
+        check_plain_keys(label, f"clusters[{i}]", cluster)
+        if isinstance(cluster, dict) and not cluster.get("name_en"):
+            err(label, f"clusters[{i}] has no name_en")
+
+    targets = e.get("targets") or {}
+    pue = targets.get("pue_max")
+    if pue is not None and not (1.0 <= pue <= 3.0):
+        err(label, f"targets.pue_max '{pue}' is outside the plausible 1.0-3.0 range")
+    utilisation = targets.get("rack_utilisation_min_pct")
+    if utilisation is not None and not (
+            isinstance(utilisation, (int, float)) and 0 < utilisation <= 100):
+        err(label, f"targets.rack_utilisation_min_pct '{utilisation}' must be a "
+                   "percentage above zero")
+    if targets.get("pue_qualifier") is not None:
+        check_qualifier(label, targets, "targets", "pue_qualifier", "pue_max")
+
+    check_sources(label, e.get("sources"))
+    check_date(label, "last_verified", e.get("last_verified"))
+    if not (e.get("narrative") or {}).get("significance"):
+        warn(label, "narrative.significance is missing")
+
+
+def validate_energy(path: str = "data/energy.yml") -> int:
+    """Validate every energy entry; returns the entry count, as validate_factories does."""
+    entries = load_dataset(path, "energy")
+    check_ids(entries, path)
+    for e in entries:
+        validate_energy_entry(e)
+    return len(entries)
+
+
+# ---- applications.yml ----
+
+def validate_application_entry(a: dict) -> None:
+    """Check one application entry. Appends to the module-level errors/warnings.
+
+    The effect claimed for a deployment is nearly always claimed by whoever built or
+    bought it, so check_evidence_grade's claimant rule does most of the work here.
+    """
+    label = f"applications/{a.get('id')}"
+
+    if not a.get("name_en"):
+        err(label, "name_en is missing")
+    if not a.get("name_zh"):
+        warn(label, "name_zh not yet verified")
+    if a.get("sector") is not None:
+        check_enum(label, "sector", a.get("sector"), APPLICATION_SECTOR)
+    if not a.get("deployed_by_en"):
+        warn(label, "deployed_by_en is missing — a deployment with no deployer is an anecdote")
+
+    effect = a.get("claimed_effect")
+    if isinstance(effect, dict):
+        check_evidence_grade(label, "claimed_effect", effect)
+        check_date(label, "claimed_effect.as_of", effect.get("as_of"))
+        check_not_future(label, "claimed_effect.as_of", effect.get("as_of"))
+    elif effect is not None:
+        err(label, f"claimed_effect '{effect}' must be a graded block "
+                   "{value, evidence_grade}")
+
+    check_sources(label, a.get("sources"))
+    check_date(label, "last_verified", a.get("last_verified"))
+    if not (a.get("narrative") or {}).get("significance"):
+        warn(label, "narrative.significance is missing")
+    for field in APPLICATION_KEY_FACTS:
+        if a.get(field) in (None, [], {}):
+            warn(label, f"missing key fact '{field}' — entry grade is based on the rest")
+
+
+def validate_miit_register(register: dict | None) -> None:
+    """Check the register of MIIT-designated cases carried in applications.yml.
+
+    The register is a count of designations. It is not a list of deployments and says
+    nothing about what any case achieved, so nothing here is graded operator or press.
+    """
+    if not register:
+        return
+    label = f"applications/{register.get('id') or 'miit_register'}"
+
+    for field in ("name_en", "instrument", "issuer_en"):
+        if not register.get(field):
+            err(label, f"{field} is missing")
+    check_date(label, "issued", register.get("issued"))
+    check_date(label, "last_verified", register.get("last_verified"))
+    check_sources(label, register.get("sources"))
+
+    total = register.get("designated_total")
+    if isinstance(total, dict):
+        check_evidence_grade(label, "designated_total", total)
+        count = total.get("value")
+        if count is not None and (not isinstance(count, int) or count <= 0):
+            err(label, f"designated_total.value '{count}' must be a positive count")
+    elif total is not None:
+        err(label, f"designated_total '{total}' must be a graded block "
+                   "{value, evidence_grade}")
+
+    for i, direction in enumerate(register.get("directions") or []):
+        field = f"directions[{i}]"
+        check_plain_keys(label, field, direction)
+        if not isinstance(direction, dict):
+            continue
+        if not direction.get("name_en"):
+            err(label, f"{field} has no name_en")
+        count = direction.get("count")
+        if count is not None and (not isinstance(count, int) or count < 0):
+            err(label, f"{field}.count '{count}' must be a non-negative count or null, "
+                       "which says the notice states no count under this heading")
+
+
+def validate_applications(path: str = "data/applications.yml") -> int:
+    """Validate every application entry and the register; returns the entry count."""
+    entries = load_dataset(path, "applications")
+    check_ids(entries, path)
+    for a in entries:
+        validate_application_entry(a)
+    raw = yaml.safe_load(open(path, encoding="utf-8")) or {}
+    validate_miit_register(raw.get("miit_register") if isinstance(raw, dict) else None)
+    return len(entries)
+
+
+# ---- policy.yml ----
+
+def validate_policy_entry(p: dict) -> None:
+    """Check one policy entry. Appends to the module-level errors/warnings."""
+    label = f"policy/{p.get('id')}"
+
+    for field in ("name_en", "instrument", "issuer_en"):
+        if not p.get(field):
+            err(label, f"{field} is missing")
+    check_date(label, "issued", p.get("issued"))
+    check_date(label, "last_verified", p.get("last_verified"))
+
+    layers = p.get("layers")
+    if not layers or not isinstance(layers, list):
+        err(label, "layers is missing — an instrument is recorded here because it acts "
+                   f"on a layer; one of: {', '.join(sorted(POLICY_LAYERS))}")
+    else:
+        for i, layer in enumerate(layers):
+            check_enum(label, f"layers[{i}]", layer, POLICY_LAYERS)
+
+    summary = p.get("summary")
+    if isinstance(summary, dict):
+        check_evidence_grade(label, "summary", summary)
+    elif summary is not None:
+        err(label, f"summary '{summary}' must be a graded block {{value, evidence_grade}}")
+
+    check_sources(label, p.get("sources"))
+    if not (p.get("narrative") or {}).get("significance"):
+        warn(label, "narrative.significance is missing")
+
+
+def validate_policy(path: str = "data/policy.yml") -> int:
+    """Validate every policy entry; returns the entry count, as validate_factories does."""
+    entries = load_dataset(path, "policy")
+    check_ids(entries, path)
+    for p in entries:
+        validate_policy_entry(p)
+    return len(entries)
+
+
 # ---- references between datasets in this repo ----
 
 def validate_internal_refs(data: dict) -> int:
@@ -828,15 +1049,17 @@ def validate_internal_refs(data: dict) -> int:
     return checked
 
 
-# Datasets are validated only when their file exists. energy.yml and
-# applications.yml arrive in later work; until then the validator passes on the
-# files that are here.
+# Datasets are validated only when their file exists, so the validator stays usable
+# while a dataset is being written.
 DATASETS = [
     # name, path, validator, whether it needs china-semicon's design-firm ids
     ("factories", "data/factories.yml", validate_factories, False),
     ("accelerators", "data/accelerators.yml", validate_accelerators, True),
     ("labs", "data/labs.yml", validate_labs, False),
     ("models", "data/models.yml", validate_models, False),
+    ("energy", "data/energy.yml", validate_energy, False),
+    ("applications", "data/applications.yml", validate_applications, False),
+    ("policy", "data/policy.yml", validate_policy, False),
 ]
 
 

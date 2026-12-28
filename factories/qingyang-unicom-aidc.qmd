@@ -33,6 +33,7 @@ A site under construction in the Gansu hub of the 东数西算 scheme, which mak
 | **Type** | Intelligent Computing Centre |
 | **Category** | State-Backed |
 | **Location** | Qingyang, Gansu |
+| **Hub node** | [Gansu national hub node](/energy.html) |
 | **Status** | 陇东报 reported: Under Construction <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | 陇东报 reported: 120,000 PFLOPS planned (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Investment (as reported)** | Not disclosed |

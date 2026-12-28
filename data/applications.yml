@@ -1,0 +1,233 @@
+# Layer 5 of the five-layer frame: AI in use, and the register of cases the
+# Ministry of Industry and Information Technology has designated.
+#
+# Two different kinds of material live in this file and are never mixed.
+# `miit_register` is a count the ministry published: it says how many cases were
+# designated, not what any of them achieved. `applications` are individual
+# deployments, and almost every effect claimed for one is claimed by the party
+# that built or bought it. Each is stored with its claimant and printed in that
+# claimant's voice.
+miit_register:
+  id: miit-2025-ai-application-cases
+  name_en: "List of 2025 typical AI application cases"
+  name_zh: "2025年人工智能应用典型案例名单"
+  name_pinyin: "2025 Nián Réngōng Zhìnéng Yìngyòng Diǎnxíng Ànlì Míngdān"
+  issuer_en: "General Office of the Ministry of Industry and Information Technology"
+  issuer_zh: "工业和信息化部办公厅"
+  instrument: "工信厅科函〔2026〕340号"
+  issued: "2026-07-14"
+  designated_total:
+    value: 285
+    evidence_grade: "official"
+  # The attached list is grouped under these five headings and no others. The
+  # notice states the total but no count under any heading, so each count is null.
+  directions:
+    - name_en: "Technology base"
+      name_zh: "技术底座方向"
+      count: null
+    - name_en: "Industry enablement"
+      name_zh: "行业赋能方向"
+      count: null
+    - name_en: "Product applications"
+      name_zh: "产品应用方向"
+      count: null
+    - name_en: "Support and assurance"
+      name_zh: "支撑保障方向"
+      count: null
+    - name_en: "Special topics"
+      name_zh: "专题方向"
+      count: null
+  note: >-
+    Designation is not deployment. The ministry selected these cases from submissions
+    put forward by provincial authorities and central enterprises, and asks recipients
+    to help scale the successful ones; neither the notice nor its attachment states what
+    any case achieved, how long it has run, or whether it is still running.
+  last_verified: "2026-12-28"
+  sources:
+    - url: "https://www.hunan.gov.cn/zqt/zcsd/202607/t20260717_34028350.html"
+      title: "工业和信息化部办公厅关于印发2025年人工智能应用典型案例名单的通知（工信厅科函〔2026〕340号）"
+      date: "2026-07-14"
+    - url: "https://www.hunan.gov.cn/zqt/zcsd/202607/34028350/files/536baad6cffb4b4c999f71079d6bc7ea.pdf"
+      title: "附件：2025年人工智能应用典型案例名单"
+      date: "2026-07-14"
+
+applications:
+  - id: iflytek-healthcare-cdss
+    name_en: "General Practice CDSS"
+    name_zh: "智医助理"
+    name_pinyin: "Zhìyī Zhùlǐ"
+    sector: "Healthcare"
+    deployed_by_en: "Primary healthcare institutions"
+    deployed_by_zh: "基层医疗机构"
+    supplier_en: "iFlytek Healthcare"
+    supplier_zh: "讯飞医疗科技股份有限公司"
+    claimed_effect:
+      value: >-
+        Covering more than 77,000 primary healthcare institutions in 806 districts and
+        counties across 31 provinces, with over 1.1 billion AI-assisted diagnostic
+        suggestions provided and more than 1.95 million clinically valuable diagnoses
+        corrected after an alert from the system
+      as_of: "2025-12-31"
+      evidence_grade: "filing"
+      note: >-
+        The figures are cumulative since the product launched, and they count what the
+        system issued, not what happened to patients afterwards. The annual report gives
+        no comparison against clinics without the system.
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        The deployment in this dataset with the strongest paper trail: a listed company
+        reporting its own coverage in an annual report rather than a press release. It is
+        also the deployment furthest from a laboratory benchmark. The system suggests
+        diagnoses to general practitioners at county level and below, which is where
+        China's health system is thinnest.
+      what_it_does: >-
+        A clinical decision support system that reads a consultation record and suggests
+        diagnoses, flags prescriptions it judges unreasonable, and helps generate the
+        electronic medical record. The company reports diagnostic accuracy rising from
+        90.0 per cent in 2021 to 95.0 per cent and coverage of more than 2,600 diseases.
+    sources:
+      - url: "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041601730.pdf"
+        title: "iFlytek Healthcare Co., Ltd. 2025 Annual Report (讯飞医疗科技股份有限公司 2025年年报)"
+        date: "2026-04-16"
+
+  - id: apollo-go-robotaxi
+    name_en: "Apollo Go autonomous ride-hailing"
+    name_zh: "萝卜快跑"
+    name_pinyin: "Luóbo Kuàipǎo"
+    sector: "Transport"
+    deployed_by_en: "Baidu"
+    deployed_by_zh: "百度"
+    supplier_en: "Baidu"
+    supplier_zh: "百度"
+    claimed_effect:
+      value: >-
+        Fleets accumulated approximately 34 million autonomous kilometres in the third
+        quarter of 2026, fully driverless rides in Shenzhen rose by about 170 per cent
+        quarter on quarter, and the service reached 30 cities as of October 2026
+      evidence_grade: "filing"
+      note: >-
+        Baidu states that the operational data in this filing comes from its internal
+        management accounts, which have not been audited. The filing gives no ride count
+        for the quarter, and the Shenzhen figure is a rate of change with no base.
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        The deployment that most often stands in for Chinese AI in Western coverage, and
+        the one where the disclosed numbers describe distance and growth rates rather than
+        rides, revenue or cost per ride. What the service costs to run is not disclosed.
+      what_it_does: >-
+        Driverless taxis hailed through an app, operating commercially in Chinese cities
+        and, since 2026, in Dubai, with road testing in London and Hong Kong.
+    sources:
+      - url: "https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm"
+        title: "Baidu Announces Third Quarter 2026 Results (Form 6-K, Exhibit 99.1)"
+        date: "2026-11-16"
+
+  - id: shandong-energy-pangu-mine
+    name_en: "Pangu mine model at Shandong Energy"
+    name_zh: "盘古矿山大模型"
+    name_pinyin: "Pángǔ Kuàngshān Dà Móxíng"
+    sector: "Mining"
+    deployed_by_en: "Shandong Energy Group"
+    deployed_by_zh: "山东能源集团"
+    supplier_en: "Huawei"
+    supplier_zh: "华为"
+    claimed_effect:
+      value: >-
+        Inspection of the harshest underground working environments moved from daily to
+        once a week, recognition in hazardous-area intrusion scenarios runs above 90 per
+        cent, and delivery of a scenario model fell from an average of 18 person-days to 12
+      evidence_grade: "operator"
+      claimant: "Huawei"
+      note: >-
+        Huawei also says the model built for one mine can be replicated across more than
+        70 of the group's other mines. That is a stated possibility, not a count of mines
+        running it. The case page carries no date.
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        An application of models to a setting where the alternative is a person walking
+        underground, which is why the claimed effect is stated as inspection frequency
+        rather than accuracy. It is also the clearest published statement of the limit on
+        this kind of deployment: Huawei says a model trained at one mine does not carry
+        over to another, because the gas and rock-burst conditions differ.
+      what_it_does: >-
+        Vision, graph, multimodal and language models trained at Xinglongzhuang coal mine
+        and applied across coal production — mining, excavation, transport, hoisting and
+        washing — mainly to recognise unsafe conditions on camera feeds.
+    sources:
+      - url: "https://e.huawei.com/cn/case-studies/industries/mining/shandong-energy-pangu-2023"
+        title: "山东能源集团：盘古矿山大模型（华为案例）"
+
+  - id: longgang-government-ai
+    name_en: "Longgang district government AI applications"
+    name_zh: "龙岗区政务AI应用"
+    name_pinyin: "Lónggǎng Qū Zhèngwù AI Yìngyòng"
+    sector: "Public Administration"
+    deployed_by_en: "Longgang District Government Services and Data Administration Bureau, Shenzhen"
+    deployed_by_zh: "深圳市龙岗区政务服务和数据管理局"
+    supplier_en: "Huawei (Ascend platform), running DeepSeek-R1 weights"
+    supplier_zh: "华为昇腾（部署DeepSeek-R1）"
+    claimed_effect:
+      value: >-
+        Drafting work that used to take hours is cut to minutes by the document assistant,
+        and consultation-type public requests are answered within seconds
+      as_of: "2025-02-19"
+      evidence_grade: "official"
+      note: >-
+        The district states no baseline, no sample and no measurement method for either
+        figure, and names no share of requests handled this way.
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        A district administration running a 671-billion-parameter model on domestic
+        accelerators inside its own network, which is a different proposition from buying
+        an API. It is the clearest published case of the compute layer, the silicon layer
+        and an open-weight release meeting in one deployment.
+      what_it_does: >-
+        DeepSeek-R1 at full size, deployed on Huawei Ascend hardware on the district's
+        government extranet in February 2025, as the base for around 40 applications
+        across city management, public services, business services, public requests and
+        office work, alongside a cluster of ten locally deployed models.
+    sources:
+      - url: "https://www.sz.gov.cn/szzt2010/szcycx/cxdt/content/post_12009073.html"
+        title: "“AI公务员”强势赋能！龙岗打造智慧政务新标杆（信息来源：龙岗区）"
+        date: "2025-02-19"
+
+  - id: baosteel-blast-furnace-model
+    name_en: "Baosteel No. 2 blast furnace model"
+    name_zh: "宝钢股份2号高炉大模型"
+    name_pinyin: "Bǎogāng Gǔfèn 2 Hào Gāolú Dà Móxíng"
+    sector: "Manufacturing"
+    deployed_by_en: "Baoshan Iron & Steel"
+    deployed_by_zh: "宝钢股份"
+    supplier_en: "Huawei"
+    supplier_zh: "华为"
+    claimed_effect:
+      value: >-
+        The model predicts hot-metal temperature and silicon two hours ahead with a hit
+        rate above 90 per cent under full closed-loop control, and since it went in the
+        fuel ratio has fallen by 2 kg and carbon emissions by about 5 kg per tonne of hot
+        metal, saving one furnace more than ten million yuan a year
+      evidence_grade: "press"
+      claimant: "新华社"
+      note: >-
+        The figures are the operator's, reported rather than independently measured. They
+        describe one furnace.
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        The deployment with the most specific physical claim in this dataset, and the one
+        easiest to check against a plant's own accounts: kilograms of coke per tonne of
+        iron is a number steelmakers already report. It sits on Huawei's Pangu base, so it
+        is also a test of whether a domestic foundation model earns its keep in heavy
+        industry.
+      what_it_does: >-
+        A model built on Huawei's Pangu base that takes some 20,000 blast-furnace
+        parameters, runs a prediction every ten minutes, forecasts the furnace temperature
+        trend two hours ahead and issues control instructions automatically.
+    sources:
+      - url: "https://www.news.cn/20260403/ba2dbd3f3c6a4a8d98edd6473b3efee9/c.html"
+        title: "市场最前沿丨宝钢股份发布智慧高炉 破解行业“黑箱”难题（新华社记者龚雯、孙青）"
+        date: "2026-04-03"

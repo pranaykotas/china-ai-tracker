@@ -35,6 +35,8 @@ Each entry also gets an **entry grade**: the *weakest* grade among its key facts
 | Labs | Funding or valuation, disclosed compute |
 | Applications | The claimed effect |
 
+Hub nodes in the energy layer carry no entry grade. No key fact is named for them, and every claim on a hub entry comes from one document, the letter that approved it, so a badge would only repeat what the entry already shows.
+
 Power and utilisation figures for AI factories are left out of the key facts. They are usually inferred or drawn from press reports, so counting them would give almost every factory the same badge. They carry their own grades on the page.
 
 ## Challenge an entry

@@ -33,6 +33,7 @@ On the figures their operators have disclosed, the largest domestic-silicon AI s
 | **Type** | National Hub Node |
 | **Category** | State-Backed |
 | **Location** | Hohhot, Inner Mongolia Autonomous Region |
+| **Hub node** | [Inner Mongolia national hub node](/energy.html) |
 | **Status** | 新华社 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | 新华社 reported: 6,700 PFLOPS (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Investment (as reported)** | Not disclosed |

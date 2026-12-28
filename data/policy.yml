@@ -1,0 +1,113 @@
+# Supporting data, not a sixth layer: instruments that act across the layers of
+# the frame. Each entry names the layers it touches, so a reader can see which
+# part of the stack a document is aimed at. Summaries state what the instrument
+# says, read off the instrument itself; nothing here claims an effect.
+policy:
+  - id: ndrc-2021-709-compute-hub-scheme
+    name_en: "Implementation plan for computing hubs in the national integrated big-data centre system"
+    name_zh: "全国一体化大数据中心协同创新体系算力枢纽实施方案"
+    name_pinyin: "Quánguó Yītǐhuà Dàshùjù Zhōngxīn Xiétóng Chuàngxīn Tǐxì Suànlì Shūniǔ Shíshī Fāng'àn"
+    instrument: "发改高技〔2021〕709号"
+    issuer_en: "NDRC, Cyberspace Administration of China, MIIT and the National Energy Administration"
+    issuer_zh: "国家发展改革委、中央网信办、工业和信息化部、国家能源局"
+    issued: "2021-05-24"
+    layers: ["energy", "factories"]
+    summary:
+      value: >-
+        The notice that issued the plan under which the eight national hub nodes were
+        later approved. It states its purpose as accelerating green, high-quality data
+        centre development and building the national computing hub system.
+      evidence_grade: "official"
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        The document the 东数西算 scheme is built on. The hub approvals recorded in this
+        tracker's energy layer are all replies made under it.
+    sources:
+      - url: "https://www.gov.cn/zhengce/zhengceku/2021-05/26/content_5612405.htm"
+        title: "关于印发《全国一体化大数据中心协同创新体系算力枢纽实施方案》的通知（发改高技〔2021〕709号）"
+        date: "2021-05-26"
+
+  - id: ndrc-2023-1779-compute-network-opinion
+    name_en: "Opinion on deepening the 东数西算 project and building a national integrated computing network"
+    name_zh: "关于深入实施“东数西算”工程加快构建全国一体化算力网的实施意见"
+    name_pinyin: "Guānyú Shēnrù Shíshī Dōngshù-Xīsuàn Gōngchéng Jiākuài Gòujiàn Quánguó Yītǐhuà Suànlìwǎng de Shíshī Yìjiàn"
+    instrument: "发改数据〔2023〕1779号"
+    issuer_en: "NDRC, National Data Administration, Cyberspace Administration of China, MIIT and the National Energy Administration"
+    issuer_zh: "国家发展改革委、国家数据局、中央网信办、工业和信息化部、国家能源局"
+    issued: "2023-12-29"
+    layers: ["energy", "factories"]
+    summary:
+      value: >-
+        Sets targets for the end of 2025: more than 60 per cent of the country's newly
+        added compute to be added in the hub-node regions, more than 80 per cent green
+        electricity in new data centres built there, and latency bands of 1 ms within a
+        city, 5 ms within a region and 20 ms between hub nodes in demonstration areas. It
+        also states that, as a rule, no new large or very large data centre is to be built
+        outside a hub node.
+      evidence_grade: "official"
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        The instrument that turned the hub map into a constraint on where compute may be
+        built at all, and the first to tie the siting rule to a green-electricity share.
+        Whether either target was met by the end of 2025 is not recorded here.
+    sources:
+      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202312/t20231229_1363000.html"
+        title: "关于深入实施“东数西算”工程加快构建全国一体化算力网的实施意见（发改数据〔2023〕1779号）"
+        date: "2023-12-29"
+
+  - id: statecouncil-2025-11-ai-plus-action
+    name_en: "Opinion on deepening implementation of the AI Plus initiative"
+    name_zh: "国务院关于深入实施“人工智能+”行动的意见"
+    name_pinyin: "Guówùyuàn Guānyú Shēnrù Shíshī Réngōng Zhìnéng Jiā Xíngdòng de Yìjiàn"
+    instrument: "国发〔2025〕11号"
+    issuer_en: "State Council"
+    issuer_zh: "国务院"
+    issued: "2025-08-21"
+    layers: ["energy", "accelerators", "factories", "models", "applications"]
+    summary:
+      value: >-
+        Sets adoption targets: by 2027, deep integration of AI with six priority domains
+        and a penetration rate above 70 per cent for next-generation smart terminals and
+        agents; above 90 per cent by 2030; and entry into a new stage of an intelligent
+        economy and society by 2035.
+      evidence_grade: "official"
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        The only instrument recorded here that reaches every layer of the frame, and the
+        one that sets the adoption numbers later documents are written against. Its
+        targets are penetration rates for terminals and agents, which is a different
+        quantity from compute installed or models released.
+    sources:
+      - url: "https://www.gov.cn/gongbao/2025/issue_12266/202509/content_7039598.html"
+        title: "国务院关于深入实施“人工智能+”行动的意见（国发〔2025〕11号）"
+        date: "2025-08-21"
+
+  - id: miit-2026-340-ai-case-list
+    name_en: "Notice issuing the list of 2025 typical AI application cases"
+    name_zh: "关于印发2025年人工智能应用典型案例名单的通知"
+    name_pinyin: "Guānyú Yìnfā 2025 Nián Réngōng Zhìnéng Yìngyòng Diǎnxíng Ànlì Míngdān de Tōngzhī"
+    instrument: "工信厅科函〔2026〕340号"
+    issuer_en: "General Office of the Ministry of Industry and Information Technology"
+    issuer_zh: "工业和信息化部办公厅"
+    issued: "2026-07-14"
+    layers: ["applications"]
+    summary:
+      value: >-
+        Designates 285 cases as typical AI applications for 2025, selected from
+        submissions put forward by provincial authorities and central enterprises after
+        expert review and a public notice period, and asks recipients to support them and
+        to help scale up the strongest results.
+      evidence_grade: "official"
+    last_verified: "2026-12-28"
+    narrative:
+      significance: >-
+        The register this tracker's applications page is built around. It is a count of
+        designations, which is a fact about what the ministry chose to recognise rather
+        than about what any deployment achieved.
+    sources:
+      - url: "https://www.hunan.gov.cn/zqt/zcsd/202607/t20260717_34028350.html"
+        title: "工业和信息化部办公厅关于印发2025年人工智能应用典型案例名单的通知（工信厅科函〔2026〕340号）"
+        date: "2026-07-14"

@@ -110,3 +110,13 @@ test_that("generated profile pages voice press claims and show inference notes",
   expect_match(pages[["wuhan-guanggu-aidc"]], "excluded from the investment and compute totals", fixed = TRUE)
   expect_false(grepl("excluded from the investment and compute totals", wuhan, fixed = TRUE))
 })
+
+test_that("a factory page links to its hub node, and says so when none is recorded", {
+  pages <- generate_pages()
+  expect_match(pages[["hohhot-cmcc-aidc"]],
+               "[Inner Mongolia national hub node](/energy.html)", fixed = TRUE)
+  expect_match(pages[["qingyang-unicom-aidc"]],
+               "[Gansu national hub node](/energy.html)", fixed = TRUE)
+  # A site with no hub sourced is not a site outside every hub
+  expect_match(pages[["wuhan-aicc"]], "**Hub node** | Not recorded", fixed = TRUE)
+})

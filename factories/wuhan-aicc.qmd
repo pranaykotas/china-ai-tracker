@@ -33,6 +33,7 @@ An early public-service 智算中心, and a clear instance of the model: People'
 | **Type** | Intelligent Computing Centre |
 | **Category** | State-Backed |
 | **Location** | Wuhan, Hubei |
+| **Hub node** | Not recorded |
 | **Status** | 人民日报 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | 人民日报 reported: 200 PFLOPS (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Investment (as reported)** | Not disclosed |

@@ -121,7 +121,7 @@ factories:
       lon: 111.7519
     type: "National Hub Node"
     category: "State-Backed"
-    hub: null
+    hub: inner-mongolia-hub
     status:
       value: "Operational"
       evidence_grade: "press"
@@ -176,7 +176,7 @@ factories:
       lon: 107.6383
     type: "Intelligent Computing Centre"
     category: "State-Backed"
-    hub: null
+    hub: gansu-hub
     status:
       value: "Under Construction"
       evidence_grade: "press"

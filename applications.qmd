@@ -1,5 +1,98 @@
 ---
 title: "Applications"
+subtitle: "The register of cases MIIT has designated, and the deployments this tracker records with their claimed effects"
+description: "The counted register of MIIT-designated AI application cases, followed by individual deployments with the effect each claims, its claimant and the strength of the evidence."
 ---
 
-Data not yet published.
+```{r setup, include=FALSE}
+source("R/helpers.R")
+library(DT)
+
+applications <- load_applications("data/applications.yml")
+register <- load_miit_register("data/applications.yml")
+policy <- load_policy("data/policy.yml")
+```
+
+Layer five, and the weakest-sourced one in this tracker. Almost everything published about AI in use in China is published by the organisation that built it or bought it. This page keeps the two kinds of material apart: an official count of what the state has designated, then individual deployments, each printed in the voice of whoever made the claim.
+
+## The MIIT Register
+
+```{r register-lead, echo=FALSE, results="asis", eval=!is.null(register)}
+cat("The Ministry of Industry and Information Technology designated ",
+    graded_claim_html(paste(format_number(register$designated_total),
+                            "cases as typical AI applications for 2025"),
+                      register$designated_total_grade, register$designated_total_claimant),
+    ". The instrument is ", register$instrument, ", issued by the ", register$issuer_en,
+    " on ", format(register$issued, "%d %B %Y"), ".\n\n", sep = "")
+cat(tracker_note(register$note), "\n\n", sep = "")
+```
+
+```{r register-table, echo=FALSE, warning=FALSE, message=FALSE, eval=!is.null(register)}
+datatable(
+  miit_scenario_table(register),
+  escape = FALSE,
+  rownames = FALSE,
+  class = "display compact",
+  options = list(pageLength = 10, dom = "t", scrollX = TRUE)
+)
+```
+
+```{r register-sources, echo=FALSE, results="asis", eval=!is.null(register)}
+cat("The attached list is grouped under these five headings and no others, and it is ",
+    "organised by heading rather than by industry. The notice gives the total and no ",
+    "count under any heading, so none is shown and none is counted here.\n\n", sep = "")
+cat(source_lines(register$sources), "\n\n", sep = "")
+```
+
+## Deployments
+
+```{r table, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(applications) > 0}
+table_data <- application_index_table(applications)
+col <- function(name) match(name, names(table_data)) - 1  # DataTables counts from 0
+
+datatable(
+  table_data,
+  escape = FALSE,
+  rownames = FALSE,
+  class = "display compact",
+  options = list(
+    pageLength = 25, dom = "ft", scrollX = TRUE,
+    columnDefs = list(
+      list(targets = col("Entry grade"), orderData = col("grade_rank")),
+      list(targets = col("grade_rank"), visible = FALSE, searchable = FALSE)
+    )
+  )
+)
+```
+
+An entry's grade is the grade on the effect it claims, which is the one key fact for this layer. A claim graded `operator` or `press` is printed as its claimant's claim, because that is what it is: this tracker has measured nothing on this page and verified nothing.
+
+```{r profiles, echo=FALSE, results="asis", eval=nrow(applications) > 0}
+for (i in seq_len(nrow(applications))) {
+  a <- applications[i, ]
+  zh <- if (is.na(a$name_zh)) "" else paste0(" · ", a$name_zh)
+  cat("### ", a$name_en, zh, "\n\n", sep = "")
+  cat("**Sector:** ", a$sector,
+      " | **Deployed by:** ", if (is.na(a$deployed_by_en)) "Not recorded" else a$deployed_by_en,
+      " | **Supplier:** ", if (is.na(a$supplier_en)) "Not recorded" else a$supplier_en,
+      "\n\n", sep = "")
+  cat(staleness_note_html(a$last_verified), "\n\n", sep = "")
+  if (nzchar(a$what_it_does)) cat(a$what_it_does, "\n\n", sep = "")
+  cat("**Claimed effect:** ", application_effect_html(a), "\n\n", sep = "")
+  cat(a$significance, "\n\n", sep = "")
+  cat(source_lines(a$sources[[1]]), "\n\n", sep = "")
+}
+```
+
+## Instruments That Act On This Layer
+
+```{r policy, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(policy) > 0}
+on_applications <- policy[vapply(policy$layers, function(l) "applications" %in% l, logical(1)), ]
+datatable(
+  policy_index_table(on_applications)[, c("Instrument", "Number", "Issued", "What it says")],
+  escape = FALSE,
+  rownames = FALSE,
+  class = "display compact",
+  options = list(pageLength = 10, dom = "t", scrollX = TRUE)
+)
+```

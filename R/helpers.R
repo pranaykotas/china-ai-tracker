@@ -910,21 +910,227 @@ load_models <- function(path = "data/models.yml") {
   })
 }
 
-# Spec section 6 names no key facts for energy, so its entry_grade is always NA
+# Spec section 6 names no key facts for energy, so its entry_grade is always NA.
+# An entry is a national hub node, which spans provinces: it carries a list of them
+# and a list of its data centre clusters, not one coordinate.
 load_energy <- function(path = "data/energy.yml") {
   load_dataset(path, "energy", function(e) {
     bind_cols(common_columns(e, character(0)), tibble(
-      province = e$location$province %||% NA_character_,
-      lat      = as.numeric(e$location$lat %||% NA),
-      lon      = as.numeric(e$location$lon %||% NA)
-    ))
+      provinces   = list(as.character(unlist(e$provinces))),
+      clusters    = list(e$clusters %||% list()),
+      designation = field_value(e$designation) %||% NA_character_,
+      role        = field_value(e$role) %||% NA_character_,
+      pue_max     = as.numeric(e$targets$pue_max %||% NA),
+      pue_qualifier = e$targets$pue_qualifier %||% NA_character_,
+      rack_utilisation_min_pct = as.numeric(e$targets$rack_utilisation_min_pct %||% NA)
+    ), graded_columns(e, c("designation", "role", "targets")),
+    tibble(designation_note = block_part(e$designation, "note"),
+           role_note        = block_part(e$role, "note"),
+           targets_note     = block_part(e$targets, "note")))
   })
 }
 
 load_applications <- function(path = "data/applications.yml") {
   load_dataset(path, "applications", function(x) {
     bind_cols(common_columns(x, APPLICATION_KEY_FACTS), tibble(
-      sector = x$sector %||% NA_character_
-    ))
+      sector              = x$sector %||% NA_character_,
+      deployed_by_en      = x$deployed_by_en %||% NA_character_,
+      deployed_by_zh      = x$deployed_by_zh %||% NA_character_,
+      supplier_en         = x$supplier_en %||% NA_character_,
+      supplier_zh         = x$supplier_zh %||% NA_character_,
+      claimed_effect      = field_value(x$claimed_effect) %||% NA_character_,
+      claimed_effect_as_of = as.Date(x$claimed_effect$as_of %||% NA),
+      what_it_does        = x$narrative$what_it_does %||% ""
+    ), graded_columns(x, "claimed_effect"),
+    tibble(claimed_effect_note = block_part(x$claimed_effect, "note")))
   })
+}
+
+load_policy <- function(path = "data/policy.yml") {
+  load_dataset(path, "policy", function(p) {
+    bind_cols(common_columns(p, character(0)), tibble(
+      instrument = p$instrument %||% NA_character_,
+      issuer_en  = p$issuer_en %||% NA_character_,
+      issuer_zh  = p$issuer_zh %||% NA_character_,
+      issued     = as.Date(p$issued %||% NA),
+      layers     = list(as.character(unlist(p$layers))),
+      summary    = field_value(p$summary) %||% NA_character_
+    ), graded_columns(p, "summary"),
+    tibble(summary_note = block_part(p$summary, "note")))
+  })
+}
+
+# ---- The register of MIIT-designated cases, carried alongside applications[] ----
+# Returns a list rather than a row: it is one record, and a one-row data frame of it
+# would invite being bound to the deployments, which it is not.
+load_miit_register <- function(path = "data/applications.yml") {
+  raw <- if (file.exists(path)) yaml::read_yaml(path) else NULL
+  register <- raw$miit_register
+  if (is.null(register)) return(NULL)
+  list(
+    id            = register$id %||% NA_character_,
+    name_en       = register$name_en %||% NA_character_,
+    name_zh       = register$name_zh %||% NA_character_,
+    issuer_en     = register$issuer_en %||% NA_character_,
+    issuer_zh     = register$issuer_zh %||% NA_character_,
+    instrument    = register$instrument %||% NA_character_,
+    issued        = as.Date(register$issued %||% NA),
+    designated_total       = as.numeric(register$designated_total$value %||% NA),
+    designated_total_grade = register$designated_total$evidence_grade %||% NA_character_,
+    designated_total_claimant = register$designated_total$claimant %||% NA_character_,
+    directions    = register$directions %||% list(),
+    note          = register$note %||% "",
+    last_verified = as.Date(register$last_verified %||% NA),
+    sources       = register$sources %||% list()
+  )
+}
+
+# =============================================================================
+# Energy: hub nodes, their clusters and the sites this tracker places in them
+# =============================================================================
+
+# ---- A hub's data centre clusters, as its approval letter set them ----
+energy_clusters_html <- function(e) {
+  clusters <- e$clusters[[1]]
+  if (length(clusters) == 0) return("No cluster is recorded for this hub.")
+  lines <- vapply(clusters, function(c) {
+    zh <- if (is.null(c$name_zh)) "" else paste0(" · ", c$name_zh)
+    area <- if (is.null(c$starting_area_en)) "starting area not recorded" else {
+      paste0("starting area: ", c$starting_area_en,
+             if (is.null(c$starting_area_zh)) "" else paste0(" (", c$starting_area_zh, ")"))
+    }
+    paste0("- **", c$name_en, "**", zh, " — ", area)
+  }, character(1))
+  paste(lines, collapse = "\n")
+}
+
+# ---- The start-up targets the approval letter set, badged with its grade ----
+energy_targets_html <- function(e) {
+  parts <- c()
+  if (!is.na(e$pue_max)) {
+    qualifier <- if (is.na(e$pue_qualifier)) "no more than" else e$pue_qualifier
+    parts <- c(parts, paste("PUE", qualifier, format(e$pue_max, nsmall = 2)))
+  }
+  if (!is.na(e$rack_utilisation_min_pct)) {
+    parts <- c(parts, paste0("average rack utilisation at least ",
+                             e$rack_utilisation_min_pct, "%"))
+  }
+  if (length(parts) == 0) return("No start-up target is recorded.")
+  graded_claim_html(paste(parts, collapse = "; "), e$targets_grade,
+                    e$targets_claimant, e$targets_inference_note)
+}
+
+# ---- Listing table. "Sites tracked" counts this tracker's factories, so it is a
+# count of what is recorded here, never of what the hub holds. ----
+energy_index_table <- function(df, factories_df) {
+  hubs <- if (nrow(factories_df) == 0) character(0) else factories_df$hub
+  rows <- lapply(seq_len(nrow(df)), function(i) {
+    e <- df[i, ]
+    zh <- if (is.na(e$name_zh)) "" else paste0("<br/>", e$name_zh)
+    clusters <- e$clusters[[1]]
+    cluster_names <- vapply(clusters, function(c) c$name_en %||% "", character(1))
+    data.frame(
+      Hub = paste0(e$name_en, zh),
+      Provinces = paste(e$provinces[[1]], collapse = ", "),
+      Clusters = if (length(cluster_names) == 0) "None recorded" else
+        paste(cluster_names, collapse = "<br/>"),
+      Targets = energy_targets_html(e),
+      Sites = sum(hubs == e$id, na.rm = TRUE),
+      Approved = if (is.na(e$latest_source_date)) "Not recorded" else
+        format(e$latest_source_date, "%b %Y")
+    )
+  })
+  table <- do.call(rbind, rows)
+  names(table)[names(table) == "Sites"] <- "Sites tracked"
+  names(table)[names(table) == "Approved"] <- "Approval published"
+  table
+}
+
+# =============================================================================
+# Applications: the claimed effect, and the register of designated cases
+# =============================================================================
+
+# ---- The effect claimed for a deployment, in its claimant's voice, with the
+# tracker's caveat kept outside that voice. ----
+application_effect_html <- function(a) {
+  if (is.na(a$claimed_effect)) {
+    return("No effect is recorded for this deployment.")
+  }
+  claim <- graded_claim_html(a$claimed_effect, a$claimed_effect_grade,
+                             a$claimed_effect_claimant, a$claimed_effect_inference_note)
+  if (!is.na(a$claimed_effect_as_of)) {
+    claim <- paste0(claim, " As of ", format(a$claimed_effect_as_of, "%d %B %Y"), ".")
+  }
+  paragraphs(claim, tracker_note(a$claimed_effect_note))
+}
+
+application_index_table <- function(df) {
+  rows <- lapply(seq_len(nrow(df)), function(i) {
+    a <- df[i, ]
+    zh <- if (is.na(a$name_zh) || a$name_zh == a$name_en) "" else paste0("<br/>", a$name_zh)
+    deployer <- if (is.na(a$deployed_by_en)) "Not recorded" else a$deployed_by_en
+    data.frame(
+      Application = paste0(a$name_en, zh),
+      Sector = if (is.na(a$sector)) "Not recorded" else a$sector,
+      Deployer = deployer,
+      Supplier = if (is.na(a$supplier_en)) "Not recorded" else a$supplier_en,
+      Effect = application_effect_html(a),
+      Grade = evidence_grade_badge_html(a$entry_grade),
+      grade_rank = match(a$entry_grade, GRADE_ORDER)
+    )
+  })
+  table <- do.call(rbind, rows)
+  renamed <- c(Deployer = "Deployed by", Effect = "Claimed effect", Grade = "Entry grade")
+  names(table)[match(names(renamed), names(table))] <- renamed
+  table
+}
+
+# ---- The MIIT register, one row per heading of the published list. A heading the
+# notice gives no count for reads "Not stated"; nothing here is counted by this
+# tracker, and a designation is not a deployment. ----
+miit_scenario_table <- function(register) {
+  if (is.null(register) || length(register$directions) == 0) {
+    return(data.frame(Heading = character(0), `Cases designated` = character(0),
+                      check.names = FALSE))
+  }
+  rows <- lapply(register$directions, function(d) {
+    zh <- if (is.null(d$name_zh)) "" else paste0("<br/>", d$name_zh)
+    count <- d$count
+    data.frame(
+      Heading = paste0(d$name_en, zh),
+      `Cases designated` = if (is.null(count)) "Not stated" else format_number(count),
+      check.names = FALSE
+    )
+  })
+  do.call(rbind, rows)
+}
+
+# =============================================================================
+# Policy: instruments that act across layers
+# =============================================================================
+
+LAYER_NAMES <- c(energy = "Energy", accelerators = "Accelerators",
+                 factories = "AI factories", models = "Models",
+                 applications = "Applications")
+
+policy_index_table <- function(df) {
+  rows <- lapply(seq_len(nrow(df)), function(i) {
+    p <- df[i, ]
+    zh <- if (is.na(p$name_zh)) "" else paste0("<br/>", p$name_zh)
+    layers <- p$layers[[1]]
+    data.frame(
+      Instrument = paste0(p$name_en, zh),
+      Number = if (is.na(p$instrument)) "Not recorded" else p$instrument,
+      Issuer = if (is.na(p$issuer_en)) "Not recorded" else p$issuer_en,
+      Issued = if (is.na(p$issued)) "Not recorded" else format(p$issued, "%b %Y"),
+      Layers = paste(vapply(layers, function(l) name_or(LAYER_NAMES, l), character(1)),
+                     collapse = ", "),
+      Summary = graded_claim_html(p$summary, p$summary_grade, p$summary_claimant,
+                                  p$summary_inference_note),
+      issued_on = as.numeric(p$issued)
+    )
+  })
+  table <- do.call(rbind, rows)
+  names(table)[names(table) == "Summary"] <- "What it says"
+  table
 }
