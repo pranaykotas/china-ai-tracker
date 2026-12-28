@@ -729,7 +729,9 @@ def validate_model_entry(m: dict) -> None:
                        "name its claimant")
 
     check_plain_keys(label, "distribution", m.get("distribution"))
-    distribution = m.get("distribution") or {}
+    # check_plain_keys has already reported a non-mapping; reading .get off it here
+    # would raise before that message ever printed
+    distribution = m.get("distribution") if isinstance(m.get("distribution"), dict) else {}
     for i, channel in enumerate(distribution.get("channels") or []):
         check_enum(label, f"distribution.channels[{i}]", channel, DISTRIBUTION_CHANNEL)
     check_date(label, "distribution.as_of", distribution.get("as_of"))

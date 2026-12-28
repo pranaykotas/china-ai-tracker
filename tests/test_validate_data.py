@@ -671,3 +671,9 @@ def test_every_shipped_benchmark_score_is_a_claim_with_a_claimant():
     for c in claims:
         assert c["evidence_grade"] in vd.CLAIMANT_GRADES, c["benchmark"]
         assert str(c.get("claimant") or "").strip(), c["benchmark"]
+
+
+@pytest.mark.parametrize("value", ["Hugging Face", ["Hugging Face"]])
+def test_a_distribution_that_is_not_a_mapping_reports_rather_than_crashes(value):
+    errs = validate_models_data([{"id": "m", "distribution": value}])
+    assert any("must be a mapping" in e for e in errs)

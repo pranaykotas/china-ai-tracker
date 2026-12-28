@@ -37,7 +37,7 @@ The entry that shows where the silicon join breaks. A developer said in public t
 
 **Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
 
-**Tracker's note on the release date:** Global Times reported on 14 January 2026 that Zhipu AI had open-sourced GLM-Image, with Huawei, "on Wednesday"; 14 January 2026 was itself a Wednesday. The model card carries no release date.
+**Tracker's note on the release date:** Global Times reported in its edition of 14 January 2026 that Zhipu AI, together with Huawei, had open-sourced GLM-Image that day. The model card carries no release date.
 
 **Tracker's note on the weights:** The model card releases the overall model under MIT but keeps the VQ tokenizer and ViT weights under their original Apache-2.0 terms, so the release is not uniformly MIT.
 

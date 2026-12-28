@@ -1,7 +1,7 @@
 ---
 title: "Alibaba Qwen · 通义千问"
 subtitle: "Tech-Giant Programme | 1 release tracked"
-description: "In the copy of Epoch AI's notable-models dataset read on 28 December 2026, Alibaba carried 38 of the Chinese-organisation rows against DeepSeek's 11."
+description: "In the copy of Epoch AI's notable-models dataset read on 28 December 2026, Alibaba was the sole organisation credited on 38 of the Chinese-organisation row…"
 format:
   html:
     open-graph:
@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-In the copy of Epoch AI's notable-models dataset read on 28 December 2026, Alibaba carried 38 of the Chinese-organisation rows against DeepSeek's 11. Epoch rebuilds that file daily, so the counts move. Alibaba is also the developer about which this file records least: it publishes model cards and licences but no training hardware, and the programme has no finances of its own to read.
+In the copy of Epoch AI's notable-models dataset read on 28 December 2026, Alibaba was the sole organisation credited on 38 of the Chinese-organisation rows, against DeepSeek's 11; counting rows where it shares the credit gives 40. Epoch rebuilds that file daily, so the counts move. Alibaba is also the developer about which this file records least: it publishes model cards and licences but no training hardware, and the programme has no finances of its own to read.
 :::
 
 **Chinese name:** 通义千问 (Tōngyì Qiānwèn)
