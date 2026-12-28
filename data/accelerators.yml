@@ -182,16 +182,15 @@ accelerators:
     workload: "Both"
     export_control_status:
       value: >-
-        TSMC has said that production and sales of the chips that reached Huawei despite
-        export restrictions have since been halted.
+        TSMC has said that production and sales of the TSMC dies that reached Huawei despite
+        export restrictions have since been halted. Huawei is expected to hold enough of
+        those dies in stock to keep producing until summer 2026.
       evidence_grade: "press"
       claimant: "Notebookcheck"
       note: >-
-        From Notebookcheck, 3 October 2025, on the TSMC dies found in sampled 910C packages.
-        This tracker's reading is that the controls bear on the supply of this part: AI News
-        reported on 23 April 2025 that yields at SMIC remained a concern. Neither source
-        quantifies the effect on output, and neither states whether the 910C itself is
-        subject to US export controls.
+        From Notebookcheck, 3 October 2025, on the TSMC dies found in sampled 910C packages;
+        the report's "next summer" is given here as summer 2026. It does not state whether
+        the 910C itself is subject to US export controls.
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -397,17 +396,17 @@ accelerators:
     workload: "Inference"
     export_control_status:
       value: >-
-        In April 2025 Nvidia disclosed that the US government had informed it that exporting
-        the H20 violates supercomputer end-use restrictions.
+        Shortly after its analysis was published, Nvidia disclosed that the US government
+        had informed it that the export of H20 chips violates supercomputer end-use
+        restrictions.
       evidence_grade: "press"
       claimant: "The Institute for Progress"
       note: >-
-        From the editor's note to the Institute's analysis of 15 April 2025, which dates the
-        disclosure to shortly after publication. The body of the analysis, written before
-        it, argued that the performance threshold in the Bureau of Industry and Security
-        rule of 25 October 2023 (Federal Register, listed in sources) was set in the wrong
-        place. US policy on the H20 has changed since, and this entry records no current
-        status. The entry is kept because Chinese models ran on the H20.
+        From the editor's note to the Institute's analysis of 15 April 2025 (page marked as
+        updated on 17 June 2025). The body of the analysis argued that planned H20 orders
+        were likely illegal under the existing supercomputer end-use controls (15 CFR
+        744.23), and asked for new export controls covering inference chips. This entry
+        records no current status. The entry is kept because Chinese models ran on the H20.
     last_verified: "2026-12-28"
     narrative:
       significance: >-
