@@ -19,7 +19,7 @@ This entry stays on record but is excluded from the investment and compute total
 
 ::: {.callout-tip}
 ## Why This Matters
-On record precisely because, on the reported facts, it was never built. 上海证券报 reported that 湖北广电 and 武汉华鑫信 agreed the project in June 2024 at a stated ¥2.5 billion and no less than 25,000 P, and that 湖北广电 announced in October 2026 that it was terminating the agreement because 华鑫信 had not provided the ¥300 million it had committed. That account of the cause is the company's, as reported, and no filing has been read against it here. Both figures sit in the dataset and in neither total: on the reported facts the compute was never installed and the money was never spent. Entries like this one are what keep the headline compute figure honest, and they are the hardest part of the 2023 to 2024 智算中心 wave to source, because an abandoned project generates one announcement and then silence.
+On record precisely because, on the reported facts, it was never built. 上海证券报 reported that 湖北广电 and 武汉华鑫信 agreed the project in June 2024 at a stated ¥2.5 billion and no less than 25,000 P, and that 湖北广电 announced in October 2026 that it was terminating the agreement because 华鑫信 had not provided the ¥300 million it had committed. That account of the cause is the company's, as reported, and no filing has been read against it here. Both figures sit in the dataset and in neither total: on the reported facts the compute was never installed and the money was never spent. Entries like this one are what keep the headline compute figure honest, and this one rests on a single press report.
 :::
 
 **Chinese name:** 光谷智算中心 (Guānggǔ Zhìsuàn Zhōngxīn)

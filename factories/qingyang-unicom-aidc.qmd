@@ -17,7 +17,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-A site under construction in the Gansu hub of the 东数西算 scheme, which makes it a useful test of the gap between planned and installed compute. The 120,000 PFlops figure is a design target for a building shell that topped out in June 2025, not compute anyone has switched on, and the dataset keeps the two apart. Qingyang is also where the cheap-power argument for western siting is strongest. No investment figure has been published, so the entry carries none.
+A site under construction in the Gansu hub of the 东数西算 scheme, which makes it a useful test of the gap between planned and installed compute. The 120,000 PFlops figure is a design target for a building shell that topped out in June 2025, not compute anyone has switched on, and the dataset keeps the two apart. No investment figure has been published, so the entry carries none.
 :::
 
 **Chinese name:** 中国联通庆阳智算中心 (Zhōngguó Liántōng Qìngyáng Zhìsuàn Zhōngxīn)

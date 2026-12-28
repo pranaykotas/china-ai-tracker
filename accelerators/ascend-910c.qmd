@@ -1,7 +1,7 @@
 ---
 title: "Ascend 910C · 昇腾910C"
 subtitle: "HiSilicon | Domestic accelerator"
-description: "The part the domestic-substitution argument rests on."
+description: "The domestic part with the highest peak compute figure recorded in this dataset."
 format:
   html:
     open-graph:
@@ -19,7 +19,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The part the domestic-substitution argument rests on. AI News reported in April 2025 that sources familiar with the chip say it performs comparably to Nvidia's H100. The open question is how many exist, which turns on SMIC's 7nm yield and on HBM supply.
+The domestic part with the highest peak compute figure recorded in this dataset. AI News reported in April 2025 that sources familiar with the chip say it performs comparably to Nvidia's H100. The open question is how many exist, which turns on SMIC's 7nm yield and on HBM supply.
 :::
 
 **Chinese name:** 昇腾910C (Shēngténg 910C)

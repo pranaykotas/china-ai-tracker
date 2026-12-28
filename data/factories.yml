@@ -140,7 +140,7 @@ factories:
     narrative:
       significance: >-
         On the figures their operators have disclosed, the largest domestic-silicon AI site
-        in this dataset, and the one carrying the most policy weight: a state telecom
+        in this dataset: a state telecom
         operator running a site it says is built overwhelmingly on Chinese accelerators.
         The 6.7 EFLOPS and the domestic share are both China Mobile's own claims as
         reported, so the ranking is a ranking of claims. It sits in the Horinger New
@@ -209,9 +209,7 @@ factories:
         A site under construction in the Gansu hub of the 东数西算 scheme, which makes it a
         useful test of the gap between planned and installed compute. The 120,000 PFlops
         figure is a design target for a building shell that topped out in June 2025, not
-        compute anyone has switched on, and the dataset keeps the two apart. Qingyang is
-        also where the cheap-power argument for western siting is strongest.
-        No investment figure has been published, so the entry carries none.
+        compute anyone has switched on, and the dataset keeps the two apart. No investment figure has been published, so the entry carries none.
       what_it_runs: >-
         陇东报 reported in July 2025 that China Unicom's Gansu branch launched the project in
         October 2023, that the structure topped out on 27 June, and that the finished site is
@@ -328,9 +326,7 @@ factories:
         That account of the cause is the company's, as reported, and no filing has been read
         against it here. Both figures sit in the dataset and in neither total: on the
         reported facts the compute was never installed and the money was never spent.
-        Entries like this one are what keep the headline compute figure honest, and they
-        are the hardest part of the 2023 to 2024 智算中心 wave to source, because an
-        abandoned project generates one announcement and then silence.
+        Entries like this one are what keep the headline compute figure honest, and this one rests on a single press report.
       what_it_runs: >-
         Nothing, on the reported facts. 上海证券报 reported on 29 October 2026 that Hubei Broadcasting had announced
         the previous evening that it was terminating the cooperation agreement signed on

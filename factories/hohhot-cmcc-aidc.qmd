@@ -1,7 +1,7 @@
 ---
 title: "China Mobile Intelligent Computing Centre (Hohhot) · 中国移动智算中心（呼和浩特）"
 subtitle: "China Mobile | National Hub Node"
-description: "On the figures their operators have disclosed, the largest domestic-silicon AI site in this dataset, and the one carrying the most policy weight: a state t…"
+description: "On the figures their operators have disclosed, the largest domestic-silicon AI site in this dataset: a state telecom operator running a site it says is bui…"
 format:
   html:
     open-graph:
@@ -17,7 +17,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-On the figures their operators have disclosed, the largest domestic-silicon AI site in this dataset, and the one carrying the most policy weight: a state telecom operator running a site it says is built overwhelmingly on Chinese accelerators. The 6.7 EFLOPS and the domestic share are both China Mobile's own claims as reported, so the ranking is a ranking of claims. It sits in the Horinger New Area, inside the Inner Mongolia hub of the 东数西算 scheme, which is why the entry is typed as a national hub node rather than a standalone computing centre. No investment figure has been published, so the entry carries none.
+On the figures their operators have disclosed, the largest domestic-silicon AI site in this dataset: a state telecom operator running a site it says is built overwhelmingly on Chinese accelerators. The 6.7 EFLOPS and the domestic share are both China Mobile's own claims as reported, so the ranking is a ranking of claims. It sits in the Horinger New Area, inside the Inner Mongolia hub of the 东数西算 scheme, which is why the entry is typed as a national hub node rather than a standalone computing centre. No investment figure has been published, so the entry carries none.
 :::
 
 **Chinese name:** 中国移动智算中心（呼和浩特） (Zhōngguó Yídòng Zhìsuàn Zhōngxīn (Hūhéhàotè))
