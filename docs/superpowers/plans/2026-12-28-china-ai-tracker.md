@@ -239,7 +239,7 @@ Expected: FAIL
 
 - [ ] **Step 3: Implement**
 
-`fetch_design_firm_ids` GETs `https://raw.githubusercontent.com/pranaykotas/china-semiconductor-tracker/master/downloads/design-firms.json` with a 30s timeout and calls `sys.exit` with a message naming the URL on any network failure, parse failure, or empty result — it never returns an empty set, which would silently pass every `maker_id`. With `offline=True` it returns `None`, and `validate_accelerators` then skips only the `maker_id` resolution. `validate_internal_refs` checks `models[].trained_on` → `accelerators[].id`, `models[].developer_id` → `labs[].id`, `factories[].accelerators[].sku_id` → `accelerators[].id`, and `factories[].hub` → `energy[].id`.
+`fetch_design_firm_ids` GETs `https://fabs-china.pranaykotas.com/downloads/design-firms.json` with a 30s timeout. (The raw.githubusercontent path originally written here 404s: china-semicon gitignores `/downloads/`, so the JSON is never committed and exists only as a build artifact on the published site.) and calls `sys.exit` with a message naming the URL on any network failure, parse failure, or empty result — it never returns an empty set, which would silently pass every `maker_id`. With `offline=True` it returns `None`, and `validate_accelerators` then skips only the `maker_id` resolution. `validate_internal_refs` checks `models[].trained_on` → `accelerators[].id`, `models[].developer_id` → `labs[].id`, `factories[].accelerators[].sku_id` → `accelerators[].id`, and `factories[].hub` → `energy[].id`.
 
 - [ ] **Step 4: Run tests to verify they pass**
 
@@ -692,7 +692,7 @@ A full entry to that repo's standard: names in three forms, category, listing st
 ```bash
 cd ../china-semicon && python3 scripts/validate_data.py && Rscript R/generate_design_pages.R && Rscript R/export_data.R
 ```
-Expected: exits 0; new `design-firms/<id>.qmd` pages written; `downloads/design-firms.json` includes the new ids.
+Expected: exits 0; new `design-firms/<id>.qmd` pages written; the locally regenerated `downloads/design-firms.json` includes the new ids. That file is gitignored in china-semicon, so the new ids reach this repo's validator only once china-semicon's own Pages deploy has republished the site copy.
 
 - [ ] **Step 4: Commit and push in china-semicon**
 
@@ -706,7 +706,7 @@ gh auth switch -u pranaykotas && git -c http.version=HTTP/1.1 push && gh auth sw
 ```bash
 cd ../ChinaAI && python3 scripts/validate_data.py
 ```
-Expected: exits 0 with no unresolvable `maker_id`. Note that GitHub raw content caches for a few minutes.
+Expected: exits 0 with no unresolvable `maker_id`. The lookup reads the published site, so it only passes after china-semicon's deploy workflow has run; allow for that rather than retrying immediately.
 
 ---
 
