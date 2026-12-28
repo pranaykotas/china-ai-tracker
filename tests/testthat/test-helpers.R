@@ -59,7 +59,7 @@ test_that("a block that states no value does not count towards the grade", {
 # Stops on a declaration it cannot read, so a new one is never skipped silently.
 python_constants <- function(source) {
   source <- gsub("#[^\n]*", "", paste(source, collapse = "\n"))
-  name <- "(GRADE_ORDER|[A-Z_]*KEY_FACTS)"
+  name <- "(GRADE_ORDER|GRADE_METADATA|[A-Z_]*KEY_FACTS)"
   declared <- regmatches(source, gregexpr(paste0("(?m)^", name, "\\b[^=\n]*="), source, perl = TRUE))[[1]]
   lists <- regmatches(source, gregexpr(paste0("(?m)^", name, "\\b[^=\n]*=\\s*\\[[^\\]]*\\]"), source, perl = TRUE))[[1]]
   if (length(declared) != length(lists)) stop("A key-fact constant is not written as a [...] list")
@@ -72,7 +72,7 @@ python_constants <- function(source) {
 
 test_that("grade ladder and key facts match the Python validator", {
   py <- python_constants(readLines(testthat::test_path("../../scripts/validate_data.py")))
-  expect_true(all(c("GRADE_ORDER", "FACTORY_KEY_FACTS", "ACCELERATOR_KEY_FACTS") %in% names(py)))
+  expect_true(all(c("GRADE_ORDER", "GRADE_METADATA", "FACTORY_KEY_FACTS", "ACCELERATOR_KEY_FACTS") %in% names(py)))
   for (name in names(py)) expect_identical(get(name), py[[name]], info = name)
 })
 

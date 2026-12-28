@@ -137,6 +137,7 @@ Rules:
   - **labs**: funding/valuation, `compute_disclosed`
   - **applications**: the claimed effect
   `power` and `utilisation` are deliberately **excluded** from the factory key-fact set. Both are near-always `inferred` or `press`, so including them would drive almost every factory badge to the same grade and the badge would stop discriminating between a well-evidenced entry and a thin one. They keep their own inline grades on the page.
+- A block that states no value does not count towards the entry grade: one with `value: null`, or, where the block has no `value` key, one holding nothing but `evidence_grade`, `inference_note`, `claimant` and `note`. Blocks such as `specs`, `fabrication` and `compute` carry their facts under other keys, so they count.
 - The About page explains the ladder, with a plain statement that a page full of `operator` claims is a page about what a company says, not about what is true.
 
 This is also the field that, if it reads well, justifies backporting to china-semicon.

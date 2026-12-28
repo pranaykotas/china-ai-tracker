@@ -1,7 +1,7 @@
 ---
 title: "Accelerators"
-subtitle: "AI chips, domestic and foreign, that China's models and data centres are built on"
-description: "A sortable table of AI accelerators used in China, with maker, peak compute, memory and the strength of the evidence behind each."
+subtitle: "AI chips, domestic and foreign, tracked against China's models and data centres"
+description: "A sortable table of domestic and foreign AI accelerators, with maker, peak compute, memory and the strength of the evidence behind each."
 ---
 
 ```{r setup, include=FALSE}
@@ -11,7 +11,7 @@ library(DT)
 accelerators <- load_accelerators("data/accelerators.yml")
 ```
 
-This table joins the chips to the sites and models that use them. The chip makers and fabs are covered by the [China Semiconductor Tracker](https://fabs-china.pranaykotas.com). Foreign parts are listed because Chinese models and AI data centres were built on them. A listing does not mean the part is on sale in China.
+This table joins the chips to the sites and models that use them. The chip makers and fabs are covered by the [China Semiconductor Tracker](https://fabs-china.pranaykotas.com). Foreign parts are listed so that a site or model that used one can be linked to it. A listing does not mean the part is on sale in China.
 
 **The two compute columns are not comparable with each other.** A figure that counts structural sparsity can be roughly double the dense figure for the same part.
 

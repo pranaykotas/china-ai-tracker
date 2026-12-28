@@ -627,6 +627,7 @@ load_accelerators <- function(path = "data/accelerators.yml") {
       export_control_grade    = a$export_control_status$evidence_grade %||% NA_character_,
       export_control_claimant = a$export_control_status$claimant %||% NA_character_,
       export_control_note     = a$export_control_status$note %||% NA_character_,
+      export_control_section_title = a$export_control_status$section_title %||% "Export Control",
       export_control_inference_note = a$export_control_status$inference_note %||% NA_character_,
       performance_claims      = a$narrative$performance_claims %||% ""
     ))

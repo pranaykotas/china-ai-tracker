@@ -194,8 +194,8 @@ def check_evidence_grade(label: str, field: str, block: dict) -> None:
     if grade == "inferred" and not str(block.get("inference_note") or "").strip():
         err(label, f"{field}.evidence_grade is 'inferred' but there is no inference_note")
     # An explicit `value: null` states nothing, so there is no claim to attribute
-    states_nothing = "value" in block and block["value"] is None
-    if grade in CLAIMANT_GRADES and not states_nothing and not str(block.get("claimant") or "").strip():
+    null_value = "value" in block and block["value"] is None
+    if grade in CLAIMANT_GRADES and not null_value and not str(block.get("claimant") or "").strip():
         err(label, f"{field}.evidence_grade is '{grade}' but there is no claimant")
 
 
@@ -209,7 +209,7 @@ def check_qualifier(label: str, block: dict | None, field: str, key: str, figure
 
 
 # Keys that describe a claim without stating one
-GRADE_METADATA = {"evidence_grade", "inference_note", "claimant", "note"}
+GRADE_METADATA = ["evidence_grade", "inference_note", "claimant", "note"]
 
 
 def states_nothing(block: dict) -> bool:

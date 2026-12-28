@@ -74,7 +74,7 @@ format:
 
 {mass_production}
 
-## Export Control
+## {export_title}
 
 {export_control}
 
@@ -194,7 +194,7 @@ for (i in seq_len(nrow(accelerators))) {
   } else ""
 
   foreign_note <- if (identical(a$origin, "Foreign")) {
-    "Foreign parts are listed because Chinese models and AI data centres were built on them. A listing does not mean the part is on sale in China."
+    "Foreign parts are listed so that a site or model that used one can be linked to it. A listing does not mean the part is on sale in China."
   } else ""
 
   page <- glue(template,
@@ -221,6 +221,7 @@ for (i in seq_len(nrow(accelerators))) {
     specs_note = tracker_note(a$specs_note),
     fabrication = fabrication_section(a),
     mass_production = mass_production_section(a),
+    export_title = a$export_control_section_title,
     export_control = export_section(a),
     performance_claims = if (nzchar(a$performance_claims)) a$performance_claims else "None recorded.",
     factory_list = factory_list(a$id),

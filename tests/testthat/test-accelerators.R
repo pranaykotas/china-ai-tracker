@@ -50,6 +50,12 @@ test_that("generated accelerator pages voice claims and keep notes outside them"
   expect_match(c910, "## Mass Production\n\nNo date recorded.\n\n**Tracker's note:**", fixed = TRUE)
   expect_false(grepl("sparsity", c910, fixed = TRUE))
 
+  # A section that holds only foundry history is not headed as an export control
+  expect_match(pages[["ascend-910"]], "## Foundry History", fixed = TRUE)
+  expect_false(grepl("## Export Control", pages[["ascend-910"]], fixed = TRUE))
+  expect_match(c910, "## Export Control", fixed = TRUE)
+  expect_false(grepl("built on them", paste(unlist(pages), collapse = "\n"), fixed = TRUE))
+
   # The inferred factory link carries its derivation
   expect_match(pages[["ascend-910"]], "/factories/wuhan-aicc.html", fixed = TRUE)
   expect_match(pages[["ascend-910"]], "so the SKU follows from the system name", fixed = TRUE)
