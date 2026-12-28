@@ -21,7 +21,7 @@ The site is organised around Jensen Huang's "five-layer cake": energy, chips, in
 | 4. Models | Model developers and model releases | [Labs](labs.qmd), [Models](models.qmd) |
 | 5. Applications | Deployed uses | [Applications](applications.qmd) |
 
-Alongside these sits a list of [accelerator chips](accelerators.qmd), one entry per product. It links a data centre to the chip it runs, and the chip to its maker. Foreign products sold into China, from Nvidia and AMD, are listed beside the domestic ones, because the shift between the two is the export-control story.
+Alongside these sits a list of [accelerator chips](accelerators.qmd), one entry per product. It links a data centre to the chip it runs, and the chip to its maker. Foreign products relevant to China, from Nvidia and AMD, including ones under US export controls, are listed beside the domestic ones, because the shift between the two is the export-control story.
 
 ## Scope
 

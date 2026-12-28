@@ -18,4 +18,3 @@ _variables.yml
 
 # Local python environment for validator and fetch scripts
 .venv/
-.superpowers/
