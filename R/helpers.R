@@ -42,24 +42,33 @@ stop_on_duplicate_ids <- function(entries, file_label) {
   }
 }
 
-# ---- Load China's boundary CLIPPED of India's officially claimed territory,
-# and India's own official boundary, for every map on this site. Never draw
-# the raw (unclipped) China polygon: ne_countries()'s China boundary overlaps
-# India's DataMeet boundary by ~41,000 sq km (Aksai Chin, Shaksgam valley) —
-# an opaque China outline drawn over that area would depict Indian territory
-# as Chinese even with India's layer added on top afterward. Clipping first
-# removes the China polygon from that area entirely, so there is nothing left
-# for China's stroke to outline there. Requires library(sf) and
-# library(rnaturalearth) loaded by the caller. ----
+# ---- Cut out of China's polygon the territory China administers and India
+# claims (Aksai Chin, the Shaksgam valley), so no map on this site paints it as
+# Chinese. DIVERGES from china-semicon, which subtracts an India boundary file;
+# this tracker ships none and uses Natural Earth's disputed-areas layer instead.
+# Stops if the layer yields nothing to cut, rather than drawing the raw polygon.
+clip_india_claims <- function(china, disputed) {
+  names(disputed) <- ifelse(names(disputed) == attr(disputed, "sf_column"),
+                            names(disputed), tolower(names(disputed)))
+  claimed <- disputed[grepl("Admin. by China.*Claimed by India", disputed$note_brk), ]
+  if (nrow(claimed) == 0) {
+    stop("No disputed area administered by China and claimed by India: refusing to draw China unclipped")
+  }
+  s2 <- suppressMessages(sf::sf_use_s2(FALSE))
+  on.exit(suppressMessages(sf::sf_use_s2(s2)))
+  claimed_area <- sf::st_union(sf::st_geometry(sf::st_make_valid(claimed)))
+  sf::st_make_valid(sf::st_difference(sf::st_geometry(sf::st_make_valid(china)), claimed_area))
+}
+
+# ---- Load the boundary drawn on every map: mainland China, clipped as above.
+# The disputed-areas layer is downloaded from Natural Earth, so this needs a
+# network. Requires sf and rnaturalearth. DIVERGES from china-semicon. ----
 load_boundaries <- function() {
-  china_raw <- rnaturalearth::ne_countries(country = "China", scale = "medium", returnclass = "sf")
-  india <- sf::st_read("data/shp/datameet/india-composite.geojson", quiet = TRUE)
-
-  china_v <- sf::st_make_valid(china_raw)
-  india_v <- sf::st_make_valid(india)
-  china_clipped <- sf::st_make_valid(sf::st_difference(china_v, sf::st_union(india_v)))
-
-  list(china = china_clipped, india = india_v)
+  china <- rnaturalearth::ne_countries(country = "China", scale = "medium", returnclass = "sf")
+  disputed <- rnaturalearth::ne_download(scale = 10, type = "admin_0_disputed_areas",
+                                         category = "cultural", returnclass = "sf",
+                                         destdir = tempdir())
+  list(china = sf::st_sf(geometry = clip_india_claims(china, disputed)))
 }
 
 # ---- Add the clipped China boundary to a leaflet map. ----
@@ -68,9 +77,7 @@ load_boundaries <- function() {
 # of being embedded in every page: identical coordinates, identical
 # L.polygon() call and path options (including the binding's own flattening
 # of multipolygon rings into one polygon), only ~6 MB less HTML per map page.
-# India is deliberately NOT drawn any more — this is a China map — but the
-# China polygon remains clipped of India's claimed territory (see
-# load_boundaries above), so nothing Indian is ever painted as Chinese.
+# Only China is drawn, clipped as described at load_boundaries above.
 add_boundary_layers <- function(map, boundaries = NULL) {
   map$x$options$mapFactory <- htmlwidgets::JS(
     "function(el, options) {
@@ -293,6 +300,82 @@ staleness_note_html <- function(last_verified, as_of = Sys.Date()) {
 }
 
 # =============================================================================
+# AI factories: totals and graded figures
+# =============================================================================
+
+# ---- Factories whose compute and money count: cancelled and idle ones do not ----
+active_factories <- function(df) {
+  df %>% filter(!status %in% c("Cancelled", "Idle"))
+}
+
+# ---- Headline totals over active factories, each with its denominator:
+# `count` entries in scope, `n_<field>` of them disclosing the figure. A total
+# nobody discloses is NA, never zero. ----
+factory_totals <- function(df) {
+  active <- active_factories(df)
+  totals <- list(count = nrow(active))
+  for (field in c("investment_rmb_100m", "investment_usd_million", "claimed_flops_p")) {
+    values <- as.numeric(active[[field]])
+    values <- values[!is.na(values)]
+    totals[[field]] <- if (length(values) > 0) sum(values) else NA_real_
+    totals[[paste0("n_", field)]] <- length(values)
+  }
+  totals
+}
+
+# ---- A claim in the right voice with its badge; an inferred one also carries
+# its derivation. Returns "" when there is no claim. ----
+graded_claim_html <- function(text, grade, claimant = NA_character_, note = NA_character_) {
+  voiced <- claim_voice(text, grade, claimant)
+  if (voiced == "") return("")
+  out <- paste(voiced, evidence_grade_badge_html(grade))
+  if (grade == "inferred") {
+    if (is.null(note) || is.na(note) || !nzchar(note)) {
+      stop("An inferred claim needs an inference_note: ", text)
+    }
+    out <- paste0(out, ' <span class="inference-note">How this was inferred: ', trimws(note), "</span>")
+  }
+  as.character(out)
+}
+
+format_number <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
+
+# ---- The three figures shown on profile pages, the table and map popups.
+# `f` is one row of load_factories(). ----
+factory_status_html <- function(f) {
+  graded_claim_html(f$status, f$status_grade, f$status_claimant, f$status_inference_note)
+}
+
+factory_compute_html <- function(f) {
+  if (is.na(f$claimed_flops_p)) return("Not disclosed")
+  qualifier <- if (is.na(f$compute_qualifier)) "" else paste0(f$compute_qualifier, " ")
+  # Compute at a site not reported as built is a plan, not capacity
+  planned <- if (f$status %in% c("Operational", "Idle")) "" else " planned"
+  precision <- if (is.na(f$precision) || f$precision == "unspecified") "precision unstated" else f$precision
+  text <- paste0(qualifier, format_number(f$claimed_flops_p), " PFLOPS", planned, " (", precision, ")")
+  graded_claim_html(text, f$compute_grade, f$compute_claimant, f$compute_inference_note)
+}
+
+factory_investment_html <- function(f) {
+  text <- format_investment(f$investment_rmb_100m, f$investment_usd_million)
+  if (text == "Not disclosed") return(text)
+  graded_claim_html(text, f$investment_grade, f$investment_claimant, f$investment_inference_note)
+}
+
+# ---- Whose claims a headline total adds up, badged with the weakest grade ----
+total_basis_html <- function(df, value, prefix) {
+  rows <- active_factories(df)
+  rows <- rows[!is.na(rows[[value]]), ]
+  if (nrow(rows) == 0) return("")
+  grades <- rows[[paste0(prefix, "_grade")]]
+  claimants <- unique(rows[[paste0(prefix, "_claimant")]])
+  claimants <- claimants[!is.na(claimants)]
+  weakest <- GRADE_ORDER[max(match(grades, GRADE_ORDER))]
+  source_text <- if (length(claimants) > 0) paste("Claims reported by", paste(claimants, collapse = ", ")) else "Figures derived or published as graded"
+  paste(source_text, evidence_grade_badge_html(weakest))
+}
+
+# =============================================================================
 # Loaders: one row per entry. An absent or empty file gives zero rows with the
 # same columns, because some datasets do not exist yet. The validator, not the
 # loader, is what catches a file that should be there.
@@ -364,24 +447,31 @@ load_factories <- function(path = "data/factories.yml") {
       status                 = f$status$value %||% NA_character_,
       status_grade           = f$status$evidence_grade %||% NA_character_,
       status_inference_note  = f$status$inference_note %||% NA_character_,
+      status_claimant = f$status$claimant %||% NA_character_,
       phases                 = list(f$phases %||% list()),
       claimed_flops_p        = as.numeric(f$compute$claimed_flops_p %||% NA),
       precision              = f$compute$precision %||% NA_character_,
+      compute_qualifier      = f$compute$qualifier %||% NA_character_,
       compute_grade          = f$compute$evidence_grade %||% NA_character_,
       compute_inference_note = f$compute$inference_note %||% NA_character_,
+      compute_claimant = f$compute$claimant %||% NA_character_,
       accelerators           = list(f$accelerators %||% list()),
       capacity_mw            = as.numeric(f$power$capacity_mw %||% NA),
       pue                    = as.numeric(f$power$pue %||% NA),
+      pue_qualifier          = f$power$pue_qualifier %||% NA_character_,
       power_grade            = f$power$evidence_grade %||% NA_character_,
       power_inference_note   = f$power$inference_note %||% NA_character_,
+      power_claimant = f$power$claimant %||% NA_character_,
       investment_rmb_100m    = as.numeric(f$investment$total_rmb_100m %||% NA),
       investment_usd_million = as.numeric(f$investment$total_usd_million %||% NA),
       investment_source      = f$investment$source %||% "Not disclosed",
       investment_grade       = f$investment$evidence_grade %||% NA_character_,
       investment_inference_note = f$investment$inference_note %||% NA_character_,
+      investment_claimant = f$investment$claimant %||% NA_character_,
       utilisation            = f$utilisation$state %||% "Unknown",
       utilisation_grade      = f$utilisation$evidence_grade %||% NA_character_,
       utilisation_inference_note = f$utilisation$inference_note %||% NA_character_,
+      utilisation_claimant = f$utilisation$claimant %||% NA_character_,
       what_it_runs           = f$narrative$what_it_runs %||% ""
     ))
   })

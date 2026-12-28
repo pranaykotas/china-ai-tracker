@@ -353,3 +353,6 @@ a:hover {
 
 // No key fact is graded. An outline, so it cannot be read as the grey press badge.
 .evidence-none { background-color: transparent; color: $ink-70; border: 1px dashed $ink-50; }
+
+// The derivation shown beside every inferred figure
+.inference-note { display: block; margin-top: 4px; font-size: 0.85em; color: $ink-70; }

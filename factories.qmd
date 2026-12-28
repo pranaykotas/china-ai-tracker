@@ -1,5 +1,157 @@
 ---
 title: "AI Factories"
+subtitle: "Intelligent computing centres and AI data centres in mainland China"
+description: "A map and table of China's AI computing sites, with status, claimed compute, investment and the strength of the evidence behind each."
 ---
 
-Data not yet published.
+```{r setup, include=FALSE}
+source("R/helpers.R")
+library(leaflet)
+library(DT)
+
+factories <- load_factories("data/factories.yml")
+totals <- factory_totals(factories)
+operating <- factory_totals(factories[factories$status == "Operational", ])
+n_cancelled <- sum(factories$status == "Cancelled")
+n_idle <- sum(factories$status == "Idle")
+
+figure <- function(x, prefix = "", suffix = "") {
+  if (is.na(x)) "Not disclosed" else paste0(prefix, format_number(x), suffix)
+}
+denominator <- function(n) paste0("Disclosed by ", n, " of ", totals$count, " entries in scope")
+```
+
+The totals cover `r totals$count` of `r nrow(factories)` entries. Cancelled (`r n_cancelled`) and idle (`r n_idle`) projects stay on record but are excluded, because compute that was never installed or is reported unused is not capacity. Each total adds only the entries that disclose the figure, so it is not an estimate for all sites. None of these figures is audited by this tracker.
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-md-4}
+::: {.summary-card}
+[`r figure(totals$claimed_flops_p)`]{.card-value}
+[Claimed PFLOPS, including planned]{.card-label}
+
+`r denominator(totals$n_claimed_flops_p)`. Of this, `r figure(operating$claimed_flops_p)` is at sites reported operational; the rest is planned. Precision is mostly unstated, so the figures may not be like for like.
+
+`r total_basis_html(factories, "claimed_flops_p", "compute")`
+:::
+::::
+
+:::: {.g-col-12 .g-col-md-4}
+::: {.summary-card}
+[`r figure(totals$investment_rmb_100m, "¥", "亿")`]{.card-value}
+[Investment as announced, RMB]{.card-label}
+
+`r denominator(totals$n_investment_rmb_100m)`.
+
+`r total_basis_html(factories, "investment_rmb_100m", "investment")`
+:::
+::::
+
+:::: {.g-col-12 .g-col-md-4}
+::: {.summary-card}
+[`r figure(totals$investment_usd_million, "$", "M")`]{.card-value}
+[Investment disclosed in US dollars]{.card-label}
+
+`r denominator(totals$n_investment_usd_million)`. Not converted or added to the RMB figure.
+
+`r total_basis_html(factories, "investment_usd_million", "investment")`
+:::
+::::
+:::::
+
+## Map
+
+Colour shows reported status and circle size shows claimed compute, planned figures included. Cancelled projects are hollow dashed circles of fixed size. **Each point is the centre of the city named in the sources, not the site itself.**
+
+```{r map, echo=FALSE, warning=FALSE, message=FALSE}
+popup <- function(f) {
+  paste0(
+    '<div class="facility-popup"><h4>', f$name_en, "</h4>",
+    zh_name_line(f$name_zh, f$name_pinyin),
+    '<div class="popup-row"><span class="popup-label">Status:</span> ', factory_status_html(f), "</div>",
+    '<div class="popup-row"><span class="popup-label">Compute:</span> ', factory_compute_html(f), "</div>",
+    '<div class="popup-row"><span class="popup-label">Investment:</span> ', factory_investment_html(f), "</div>",
+    '<div class="popup-row" style="margin-top:6px;"><a href="factories/', f$id, '.html" class="btn-detail">Full Profile →</a></div></div>'
+  )
+}
+pins <- factories
+pins$popup <- vapply(seq_len(nrow(pins)), function(i) popup(pins[i, ]), character(1))
+pins$color <- unname(vapply(pins$status, status_color, character(1)))
+share <- pins$claimed_flops_p / max(pins$claimed_flops_p, na.rm = TRUE)
+pins$radius <- ifelse(is.na(share), 6, 6 + 16 * sqrt(share))
+# Largest first, so that a small site is drawn on top of a large one
+pins <- pins[order(-pins$radius), ]
+
+cancelled <- pins[pins$status == "Cancelled", ]
+live <- pins[pins$status != "Cancelled", ]
+popup_opts <- popupOptions(maxWidth = 320, minWidth = 220, maxHeight = 400)
+
+map <- leaflet(options = leafletOptions(minZoom = 3, maxZoom = 10)) %>%
+  addProviderTiles(providers$Esri.WorldGrayCanvas) %>%
+  fitBounds(lng1 = 73, lat1 = 18, lng2 = 135, lat2 = 53) %>%
+  add_boundary_layers()
+
+# Cancelled sites go underneath, so they never hide a working site in the same city
+if (nrow(cancelled) > 0) {
+  map <- map %>% addCircleMarkers(
+    data = cancelled, lng = ~lon, lat = ~lat, radius = 12,
+    color = ~color, fillColor = "#ffffff", fillOpacity = 0.6, weight = 2.5, dashArray = "3,3",
+    popup = ~popup, popupOptions = popup_opts, label = ~name_en, group = "Cancelled projects"
+  )
+}
+
+statuses <- c("Operational", "Under Construction", "Approved", "Announced", "On Hold", "Idle", "Cancelled")
+map %>%
+  addCircleMarkers(
+    data = live, lng = ~lon, lat = ~lat, radius = ~radius,
+    color = ~color, fillColor = ~color, fillOpacity = 0.8, weight = 1.5,
+    popup = ~popup, popupOptions = popup_opts, label = ~name_en, group = "Other projects"
+  ) %>%
+  addLayersControl(
+    overlayGroups = c("Other projects", "Cancelled projects"),
+    options = layersControlOptions(collapsed = FALSE)
+  ) %>%
+  addLegend(
+    position = "bottomright", title = "Status",
+    colors = unname(vapply(statuses, status_color, character(1))),
+    labels = replace(statuses, statuses == "Cancelled", "Cancelled (hollow)")
+  )
+```
+
+## All Sites
+
+```{r table, echo=FALSE, warning=FALSE, message=FALSE}
+rows <- lapply(seq_len(nrow(factories)), function(i) {
+  f <- factories[i, ]
+  data.frame(
+    Name = paste0('<a href="factories/', f$id, '.html">', f$name_en, "</a><br/>", f$name_zh),
+    Location = paste0(f$city, ", ", f$province),
+    Status = factory_status_html(f),
+    Compute = factory_compute_html(f),
+    Investment = factory_investment_html(f),
+    Grade = evidence_grade_badge_html(f$entry_grade),
+    # Hidden sort keys: ladder position and the number behind the compute text
+    grade_rank = match(f$entry_grade, GRADE_ORDER),
+    flops = f$claimed_flops_p
+  )
+})
+table_data <- do.call(rbind, rows)
+names(table_data)[names(table_data) == "Grade"] <- "Entry grade"
+col <- function(name) match(name, names(table_data)) - 1  # DataTables counts from 0
+
+datatable(
+  table_data,
+  escape = FALSE,
+  rownames = FALSE,
+  class = "display compact",
+  options = list(
+    pageLength = 25, dom = "ft", scrollX = TRUE,
+    columnDefs = list(
+      list(targets = col("Entry grade"), orderData = col("grade_rank")),
+      list(targets = col("Compute"), orderData = col("flops")),
+      list(targets = c(col("grade_rank"), col("flops")), visible = FALSE, searchable = FALSE)
+    )
+  )
+)
+```
+
+The entry grade is the weakest grade among an entry's status, compute, accelerators and investment. The ladder, strongest first, is filing, official, operator, press, inferred.
