@@ -55,6 +55,9 @@ FACTORY_KEY_FACTS = ["status", "compute", "accelerators", "investment"]
 ACCELERATOR_KEY_FACTS = ["specs", "fabrication", "mass_production_date"]
 
 # ---- accelerators.yml allowed values ----
+# section_title is read by the page generator, so a mistyped key must not pass
+EXPORT_CONTROL_KEYS = {"value", "evidence_grade", "claimant", "note", "inference_note",
+                       "section_title"}
 ACCELERATOR_ORIGIN = {"Domestic", "Foreign"}
 ACCELERATOR_WORKLOAD = {"Training", "Inference", "Both", "Edge", "Automotive"}
 FOUNDRY = {"SMIC", "TSMC", "Samsung", "unknown"}
@@ -463,6 +466,12 @@ def validate_accelerator_entry(a: dict, firm_ids: set[str] | None) -> None:
     control = a.get("export_control_status")
     if isinstance(control, dict):
         check_evidence_grade(label, "export_control_status", control)
+        for key in control:
+            if key not in EXPORT_CONTROL_KEYS:
+                err(label, f"export_control_status has an unknown key '{key}'")
+        title = control.get("section_title")
+        if title is not None and (not isinstance(title, str) or not title.strip()):
+            err(label, f"export_control_status.section_title '{title}' must be a non-empty string")
     elif control is not None:
         err(label, f"export_control_status '{control}' must be a graded block "
                    "{value, evidence_grade}")

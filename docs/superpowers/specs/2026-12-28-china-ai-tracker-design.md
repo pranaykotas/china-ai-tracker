@@ -221,7 +221,9 @@ accelerators:
       node: "N+2 (7nm-class)"
       evidence_grade: ...
     workload: "Training" | "Inference" | "Both" | "Edge" | "Automotive"
-    export_control_status: ...        # relevant where a SKU was redesigned under thresholds
+    export_control_status:            # relevant where a SKU was redesigned under thresholds
+      value / evidence_grade / claimant / note / inference_note   # no other keys accepted
+      section_title: <string>         # optional page heading; default "Export Control"
     last_verified / narrative / sources
 ```
 

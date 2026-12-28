@@ -303,6 +303,21 @@ def test_references_into_a_dataset_that_does_not_exist_yet_are_skipped():
     assert errs == []
 
 
+@pytest.mark.parametrize("extra, expected", [
+    ({}, None),
+    ({"section_title": "Foundry History"}, None),
+    ({"section_title": 7}, "section_title"),
+    ({"section_title": " "}, "section_title"),
+    ({"section_titel": "Foundry History"}, "section_titel"),
+])
+def test_export_control_status_keys_are_checked(extra, expected):
+    _reset()
+    vd.validate_accelerator_entry({"id": "x", "export_control_status": {
+        "value": "v", "evidence_grade": "press", "claimant": "c", **extra}}, None)
+    found = [e for e in vd.errors if "export_control_status" in e]
+    assert (found == []) if expected is None else any(expected in e for e in found)
+
+
 def test_scalar_export_control_status_rejected():
     """It carries a claim, so it carries a grade — a bare string carries none."""
     _reset()
