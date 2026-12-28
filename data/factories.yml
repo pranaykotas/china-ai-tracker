@@ -52,13 +52,6 @@ factories:
       value: "Operational"
       evidence_grade: "press"
       claimant: "人民日报"
-    phases:
-      - name: "Phase one"
-        status: "Operational"
-        note: "100 PFLOPS. Construction began 28 December 2020; completed 31 May 2021."
-      - name: "Phase two"
-        status: "Operational"
-        note: "Expansion decided within months of opening; took the site to 200 P in total."
     compute:
       claimed_flops_p: 200
       precision: "unspecified"
@@ -83,7 +76,7 @@ factories:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        An early public-service 智算中心, and a clear instance of the model: People's Daily
+        An early public-service 智算中心, and a clear instance of the model: 人民日报
         reported in July 2023 that the Wuhan municipal government led it, that a provincial
         state investment group and Huawei delivered it, and that its compute is sold to
         outside firms and research institutes. 量子位 reported in July 2021 that prefabricated modular
@@ -92,7 +85,7 @@ factories:
         No investment figure has been published for either phase, so the entry carries none.
       what_it_runs: >-
         量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on
-        several thousand Huawei Ascend AI processors. People's Daily reported in July 2023
+        several thousand Huawei Ascend AI processors. 人民日报 reported in July 2023
         that the centre had served 186 enterprises and research institutions. Neither
         report names the Ascend SKU; the Ascend 910 link below is inferred from the Atlas
         900 system name and is graded accordingly.
@@ -126,7 +119,6 @@ factories:
       value: "Operational"
       evidence_grade: "press"
       claimant: "新华社"
-    phases: []
     compute:
       claimed_flops_p: 6700
       precision: "unspecified"
@@ -150,7 +142,7 @@ factories:
       what_it_runs: >-
         第一财经 reported in April 2024 that the site runs about 20,000 AI accelerator cards
         for 6.7 EFLOPS of AI compute, and that China Mobile put the domestic share of its
-        AI chips above 85 per cent. Xinhua reported in June 2026 that the domestic share had
+        AI chips above 85 per cent. 新华社 reported in June 2026 that the domestic share had
         passed 89 per cent and described it as the largest single liquid-cooled AI computing
         centre run by any telecom operator. Neither report names a chip SKU, and neither
         states the precision the 6.7 EFLOPS figure is measured at.
@@ -181,13 +173,6 @@ factories:
       value: "Under Construction"
       evidence_grade: "press"
       claimant: "陇东报"
-    phases:
-      - name: "Phase one (Building A)"
-        status: "Under Construction"
-        note: "1,943 racks, 30,000 PFlops, 36 MW design IT load. Structure topped out 27 June 2025."
-      - name: "Buildings B to D, 110 kV substation, operations building"
-        status: "Announced"
-        note: "Four data centre buildings in total across roughly 100,000 m²."
     compute:
       claimed_flops_p: 120000
       precision: "unspecified"
@@ -207,13 +192,13 @@ factories:
     narrative:
       significance: >-
         A site under construction in the Gansu hub of the 东数西算 scheme, which makes it a
-        useful test of the gap between planned and installed compute. The 120,000 PFlops
+        useful test of the gap between planned and installed compute. The 120,000 PFLOPS
         figure is a design target for a building shell that topped out in June 2025, not
         compute anyone has switched on, and the dataset keeps the two apart. No investment figure has been published, so the entry carries none.
       what_it_runs: >-
         陇东报 reported in July 2025 that China Unicom's Gansu branch launched the project in
         October 2023, that the structure topped out on 27 June, and that the finished site is
-        designed for 8,000 high-density racks and 120,000 PFlops. No chip SKU is named.
+        designed for 8,000 high-density racks and 120,000 PFLOPS. No chip SKU is named.
     sources:
       - url: "https://www.peopleapp.com/rmharticle/30049547232"
         title: "中国联通庆阳智算中心项目主体结构封顶（陇东报）"
@@ -238,7 +223,6 @@ factories:
       value: "Operational"
       evidence_grade: "press"
       claimant: "量子位"
-    phases: []
     compute:
       claimed_flops_p: 4000
       precision: "unspecified"
@@ -302,7 +286,6 @@ factories:
       value: "Cancelled"
       evidence_grade: "press"
       claimant: "上海证券报"
-    phases: []
     compute:
       claimed_flops_p: 25000
       qualifier: "at least"

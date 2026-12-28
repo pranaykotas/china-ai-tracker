@@ -154,6 +154,7 @@ accelerators:
     specs:
       peak_flops_p: 0.8
       precision: "FP16"
+      qualifier: "up to"
       sparsity_enabled: false
       memory_gb: 128
       memory_type: "HBM"
