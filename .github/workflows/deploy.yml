@@ -1,0 +1,106 @@
+name: Build and Deploy to GitHub Pages
+# Publishes from the data already committed. It does not run
+# scripts/fetch_model_stats.py: an outage at Epoch AI or a renamed Hugging Face
+# repository must not block a deploy. The digest workflow does the refresh.
+#
+# Optional repo secret: CARTO_API_KEY (no page reads it at present; the maps use
+# Esri tiles, so the build is unaffected when it is absent).
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly, so that "last verified N months ago" notes stay current
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Full history: the "What Changed" page is built from git log
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Validate data
+        run: |
+          pip install pyyaml requests
+          python scripts/validate_data.py
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::yaml
+            any::dplyr
+            any::tidyr
+            any::glue
+            any::htmltools
+            any::htmlwidgets
+            any::jsonlite
+            any::leaflet
+            any::DT
+            any::ggplot2
+            any::sf
+            any::rnaturalearth
+            any::rnaturalearthdata
+            any::knitr
+            any::rmarkdown
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Generate factory pages
+        run: Rscript R/generate_factory_pages.R
+
+      - name: Generate accelerator pages
+        run: Rscript R/generate_accelerator_pages.R
+
+      - name: Generate model pages
+        run: Rscript R/generate_model_pages.R
+
+      - name: Generate lab pages
+        run: Rscript R/generate_lab_pages.R
+
+      - name: Export CSV/JSON downloads
+        run: Rscript R/export_data.R
+
+      - name: Write boundary GeoJSON
+        run: Rscript R/write_boundary_files.R
+
+      # Social cards are generated locally and committed (images/cards/)
+
+      - name: Render site
+        run: quarto render
+        env:
+          CARTO_API_KEY: ${{ secrets.CARTO_API_KEY }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,83 @@
+name: "Model, chip or other update"
+description: "Models, developers, accelerators, energy hubs, applications and policy"
+title: "[Update]: "
+labels: ["data-update"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A source URL and an evidence grade are required. Chinese-language
+        sources (发改委 notices, exchange filings, 财联社, 第一财经 and others)
+        are welcome. See CONTRIBUTING.md for the sourcing standard.
+
+  - type: dropdown
+    id: dataset
+    attributes:
+      label: Dataset
+      options:
+        - "Model release"
+        - "Model developer (lab)"
+        - "Accelerator chip"
+        - "Energy hub"
+        - "Application"
+        - "Policy instrument"
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Entry
+      description: The name on the tracker, or the name in the source if it is new.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: update-type
+    attributes:
+      label: Update type
+      options:
+        - "New entry"
+        - "New fact about an existing entry"
+        - "Correction to existing data"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Claims
+      description: One claim per line, each with who made it. Keep wording such as "about" or "at least". A benchmark score is recorded as a claim by whoever made it.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: evidence-grade
+    attributes:
+      label: Evidence grade
+      description: If your claims differ in grade, pick the weakest here and mark each line above.
+      options:
+        - "filing: exchange filing, prospectus, audited report, Federal Register"
+        - "official: government body stating a fact it administers"
+        - "operator: the operator or developer speaking about itself"
+        - "press: credible journalism, no primary document"
+        - "inferred: derived from other figures (show the working)"
+    validations:
+      required: true
+
+  - type: input
+    id: source-url
+    attributes:
+      label: Source URL
+      description: A page you have opened and read.
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: input
+    id: source-date
+    attributes:
+      label: Date of source
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: false

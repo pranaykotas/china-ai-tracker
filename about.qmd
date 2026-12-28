@@ -86,7 +86,9 @@ The Epoch AI rows in that file, and figures attributed to Epoch AI elsewhere on 
 
 > Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed `r epoch_accessed`.
 
-Date retrieved: `r epoch_retrieved`. Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.
+The access date above, and the date retrieved (`r epoch_retrieved`), are for the statistics file `data/model_stats.yml`: the day it was last fetched. Figures and statements that an entry quotes from Epoch AI carry a separate date, the day that entry's Epoch AI source was read, shown among the entry's sources and in the `third_party_attribution` column of the downloads. The two dates can differ.
+
+Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.
 
 The download counts are Hugging Face's own figures, taken from its public model API. This tracker does not license them.
 

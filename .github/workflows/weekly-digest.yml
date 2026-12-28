@@ -1,0 +1,158 @@
+name: Fortnightly China AI digest
+# One job, two tasks: refresh data/model_stats.yml (Epoch AI, Hugging Face) and
+# commit it, then email the news digest.
+#
+# Requires repo secrets for the digest and email (Settings → Secrets):
+# ANTHROPIC_API_KEY, SMTP_SERVER, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD,
+# NOTIFICATION_EMAIL. The statistics refresh needs none of them and runs first.
+
+on:
+  schedule:
+    # Mondays at 07:30 UTC = 13:00 IST. The cadence step lets the run proceed
+    # only on odd ISO weeks, so it alternates with the China Semiconductor
+    # Tracker's digest (even weeks). After a 53-week year, weeks 53 and 1 are
+    # both odd and run in successive weeks.
+    - cron: '30 7 * * 1'
+  workflow_dispatch: # Manual trigger: always runs, ignores the cadence gate
+
+permissions:
+  contents: write   # commit the refreshed statistics
+  actions: write    # start deploy.yml afterwards
+
+concurrency:
+  group: "digest"
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Cadence gate (fortnightly on odd ISO weeks)
+        id: cadence
+        run: |
+          week=$(date +%V)
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ $((10#$week % 2)) -eq 1 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "ISO week $week: running the digest."
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "ISO week $week (even): off-week, skipping. Next run: following Monday."
+          fi
+
+      - if: steps.cadence.outputs.run == 'true'
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - if: steps.cadence.outputs.run == 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - if: steps.cadence.outputs.run == 'true'
+        name: Install dependencies
+        run: pip install anthropic pyyaml requests markdown googlenewsdecoder==0.2.2
+
+      # R regenerates the model pages, which print the refreshed figures
+      - if: steps.cadence.outputs.run == 'true'
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - if: steps.cadence.outputs.run == 'true'
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::yaml
+            any::dplyr
+            any::tidyr
+            any::glue
+            any::htmltools
+
+      # The fetcher writes its file and then exits non-zero if a Hugging Face
+      # repository failed. Record the status instead of stopping, so that the
+      # good figures are still committed and the failure reaches the digest.
+      - if: steps.cadence.outputs.run == 'true'
+        name: Refresh model statistics
+        id: fetch
+        run: |
+          status=0
+          python scripts/fetch_model_stats.py > "$RUNNER_TEMP/fetch.log" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/fetch.log"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - if: steps.cadence.outputs.run == 'true'
+        name: Regenerate model pages
+        run: Rscript R/generate_model_pages.R
+
+      - name: Commit refreshed statistics
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Never commit a half-written file
+          python -c "import yaml; yaml.safe_load(open('data/model_stats.yml'))['models']"
+          git add data/model_stats.yml models
+          if git diff --cached --quiet; then
+            echo "No change to the statistics."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: refresh Epoch AI and Hugging Face model statistics"
+          git pull --rebase
+          git push
+          # A push made with the workflow token does not start other workflows
+          gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"
+
+      - if: steps.cadence.outputs.run == 'true'
+        name: Check digest secrets
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          NOTIFICATION_EMAIL: ${{ secrets.NOTIFICATION_EMAIL }}
+        run: |
+          missing=""
+          for name in ANTHROPIC_API_KEY SMTP_SERVER SMTP_PORT SMTP_USERNAME SMTP_PASSWORD NOTIFICATION_EMAIL; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secret(s):$missing. Add them under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+
+      - if: steps.cadence.outputs.run == 'true'
+        name: Generate digest
+        run: python scripts/weekly_digest.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          STATS_REFRESH_STATUS: ${{ steps.fetch.outputs.status }}
+          STATS_REFRESH_LOG: ${{ runner.temp }}/fetch.log
+
+      - if: steps.cadence.outputs.run == 'true'
+        name: Extract subject line
+        id: subject
+        run: echo "subject=$(head -1 data/digest.txt)" >> "$GITHUB_OUTPUT"
+
+      - if: steps.cadence.outputs.run == 'true'
+        name: Send email
+        uses: dawidd6/action-send-mail@v24
+        with:
+          server_address: ${{ secrets.SMTP_SERVER }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: ${{ steps.subject.outputs.subject }}
+          to: ${{ secrets.NOTIFICATION_EMAIL }}
+          from: ${{ secrets.SMTP_USERNAME }}
+          html_body: file://data/digest.html
+
+      - name: Report a failed statistics refresh
+        if: ${{ !cancelled() && steps.fetch.outputs.status != '' && steps.fetch.outputs.status != '0' }}
+        run: |
+          echo "::error::scripts/fetch_model_stats.py exited with status ${{ steps.fetch.outputs.status }}. See the 'Refresh model statistics' step."
+          exit 1
