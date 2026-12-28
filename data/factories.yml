@@ -7,6 +7,9 @@
 # Utilisation:     Reported operating | Reported idle | Unknown (omitted means Unknown)
 # Evidence grade:  filing | official | operator | press | inferred  (inferred needs an inference_note)
 #
+# Claimant: every block graded operator or press names who made the claim, as
+#   `claimant`; the site renders it as "<claimant> reported: ..." (or "says"). Optional
+#   `compute.qualifier` and `power.pue_qualifier` keep wording such as "at least".
 # Compute: claimed_flops_p is PFLOPS as claimed. Chinese reporting writes this as
 #   "P" (1 P = 1 PFLOPS) and "E" (1 EFLOPS = 1,000 PFLOPS). Precision is almost never
 #   stated, so it is recorded as "unspecified" rather than assumed to be FP16.
@@ -46,6 +49,7 @@ factories:
     status:
       value: "Operational"
       evidence_grade: "press"
+      claimant: "人民日报"
     phases:
       - name: "Phase one"
         status: "Operational"
@@ -57,6 +61,7 @@ factories:
       claimed_flops_p: 200
       precision: "unspecified"
       evidence_grade: "press"
+      claimant: "人民日报"
     accelerators:
       - sku_id: "ascend-910"
         count: null
@@ -72,13 +77,14 @@ factories:
     utilisation:
       state: "Reported operating"
       evidence_grade: "press"
+      claimant: "人民日报"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        The earliest of the public-service 智算中心 and the template the wave that followed
-        copied: municipal government initiative, provincial state investment vehicle,
-        Huawei as builder, compute sold on as a public utility rather than consumed by its
-        owner. It is also the clearest case of the build speed that makes Chinese compute
+        An early public-service 智算中心, and a clear instance of the model: People's Daily
+        reported in July 2023 that the Wuhan municipal government led it, that a provincial
+        state investment group and Huawei delivered it, and that its compute is sold to
+        outside firms and research institutes. It is also the clearest case of the build speed that makes Chinese compute
         figures hard to track. 量子位 reported in July 2021 that prefabricated modular
         machine rooms took the first phase from groundbreaking to completion in about six
         months, against the 12 to 18 months it said a conventional build would need.
@@ -118,14 +124,17 @@ factories:
     status:
       value: "Operational"
       evidence_grade: "press"
+      claimant: "新华社"
     phases: []
     compute:
       claimed_flops_p: 6700
       precision: "unspecified"
       evidence_grade: "press"
+      claimant: "新华社"
     utilisation:
       state: "Reported operating"
       evidence_grade: "press"
+      claimant: "新华社"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -170,6 +179,7 @@ factories:
     status:
       value: "Under Construction"
       evidence_grade: "press"
+      claimant: "陇东报"
     phases:
       - name: "Phase one (Building A)"
         status: "Under Construction"
@@ -181,6 +191,7 @@ factories:
       claimed_flops_p: 120000
       precision: "unspecified"
       evidence_grade: "press"
+      claimant: "陇东报"
     power:
       capacity_mw: 144
       pue: null
@@ -226,29 +237,36 @@ factories:
     status:
       value: "Operational"
       evidence_grade: "press"
+      claimant: "量子位"
     phases: []
     compute:
       claimed_flops_p: 4000
       precision: "unspecified"
       evidence_grade: "press"
+      claimant: "量子位"
     power:
       capacity_mw: null
       pue: 1.08
+      pue_qualifier: "as low as"
       evidence_grade: "press"
+      claimant: "量子位"
     investment:
       total_rmb_100m: 47.08
       total_usd_million: null
       source: "Private"
       evidence_grade: "press"
+      claimant: "量子位"
     utilisation:
       state: "Reported operating"
       evidence_grade: "press"
+      claimant: "量子位"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        The counterweight to the state-backed sites: a hyperscaler's own site, built for its
-        own models first and opened to outside customers second. 量子位 reported in March
-        2023 that this was where ERNIE Bot's compute came from, which makes it one of the
+        The counterweight to the state-backed sites: a hyperscaler's own site, which 量子位
+        reported served Baidu's own services from April 2021 and outside customers only from
+        December 2022. 量子位 reported in March 2023 that this was where ERNIE Bot's compute
+        came from, which makes it one of the
         few Chinese sites publicly tied to a named model. The investment figure is the
         planned figure as reported, not an audited spend, and the 4 EFLOPS claim has no
         stated precision, so both are held at press grade.
@@ -282,20 +300,24 @@ factories:
     status:
       value: "Cancelled"
       evidence_grade: "press"
+      claimant: "同花顺财经"
     phases: []
     compute:
       claimed_flops_p: 25000
+      qualifier: "at least"
       precision: "unspecified"
       evidence_grade: "press"
+      claimant: "同花顺财经"
     investment:
       total_rmb_100m: 25
       total_usd_million: null
       source: "Private"
       evidence_grade: "press"
+      claimant: "同花顺财经"
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        On record precisely because it was never built. 同花顺财经 reported that 湖北广电
+        On record precisely because, on the reported facts, it was never built. 同花顺财经 reported that 湖北广电
         and 武汉华鑫信 agreed the project in June 2024 at a stated ¥2.5 billion and no less
         than 25,000 P, and that 湖北广电 announced in October 2026 that it was terminating
         the agreement because 华鑫信 had not provided the ¥300 million it had committed.
@@ -306,7 +328,7 @@ factories:
         are the hardest part of the 2023 to 2024 智算中心 wave to source, because an
         abandoned project generates one announcement and then silence.
       what_it_runs: >-
-        Nothing. 同花顺财经 reported on 29 October 2026 that Hubei Broadcasting had announced
+        Nothing, on the reported facts. 同花顺财经 reported on 29 October 2026 that Hubei Broadcasting had announced
         the previous evening that it was terminating the cooperation agreement signed on
         12 June 2024. The reported design was a six-storey building of 43,600 m² on 42 mu
         at Guanggu Fourth Road, holding up to 4,050 standard racks, with the shell costing
