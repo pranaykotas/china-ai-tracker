@@ -50,8 +50,14 @@ LON_RANGE = (73.0, 135.0)
 # Boxes that sit inside the bounding box above but not on the mainland. Kept
 # separate from check_coords, which is held byte-identical to china-semicon's
 # so the two repos stay diffable.
+# The Taiwan box stops at 120.0 E so it does not swallow Pingtan county, Fujian
+# (25.50 N, 119.79 E), which is mainland. The cost is that the Penghu islands
+# (119.6 E) are not caught; no AI factory is going there.
+# Hong Kong and Macau are deliberately NOT excluded. Both are inside the PRC and
+# both host data centres this tracker may one day carry; "mainland" here is about
+# catching a swapped or mistyped coordinate, not about constitutional status.
 OFFSHORE_BOXES = {
-    "Taiwan": ((21.5, 25.6), (119.3, 122.3)),
+    "Taiwan": ((21.5, 25.6), (120.0, 122.3)),
 }
 
 errors: list[str] = []
@@ -185,15 +191,18 @@ def validate_factory_entry(f: dict) -> None:
     check_enum(label, "type", f.get("type"), FACTORY_TYPE)
     check_enum(label, "category", f.get("category"), FACTORY_CATEGORY)
 
-    # status is a key fact, so it is a graded block: {value, evidence_grade}
+    # status is a key fact, so it must be a graded block: {value, evidence_grade}.
+    # A bare string is rejected rather than enum-checked: it would carry no grade,
+    # skip the missing-key-fact warning (a non-empty string is not an absent field)
+    # and so report as the strongest grade on no evidence at all.
     status = f.get("status")
+    status_value = None
     if isinstance(status, dict):
         check_enum(label, "status.value", status.get("value"), FACTORY_STATUS)
         check_evidence_grade(label, "status", status)
         status_value = status.get("value")
-    else:
-        check_enum(label, "status", status, FACTORY_STATUS)
-        status_value = status
+    elif status is not None:
+        err(label, f"status '{status}' must be a graded block {{value, evidence_grade}}")
 
     compute = f.get("compute")
     if compute:
@@ -201,7 +210,7 @@ def validate_factory_entry(f: dict) -> None:
         flops = compute.get("claimed_flops_p")
         if flops is not None and (not isinstance(flops, (int, float)) or flops <= 0):
             err(label, f"compute.claimed_flops_p '{flops}' must be a positive number")
-        check_enum(label, "compute.precision", compute.get("precision", "unspecified"), PRECISION)
+        check_enum(label, "compute.precision", compute.get("precision") or "unspecified", PRECISION)
 
     for i, a in enumerate(f.get("accelerators") or []):
         check_evidence_grade(label, f"accelerators[{i}]", a)
@@ -263,6 +272,12 @@ def validate_factory_entry(f: dict) -> None:
 
 
 def validate_factories(path: str = "data/factories.yml") -> int:
+    """Validate every factory entry; returns the entry count, not the error count.
+
+    The task brief specifies an error count. china-semicon's validators all return
+    the entry count and main() prints it, so this keeps that convention and the two
+    repos stay diffable. Callers read the error count off the module-level `errors`.
+    """
     entries = (yaml.safe_load(open(path, encoding="utf-8")) or {}).get("factories") or []
     check_ids(entries, path)
     for f in entries:

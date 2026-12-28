@@ -111,9 +111,11 @@ factories:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        The single largest disclosed domestic-silicon AI site in the dataset, and the one
-        that carries the most policy weight: a state telecom operator running a site it
-        says is built overwhelmingly on Chinese accelerators. It sits in the Horinger New
+        On the figures their operators have disclosed, the largest domestic-silicon AI site
+        in this dataset, and the one carrying the most policy weight: a state telecom
+        operator running a site it says is built overwhelmingly on Chinese accelerators.
+        The 6.7 EFLOPS and the domestic share are both China Mobile's own claims as
+        reported, so the ranking is a ranking of claims. It sits in the Horinger New
         Area, inside the Inner Mongolia hub of the 东数西算 scheme, which is why the entry
         is typed as a national hub node rather than a standalone computing centre.
         No investment figure has been published, so the entry carries none.
@@ -275,10 +277,13 @@ factories:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        On record precisely because it was never built. A ¥2.5 billion, 25,000 P project
-        agreed in June 2024 and abandoned in October 2026 when the private partner did not
-        put up the ¥300 million it had committed. Both figures sit in the dataset and in
-        neither total: the compute was never installed and the money was never spent.
+        On record precisely because it was never built. 同花顺财经 reported that 湖北广电
+        and 武汉华鑫信 agreed the project in June 2024 at a stated ¥2.5 billion and no less
+        than 25,000 P, and that 湖北广电 announced in October 2026 that it was terminating
+        the agreement because 华鑫信 had not provided the ¥300 million it had committed.
+        That account of the cause is the company's, as reported, and no filing has been read
+        against it here. Both figures sit in the dataset and in neither total: on the
+        reported facts the compute was never installed and the money was never spent.
         Entries like this one are what keep the headline compute figure honest, and they
         are the hardest part of the 2023 to 2024 智算中心 wave to source, because an
         abandoned project generates one announcement and then silence.

@@ -104,19 +104,38 @@ def test_coords_outside_mainland_china_rejected():
     assert any("coordinates" in e for e in errs)
 
 
+def test_pingtan_fujian_is_not_mistaken_for_taiwan():
+    """Pingtan county (25.50 N, 119.79 E) is mainland and sits just west of the box."""
+    errs = validate_one({"location": {"lat": 25.50, "lon": 119.79}})
+    assert not any("coordinates" in e for e in errs)
+
+
+def test_explicit_null_precision_falls_back_to_unspecified():
+    errs = validate_one({"compute": {"claimed_flops_p": 100, "precision": None,
+                                     "evidence_grade": "press"}})
+    assert not any("precision" in e for e in errs)
+
+
 def test_future_dated_entry_rejected():
     errs = validate_one({"last_verified": "2099-01-01"})
     assert any("future" in e for e in errs)
 
 
 def test_bad_status_rejected():
-    errs = validate_one({"status": "Under construction"})
-    assert any("status" in e for e in errs)
+    errs = validate_one({"status": {"value": "Under construction", "evidence_grade": "press"}})
+    assert any("status.value" in e for e in errs)
 
 
 def test_idle_status_accepted():
-    errs = validate_one({"status": "Idle"})
-    assert not any("status 'Idle'" in e for e in errs)
+    errs = validate_one({"status": {"value": "Idle", "evidence_grade": "press"}})
+    assert not any("status" in e for e in errs)
+
+
+def test_scalar_status_rejected():
+    """An ungraded bare string would carry no grade, skip the missing-key-fact
+    warning, and so report as the strongest grade on no evidence at all."""
+    errs = validate_one({"status": "Operational"})
+    assert any("graded block" in e for e in errs)
 
 
 def test_non_unknown_utilisation_needs_a_source_note():
@@ -140,3 +159,6 @@ def test_main_skips_datasets_that_do_not_exist_yet(tmp_path, monkeypatch, capsys
     with pytest.raises(SystemExit) as exc:
         vd.main()
     assert exc.value.code == 0
+    out = capsys.readouterr().out
+    assert "No data files found yet" in out
+    assert "No errors." in out
