@@ -10,9 +10,8 @@ project:
     - "downloads/*"
     - "data/boundaries/*"
     - "images/cards/*"
-  # Stamp the footer with the date the data last changed (writes _variables.yml).
-  # Commented out until R/write_data_date.R exists; uncomment when it is added.
-  # pre-render: Rscript R/write_data_date.R
+  # Stamp the footer with the date the data last changed (writes _variables.yml)
+  pre-render: Rscript R/write_data_date.R
 
 website:
   title: "China AI Tracker"

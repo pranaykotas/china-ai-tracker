@@ -1,0 +1,436 @@
+# helpers.R — Shared functions for the China AI Tracker
+#
+# The first section is copied unchanged from ../china-semicon/R/helpers.R so that
+# `diff -r ../china-semicon/R R/` reports drift. Change those functions there first.
+library(yaml)
+library(dplyr)
+library(tidyr)
+library(glue)
+library(htmltools)
+
+`%||%` <- function(a, b) if (!is.null(a)) a else b
+
+# =============================================================================
+# Copied unchanged from china-semicon
+# =============================================================================
+
+# ---- Newest source date in an entry's sources[] list (NA when unlisted) ----
+max_source_date <- function(sources) {
+  if (is.null(sources) || length(sources) == 0) return(as.Date(NA))
+  ds <- suppressWarnings(as.Date(vapply(sources, function(s) as.character(s$date %||% ""), character(1))))
+  suppressWarnings(max(ds, na.rm = TRUE))
+}
+
+# ---- First sentence of the narrative, safe as an og:description meta tag ----
+social_description <- function(text, max_chars = 155) {
+  if (is.na(text) || nchar(text) == 0) return("Part of the China Semiconductor Tracker.")
+  sentences <- strsplit(text, "(?<=[.!?])\\s", perl = TRUE)[[1]]
+  sentence <- trimws(sentences[1])
+  if (nchar(sentence) > max_chars) sentence <- paste0(substr(sentence, 1, max_chars), "…")
+  gsub('["\u201c\u201d]', "", sentence)  # quotes would break the YAML meta string
+}
+
+# ---- Stop hard on a duplicate id within one entity file. A duplicate id
+# would make its generator overwrite one entry's generated profile page
+# with another's, silently. Called by every loader before building rows. ----
+stop_on_duplicate_ids <- function(entries, file_label) {
+  ids <- sapply(entries, function(e) e$id)
+  if (any(duplicated(ids))) {
+    stop("Duplicate id(s) found in ", file_label, ": ", paste(unique(ids[duplicated(ids)]), collapse = ", "))
+  }
+}
+
+# ---- Load China's boundary CLIPPED of India's officially claimed territory,
+# and India's own official boundary, for every map on this site. Never draw
+# the raw (unclipped) China polygon: ne_countries()'s China boundary overlaps
+# India's DataMeet boundary by ~41,000 sq km (Aksai Chin, Shaksgam valley) —
+# an opaque China outline drawn over that area would depict Indian territory
+# as Chinese even with India's layer added on top afterward. Clipping first
+# removes the China polygon from that area entirely, so there is nothing left
+# for China's stroke to outline there. Requires library(sf) and
+# library(rnaturalearth) loaded by the caller. ----
+load_boundaries <- function() {
+  china_raw <- rnaturalearth::ne_countries(country = "China", scale = "medium", returnclass = "sf")
+  india <- sf::st_read("data/shp/datameet/india-composite.geojson", quiet = TRUE)
+
+  china_v <- sf::st_make_valid(china_raw)
+  india_v <- sf::st_make_valid(india)
+  china_clipped <- sf::st_make_valid(sf::st_difference(china_v, sf::st_union(india_v)))
+
+  list(china = china_clipped, india = india_v)
+}
+
+# ---- Add the clipped China boundary to a leaflet map. ----
+# The geometry ships as a GeoJSON file (R/write_boundary_files.R) and is
+# attached through the leaflet widget's documented `mapFactory` hook instead
+# of being embedded in every page: identical coordinates, identical
+# L.polygon() call and path options (including the binding's own flattening
+# of multipolygon rings into one polygon), only ~6 MB less HTML per map page.
+# India is deliberately NOT drawn any more — this is a China map — but the
+# China polygon remains clipped of India's claimed territory (see
+# load_boundaries above), so nothing Indian is ever painted as Chinese.
+add_boundary_layers <- function(map, boundaries = NULL) {
+  map$x$options$mapFactory <- htmlwidgets::JS(
+    "function(el, options) {
+      var map = L.map(el, options);
+      fetch('data/boundaries/china-clipped.geojson')
+        .then(function (r) { return r.json(); })
+        .then(function (gj) {
+          gj.features.forEach(function (f) {
+            if (!f.geometry) return;
+            // Mirror leaflet-htmlwidgets' addPolygons exactly: every ring of
+            // every polygon, flattened into a single L.polygon.
+            var polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates]
+                      : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [];
+            var rings = [];
+            polys.forEach(function (p) {
+              p.forEach(function (r) { rings.push(r.map(function (c) { return [c[1], c[0]]; })); });
+            });
+            L.polygon(rings, {
+              color: '#620d3c', weight: 2, opacity: 0.5,
+              fillColor: '#E8EAF0', fillOpacity: 0.1, fill: true, stroke: true
+            }).addTo(map);
+          });
+        });
+      return map;
+    }"
+  )
+  map
+}
+
+# ---- Delete generated profile pages whose id no longer exists in the YAML
+# (e.g. after an id is renamed). Without this, Quarto keeps rendering the
+# orphaned page and it stays live on the site. ----
+remove_orphan_pages <- function(dir, ids) {
+  existing <- list.files(dir, pattern = "\\.qmd$")
+  orphans <- setdiff(existing, paste0(ids, ".qmd"))
+  if (length(orphans) > 0) {
+    file.remove(file.path(dir, orphans))
+    cat("Removed orphaned pages:", paste(orphans, collapse = ", "), "\n")
+  }
+}
+
+# ---- Format RMB investment (亿 = 100 million yuan), with optional USD ----
+format_investment <- function(rmb_100m, usd_m = NA_real_, short = FALSE) {
+  parts <- c()
+  if (!is.na(rmb_100m) && rmb_100m > 0) {
+    suffix <- if (short) "亿" else "亿元"
+    parts <- c(parts, paste0("¥", format(rmb_100m, big.mark = ","), suffix))
+  }
+  if (!is.na(usd_m) && usd_m > 0) {
+    parts <- c(parts, paste0("$", format(usd_m, big.mark = ","), "M"))
+  }
+  if (length(parts) == 0) return("Not disclosed")
+  paste(parts, collapse = " / ")
+}
+
+# ---- Map status to display colour (unchanged enum from India tracker) ----
+status_color <- function(status) {
+  switch(status,
+    "Operational"        = "#2f6b4a",
+    "Under Construction" = "#1565C0",
+    "Approved"           = "#f1a222",
+    "Announced"          = "#8C8480",
+    "On Hold"            = "#a3282d",
+    "Cancelled"          = "#a3282d",
+    "#8C8480"
+  )
+}
+
+# ---- Map ownership category to marker colour ----
+category_color <- function(category) {
+  switch(category,
+    "State-Backed"      = "#620d3c",
+    "Private"           = "#2f6b6b",
+    "JV"                = "#6A1B9A",
+    "Foreign-Invested"  = "#1565C0",
+    "#757575"
+  )
+}
+
+# ---- Render an HTML status badge (unchanged from India tracker) ----
+status_badge_html <- function(status, detail = "") {
+  css_class <- switch(status,
+    "Operational"        = "badge-operational",
+    "Under Construction" = "badge-construction",
+    "Approved"           = "badge-approved",
+    "Announced"          = "badge-announced",
+    "On Hold"            = "badge-onhold",
+    "Cancelled"          = "badge-cancelled",
+    "badge-announced"
+  )
+  # Escape the tooltip text so a quote or angle bracket in status_detail
+  # cannot break the surrounding HTML attribute.
+  title_attr <- if (nchar(detail) > 0) paste0(' title="', htmltools::htmlEscape(detail, attribute = TRUE), '"') else ""
+  glue('<span class="status-badge {css_class}"{title_attr}>{status}</span>')
+}
+
+# ---- Render a category badge ----
+category_badge_html <- function(category) {
+  css_class <- switch(category,
+    "State-Backed"     = "badge-approved",
+    "Private"          = "badge-operational",
+    "JV"               = "badge-construction",
+    "Foreign-Invested" = "badge-onhold",
+    "badge-announced"
+  )
+  glue('<span class="status-badge {css_class}">{category}</span>')
+}
+
+# ---- Build the Chinese-name subtitle line, gracefully empty if unverified ----
+zh_name_line <- function(name_zh, name_pinyin) {
+  if (is.na(name_zh) || is.na(name_pinyin) || nchar(name_zh) == 0) return("")
+  glue('<span class="zh-name">{name_zh} · {name_pinyin}</span><br/>')
+}
+
+# ---- Build leaflet popup HTML ----
+# Popups are an overview, not the full story: long prose fields are clipped
+# at a word boundary so the popup fits the viewport (paired with maxHeight in
+# popupOptions); the "Full Profile" link carries the reader to everything.
+truncate_text <- function(s, max_chars = 260) {
+  if (is.na(s) || nchar(s) <= max_chars) return(s)
+  cut_at <- if (grepl("[.!?] ", substr(s, 1, max_chars))) {
+    m <- gregexpr("[.!?] ", substr(s, 1, max_chars))[[1]]
+    if (length(m) > 0) max(m) + 1 else max_chars
+  } else {
+    w <- gregexpr("\\s", substr(s, 1, max_chars))[[1]]
+    if (length(w) > 0) max(w) - 1 else max_chars
+  }
+  paste0(substr(s, 1, cut_at), " …")
+}
+
+# =============================================================================
+# Evidence grade
+# =============================================================================
+
+# ---- The ladder, strongest first. Must match scripts/validate_data.py ----
+GRADE_ORDER <- c("filing", "official", "operator", "press", "inferred")
+
+# ---- Key facts per dataset: only these decide an entry's grade ----
+# The first two must match the Python constants of the same name (a test checks).
+# The other three follow spec section 6; the validator does not define them yet.
+FACTORY_KEY_FACTS     <- c("status", "compute", "accelerators", "investment")
+ACCELERATOR_KEY_FACTS <- c("specs", "fabrication", "mass_production_date")
+MODEL_KEY_FACTS       <- c("weights", "params_total", "trained_on", "release_date")
+LAB_KEY_FACTS         <- c("funding", "valuation", "compute_disclosed")
+APPLICATION_KEY_FACTS <- c("claimed_effect")
+
+# ---- Weakest grade among an entry's key facts (NA when none is graded) ----
+# Mirrors entry_grade() in scripts/validate_data.py. A missing key fact
+# contributes nothing; it is never treated as well evidenced.
+entry_grade <- function(entry, key_facts) {
+  grades <- character(0)
+  for (field in key_facts) {
+    value <- entry[[field]]
+    # A YAML sequence reads as an unnamed list, a mapping as a named one
+    blocks <- if (is.list(value) && is.null(names(value))) value else list(value)
+    for (block in blocks) {
+      if (!is.list(block)) next
+      grade <- block[["evidence_grade"]]
+      if (!is.null(grade) && grade %in% GRADE_ORDER) grades <- c(grades, grade)
+    }
+  }
+  if (length(grades) == 0) return(NA_character_)
+  GRADE_ORDER[max(match(grades, GRADE_ORDER))]
+}
+
+# ---- Badge for one grade. The badge-* colour classes are china-semicon's ----
+evidence_grade_badge_html <- function(grade) {
+  if (is.null(grade) || is.na(grade)) {
+    return('<span class="status-badge badge-announced evidence-none" title="No key fact carries an evidence grade">Not graded</span>')
+  }
+  if (!grade %in% GRADE_ORDER) stop("Unknown evidence grade: ", grade)
+  css_class <- switch(grade,
+    filing   = "badge-operational",
+    official = "badge-construction",
+    operator = "badge-approved",
+    press    = "badge-announced",
+    inferred = "badge-onhold"
+  )
+  meaning <- switch(grade,
+    filing   = "Exchange filing, prospectus, audited report or Federal Register",
+    official = "A government body stating a fact it administers",
+    operator = "The operator or developer stating a fact about itself",
+    press    = "Credible journalism, not traceable to a primary document",
+    inferred = "Derived by this tracker from other figures"
+  )
+  glue('<span class="status-badge {css_class} evidence-{grade}" title="{meaning}">{grade}</span>')
+}
+
+# ---- Put operator and press claims in the claimant's voice ----
+# Stops rather than falling back to the tracker's voice when the grade or the
+# claimant is missing. Returns "" when there is no claim.
+claim_voice <- function(text, grade, claimant) {
+  if (is.null(text) || is.na(text) || !nzchar(text)) return("")
+  if (is.null(grade) || !grade %in% GRADE_ORDER) {
+    stop("Cannot voice a claim without a known evidence grade: ", text)
+  }
+  if (!grade %in% c("operator", "press")) return(text)
+  if (is.null(claimant) || is.na(claimant) || !nzchar(claimant)) {
+    stop("A claim graded ", grade, " needs a claimant: ", text)
+  }
+  verb <- if (grade == "operator") "says" else "reported"
+  paste0(claimant, " ", verb, ": ", text)
+}
+
+# ---- Visible note on entries not verified in the last 180 days ----
+staleness_note_html <- function(last_verified, as_of = Sys.Date()) {
+  verified <- as.Date(last_verified %||% NA)
+  if (is.na(verified)) {
+    return('<p class="staleness-note"><strong>Check before citing:</strong> this entry has no last verified date.</p>')
+  }
+  days <- as.numeric(as.Date(as_of) - verified)
+  if (days <= 180) return("")
+  months <- floor(days / (365.25 / 12))
+  as.character(glue('<p class="staleness-note"><strong>Check before citing:</strong> last verified on {format(verified, "%d %B %Y")}, {months} months ago.</p>'))
+}
+
+# =============================================================================
+# Loaders: one row per entry. An absent or empty file gives zero rows with the
+# same columns, because some datasets do not exist yet. The validator, not the
+# loader, is what catches a file that should be there.
+# =============================================================================
+
+# ---- Read one dataset and flatten it with `row`, a function of one entry ----
+load_dataset <- function(path, key, row) {
+  entries <- if (file.exists(path)) yaml::read_yaml(path)[[key]] else NULL
+  if (length(entries) == 0) return(row(list())[0, ])
+  stop_on_duplicate_ids(entries, path)
+  bind_rows(lapply(entries, row))
+}
+
+# ---- A fact may be a bare value or a graded block {value, evidence_grade} ----
+field_value <- function(x) {
+  if (is.list(x) && !is.null(names(x))) x[["value"]] else x
+}
+
+# ---- Columns every dataset shares ----
+common_columns <- function(e, key_facts) {
+  # Dated sources only: with none dated, max_source_date gives -Inf rather than NA
+  latest <- max_source_date(Filter(function(s) !is.null(s$date), e$sources))
+  tibble(
+    id                 = e$id %||% NA_character_,
+    name_en            = e$name_en %||% NA_character_,
+    name_zh            = e$name_zh %||% NA_character_,
+    name_pinyin        = e$name_pinyin %||% NA_character_,
+    entry_grade        = entry_grade(e, key_facts),
+    significance       = e$narrative$significance %||% "",
+    sources            = list(e$sources %||% list()),
+    latest_source_date = latest,
+    last_verified      = as.Date(e$last_verified %||% NA)
+  )
+}
+
+load_factories <- function(path = "data/factories.yml") {
+  load_dataset(path, "factories", function(f) {
+    bind_cols(common_columns(f, FACTORY_KEY_FACTS), tibble(
+      operator_en            = f$operator_en %||% NA_character_,
+      operator_zh            = f$operator_zh %||% NA_character_,
+      partners               = list(unlist(f$partners) %||% character(0)),
+      city                   = f$location$city %||% NA_character_,
+      province               = f$location$province %||% NA_character_,
+      lat                    = f$location$lat %||% NA_real_,
+      lon                    = f$location$lon %||% NA_real_,
+      type                   = f$type %||% NA_character_,
+      category               = f$category %||% NA_character_,
+      hub                    = f$hub %||% NA_character_,
+      status                 = f$status$value %||% NA_character_,
+      status_grade           = f$status$evidence_grade %||% NA_character_,
+      phases                 = list(f$phases %||% list()),
+      claimed_flops_p        = as.numeric(f$compute$claimed_flops_p %||% NA),
+      precision              = f$compute$precision %||% NA_character_,
+      compute_grade          = f$compute$evidence_grade %||% NA_character_,
+      compute_inference_note = f$compute$inference_note %||% NA_character_,
+      accelerators           = list(f$accelerators %||% list()),
+      capacity_mw            = as.numeric(f$power$capacity_mw %||% NA),
+      pue                    = as.numeric(f$power$pue %||% NA),
+      power_grade            = f$power$evidence_grade %||% NA_character_,
+      power_inference_note   = f$power$inference_note %||% NA_character_,
+      investment_rmb_100m    = as.numeric(f$investment$total_rmb_100m %||% NA),
+      investment_usd_million = as.numeric(f$investment$total_usd_million %||% NA),
+      investment_source      = f$investment$source %||% "Not disclosed",
+      investment_grade       = f$investment$evidence_grade %||% NA_character_,
+      utilisation            = f$utilisation$state %||% "Unknown",
+      utilisation_grade      = f$utilisation$evidence_grade %||% NA_character_,
+      what_it_runs           = f$narrative$what_it_runs %||% ""
+    ))
+  })
+}
+
+load_accelerators <- function(path = "data/accelerators.yml") {
+  load_dataset(path, "accelerators", function(a) {
+    bind_cols(common_columns(a, ACCELERATOR_KEY_FACTS), tibble(
+      maker_id                = a$maker_id %||% NA_character_,
+      maker_external          = a$maker_external %||% NA_character_,
+      maker_name_en           = a$maker_name_en %||% NA_character_,
+      origin                  = a$origin %||% NA_character_,
+      generation              = a$generation %||% NA_character_,
+      announced_date          = as.Date(a$announced_date %||% NA),
+      mass_production_date    = as.Date(a$mass_production_date$value %||% NA),
+      mass_production_grade   = a$mass_production_date$evidence_grade %||% NA_character_,
+      mass_production_note    = a$mass_production_date$note %||% NA_character_,
+      peak_flops_p            = as.numeric(a$specs$peak_flops_p %||% NA),
+      precision               = a$specs$precision %||% NA_character_,
+      # TRUE means peak_flops_p is not comparable with a dense figure
+      sparsity_enabled        = as.logical(a$specs$sparsity_enabled %||% NA),
+      memory_gb               = as.numeric(a$specs$memory_gb %||% NA),
+      memory_type             = a$specs$memory_type %||% NA_character_,
+      interconnect            = a$specs$interconnect %||% NA_character_,
+      power_w                 = as.numeric(a$specs$power_w %||% NA),
+      specs_grade             = a$specs$evidence_grade %||% NA_character_,
+      specs_note              = a$specs$note %||% NA_character_,
+      foundry                 = a$fabrication$foundry %||% NA_character_,
+      node                    = a$fabrication$node %||% NA_character_,
+      fabrication_grade       = a$fabrication$evidence_grade %||% NA_character_,
+      fabrication_note        = a$fabrication$note %||% NA_character_,
+      fabrication_gap_note    = a$narrative$fabrication_note %||% NA_character_,
+      workload                = a$workload %||% NA_character_,
+      export_control_status   = a$export_control_status$value %||% NA_character_,
+      export_control_grade    = a$export_control_status$evidence_grade %||% NA_character_,
+      performance_claims      = a$narrative$performance_claims %||% ""
+    ))
+  })
+}
+
+# The four datasets below have no file yet; they carry only the columns the spec
+# names clearly. Add columns when the YAML is written.
+
+load_labs <- function(path = "data/labs.yml") {
+  load_dataset(path, "labs", function(l) {
+    bind_cols(common_columns(l, LAB_KEY_FACTS), tibble(
+      category = l$category %||% NA_character_
+    ))
+  })
+}
+
+load_models <- function(path = "data/models.yml") {
+  load_dataset(path, "models", function(m) {
+    bind_cols(common_columns(m, MODEL_KEY_FACTS), tibble(
+      developer_id     = m$developer_id %||% NA_character_,
+      release_date     = as.Date(field_value(m$release_date) %||% NA),
+      weights          = field_value(m$weights) %||% NA_character_,
+      params_total     = as.numeric(field_value(m$params_total) %||% NA),
+      trained_on       = list(as.character(unlist(field_value(m$trained_on)))),
+      epoch_model_name = m$epoch_model_name %||% NA_character_
+    ))
+  })
+}
+
+# Spec section 6 names no key facts for energy, so its entry_grade is always NA
+load_energy <- function(path = "data/energy.yml") {
+  load_dataset(path, "energy", function(e) {
+    bind_cols(common_columns(e, character(0)), tibble(
+      province = e$location$province %||% NA_character_,
+      lat      = as.numeric(e$location$lat %||% NA),
+      lon      = as.numeric(e$location$lon %||% NA)
+    ))
+  })
+}
+
+load_applications <- function(path = "data/applications.yml") {
+  load_dataset(path, "applications", function(x) {
+    bind_cols(common_columns(x, APPLICATION_KEY_FACTS), tibble(
+      sector = x$sector %||% NA_character_
+    ))
+  })
+}

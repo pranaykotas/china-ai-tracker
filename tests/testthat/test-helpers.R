@@ -1,0 +1,175 @@
+# Tests for R/helpers.R. testthat runs from tests/testthat, so paths go up two levels.
+source(testthat::test_path("../../R/helpers.R"))
+
+data_path <- function(file) testthat::test_path("../../data", file)
+
+# Write a throwaway YAML file for loader tests
+yaml_file <- function(lines) {
+  path <- tempfile(fileext = ".yml")
+  writeLines(lines, path)
+  path
+}
+
+# ---- Entry grade ----
+
+test_that("entry grade takes the weakest key fact", {
+  e <- list(status = list(evidence_grade = "official"),
+            compute = list(evidence_grade = "press"),
+            accelerators = list(list(evidence_grade = "filing")),
+            investment = list(evidence_grade = "filing"))
+  expect_equal(entry_grade(e, FACTORY_KEY_FACTS), "press")
+})
+
+test_that("a missing key fact does not improve the grade", {
+  e <- list(status = list(evidence_grade = "press"))
+  expect_equal(entry_grade(e, FACTORY_KEY_FACTS), "press")
+})
+
+test_that("every item of a list-valued key fact counts, and non-key facts do not", {
+  e <- list(status = list(evidence_grade = "official"),
+            accelerators = list(list(evidence_grade = "filing"),
+                                list(evidence_grade = "inferred")),
+            power = list(evidence_grade = "inferred"))
+  expect_equal(entry_grade(e, FACTORY_KEY_FACTS), "inferred")
+  e$accelerators <- NULL
+  expect_equal(entry_grade(e, FACTORY_KEY_FACTS), "official")
+})
+
+test_that("an entry with no graded key fact has no grade", {
+  expect_identical(entry_grade(list(id = "x"), FACTORY_KEY_FACTS), NA_character_)
+  # Scalars and unknown grades contribute nothing, as in the Python validator
+  e <- list(status = "Operational", compute = list(evidence_grade = "rumour"))
+  expect_identical(entry_grade(e, FACTORY_KEY_FACTS), NA_character_)
+})
+
+# ---- Agreement with scripts/validate_data.py ----
+
+test_that("grade ladder and key facts match the Python validator", {
+  py <- readLines(testthat::test_path("../../scripts/validate_data.py"))
+  declared <- grep("^(GRADE_ORDER|[A-Z]+_KEY_FACTS) = \\[", py, value = TRUE)
+  names_py <- sub(" = .*", "", declared)
+  expect_true(all(c("GRADE_ORDER", "FACTORY_KEY_FACTS", "ACCELERATOR_KEY_FACTS") %in% names_py))
+  # Any *_KEY_FACTS added to the validator later is picked up automatically
+  for (i in seq_along(declared)) {
+    values <- regmatches(declared[i], gregexpr('"[^"]+"', declared[i]))[[1]]
+    expect_identical(get(names_py[i]), gsub('"', "", values), info = names_py[i])
+  }
+})
+
+# ---- Claim voice ----
+
+test_that("operator and press claims render in the claimant's voice", {
+  expect_match(claim_voice("2.8x H20 performance", "operator", "Huawei"), "^Huawei says")
+  expect_match(claim_voice("budget shifted", "press", "Reuters"), "^Reuters reported")
+  expect_equal(claim_voice("revenue of 2.1bn", "filing", "Hygon"), "revenue of 2.1bn")
+  expect_equal(claim_voice("8 hubs", "official", "NDRC"), "8 hubs")
+  expect_equal(claim_voice("about 144 MW", "inferred", NA), "about 144 MW")
+})
+
+test_that("a claim is never put in the tracker's voice by accident", {
+  expect_error(claim_voice("fast", "operator", NA), "claimant")
+  expect_error(claim_voice("fast", "press", ""), "claimant")
+  expect_error(claim_voice("fast", NA, "Huawei"), "grade")
+  expect_equal(claim_voice(NA, "press", "Reuters"), "")
+  expect_equal(claim_voice("", "operator", "Huawei"), "")
+})
+
+# ---- Badges and staleness ----
+
+test_that("each grade has its own badge and an ungraded entry says so", {
+  badges <- vapply(GRADE_ORDER, function(g) as.character(evidence_grade_badge_html(g)), character(1))
+  expect_equal(length(unique(badges)), 5)
+  for (g in GRADE_ORDER) expect_match(badges[[g]], paste0("evidence-", g))
+  expect_match(evidence_grade_badge_html(NA), "Not graded")
+  expect_error(evidence_grade_badge_html("rumour"), "rumour")
+})
+
+test_that("stale entries are flagged and fresh ones are not", {
+  expect_match(staleness_note_html("2024-01-01", as.Date("2026-12-28")), "last verified")
+  expect_match(staleness_note_html("2024-01-01", as.Date("2026-12-28")), "01 January 2024.*35 months")
+  expect_equal(staleness_note_html("2026-12-20", as.Date("2026-12-28")), "")
+})
+
+test_that("staleness starts after 180 days and a missing date is flagged", {
+  today <- as.Date("2026-12-28")
+  expect_equal(staleness_note_html(today - 180, today), "")
+  expect_match(staleness_note_html(today - 181, today), "last verified")
+  expect_match(staleness_note_html(NA, today), "no last verified date")
+})
+
+# ---- Loaders ----
+
+loaders <- list(load_factories, load_accelerators, load_labs,
+                load_models, load_energy, load_applications)
+keys <- c("factories", "accelerators", "labs", "models", "energy", "applications")
+
+test_that("loaders return an empty data frame for an absent or empty file", {
+  for (i in seq_along(loaders)) {
+    for (path in c(tempfile(), yaml_file(character(0)), yaml_file(paste0(keys[i], ": []")))) {
+      df <- loaders[[i]](path)
+      expect_s3_class(df, "data.frame")
+      expect_equal(nrow(df), 0, info = keys[i])
+      # Columns survive, so filtering an empty result does not error
+      expect_true(all(c("id", "name_en", "entry_grade") %in% names(df)), info = keys[i])
+    }
+  }
+})
+
+test_that("loaders stop on a duplicate id", {
+  for (i in seq_along(loaders)) {
+    path <- yaml_file(c(paste0(keys[i], ":"), "  - id: a", "  - id: a"))
+    expect_error(loaders[[i]](path), "Duplicate id")
+  }
+})
+
+test_that("the factory seed data loads with the expected grades", {
+  df <- load_factories(data_path("factories.yml"))
+  expect_equal(nrow(df), 5)
+  grades <- setNames(df$entry_grade, df$id)
+  expect_equal(grades[["wuhan-aicc"]], "inferred")
+  expect_equal(grades[["hohhot-cmcc-aidc"]], "press")
+  expect_type(df$status, "character")
+  expect_equal(sum(!is.na(df$investment_rmb_100m)), 2)
+  expect_equal(df$utilisation[df$id == "qingyang-unicom-aidc"], "Unknown")
+  expect_equal(df$accelerators[[which(df$id == "wuhan-aicc")]][[1]]$sku_id, "ascend-910")
+})
+
+test_that("the accelerator seed data loads and keeps the sparsity flag", {
+  df <- load_accelerators(data_path("accelerators.yml"))
+  expect_equal(nrow(df), 5)
+  sparse <- setNames(df$sparsity_enabled, df$id)
+  expect_true(sparse[["nvidia-h800"]])
+  expect_false(sparse[["ascend-910c"]])
+  expect_true(is.na(sparse[["mtt-s4000"]]))
+  expect_equal(df$peak_flops_p[df$id == "nvidia-h800"], 1.513)  # not normalised
+  expect_equal(df$entry_grade[df$id == "nvidia-h800"], "operator")
+  expect_s3_class(df$mass_production_date, "Date")
+  expect_true(all(is.na(df$mass_production_date)))
+  # MTT S4000's first source is undated; the dated one still counts
+  expect_equal(df$latest_source_date[df$id == "mtt-s4000"], as.Date("2023-12-20"))
+})
+
+test_that("a graded block with a null value loads as missing, keeping its grade", {
+  path <- yaml_file(c("factories:", "  - id: a", "    status:",
+                      "      value: null", "      evidence_grade: press",
+                      "    sources:", "      - url: https://example.org", "        date: null"))
+  df <- load_factories(path)
+  expect_true(is.na(df$status))
+  expect_equal(df$status_grade, "press")
+  expect_equal(df$entry_grade, "press")
+  expect_true(is.na(df$latest_source_date))
+})
+
+test_that("models load whether a fact is bare or a graded block", {
+  path <- yaml_file(c("models:",
+                      "  - id: a", "    release_date: '2026-01-02'", "    trained_on: [ascend-910c]",
+                      "  - id: b", "    release_date: {value: '2026-03-04', evidence_grade: operator}",
+                      "    trained_on: {value: [nvidia-h800, nvidia-h20], evidence_grade: press}",
+                      "  - id: c"))
+  df <- load_models(path)
+  expect_equal(df$release_date, as.Date(c("2026-01-02", "2026-03-04", NA)))
+  expect_equal(df$trained_on[[1]], "ascend-910c")
+  expect_equal(df$trained_on[[2]], c("nvidia-h800", "nvidia-h20"))
+  expect_length(df$trained_on[[3]], 0)
+  expect_equal(df$entry_grade, c(NA, "press", NA))
+})
