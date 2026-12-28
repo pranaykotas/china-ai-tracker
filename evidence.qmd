@@ -1,0 +1,42 @@
+---
+title: "Evidence Grades"
+subtitle: "How much weight each claim on this site can bear"
+description: "The evidence-grade ladder used by the China AI Tracker, the rules for applying it, and how to challenge an entry."
+---
+
+Sourcing strength on China's AI sector varies widely. An audited exchange filing and a company's launch-day boast should not look alike on a page. Every claim-bearing field in this tracker therefore carries an evidence grade.
+
+## The ladder
+
+| Grade | Meaning | Example |
+|---|---|---|
+| `filing` | Exchange filing, prospectus, audited report, Federal Register | Cambricon revenue from annual report |
+| `official` | Government body stating a fact it administers | NDRC on cluster commissioning; MIIT scenario counts |
+| `operator` | The operator or developer stating a fact about itself | Huawei on Ascend 960 performance; a lab's model card |
+| `press` | Credible journalism, not traceable to a primary document | Reuters on Tencent budget reallocation |
+| `inferred` | Derived by this tracker from other figures | MW estimated from rack count |
+
+## Rules
+
+- Grades are **not** quality scores and are never averaged into a composite.
+- `operator` and `press` claims are written in the claimant's voice on profile pages ("Huawei says…", "Reuters reported…"), never in the tracker's voice.
+- An `inferred` figure must carry a note stating how it was derived. An entry without one is rejected.
+- A page full of `operator` claims is a page about what a company says, not about what is true.
+
+## Entry grade
+
+Each entry also gets an **entry grade**: the *weakest* grade among its key facts. It is shown as a badge on the entry's profile page and can be sorted in listing tables. Taking the weakest, rather than an average, stops one unsupported headline claim from hiding behind well-sourced detail.
+
+| Dataset | Key facts |
+|---|---|
+| AI factories | Status, compute, accelerators, investment |
+| Accelerators | Specifications, fabrication, mass-production date |
+| Models | Weights, total parameters, training hardware, release date |
+| Labs | Funding or valuation, disclosed compute |
+| Applications | The claimed effect |
+
+Power and utilisation figures for AI factories are left out of the key facts. They are usually inferred or drawn from press reports, so counting them would give almost every factory the same badge. They carry their own grades on the page.
+
+## Challenge an entry
+
+If you think a figure is wrong, out of date or graded too generously, **[email us](mailto:pranay@takshashila.org.in?subject=China%20AI%20Tracker%20%E2%80%94%20update)** or **[open a GitHub issue](https://github.com/pranaykotas/china-ai-tracker/issues)**. Name the entry, say what should change, and give a source. Chinese-language sources are welcome.

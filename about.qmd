@@ -1,0 +1,58 @@
+---
+title: "About This Tracker"
+description: "Scope, method, sourcing standard and licence of the China AI Tracker."
+---
+
+## What this is
+
+The China AI Tracker is an open, sourced reference map of China's AI sector above the silicon layer: who is building what, where the compute sits, what it runs on and what it is used for. It is a base layer of facts for arguments about China's AI, export controls and India's AI compute policy. It does not make those arguments itself.
+
+It is maintained by [Pranay Kotasthane](https://pranaykotas.com) at the [Takshashila Institution](https://takshashila.org.in). It is the sibling of the [China Semiconductor Tracker](https://fabs-china.pranaykotas.com).
+
+## The five layers
+
+The site is organised around Jensen Huang's "five-layer cake": energy, chips, infrastructure ("AI factories"), models and applications, each depending on the one beneath it. The framing is Huang's, set out by [NVIDIA in March 2026](https://blogs.nvidia.com/blog/ai-5-layer-cake). It is a chip vendor's map of a market it sells into. That makes it useful, because it is the stack as the industry's dominant supplier describes it and it forces energy and applications into view. Using it here is not an endorsement.
+
+| Layer | What is tracked | Where |
+|---|---|---|
+| 1. Energy | Power provisioning for AI-factory clusters | [Energy](energy.qmd) |
+| 2. Chips | **Not tracked here.** Fabs and chip design firms live in the sibling tracker | [China Semiconductor Tracker](https://fabs-china.pranaykotas.com) |
+| 3. Infrastructure | Intelligent computing centres (智算中心) and AI data centres | [AI Factories](factories.qmd) |
+| 4. Models | Model developers and model releases | [Labs](labs.qmd), [Models](models.qmd) |
+| 5. Applications | Deployed uses | [Applications](applications.qmd) |
+
+Alongside these sits a list of [accelerator chips](accelerators.qmd), one entry per product. It links a data centre to the chip it runs, and the chip to its maker. Foreign products sold into China, from Nvidia and AMD, are listed beside the domestic ones, because the shift between the two is the export-control story.
+
+## Scope
+
+- **A reference map, not a news feed.** Entries are durable objects, not events.
+- **Not a benchmark leaderboard.** Benchmark scores are recorded as claims by whoever made them, never as this tracker's assessment of capability.
+- **Not a forecast.** There are no projections of when China catches up.
+- **Not a chip tracker.** The chips layer is a link to the sibling site.
+
+## Method
+
+Each entry describes one real thing, each claim has a source, and each claim carries an [evidence grade](evidence.qmd). The grade says who is making the claim: a filing, a government body, the operator, a journalist, or this tracker's own inference. A page full of `operator` claims is a page about what a company says, not about what is true.
+
+Entries show the date they were last verified. An old date is shown plainly rather than hidden. Changes to the data are recorded on the [What Changed](changes.qmd) page.
+
+## Sourcing standard
+
+Strongest first:
+
+1. **Exchange filings**: prospectuses (招股说明书), annual and interim reports on 巨潮资讯, SSE, SZSE, BSE and HKEXnews.
+2. **Government instruments**: NDRC commissioning notices, MIIT plans and scenario lists, provincial Development and Reform Commission (发改委) approvals, National Data Administration publications.
+3. **Official and state media**: 科技日报 (checked before trusting any technical-breakthrough claim), 新华社, 人民日报.
+4. **Operator primary sources**: model cards on ModelScope and Hugging Face, technical reports, official launch materials. These are always graded `operator`.
+5. **Financial and industry press**: 财联社, 第一财经, 21世纪经济报道, 界面, 量子位, 机器之心; Reuters, Bloomberg, Nikkei Asia, Caixin, SCMP.
+6. **Independent technical analysis**: TechInsights, Epoch AI, SemiAnalysis, OpenRouter usage data, Carnegie and CSIS research.
+
+Wikipedia, Baidu Baike, Zhihu, 网易号 and 搜狐号 reposts and content farms are replaced when a better source is found. Unverified "first", "only" or "largest" claims are dropped unless a filing or a named ranking supports them.
+
+## Licence
+
+The data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may use, share and adapt it with attribution.
+
+## Have an update?
+
+**[Email us](mailto:pranay@takshashila.org.in?subject=China%20AI%20Tracker%20%E2%80%94%20update)** or **[open a GitHub issue](https://github.com/pranaykotas/china-ai-tracker/issues)**. Say which entry, what changed, and where you read it.

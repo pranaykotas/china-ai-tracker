@@ -1,0 +1,33 @@
+# China AI Tracker
+
+An open, sourced reference map of China's AI sector above the silicon layer: AI data centres, accelerator chips, model developers, model releases, energy hubs and deployed applications.
+
+**Status:** early build. The site structure is in place; the data is not yet published.
+
+Maintained by [Pranay Kotasthane](https://pranaykotas.com) at the [Takshashila Institution](https://takshashila.org.in). Sibling project: [China Semiconductor Tracker](https://github.com/pranaykotas/china-semiconductor-tracker).
+
+## Why
+
+Evidence about China's AI buildout is scattered across provincial notices, NDRC announcements, MIIT plans, exchange filings, model release pages and the Chinese industry press. Much of it is in Chinese, often contradicted and rarely corrected once published. This tracker sets out the facts, with a source and an evidence grade for each, so that arguments about China's AI, export controls and India's compute policy have something to stand on.
+
+## The five layers
+
+The site follows Jensen Huang's ["five-layer cake"](https://blogs.nvidia.com/blog/ai-5-layer-cake) (NVIDIA, March 2026). It is a chip vendor's map of a market it sells into: useful, not endorsed.
+
+1. **Energy**: power provisioning for AI-factory clusters.
+2. **Chips**: not tracked in this repository. See [fabs-china.pranaykotas.com](https://fabs-china.pranaykotas.com).
+3. **Infrastructure** ("AI factories"): intelligent computing centres and AI data centres.
+4. **Models**: developers and releases.
+5. **Applications**: deployed uses.
+
+A list of accelerator chips, both Chinese and foreign, links the infrastructure and model layers to chip makers.
+
+## Building locally
+
+```bash
+quarto render
+```
+
+## Licence
+
+The data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You are free to use, share and adapt it with attribution.

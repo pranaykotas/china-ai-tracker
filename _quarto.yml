@@ -1,0 +1,70 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "!CLAUDE.md"
+  # CSV/JSON downloads, boundary files and social cards are written by later
+  # build steps and must ship to _site. A pattern that matches nothing is ignored.
+  resources:
+    - "downloads/*"
+    - "data/boundaries/*"
+    - "images/cards/*"
+  # Stamp the footer with the date the data last changed (writes _variables.yml).
+  # Commented out until R/write_data_date.R exists; uncomment when it is added.
+  # pre-render: Rscript R/write_data_date.R
+
+website:
+  title: "China AI Tracker"
+  description: "A sourced reference map of China's AI sector above the silicon layer"
+
+  navbar:
+    background: "#620d3c"
+    foreground: "#ffffff"
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "AI Factories"
+        href: factories.qmd
+      - text: "Accelerators"
+        href: accelerators.qmd
+      - text: "Models"
+        href: models.qmd
+      - text: "Labs"
+        href: labs.qmd
+      - text: "Energy"
+        href: energy.qmd
+      - text: "Applications"
+        href: applications.qmd
+      - text: "Evidence"
+        href: evidence.qmd
+      - text: "What Changed"
+        href: changes.qmd
+      - text: "About"
+        href: about.qmd
+    right:
+      - text: "Takshashila"
+        href: https://takshashila.org.in
+        aria-label: "Takshashila Institution"
+      - icon: github
+        href: https://github.com/pranaykotas/china-ai-tracker
+        aria-label: "GitHub repository"
+
+  page-footer:
+    left: |
+      &copy; 2026 [Pranay Kotasthane](https://pranaykotas.com) · [Takshashila Institution](https://takshashila.org.in)<br>Data last updated: {{< var data_updated >}}
+    center: |
+      Chips are tracked in the [China Semiconductor Tracker](https://fabs-china.pranaykotas.com)
+    right: |
+      [Report an issue](https://github.com/pranaykotas/china-ai-tracker/issues) · [Send an update](mailto:pranay@takshashila.org.in?subject=China%20AI%20Tracker%20%E2%80%94%20update)
+
+  search: true
+
+format:
+  html:
+    theme:
+      light: [cosmo, takshashila-base.scss, styles.scss]
+    toc: true
+    toc-depth: 2
+    mainfont: "Inter"
+    monofont: "Roboto Mono"

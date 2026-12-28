@@ -1,0 +1,4 @@
+---
+title: "What Changed"
+subtitle: "Every update to the tracker's data, newest first"
+---
