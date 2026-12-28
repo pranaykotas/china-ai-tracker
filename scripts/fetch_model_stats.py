@@ -45,7 +45,7 @@ HEADER = """\
 # The `epoch` blocks are Epoch AI's data, not this tracker's:
 #
 #   Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from
-#   'https://epoch.ai/data/ai-models'. CC BY 4.0
+#   'https://epoch.ai/data/ai-models' [online resource]. Accessed {accessed}.
 #
 # Date retrieved: {retrieved}
 # Licence: https://creativecommons.org/licenses/by/4.0/
@@ -54,8 +54,12 @@ HEADER = """\
 # model pages convert them to billions.
 #
 # `hugging_face.downloads` is Hugging Face's own count for that repository, in the 30 days
-# to that block's `as_of`.
-# null means not recorded.
+# to that block's `as_of`. It is one of three things:
+#   a number: the count on that date, which is older than the file's `as_of` if a later
+#     fetch failed;
+#   null with `fetch_failed: true`: the fetch failed and there is no earlier count;
+#   `hugging_face: null`: no repository is recorded for the model.
+# In an `epoch` block null means Epoch records no value; `epoch: null` means no row.
 """
 
 
@@ -278,7 +282,7 @@ def write_model_stats(path: str, models_path: str = MODELS) -> None:
         }
 
     with open(path, "w", encoding="utf-8") as f:
-        f.write(HEADER.format(retrieved=date.today().isoformat()))
+        f.write(HEADER.format(retrieved=today, accessed=f"{date.today():%d %b %Y}"))
         yaml.safe_dump({"as_of": today, "models": blocks}, f,
                        sort_keys=False, allow_unicode=True)
     if failed:

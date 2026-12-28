@@ -131,6 +131,12 @@ epoch_section <- function(m, stat) {
     return("Epoch AI carries no row for this release, so its specifications are not cross-checked against the [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv).")
   }
   joined <- glue("Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `{m$epoch_model_name}`. Epoch rows are independently compiled and cited, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.")
+  accessed <- if (is.na(stats$as_of)) "" else paste0(" Accessed ", format(stats$as_of, "%d %b %Y"), ".")
+  # Epoch's own citation form, not restyled
+  joined <- paragraphs(joined, paste0(
+    "> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from ",
+    "'https://epoch.ai/data/ai-models' [online resource].", accessed),
+    "Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.")
   differences <- epoch_differences(m, stat$epoch, accelerators)
   if (length(differences) == 0) return(joined)
   paragraphs(joined, paste0("Figures that differ, as of ", format(stats$as_of, "%d %b %Y"), ":"),

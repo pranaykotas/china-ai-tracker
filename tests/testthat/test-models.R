@@ -275,4 +275,9 @@ test_that("a generated page keeps the entered headline when a stat disagrees", {
   expect_match(page, "\\*\\*Parameters\\*\\* \\| DeepSeek says: 671B parameters in total")
   expect_match(page, "entered here as 671B. Epoch AI reported: 700B")
   expect_match(page, "creativecommons.org/licenses/by/4.0")
+  accessed <- format(as.Date(stats$as_of), "%d %b %Y")
+  expect_match(page, paste0("Epoch AI, 'Data on AI models'. Published online at epoch.ai. ",
+                            "Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. ",
+                            "Accessed ", accessed, "."), fixed = TRUE)
+  expect_match(page, "Changes made: the rows are filtered to Chinese organisations")
 })

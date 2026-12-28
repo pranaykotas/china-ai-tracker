@@ -54,13 +54,14 @@ Wikipedia, Baidu Baike, Zhihu, 网易号 and 搜狐号 reposts and content farms
 ```{r}
 #| echo: false
 epoch_retrieved <- format(as.Date(yaml::read_yaml("data/model_stats.yml")$as_of), "%d %B %Y")
+epoch_accessed <- format(as.Date(yaml::read_yaml("data/model_stats.yml")$as_of), "%d %b %Y")
 ```
 
 The tracker's own data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may use, share and adapt it with attribution. Two things in `data/model_stats.yml` are not the tracker's own.
 
 The Epoch AI rows in that file, and figures attributed to Epoch AI elsewhere on this site, are Epoch AI's, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
 
-> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models'. CC BY 4.0
+> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed `r epoch_accessed`.
 
 Date retrieved: `r epoch_retrieved`. Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.
 

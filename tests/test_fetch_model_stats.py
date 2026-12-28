@@ -237,7 +237,9 @@ def test_header_credits_epoch(tmp_path, monkeypatch):
     header = out.read_text().split("as_of:")[0]
     text = " ".join(line.lstrip("# ") for line in header.splitlines())
     for wanted in ("Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from "
-                   "'https://epoch.ai/data/ai-models'. CC BY 4.0",
+                   "'https://epoch.ai/data/ai-models' [online resource]. "
+                   f"Accessed {date.today():%d %b %Y}.",
+                   "fetch_failed",
                    f"Date retrieved: {date.today().isoformat()}",
                    "https://creativecommons.org/licenses/by/4.0/", "Changes:"):
         assert wanted in text
