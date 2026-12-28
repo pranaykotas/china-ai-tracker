@@ -160,9 +160,13 @@ factories:
                                       | "Enterprise Captive" | "Research"
     category: "State-Backed" | "Private" | "JV" | "Foreign-Invested"
     hub: <id in energy.yml, or null>  # 东数西算 national hub node
-    status: "Announced" | "Approved" | "Under Construction" | "Operational"
-            | "On Hold" | "Cancelled" | "Idle"
-    phases: []                        # per-phase status, as in facilities.yml
+    status:                           # a key fact, so it carries a grade
+      value: "Announced" | "Approved" | "Under Construction" | "Operational"
+             | "On Hold" | "Cancelled" | "Idle"
+      evidence_grade: ...
+    phases: []                        # per-phase status, as in facilities.yml;
+                                      # each phase may carry a `note` holding
+                                      # sourced per-phase figures
     compute:
       claimed_flops_p: <float>        # PFLOPS as claimed
       precision: "FP16" | "FP8" | "INT8" | "unspecified"
