@@ -183,14 +183,12 @@ accelerators:
     export_control_status:
       value: >-
         TSMC has said that production and sales of the TSMC dies that reached Huawei despite
-        export restrictions have since been halted. Huawei is expected to hold enough of
-        those dies in stock to keep producing until summer 2026.
+        export restrictions have since been halted.
       evidence_grade: "press"
       claimant: "Notebookcheck"
       note: >-
-        From Notebookcheck, 3 October 2025, on the TSMC dies found in sampled 910C packages;
-        the report's "next summer" is given here as summer 2026. It does not state whether
-        the 910C itself is subject to US export controls.
+        From Notebookcheck, 3 October 2025, on the TSMC dies found in sampled 910C packages.
+        It does not state whether the 910C itself is subject to US export controls.
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -396,9 +394,9 @@ accelerators:
     workload: "Inference"
     export_control_status:
       value: >-
-        Shortly after its analysis was published, Nvidia disclosed that the US government
-        had informed it that the export of H20 chips violates supercomputer end-use
-        restrictions.
+        Shortly after the Institute's analysis was published, Nvidia disclosed that the US
+        government had informed it that the export of H20 chips violates supercomputer
+        end-use restrictions.
       evidence_grade: "press"
       claimant: "The Institute for Progress"
       note: >-
