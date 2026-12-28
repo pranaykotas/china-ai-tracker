@@ -15,11 +15,11 @@ format:
 
 
 
-Foreign parts are listed because Chinese models and AI data centres were built on them. A listing does not mean the part is on sale in China.
+Foreign parts are listed so that a site or model that used one can be linked to it. A listing does not mean the part is on sale in China.
 
 ::: {.callout-tip}
 ## Why This Matters
-The test case for whether a performance threshold can separate training from inference. The Institute for Progress argued in April 2025 that the H20 is about 20 per cent faster than the banned H100 at inference while being far weaker at pre-training, which is the whole difficulty: a rule written to stop frontier training licensed a part that serves Chinese inference demand well. The argument is the Institute's and this tracker records it as theirs, but the 20 per cent figure is not: its footnotes 5 and 19 cite SemiAnalysis (Dylan Patel, Daniel Nishball and Myron Xie, 9 November 2023), so that figure is SemiAnalysis's estimate at one remove, and no measurement was made here.
+The test case for whether a performance threshold can separate training from inference. The Institute for Progress argued in April 2025 that the H20 is about 20 per cent faster than the banned H100 at inference while being far weaker at pre-training, which is the whole difficulty: a rule written to stop frontier training licensed a part that served Chinese inference demand well. The argument is the Institute's and this tracker records it as theirs, but the 20 per cent figure is not: its footnotes 5 and 19 cite SemiAnalysis (Dylan Patel, Daniel Nishball and Myron Xie, 9 November 2023), so that figure is SemiAnalysis's estimate at one remove, and no measurement was made here.
 :::
 
 
