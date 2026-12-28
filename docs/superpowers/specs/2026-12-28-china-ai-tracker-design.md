@@ -220,6 +220,12 @@ Some domestic makers are missing from china-semicon's `design.yml` — Alibaba T
 
 `labs.yml`: one entry per model developer — DeepSeek, Moonshot, Z.ai, ModelBest, StepFun, MiniMax, 01.AI, plus the in-house programmes (Alibaba Qwen, ByteDance Seed, Baidu ERNIE, Tencent Hunyuan, Huawei Pangu, Meituan LongCat, Xiaomi MiMo, JD). Fields: `category` (Independent Lab | Tech-Giant Programme | Industry Incumbent | Academic/Institute), funding and valuation where disclosed, parent org, listing status, headcount where filed, `compute_disclosed` (which factories/accelerators it is known to use).
 
+**Epoch AI is the spine for model specs.** Epoch publishes a keyless CSV at `https://epoch.ai/data/notable_ai_models.csv`, updated daily, with no official API. As of 28 December 2026 it holds 106 Chinese-organisation models published since January 2024, with `Parameters` filled on 82, `Active parameters` on 78, `Training compute (FLOP)` on 51, and `Open model weights?` and a per-row `Confidence` on all 106. Its organisation list maps almost exactly onto `labs.yml` (Alibaba 31, DeepSeek 11, ByteDance 11, Z.ai 8, Moonshot 8, Tencent 7). Epoch rows are cited and independently compiled, so they sit on the independent-technical-analysis rung and are graded `press`.
+
+Epoch does **not** cover two things this tracker needs. Its `Training hardware` field — the `trained_on` join — is filled on only 15 of those 106 rows, so `trained_on` stays hand-researched from lab technical reports and remains the field most often empty. And Epoch tracks no adoption data at all, so download counts still come from Hugging Face. Three sources, three jobs: Epoch for specs, lab technical reports for silicon, Hugging Face for adoption.
+
+Each model entry carries `epoch_model_name` (Epoch's exact `Model` string) as the join key where a matching row exists, and `null` where it does not — Epoch's notability bar excludes many releases this tracker wants.
+
 `models.yml`: one entry per release. `developer_id` → `labs.yml`; `release_date`; `weights` (Open | Open-with-restrictions | Closed) with licence; `params_total` / `params_active`; `architecture` (Dense | MoE | Hybrid); `modality`; `trained_on` (list of `accelerator.sku_id` where disclosed — this is the export-controls-relevant field); `benchmark_claims` as a list of claimed scores each with claimant and grade, never presented as verified; `distribution` (ModelScope / Hugging Face / API-only) with download counts and their as-of date.
 
 The chart worth building from this: **open-weight release cadence by lab over time, shaded by the silicon each was trained on.** That does not exist maintained anywhere.
@@ -275,7 +281,9 @@ quarto render
 
 Validator checks: allowed enum values; parseable dates; coordinates inside mainland China; at least one source per entry; `evidence_grade` present on every graded field; `inference_note` present wherever grade is `inferred`; exactly one of `maker_id` / `maker_external` set, with `maker_id` resolving against china-semicon's `downloads/design-firms.json`; `sku_id` and `developer_id` resolve internally; no model release dated in the future.
 
-`scripts/fetch_model_stats.py` pulls Hugging Face download counts through the official HF API and writes them with an as-of date, following the `fetch_financials.py` → `financials.yml` pattern (generated, never hand-edited). ModelScope has no comparable open API and would need scraping, so those counts stay hand-entered. Refresh runs alongside the fortnightly digest.
+`scripts/fetch_model_stats.py` writes the generated `data/model_stats.yml` (never hand-edited), following the `fetch_financials.py` → `financials.yml` pattern. It pulls two things: Epoch AI's notable-models CSV, filtered to Chinese-organisation rows and joined on `epoch_model_name`, for parameters, active parameters, training compute, training hardware and Epoch's own `Confidence`; and Hugging Face download counts through the official HF API. Both are stamped with an as-of date. ModelScope has no comparable open API and would need scraping, so those counts stay hand-entered. Refresh runs alongside the fortnightly digest.
+
+Where Epoch and a hand-entered value disagree, the hand-entered value wins and the divergence is surfaced in the digest rather than silently overwritten — Epoch is a strong source, not an authority over a filing or a lab's own technical report.
 
 Automation (copied and adapted):
 - `deploy.yml` — validate → generate → render → GitHub Pages
@@ -323,6 +331,7 @@ Replaced when found: Wikipedia, Baidu Baike, Zhihu, 网易号/搜狐号 reposts,
 - Digest runs on odd ISO weeks, alternating with china-semicon's even weeks.
 - Benchmark claims stored as a list with per-claim attribution rather than as scalar fields.
 - `policy.yml` kept as a supporting dataset rather than promoted to a sixth layer, to keep the Huang frame intact.
+- Epoch AI adopted as the model-specs spine, graded `press`, joined on `epoch_model_name`, with hand-entered values winning any conflict.
 - `power` and `utilisation` excluded from the factory key-fact set (section 6), so the entry badge keeps discriminating.
 - Hugging Face download counts fetched by script; ModelScope counts hand-entered, since it has no open API.
 - Validator points at china-semicon's real published artefact, `downloads/design-firms.json`; its firm pages live at `/design-firms/<id>.html`.
