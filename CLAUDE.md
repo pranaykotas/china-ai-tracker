@@ -17,6 +17,7 @@ This is the target pipeline. Only `quarto render` works until the scripts are ad
 ```bash
 .venv/bin/python scripts/fetch_model_stats.py   # refreshes Epoch AI specs and Hugging Face counts
 .venv/bin/python scripts/validate_data.py       # always first after any hand edit; CI stops on errors
+                                                # add --offline to skip the cross-repo maker_id check
 Rscript R/generate_factory_pages.R
 Rscript R/generate_accelerator_pages.R
 Rscript R/generate_model_pages.R

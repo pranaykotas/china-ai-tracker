@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -162,3 +163,168 @@ def test_main_skips_datasets_that_do_not_exist_yet(tmp_path, monkeypatch, capsys
     out = capsys.readouterr().out
     assert "No data files found yet" in out
     assert "No errors." in out
+
+
+# ---- accelerators: the maker join ----
+
+def validate_accelerators_data(entries: list, firm_ids: set | None) -> list[str]:
+    """Run the maker checks over a list of accelerator entries; return the errors."""
+    _reset()
+    for a in entries:
+        vd.check_maker(f"accelerators/{a.get('id')}", a, firm_ids)
+    return list(vd.errors)
+
+
+def test_unresolvable_maker_id_is_an_error():
+    errs = validate_accelerators_data([{"id": "x", "maker_id": "nonexistent"}], {"hisilicon"})
+    assert any("maker_id" in e and "nonexistent" in e for e in errs)
+
+
+def test_both_maker_fields_set_is_an_error():
+    errs = validate_accelerators_data([{"id": "x", "maker_id": "hisilicon",
+                                        "maker_external": "Nvidia"}], {"hisilicon"})
+    assert any("exactly one" in e for e in errs)
+
+
+def test_neither_maker_field_set_is_an_error():
+    errs = validate_accelerators_data([{"id": "x"}], {"hisilicon"})
+    assert any("exactly one" in e for e in errs)
+
+
+def test_foreign_sku_needs_no_firm_id():
+    errs = validate_accelerators_data([{"id": "h20", "maker_external": "Nvidia",
+                                        "origin": "Foreign"}], {"hisilicon"})
+    assert errs == []
+
+
+def test_offline_run_does_not_check_maker_ids():
+    """With firm_ids None the maker_id is left unresolved; the other rules still bite."""
+    errs = validate_accelerators_data([{"id": "x", "maker_id": "nonexistent",
+                                        "origin": "Domestic"}], None)
+    assert errs == []
+
+
+def test_origin_must_match_the_maker_field_that_is_set():
+    errs = validate_accelerators_data([{"id": "x", "maker_external": "Nvidia",
+                                        "origin": "Domestic"}], {"hisilicon"})
+    assert any("origin" in e for e in errs)
+
+
+# ---- accelerators: fetching the cross-repo firm ids ----
+
+class _FakeResponse:
+    def __init__(self, payload):
+        self._payload = payload
+
+    def raise_for_status(self):
+        return None
+
+    def json(self):
+        return self._payload
+
+
+def raise_connection_error(*args, **kwargs):
+    raise requests.exceptions.ConnectionError("no route to host")
+
+
+def returns_empty_list(*args, **kwargs):
+    return _FakeResponse({"design_firms": []})
+
+
+def returns_two_firms(*args, **kwargs):
+    return _FakeResponse({"design_firms": [{"id": "hisilicon"}, {"id": "cambricon"}]})
+
+
+def test_unreachable_design_json_exits_rather_than_skipping(monkeypatch):
+    monkeypatch.setattr(requests, "get", raise_connection_error)
+    with pytest.raises(SystemExit) as exc:
+        vd.fetch_design_firm_ids(offline=False)
+    assert "design-firms.json" in str(exc.value)
+
+
+def test_empty_design_json_exits_rather_than_passing_everything(monkeypatch):
+    monkeypatch.setattr(requests, "get", returns_empty_list)
+    with pytest.raises(SystemExit):
+        vd.fetch_design_firm_ids(offline=False)
+
+
+def test_offline_flag_returns_none_and_skips_check():
+    assert vd.fetch_design_firm_ids(offline=True) is None
+
+
+def test_fetch_returns_the_published_firm_ids(monkeypatch):
+    monkeypatch.setattr(requests, "get", returns_two_firms)
+    assert vd.fetch_design_firm_ids(offline=False) == {"hisilicon", "cambricon"}
+
+
+# ---- internal references ----
+
+def validate_internal_refs(data: dict) -> list[str]:
+    """Run the internal reference checks over a loaded-datasets mapping; return errors."""
+    _reset()
+    vd.validate_internal_refs(data)
+    return list(vd.errors)
+
+
+def test_dead_internal_sku_reference_is_an_error():
+    errs = validate_internal_refs({"accelerators": [{"id": "ascend-910c"}],
+                                   "models": [{"id": "m", "trained_on": ["ghost-sku"]}]})
+    assert any("ghost-sku" in e for e in errs)
+
+
+def test_dead_developer_and_hub_references_are_errors():
+    errs = validate_internal_refs({"labs": [{"id": "deepseek"}], "energy": [{"id": "gansu"}],
+                                   "models": [{"id": "m", "developer_id": "ghost-lab"}],
+                                   "factories": [{"id": "f", "hub": "ghost-hub"}]})
+    assert any("ghost-lab" in e for e in errs) and any("ghost-hub" in e for e in errs)
+
+
+def test_dead_factory_sku_reference_is_an_error():
+    errs = validate_internal_refs({"accelerators": [{"id": "ascend-910c"}],
+                                   "factories": [{"id": "f",
+                                                  "accelerators": [{"sku_id": "ghost-sku"}]}]})
+    assert any("ghost-sku" in e for e in errs)
+
+
+def test_live_references_resolve_cleanly():
+    errs = validate_internal_refs({"accelerators": [{"id": "ascend-910c"}],
+                                   "labs": [{"id": "deepseek"}], "energy": [{"id": "gansu"}],
+                                   "models": [{"id": "m", "developer_id": "deepseek",
+                                               "trained_on": ["ascend-910c"]}],
+                                   "factories": [{"id": "f", "hub": "gansu",
+                                                  "accelerators": [{"sku_id": "ascend-910c"}]}]})
+    assert errs == []
+
+
+def test_references_into_a_dataset_that_does_not_exist_yet_are_skipped():
+    """labs.yml, models.yml and energy.yml arrive in later work; a missing file is
+    not a dead link, so only the datasets actually loaded are checked."""
+    errs = validate_internal_refs({"factories": [{"id": "f", "hub": "gansu"}]})
+    assert errs == []
+
+
+def test_scalar_export_control_status_rejected():
+    """It carries a claim, so it carries a grade — a bare string carries none."""
+    _reset()
+    vd.validate_accelerator_entry({"id": "x", "maker_external": "Nvidia", "origin": "Foreign",
+                                   "export_control_status": "banned"}, None)
+    assert any("graded block" in e for e in vd.errors)
+
+
+# ---- the shipped accelerator dataset ----
+
+def test_seed_accelerators_validate_clean():
+    _reset()
+    repo = Path(__file__).resolve().parents[1]
+    vd.validate_accelerators(str(repo / "data" / "accelerators.yml"),
+                             vd.fetch_design_firm_ids(offline=True))
+    assert vd.errors == []
+
+
+def test_seed_factory_sku_links_resolve():
+    _reset()
+    repo = Path(__file__).resolve().parents[1]
+    loaded = {name: vd.load_dataset(str(repo / "data" / f"{name}.yml"), name)
+              for name in ("factories", "accelerators")}
+    vd.validate_internal_refs(loaded)
+    assert vd.errors == []

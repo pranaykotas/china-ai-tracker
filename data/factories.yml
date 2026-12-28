@@ -17,8 +17,10 @@
 # Cancelled and Idle entries stay on record and are excluded from compute and
 #   investment totals: announced compute that was never installed is not capacity.
 #
-# No accelerators[] block is filled yet. None of the sources below names the chip SKU
-#   installed at the site, and data/accelerators.yml does not exist. A guessed sku_id
+# Accelerators: a block is filled only where a cited source ties a named SKU to the site.
+#   Four of the five entries below carry none, because their sources name no chip. The
+#   Wuhan entry carries one at inferred grade, with the derivation in its inference_note:
+#   the source names the system, and the system has one published chip. A guessed sku_id
 #   would be worse than an honest gap.
 
 factories:
@@ -55,6 +57,18 @@ factories:
       claimed_flops_p: 200
       precision: "unspecified"
       evidence_grade: "press"
+    accelerators:
+      - sku_id: "ascend-910"
+        count: null
+        evidence_grade: "inferred"
+        inference_note: >-
+          量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on
+          several thousand Huawei Ascend AI processors, without naming the SKU. Huawei's
+          own Atlas 900 material says the cluster "integrates thousands of in-house
+          developed Ascend 910 processors", and in 2021 no later Ascend part existed, so
+          the SKU follows from the system name rather than from any statement about this
+          site. The count is left null: "several thousand" is not a number, and phase two
+          doubled the site's compute without any published account of what it added.
     utilisation:
       state: "Reported operating"
       evidence_grade: "press"
@@ -73,7 +87,8 @@ factories:
         量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on
         several thousand Huawei Ascend AI processors. People's Daily reported in July 2023
         that the centre had served 186 enterprises and research institutions. Neither
-        report names the Ascend SKU, so no accelerator is linked.
+        report names the Ascend SKU; the Ascend 910 link below is inferred from the Atlas
+        900 system name and is graded accordingly.
     sources:
       - url: "https://www.peopleapp.com/article/7153502/7000735"
         title: "人民日报一线调研武汉人工智能计算中心：算力基础设施 赋能千行百业"
@@ -81,6 +96,9 @@ factories:
       - url: "https://www.qbitai.com/2021/07/26416.html"
         title: "武汉速度：100000000000000000（别数了，这是十亿亿）"
         date: "2021-07-13"
+      - url: "https://www.cio.com/article/3449558/huawei-unveils-atlas-900-the-worlds-fastest-ai-training-cluster.html"
+        title: "Huawei Unveils Atlas 900, the World's Fastest AI Training Cluster (Huawei BrandPost)"
+        date: "2019-10-30"
 
   - id: hohhot-cmcc-aidc
     name_en: "China Mobile Intelligent Computing Centre (Hohhot)"

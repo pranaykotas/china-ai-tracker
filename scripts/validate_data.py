@@ -13,8 +13,11 @@ without an `inference_note` is an error.
 Datasets that do not exist yet are skipped, so the validator is usable
 from the first dataset onwards.
 
+Cross-repo: accelerator maker_id values are resolved against the design-firm
+list china-semicon publishes. That check needs the network; --offline skips it.
+
 Run from the repo root:
-    .venv/bin/python scripts/validate_data.py
+    .venv/bin/python scripts/validate_data.py [--offline]
 Exit code 0 = clean (warnings may still print), 1 = errors found.
 """
 
@@ -22,6 +25,7 @@ import os
 import sys
 from datetime import date
 
+import requests
 import yaml
 
 # ---- Evidence grade: the ladder, strongest first ----
@@ -42,6 +46,19 @@ FUNDING_SOURCE = {"Central Govt", "Local Govt", "Private", "Foreign", "Not discl
 # excluded on purpose: both are near-always inferred or press, so including
 # them would drive every badge to the same grade.
 FACTORY_KEY_FACTS = ["status", "compute", "accelerators", "investment"]
+ACCELERATOR_KEY_FACTS = ["specs", "fabrication", "mass_production_date"]
+
+# ---- accelerators.yml allowed values ----
+ACCELERATOR_ORIGIN = {"Domestic", "Foreign"}
+ACCELERATOR_WORKLOAD = {"Training", "Inference", "Both", "Edge", "Automotive"}
+FOUNDRY = {"SMIC", "TSMC", "Samsung", "unknown"}
+# Foreign makers are tracked by name because they are outside china-semicon's
+# design.yml, which covers Chinese firms only.
+FOREIGN_MAKERS = {"Nvidia", "AMD"}
+
+# china-semicon publishes its design-firm list as part of its site build. The file
+# is gitignored in that repo, so the published site is the only place to read it.
+DESIGN_FIRMS_URL = "https://fabs-china.pranaykotas.com/downloads/design-firms.json"
 
 # Rough bounding box for mainland China (generous margins)
 LAT_RANGE = (18.0, 54.0)
@@ -129,6 +146,11 @@ def check_sources(label: str, sources) -> None:
             err(label, f"sources[{i}] has no title")
         # Date optional (undated company pages); must parse when given
         check_date(label, f"sources[{i}].date", s.get("date"))
+
+
+def load_dataset(path: str, key: str) -> list:
+    """Read one data file and return its top-level entry list (empty if absent)."""
+    return (yaml.safe_load(open(path, encoding="utf-8")) or {}).get(key) or []
 
 
 def check_ids(entries: list, file_label: str) -> None:
@@ -278,26 +300,201 @@ def validate_factories(path: str = "data/factories.yml") -> int:
     the entry count and main() prints it, so this keeps that convention and the two
     repos stay diffable. Callers read the error count off the module-level `errors`.
     """
-    entries = (yaml.safe_load(open(path, encoding="utf-8")) or {}).get("factories") or []
+    entries = load_dataset(path, "factories")
     check_ids(entries, path)
     for f in entries:
         validate_factory_entry(f)
     return len(entries)
 
 
+# ---- accelerators.yml ----
+
+def fetch_design_firm_ids(offline: bool = False) -> set[str] | None:
+    """The design-firm ids published by china-semicon, or None when offline.
+
+    This is the join that makes the cross-layer graph work: an accelerator's
+    maker_id must name a firm in the other tracker. A network failure must stop
+    the run rather than hand back an empty set, which would resolve nothing and
+    so pass every maker_id silently. Use --offline to skip the check on purpose.
+    """
+    if offline:
+        return None
+    try:
+        response = requests.get(DESIGN_FIRMS_URL, timeout=30)
+        response.raise_for_status()
+        payload = response.json()
+    except Exception as exc:                                   # noqa: BLE001
+        sys.exit(f"Could not read design-firms.json from {DESIGN_FIRMS_URL}: {exc}\n"
+                 "maker_id cannot be resolved against china-semicon. Re-run with "
+                 "--offline to skip the cross-repo check deliberately.")
+    firms = payload.get("design_firms") if isinstance(payload, dict) else payload
+    ids = {str(f["id"]) for f in (firms or []) if isinstance(f, dict) and f.get("id")}
+    if not ids:
+        sys.exit(f"design-firms.json at {DESIGN_FIRMS_URL} parsed but holds no firm ids. "
+                 "Treating that as zero firms would pass every maker_id, so this is "
+                 "an error, not an empty result.")
+    return ids
+
+
+def check_maker(label: str, a: dict, firm_ids: set[str] | None) -> None:
+    """Exactly one maker field is set, and a domestic maker_id resolves upstream.
+
+    firm_ids is None on an offline run: the exactly-one rule still applies, only
+    the cross-repo resolution is skipped.
+    """
+    maker_id, maker_external = a.get("maker_id"), a.get("maker_external")
+    if bool(maker_id) == bool(maker_external):
+        err(label, "exactly one of maker_id (Chinese firm) and maker_external "
+                   f"(foreign maker) must be set; got maker_id={maker_id!r}, "
+                   f"maker_external={maker_external!r}")
+        return
+    if maker_external:
+        check_enum(label, "maker_external", maker_external, FOREIGN_MAKERS)
+        if a.get("origin") != "Foreign":
+            err(label, f"maker_external is set but origin is '{a.get('origin')}', "
+                       "not 'Foreign'")
+        return
+    if a.get("origin") != "Domestic":
+        err(label, f"maker_id is set but origin is '{a.get('origin')}', not 'Domestic'")
+    if firm_ids is not None and str(maker_id) not in firm_ids:
+        err(label, f"maker_id '{maker_id}' does not resolve to a firm in "
+                   f"china-semicon's design-firms.json ({DESIGN_FIRMS_URL})")
+
+
+def validate_accelerator_entry(a: dict, firm_ids: set[str] | None) -> None:
+    """Check one accelerator entry. Appends to the module-level errors/warnings."""
+    label = f"accelerators/{a.get('id')}"
+
+    if not a.get("name_en"):
+        err(label, "name_en is missing")
+    if not a.get("maker_name_en"):
+        err(label, "maker_name_en is missing — profile pages render it without a lookup")
+    check_maker(label, a, firm_ids)
+    check_enum(label, "origin", a.get("origin"), ACCELERATOR_ORIGIN)
+    check_enum(label, "workload", a.get("workload"), ACCELERATOR_WORKLOAD)
+    check_sources(label, a.get("sources"))
+    check_date(label, "announced_date", a.get("announced_date"))
+    check_date(label, "last_verified", a.get("last_verified"))
+
+    specs = a.get("specs")
+    if specs:
+        check_evidence_grade(label, "specs", specs)
+        check_enum(label, "specs.precision", specs.get("precision") or "unspecified", PRECISION)
+        for field in ("peak_flops_p", "memory_gb"):
+            value = specs.get(field)
+            if value is not None and (not isinstance(value, (int, float)) or value <= 0):
+                err(label, f"specs.{field} '{value}' must be a positive number")
+
+    fabrication = a.get("fabrication")
+    if fabrication:
+        check_evidence_grade(label, "fabrication", fabrication)
+        check_enum(label, "fabrication.foundry", fabrication.get("foundry") or "unknown", FOUNDRY)
+
+    # mass_production_date is a key fact, so like the factory status it is a graded
+    # block {value, evidence_grade} rather than a bare date: when a chip entered
+    # volume production is nearly always someone's claim, and the claim needs a grade.
+    mpd = a.get("mass_production_date")
+    if isinstance(mpd, dict):
+        check_date(label, "mass_production_date.value", mpd.get("value"))
+        check_evidence_grade(label, "mass_production_date", mpd)
+    elif mpd is not None:
+        err(label, f"mass_production_date '{mpd}' must be a graded block "
+                   "{value, evidence_grade}")
+
+    # Not a key fact, but it carries a claim, so it carries a grade.
+    control = a.get("export_control_status")
+    if isinstance(control, dict):
+        check_evidence_grade(label, "export_control_status", control)
+    elif control is not None:
+        err(label, f"export_control_status '{control}' must be a graded block "
+                   "{value, evidence_grade}")
+
+    if not (a.get("narrative") or {}).get("significance"):
+        warn(label, "narrative.significance is missing")
+    for field in ACCELERATOR_KEY_FACTS:
+        if a.get(field) in (None, [], {}):
+            warn(label, f"missing key fact '{field}' — entry grade is based on the rest")
+
+
+def validate_accelerators(path: str = "data/accelerators.yml",
+                          firm_ids: set[str] | None = None) -> int:
+    """Validate every accelerator entry; returns the entry count, as validate_factories does."""
+    entries = load_dataset(path, "accelerators")
+    check_ids(entries, path)
+    for a in entries:
+        validate_accelerator_entry(a, firm_ids)
+    return len(entries)
+
+
+# ---- references between datasets in this repo ----
+
+def validate_internal_refs(data: dict) -> int:
+    """Check every id reference between this repo's datasets; returns refs checked.
+
+    `data` maps dataset name to its entry list. A reference into a dataset that is
+    not in the mapping is skipped rather than reported: labs.yml, models.yml and
+    energy.yml arrive in later work, and an absent file is not a dead link.
+    """
+    def ids_in(name: str) -> set | None:
+        entries = data.get(name)
+        return None if entries is None else {e.get("id") for e in entries}
+
+    accelerator_ids, lab_ids, energy_ids = ids_in("accelerators"), ids_in("labs"), ids_in("energy")
+    checked = 0
+
+    for m in data.get("models") or []:
+        label = f"models/{m.get('id')}"
+        if accelerator_ids is not None:
+            for sku in m.get("trained_on") or []:
+                checked += 1
+                if sku not in accelerator_ids:
+                    err(label, f"trained_on '{sku}' is not an id in accelerators.yml")
+        developer = m.get("developer_id")
+        if lab_ids is not None and developer is not None:
+            checked += 1
+            if developer not in lab_ids:
+                err(label, f"developer_id '{developer}' is not an id in labs.yml")
+
+    for f in data.get("factories") or []:
+        label = f"factories/{f.get('id')}"
+        if accelerator_ids is not None:
+            for i, a in enumerate(f.get("accelerators") or []):
+                checked += 1
+                if a.get("sku_id") not in accelerator_ids:
+                    err(label, f"accelerators[{i}].sku_id '{a.get('sku_id')}' is not an id "
+                               "in accelerators.yml")
+        hub = f.get("hub")
+        if energy_ids is not None and hub is not None:
+            checked += 1
+            if hub not in energy_ids:
+                err(label, f"hub '{hub}' is not an id in energy.yml")
+
+    return checked
+
+
 # Datasets are validated only when their file exists. labs.yml, models.yml,
 # energy.yml and applications.yml arrive in later work; until then the
-# validator passes on factories.yml alone.
+# validator passes on the files that are here.
 DATASETS = [
-    ("factories", "data/factories.yml", validate_factories),
+    # name, path, validator, whether it needs china-semicon's design-firm ids
+    ("factories", "data/factories.yml", validate_factories, False),
+    ("accelerators", "data/accelerators.yml", validate_accelerators, True),
 ]
 
 
 def main() -> None:
+    offline = "--offline" in sys.argv[1:]
     counts = {}
-    for name, path, validator in DATASETS:
-        if os.path.exists(path):
+    loaded = {}
+    for name, path, validator, needs_firm_ids in DATASETS:
+        if not os.path.exists(path):
+            continue
+        if needs_firm_ids:
+            counts[name] = validator(path, fetch_design_firm_ids(offline=offline))
+        else:
             counts[name] = validator(path)
+        loaded[name] = load_dataset(path, name)
+    validate_internal_refs(loaded)
     if counts:
         print("Checked " + ", ".join(f"{n} {k}" for k, n in counts.items()) + ".")
     else:
