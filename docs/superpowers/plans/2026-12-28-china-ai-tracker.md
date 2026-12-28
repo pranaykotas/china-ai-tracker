@@ -239,7 +239,7 @@ Expected: FAIL
 
 - [ ] **Step 3: Implement**
 
-`fetch_design_firm_ids` GETs `https://fabs-china.pranaykotas.com/downloads/design-firms.json` with a 30s timeout. (The raw.githubusercontent path originally written here 404s: china-semicon gitignores `/downloads/`, so the JSON is never committed and exists only as a build artifact on the published site.) and calls `sys.exit` with a message naming the URL on any network failure, parse failure, or empty result — it never returns an empty set, which would silently pass every `maker_id`. With `offline=True` it returns `None`, and `validate_accelerators` then skips only the `maker_id` resolution. `validate_internal_refs` checks `models[].trained_on` → `accelerators[].id`, `models[].developer_id` → `labs[].id`, `factories[].accelerators[].sku_id` → `accelerators[].id`, and `factories[].hub` → `energy[].id`.
+`fetch_design_firm_ids` GETs `https://fabs-china.pranaykotas.com/downloads/design-firms.json` with a 30s timeout, and calls `sys.exit` with a message naming the URL on any network failure, parse failure, or empty result. (An earlier draft of this plan named a raw.githubusercontent path, which 404s: china-semicon gitignores `/downloads/`, so that JSON is never committed and exists only as a build artifact on the published site.) — it never returns an empty set, which would silently pass every `maker_id`. With `offline=True` it returns `None`, and `validate_accelerators` then skips only the `maker_id` resolution. `validate_internal_refs` checks `models[].trained_on` → `accelerators[].id`, `models[].developer_id` → `labs[].id`, `factories[].accelerators[].sku_id` → `accelerators[].id`, and `factories[].hub` → `energy[].id`.
 
 - [ ] **Step 4: Run tests to verify they pass**
 
