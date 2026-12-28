@@ -20,6 +20,13 @@ project:
 website:
   title: "China AI Tracker"
   description: "A sourced reference map of China's AI sector above the silicon layer"
+  # The deployed domain. Quarto needs it for canonical URLs, the sitemap and the
+  # absolute image paths in the cards below; it matches SITE_URL in R/helpers.R,
+  # which the profile-page generators use for their own card images.
+  site-url: "https://ai-china.pranaykotas.com"
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
 
   navbar:
     background: "#620d3c"

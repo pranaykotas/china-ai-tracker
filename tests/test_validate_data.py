@@ -111,6 +111,35 @@ def test_pingtan_fujian_is_not_mistaken_for_taiwan():
     assert not any("coordinates" in e for e in errs)
 
 
+def test_aksai_chin_is_not_plotted_as_chinese():
+    """A marker is not a polygon: the map clips this area, the validator must too."""
+    errs = validate_one({"location": {"lat": 35.2, "lon": 79.3}})
+    assert any("Aksai Chin" in e for e in errs)
+
+
+def test_arunachal_pradesh_is_not_plotted_as_chinese():
+    errs = validate_one({"location": {"lat": 28.0, "lon": 94.0}})
+    assert any("Arunachal Pradesh" in e for e in errs)
+
+
+@pytest.mark.parametrize("lat,lon,place", [
+    (37.11, 79.93, "Hotan, Xinjiang"),        # north of the Aksai Chin box
+    (33.38, 79.71, "Rutog, Tibet"),           # south of it
+    (29.65, 94.36, "Nyingchi, Tibet"),        # north of the Arunachal box
+])
+def test_mainland_places_beside_the_excluded_boxes_pass(lat, lon, place):
+    errs = validate_one({"location": {"lat": lat, "lon": lon}})
+    assert not any("coordinates" in e for e in errs), place
+
+
+def test_a_block_holding_only_an_annotation_states_nothing():
+    """`precision` describes a figure; with no figure the block is an empty claim."""
+    block = {"claimed_flops_p": None, "precision": "unspecified",
+             "evidence_grade": "press", "claimant": "新华社"}
+    assert vd.states_nothing(block)
+    assert entry_grade({"compute": block}, FACTORY_KEY_FACTS) is None
+
+
 def test_explicit_null_precision_falls_back_to_unspecified():
     errs = validate_one({"compute": {"claimed_flops_p": 100, "precision": None,
                                      "evidence_grade": "press"}})

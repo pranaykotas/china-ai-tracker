@@ -104,7 +104,7 @@ test_that("generated model pages voice every claim and keep notes outside them",
   expect_setequal(names(pages), seed_models$id)
 
   v3 <- pages[["deepseek-v3"]]
-  expect_match(v3, "DeepSeek says: [H800](/accelerators/nvidia-h800.html)", fixed = TRUE)
+  expect_match(v3, "DeepSeek says: [H800](../accelerators/nvidia-h800.html)", fixed = TRUE)
   expect_match(v3, "DeepSeek says: MMLU (EM): 88.5", fixed = TRUE)
   expect_match(v3, "Epoch AI reported: 24 December 2024", fixed = TRUE)
   expect_match(v3, "**Tracker's note:** The technical report states", fixed = TRUE)
@@ -120,7 +120,7 @@ test_that("generated model pages voice every claim and keep notes outside them",
 
   expect_match(pages[["minicpm4-8b"]], "Epoch AI carries no row", fixed = TRUE)
   expect_match(pages[["xing4-1-preview"]],
-               "Xingchen AGI Lab says: [Ascend 910C](/accelerators/ascend-910c.html)",
+               "Xingchen AGI Lab says: [Ascend 910C](../accelerators/ascend-910c.html)",
                fixed = TRUE)
   expect_match(pages[["glm-4-5"]], "**Tracker's note:** Z.ai publishes this one score",
                fixed = TRUE)
@@ -131,11 +131,11 @@ test_that("generated lab pages link releases and say when nothing is sourced", {
   pages <- generate_pages()$labs
   expect_setequal(names(pages), seed_labs$id)
 
-  expect_match(pages[["deepseek"]], "[DeepSeek-V3](/models/deepseek-v3.html)", fixed = TRUE)
+  expect_match(pages[["deepseek"]], "[DeepSeek-V3](../models/deepseek-v3.html)", fixed = TRUE)
   expect_match(pages[["deepseek"]], "DeepSeek says: DeepSeek-V3 was trained on a cluster",
                fixed = TRUE)
   expect_match(pages[["xingchen-agi-lab"]],
-               "[Ascend 910C](/accelerators/ascend-910c.html)", fixed = TRUE)
+               "[Ascend 910C](../accelerators/ascend-910c.html)", fixed = TRUE)
   expect_match(pages[["zai"]], "Caixin reported:", fixed = TRUE)
   expect_match(pages[["zai"]], "none this tracker can resolve to a SKU", fixed = TRUE)
   expect_match(pages[["alibaba-qwen"]], "Nobody has sourced this", fixed = TRUE)

@@ -26,7 +26,7 @@ The entry that shows where the silicon join breaks. A developer said in public t
 
 | | |
 |---|---|
-| **Developer** | <a href="/labs/zai.html">Z.ai (Zhipu AI)</a> |
+| **Developer** | <a href="../labs/zai.html">Z.ai (Zhipu AI)</a> |
 | **Released** | Global Times reported: 14 January 2026 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Weights** | Z.ai says: Open (MIT) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Parameters** | Not disclosed |

@@ -26,6 +26,11 @@ Rscript R/generate_social_cards.R
 quarto render                            # pre-render runs R/write_data_date.R (footer date)
 ```
 
+`.github/workflows/deploy.yml` deliberately runs neither `fetch_model_stats.py` (an
+outage upstream must not block a deploy; the digest workflow does the refresh) nor
+`generate_social_cards.R` (card bytes differ between machines, so cards are generated
+locally and committed). Both belong in a local build.
+
 Python scripts and tests run from the repo-local virtual environment (tests: `.venv/bin/python -m pytest`). Recreate it with `uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python pyyaml requests pytest`. CI installs these packages with pip instead.
 
 The `pre-render` line in `_quarto.yml` is live: it runs `R/write_data_date.R`, which generates the gitignored `_variables.yml` holding the footer date.
@@ -84,7 +89,7 @@ Replace when found: Wikipedia, Baidu Baike, Zhihu, 网易号/搜狐号 reposts, 
 
 ## Shared code with china-semicon
 
-The code is copied from china-semicon and allowed to diverge. Keep file paths and function names identical across the two repos, so that `diff -r ../china-semicon/R R/` reports drift. The first time the same bug has to be fixed by hand in both, move the shared code into a package.
+Parts of the code started as copies of china-semicon's and have diverged. The only place the two repos are still kept in step is the block of `R/helpers.R` marked as copied from china-semicon: keep those function names and their file path identical, so that a diff against `../china-semicon/R/helpers.R` reports drift there. `scripts/validate_data.py` and the generators have diverged on purpose (both validators and both helper files differ throughout, and no generator shares a filename), so a diff is not a check on them and is no reason to refuse a change. The first time the same bug has to be fixed by hand in both repos, move the shared code into a package.
 
 ## Pushing
 

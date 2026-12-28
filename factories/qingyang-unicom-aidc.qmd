@@ -17,7 +17,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-A site under construction in the Gansu hub of the 东数西算 scheme, which makes it a useful test of the gap between planned and installed compute. The 120,000 PFlops figure is a design target for a building shell that topped out in June 2025, not compute anyone has switched on, and the dataset keeps the two apart. No investment figure has been published, so the entry carries none.
+A site under construction in the Gansu hub of the 东数西算 scheme, which makes it a useful test of the gap between planned and installed compute. The 120,000 PFLOPS figure is a design target for a building shell that topped out in June 2025, not compute anyone has switched on, and the dataset keeps the two apart. No investment figure has been published, so the entry carries none.
 :::
 
 **Chinese name:** 中国联通庆阳智算中心 (Zhōngguó Liántōng Qìngyáng Zhìsuàn Zhōngxīn)
@@ -33,7 +33,7 @@ A site under construction in the Gansu hub of the 东数西算 scheme, which mak
 | **Type** | Intelligent Computing Centre |
 | **Category** | State-Backed |
 | **Location** | Qingyang, Gansu |
-| **Hub node** | [Gansu national hub node](/energy.html) |
+| **Hub node** | [Gansu national hub node](../energy.html) |
 | **Status** | 陇东报 reported: Under Construction <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | 陇东报 reported: 120,000 PFLOPS planned (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Investment (as reported)** | Not disclosed |
@@ -43,7 +43,7 @@ A site under construction in the Gansu hub of the 东数西算 scheme, which mak
 
 ## What It Runs
 
-陇东报 reported in July 2025 that China Unicom's Gansu branch launched the project in October 2023, that the structure topped out on 27 June, and that the finished site is designed for 8,000 high-density racks and 120,000 PFlops. No chip SKU is named.
+陇东报 reported in July 2025 that China Unicom's Gansu branch launched the project in October 2023, that the structure topped out on 27 June, and that the finished site is designed for 8,000 high-density racks and 120,000 PFLOPS. No chip SKU is named.
 
 ## Accelerators
 

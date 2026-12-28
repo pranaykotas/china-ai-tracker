@@ -26,7 +26,7 @@ Epoch AI carries no row for this release, so it is one of the entries that shows
 
 | | |
 |---|---|
-| **Developer** | <a href="/labs/modelbest.html">ModelBest</a> |
+| **Developer** | <a href="../labs/modelbest.html">ModelBest</a> |
 | **Released** | ModelBest says: 06 June 2025 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Weights** | ModelBest says: Open (Apache 2.0) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Parameters** | ModelBest says: 8B parameters in total <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |

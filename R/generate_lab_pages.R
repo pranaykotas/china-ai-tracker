@@ -117,7 +117,7 @@ compute_section <- function(l) {
       ids <- set$ids[!is.na(set$ids) & nzchar(set$ids)]
       if (length(ids) == 0) return("")
       links <- vapply(ids, function(id) {
-        paste0("[", name_or(set$names, id), "](/", set$dir, "/", id, ".html)")
+        paste0("[", name_or(set$names, id), "](../", set$dir, "/", id, ".html)")
       }, character(1))
       paste0("- **", set$label, ":** ", paste(links, collapse = ", "))
     })
@@ -136,7 +136,7 @@ release_list <- function(lab_id) {
   lines <- vapply(rows, function(i) {
     m <- models[i, ]
     dated <- if (is.na(m$release_date)) "date unrecorded" else format(m$release_date, "%d %b %Y")
-    paste0("- [", m$name_en, "](/models/", m$id, ".html), ", dated,
+    paste0("- [", m$name_en, "](../models/", m$id, ".html), ", dated,
            "\n    - Trained on: ", model_trained_on_html(m, accelerators))
   }, character(1))
   paste(lines, collapse = "\n")

@@ -33,7 +33,7 @@ On the figures their operators have disclosed, the largest domestic-silicon AI s
 | **Type** | National Hub Node |
 | **Category** | State-Backed |
 | **Location** | Hohhot, Inner Mongolia Autonomous Region |
-| **Hub node** | [Inner Mongolia national hub node](/energy.html) |
+| **Hub node** | [Inner Mongolia national hub node](../energy.html) |
 | **Status** | 新华社 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | 新华社 reported: 6,700 PFLOPS (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Investment (as reported)** | Not disclosed |
@@ -43,7 +43,7 @@ On the figures their operators have disclosed, the largest domestic-silicon AI s
 
 ## What It Runs
 
-第一财经 reported in April 2024 that the site runs about 20,000 AI accelerator cards for 6.7 EFLOPS of AI compute, and that China Mobile put the domestic share of its AI chips above 85 per cent. Xinhua reported in June 2026 that the domestic share had passed 89 per cent and described it as the largest single liquid-cooled AI computing centre run by any telecom operator. Neither report names a chip SKU, and neither states the precision the 6.7 EFLOPS figure is measured at.
+第一财经 reported in April 2024 that the site runs about 20,000 AI accelerator cards for 6.7 EFLOPS of AI compute, and that China Mobile put the domestic share of its AI chips above 85 per cent. 新华社 reported in June 2026 that the domestic share had passed 89 per cent and described it as the largest single liquid-cooled AI computing centre run by any telecom operator. Neither report names a chip SKU, and neither states the precision the 6.7 EFLOPS figure is measured at.
 
 ## Accelerators
 

@@ -50,7 +50,7 @@ This lab has disclosed nothing about the silicon it trains on that this tracker 
 
 ## Releases Tracked Here
 
-- [Qwen3-235B-A22B](/models/qwen3-235b-a22b.html), 29 Apr 2025
+- [Qwen3-235B-A22B](../models/qwen3-235b-a22b.html), 29 Apr 2025
     - Trained on: Not disclosed
 
 ## Sources

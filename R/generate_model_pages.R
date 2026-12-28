@@ -160,7 +160,7 @@ for (i in seq_len(nrow(models))) {
     significance = m$significance,
     zh_name = if (has_zh) paste0("**Chinese name:** ", m$name_zh, pinyin) else "",
     staleness = staleness_note_html(m$last_verified),
-    developer_cell = glue('<a href="/labs/{m$developer_id}.html">{developer}</a>'),
+    developer_cell = glue('<a href="../labs/{m$developer_id}.html">{developer}</a>'),
     released = model_release_html(m),
     weights = model_weights_html(m),
     params = model_params_html(m),

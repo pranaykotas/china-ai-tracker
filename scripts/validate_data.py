@@ -116,6 +116,19 @@ OFFSHORE_BOXES = {
     "Taiwan": ((21.5, 25.6), (120.0, 122.3)),
 }
 
+# Territory inside the bounding box that lies within India's official boundary.
+# Every map on this site clips China's polygon of exactly this area (see
+# load_boundaries() in R/helpers.R), but a marker is not a polygon: without these
+# boxes an entry at Aksai Chin (~35 N, 79 E) or in Arunachal Pradesh (~28 N, 94 E)
+# would clear the bounding box above and draw a Chinese marker on Indian soil.
+# The boxes stop short of the nearest places China administers on either side —
+# Rutog, Tibet (33.4 N) and Nyingchi, Tibet (29.65 N) — so a real mainland entry
+# is not caught.
+INDIA_OFFICIAL_BOXES = {
+    "Aksai Chin": ((34.0, 36.2), (77.5, 80.6)),
+    "Arunachal Pradesh": ((26.6, 29.4), (91.6, 97.45)),
+}
+
 errors: list[str] = []
 warnings: list[str] = []
 
@@ -130,6 +143,12 @@ def warn(label: str, msg: str) -> None:
 
 # Keys that describe a claim without stating one
 GRADE_METADATA = ["evidence_grade", "inference_note", "claimant", "note"]
+
+# Keys that describe another key's figure rather than state one of their own. A
+# block holding nothing but these states nothing, whatever they say: a compute
+# block of {claimed_flops_p: null, precision: unspecified} is an empty claim and
+# must not contribute its grade to the entry grade.
+FIGURE_ANNOTATIONS = ["precision", "qualifier", "pue_qualifier"]
 
 
 def check_date(label: str, field: str, value, required: bool = False) -> None:
@@ -159,7 +178,7 @@ def check_coords(label: str, loc: dict | None) -> None:
 
 
 def check_offshore_exclusions(label: str, loc: dict | None) -> None:
-    """Reject coordinates that clear the bounding box but are not on the mainland."""
+    """Reject coordinates that clear the bounding box but must not be plotted."""
     if not loc:
         return
     lat, lon = loc.get("lat"), loc.get("lon")
@@ -168,6 +187,10 @@ def check_offshore_exclusions(label: str, loc: dict | None) -> None:
     for place, ((la0, la1), (lo0, lo1)) in OFFSHORE_BOXES.items():
         if la0 <= lat <= la1 and lo0 <= lon <= lo1:
             err(label, f"coordinates ({lat}, {lon}) fall in {place}, not mainland China")
+    for place, ((la0, la1), (lo0, lo1)) in INDIA_OFFICIAL_BOXES.items():
+        if la0 <= lat <= la1 and lo0 <= lon <= lo1:
+            err(label, f"coordinates ({lat}, {lon}) fall in {place}, inside India's "
+                       "official boundary")
 
 
 def check_enum(label: str, field: str, value, allowed: set) -> None:
@@ -265,7 +288,7 @@ GRADED_BLOCK_KEYS = {
     "investment": {"total_rmb_100m", "total_usd_million", "source", "basis"},
     "utilisation": {"state"},
     # accelerators.yml
-    "specs": {"peak_flops_p", "precision", "sparsity_enabled", "memory_gb",
+    "specs": {"peak_flops_p", "precision", "qualifier", "sparsity_enabled", "memory_gb",
               "memory_type", "interconnect", "power_w"},
     "fabrication": {"foundry", "node"},
     "mass_production_date": {"value"},
@@ -354,10 +377,12 @@ def check_qualifier(label: str, block: dict | None, field: str, key: str, figure
 
 
 def states_nothing(block: dict) -> bool:
-    """`value: null`, or, with no `value` key, nothing but the grade and its annotations."""
+    """`value: null`, or, with no `value` key, nothing but the grade, its annotations
+    and keys that only describe a figure."""
     if "value" in block:
         return block["value"] is None
-    return all(v is None for k, v in block.items() if k not in GRADE_METADATA)
+    described = set(GRADE_METADATA) | set(FIGURE_ANNOTATIONS)
+    return all(v is None for k, v in block.items() if k not in described)
 
 
 def entry_grade(entry: dict, key_facts: list[str]) -> str | None:
@@ -452,11 +477,6 @@ def validate_factory_entry(f: dict) -> None:
         check_evidence_grade(label, "utilisation", util)
         if util.get("state") in ("Reported operating", "Reported idle") and not f.get("sources"):
             err(label, "utilisation.state is not 'Unknown' but the entry cites no source")
-
-    for i, p in enumerate(f.get("phases") or []):
-        if not p.get("name"):
-            err(label, f"phases[{i}] has no name")
-        check_enum(label, f"phases[{i}].status", p.get("status"), FACTORY_STATUS)
 
     check_date(label, "last_verified", f.get("last_verified"))
     lv = f.get("last_verified")
@@ -571,6 +591,7 @@ def validate_accelerator_entry(a: dict, firm_ids: set[str] | None) -> None:
     if specs:
         check_evidence_grade(label, "specs", specs)
         check_enum(label, "specs.precision", specs.get("precision") or "unspecified", PRECISION)
+        check_qualifier(label, specs, "specs", "qualifier", "peak_flops_p")
         for field in ("peak_flops_p", "memory_gb"):
             value = specs.get(field)
             if value is not None and (not isinstance(value, (int, float)) or value <= 0):

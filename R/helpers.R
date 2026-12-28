@@ -263,12 +263,17 @@ LAB_KEY_FACTS         <- c("funding", "valuation", "compute_disclosed")
 APPLICATION_KEY_FACTS <- c("claimed_effect")
 
 # ---- TRUE for a block that states nothing: `value: null`, or, with no `value`
-# key, nothing but the grade and its annotations. Matches the Python validator. ----
+# key, nothing but the grade, its annotations and keys that only describe a
+# figure. Matches the Python validator. ----
 GRADE_METADATA <- c("evidence_grade", "inference_note", "claimant", "note")
+# `precision` and the qualifiers describe another key's figure rather than state
+# one, so a block holding nothing else is an empty claim and must not be graded
+FIGURE_ANNOTATIONS <- c("precision", "qualifier", "pue_qualifier")
 
 states_nothing <- function(block) {
   if ("value" %in% names(block)) return(is.null(block[["value"]]))
-  all(vapply(block[setdiff(names(block), GRADE_METADATA)], is.null, logical(1)))
+  described <- c(GRADE_METADATA, FIGURE_ANNOTATIONS)
+  all(vapply(block[setdiff(names(block), described)], is.null, logical(1)))
 }
 
 # ---- Weakest grade among an entry's key facts (NA when none is graded) ----
@@ -486,7 +491,10 @@ accelerator_spec_html <- function(a, text) {
 accelerator_peak_html <- function(a) {
   if (is.na(a$peak_flops_p)) return("Not recorded")
   sparsity <- if (isTRUE(a$sparsity_enabled)) ", with structural sparsity enabled" else ""
-  accelerator_spec_html(a, paste0(format_number(a$peak_flops_p), " PFLOPS (", a$precision, sparsity, ")"))
+  # The source's hedge is part of the claim: a ceiling printed bare reads as a measurement
+  hedge <- if (is.na(a$specs_qualifier)) "" else paste0(a$specs_qualifier, " ")
+  accelerator_spec_html(a, paste0(hedge, format_number(a$peak_flops_p), " PFLOPS (",
+                                  a$precision, sparsity, ")"))
 }
 
 accelerator_memory_html <- function(a) {
@@ -704,7 +712,7 @@ model_trained_on_html <- function(m, accelerators_df) {
   names_by_id <- setNames(accelerators_df$name_en, accelerators_df$id)
   links <- vapply(ids, function(id) {
     shown <- name_or(names_by_id, id)
-    paste0("[", shown, "](/accelerators/", id, ".html)")
+    paste0("[", shown, "](../accelerators/", id, ".html)")
   }, character(1))
   graded_claim_html(paste(links, collapse = ", "), m$trained_on_grade,
                     m$trained_on_claimant, m$trained_on_inference_note)
@@ -850,7 +858,6 @@ load_factories <- function(path = "data/factories.yml") {
       status_grade           = f$status$evidence_grade %||% NA_character_,
       status_inference_note  = f$status$inference_note %||% NA_character_,
       status_claimant = f$status$claimant %||% NA_character_,
-      phases                 = list(f$phases %||% list()),
       claimed_flops_p        = as.numeric(f$compute$claimed_flops_p %||% NA),
       precision              = f$compute$precision %||% NA_character_,
       compute_qualifier      = f$compute$qualifier %||% NA_character_,
@@ -896,6 +903,7 @@ load_accelerators <- function(path = "data/accelerators.yml") {
       mass_production_inference_note = a$mass_production_date$inference_note %||% NA_character_,
       peak_flops_p            = as.numeric(a$specs$peak_flops_p %||% NA),
       precision               = a$specs$precision %||% NA_character_,
+      specs_qualifier         = a$specs$qualifier %||% NA_character_,
       # TRUE means peak_flops_p is not comparable with a dense figure
       sparsity_enabled        = as.logical(a$specs$sparsity_enabled %||% NA),
       memory_gb               = as.numeric(a$specs$memory_gb %||% NA),

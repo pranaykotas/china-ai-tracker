@@ -14,7 +14,15 @@ models <- load_models("data/models.yml")
 
 One entry per model developer. The chip designers and fabs belong to the [China Semiconductor Tracker](https://fabs-china.pranaykotas.com); a firm appears here because it ships models, which is why Alibaba is listed as the developer of Qwen and not as a chip designer.
 
-**Most entries here carry no grade.** An entry's grade is the weakest grade among its funding, valuation and disclosed compute, and Chinese model developers publish very little about any of the three. A key fact nobody has sourced is left out of the entry rather than written as a zero, so it contributes nothing to the grade in either direction.
+```{r grade-count, echo=FALSE, results="asis", eval=nrow(labs) > 0}
+# Counted from the data, so the sentence cannot go stale when an entry changes
+graded <- sum(!is.na(labs$entry_grade))
+cat("**", graded, " of ", nrow(labs), " entries here carry a grade.**", sep = "")
+cat(" An entry's grade is the weakest grade among its funding, valuation and disclosed",
+    " compute, and Chinese model developers publish very little about any of the three.",
+    " A key fact nobody has sourced is left out of the entry rather than written as a",
+    " zero, so it contributes nothing to the grade in either direction.\n", sep = "")
+```
 
 ```{r table, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(labs) > 0}
 table_data <- lab_index_table(labs, models)

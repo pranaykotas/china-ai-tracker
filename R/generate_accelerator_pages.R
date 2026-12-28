@@ -135,7 +135,7 @@ factory_list <- function(sku) {
     f <- factories[i, ]
     vapply(Filter(function(l) identical(l$sku_id, sku), f$accelerators[[1]]), function(l) {
       count <- if (is.null(l$count)) "count not disclosed" else paste(format_number(l$count), "units")
-      text <- glue("[{f$name_en}](/factories/{f$id}.html), {count}")
+      text <- glue("[{f$name_en}](../factories/{f$id}.html), {count}")
       paste0("- ", graded_claim_html(text, l$evidence_grade, l$claimant %||% NA, l$inference_note %||% NA),
              "\n    - Site status: ", factory_status_html(f))
     }, character(1))
@@ -150,7 +150,7 @@ model_list <- function(sku) {
   if (length(hits) == 0) return("No model in this tracker is recorded as trained on this part.")
   lines <- vapply(hits, function(i) {
     m <- models[i, ]
-    paste("-", graded_claim_html(glue("[{m$name_en}](/models/{m$id}.html)"), m$trained_on_grade,
+    paste("-", graded_claim_html(glue("[{m$name_en}](../models/{m$id}.html)"), m$trained_on_grade,
                                  m$trained_on_claimant, m$trained_on_inference_note))
   }, character(1))
   paste(lines, collapse = "\n")

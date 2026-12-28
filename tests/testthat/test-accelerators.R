@@ -18,7 +18,9 @@ test_that("the index never puts a sparsity figure in the dense column", {
   expect_equal(h800$sparse_flops, 1.513)
 
   c910 <- table[grepl("accelerators/ascend-910c.html", table$Name, fixed = TRUE), ]
-  expect_match(c910$`Peak PFLOPS, dense`, "Tom's Hardware reported: 0.8 PFLOPS (FP16)", fixed = TRUE)
+  # The source said "up to 800 TFLOPS"; the hedge travels with the figure
+  expect_match(c910$`Peak PFLOPS, dense`,
+               "Tom's Hardware reported: up to 0.8 PFLOPS (FP16)", fixed = TRUE)
   expect_true(is.na(c910$sparse_flops))
   expect_equal(c910$Origin, "Domestic")
   expect_match(c910$`Entry grade`, "evidence-press", fixed = TRUE)
@@ -42,7 +44,7 @@ test_that("generated accelerator pages voice claims and keep notes outside them"
   expect_setequal(names(pages), real_chips()$id)
 
   c910 <- pages[["ascend-910c"]]
-  expect_match(c910, "Tom's Hardware reported: 0.8 PFLOPS (FP16)", fixed = TRUE)
+  expect_match(c910, "Tom's Hardware reported: up to 0.8 PFLOPS (FP16)", fixed = TRUE)
   expect_match(c910, "AI News reported: SMIC", fixed = TRUE)
   expect_match(c910, "Notebookcheck reported: TSMC has said", fixed = TRUE)
   expect_match(c910, "**Tracker's note:** From Notebookcheck, 3 October 2025", fixed = TRUE)
@@ -71,6 +73,16 @@ test_that("generated accelerator pages voice claims and keep notes outside them"
   expect_false(grepl("**Chinese name:**", h800, fixed = TRUE))
 })
 
+test_that("a peak figure keeps its source's hedge and loses nothing without one", {
+  chips <- real_chips()
+  hedged <- chips[chips$id == "ascend-910c", ]
+  expect_equal(hedged$specs_qualifier, "up to")
+  expect_match(accelerator_peak_html(hedged), "reported: up to 0.8 PFLOPS (FP16)", fixed = TRUE)
+  plain <- chips[chips$id == "nvidia-h20", ]
+  expect_true(is.na(plain$specs_qualifier))
+  expect_match(accelerator_peak_html(plain), "reported: 0.148 PFLOPS (FP16)", fixed = TRUE)
+})
+
 test_that("a part with no fabrication block or export status says so", {
   pages <- generate_accelerators()
   expect_match(pages[["nvidia-h800"]], "No foundry or process node is recorded", fixed = TRUE)
@@ -87,7 +99,7 @@ test_that("models trained on a part are listed in their claimant's voice", {
     "    developer_id: test-lab",
     "    trained_on: {value: [nvidia-h800], evidence_grade: operator, claimant: Test Lab}"
   ))
-  expect_match(pages[["nvidia-h800"]], "Test Lab says: [Test Model](/models/test-model.html)", fixed = TRUE)
+  expect_match(pages[["nvidia-h800"]], "Test Lab says: [Test Model](../models/test-model.html)", fixed = TRUE)
   expect_false(grepl("Test Model", pages[["nvidia-h20"]], fixed = TRUE))
   expect_match(pages[["nvidia-h20"]], "No model in this tracker is recorded", fixed = TRUE)
 })

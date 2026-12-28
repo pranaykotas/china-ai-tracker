@@ -43,7 +43,7 @@ The domestic part with the highest peak compute figure recorded in this dataset.
 
 | | |
 |---|---|
-| **Peak compute** | Tom's Hardware reported: 0.8 PFLOPS (FP16) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
+| **Peak compute** | Tom's Hardware reported: up to 0.8 PFLOPS (FP16) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Memory** | Tom's Hardware reported: 128 GB of HBM <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Interconnect** | Tom's Hardware reported: 784 GB/s die-to-die <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Maximum power** | Not recorded |
@@ -79,7 +79,7 @@ No cited source ties this part to a site in this tracker.
 
 ## Models Trained on This Part
 
-- Xingchen AGI Lab says: [Xing4.1-Preview](/models/xing4-1-preview.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+- Xingchen AGI Lab says: [Xing4.1-Preview](../models/xing4-1-preview.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Sources
 

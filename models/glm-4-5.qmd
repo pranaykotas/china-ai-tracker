@@ -26,7 +26,7 @@ Z.ai reports one score across twelve benchmarks rather than the twelve results, 
 
 | | |
 |---|---|
-| **Developer** | <a href="/labs/zai.html">Z.ai (Zhipu AI)</a> |
+| **Developer** | <a href="../labs/zai.html">Z.ai (Zhipu AI)</a> |
 | **Released** | Epoch AI reported: 28 July 2025 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Weights** | Z.ai says: Open (MIT) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Parameters** | Z.ai says: 355B parameters in total, 32B activated per token <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |

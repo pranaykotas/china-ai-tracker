@@ -13,7 +13,7 @@ energy <- load_energy("data/energy.yml")
 hub_names <- setNames(energy$name_en, energy$id)
 hub_line <- function(hub) {
   if (is.na(hub)) return("Not recorded")
-  paste0("[", name_or(hub_names, hub), "](/energy.html)")
+  paste0("[", name_or(hub_names, hub), "](../energy.html)")
 }
 
 if (!dir.exists("factories")) dir.create("factories")
@@ -94,7 +94,7 @@ accelerator_lines <- function(links) {
     chip <- accelerators$name_en[accelerators$id == a$sku_id]
     if (length(chip) != 1) stop("Unknown accelerator id: ", a$sku_id)
     count <- if (is.null(a$count)) "count not disclosed" else paste(format_number(a$count), "units")
-    text <- glue("[{chip}](/accelerators/{a$sku_id}.html), {count}")
+    text <- glue("[{chip}](../accelerators/{a$sku_id}.html), {count}")
     paste("-", graded_claim_html(text, a$evidence_grade, a$claimant %||% NA, a$inference_note %||% NA))
   }, character(1))
   paste(lines, collapse = "\n")

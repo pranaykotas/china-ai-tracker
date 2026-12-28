@@ -1,0 +1,16 @@
+---
+title: "Page not found"
+description: "This page does not exist on the China AI Tracker."
+toc: false
+---
+
+That address is not on this site. It may have been a profile page for an entry
+that has since been renamed, or a mistyped link.
+
+- [Home](index.qmd) — the five layers and what each total covers
+- [AI Factories](factories.qmd) · [Accelerators](accelerators.qmd) · [Models](models.qmd) · [Labs](labs.qmd) · [Energy](energy.qmd) · [Applications](applications.qmd)
+- [Evidence Grades](evidence.qmd) — how much weight each claim can bear
+- [About](about.qmd) — the data, the downloads and the licence
+
+If a link on this site brought you here, please
+**[open a GitHub issue](https://github.com/pranaykotas/china-ai-tracker/issues)**.

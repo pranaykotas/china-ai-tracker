@@ -48,6 +48,13 @@ test_that("a graded claim is voiced, badged and carries any inference note", {
   expect_error(graded_claim_html("x", "press"), "claimant")
 })
 
+test_that("a block holding only an annotation states nothing and is not graded", {
+  block <- list(claimed_flops_p = NULL, precision = "unspecified",
+                evidence_grade = "press", claimant = "\u65b0\u534e\u793e")
+  expect_true(states_nothing(block))
+  expect_true(is.na(entry_grade(list(compute = block), FACTORY_KEY_FACTS)))
+})
+
 test_that("the drawn China boundary contains nothing inside India's official boundary", {
   old <- setwd(testthat::test_path("../..")); on.exit(setwd(old))
   b <- suppressMessages(suppressWarnings(load_boundaries()))
@@ -114,9 +121,9 @@ test_that("generated profile pages voice press claims and show inference notes",
 test_that("a factory page links to its hub node, and says so when none is recorded", {
   pages <- generate_pages()
   expect_match(pages[["hohhot-cmcc-aidc"]],
-               "[Inner Mongolia national hub node](/energy.html)", fixed = TRUE)
+               "[Inner Mongolia national hub node](../energy.html)", fixed = TRUE)
   expect_match(pages[["qingyang-unicom-aidc"]],
-               "[Gansu national hub node](/energy.html)", fixed = TRUE)
+               "[Gansu national hub node](../energy.html)", fixed = TRUE)
   # A site with no hub sourced is not a site outside every hub
   expect_match(pages[["wuhan-aicc"]], "**Hub node** | Not recorded", fixed = TRUE)
 })

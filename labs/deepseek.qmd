@@ -48,15 +48,15 @@ The DeepSeek-V3 and DeepSeek-R1 lines, released with downloadable weights.
 
 DeepSeek says: DeepSeek-V3 was trained on a cluster equipped with 2,048 NVIDIA H800 GPUs, eight per node connected by NVLink and NVSwitch, with InfiniBand between nodes. <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
-- **Accelerators named:** [H800](/accelerators/nvidia-h800.html)
+- **Accelerators named:** [H800](../accelerators/nvidia-h800.html)
 
 **Tracker's note:** This is a disclosure about the cluster that trained one model, not about the firm's installed base, which DeepSeek has never published. Nothing here says what DeepSeek trains on now.
 
 ## Releases Tracked Here
 
-- [DeepSeek-V3](/models/deepseek-v3.html), 24 Dec 2024
-    - Trained on: DeepSeek says: [H800](/accelerators/nvidia-h800.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-- [DeepSeek-R1](/models/deepseek-r1.html), 20 Jan 2025
+- [DeepSeek-V3](../models/deepseek-v3.html), 24 Dec 2024
+    - Trained on: DeepSeek says: [H800](../accelerators/nvidia-h800.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+- [DeepSeek-R1](../models/deepseek-r1.html), 20 Jan 2025
     - Trained on: Not disclosed
 
 ## Sources

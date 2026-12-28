@@ -48,14 +48,14 @@ The TeleChat lineage and the Xing 4 agentic models.
 
 Xingchen AGI Lab says: Training for the 285B-parameter Xing 4 model used 8,192 Ascend 910C cards, on pretraining infrastructure built on MindSpore HyperParallel. <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
-- **Accelerators named:** [Ascend 910C](/accelerators/ascend-910c.html)
+- **Accelerators named:** [Ascend 910C](../accelerators/ascend-910c.html)
 
 **Tracker's note:** This is the only disclosure in the file that names a domestic accelerator SKU rather than a server or a chip family, which is what lets models.yml join a release to ascend-910c.
 
 ## Releases Tracked Here
 
-- [Xing4.1-Preview](/models/xing4-1-preview.html), 23 Nov 2026
-    - Trained on: Xingchen AGI Lab says: [Ascend 910C](/accelerators/ascend-910c.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+- [Xing4.1-Preview](../models/xing4-1-preview.html), 23 Nov 2026
+    - Trained on: Xingchen AGI Lab says: [Ascend 910C](../accelerators/ascend-910c.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Sources
 

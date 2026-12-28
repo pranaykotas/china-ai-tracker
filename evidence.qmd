@@ -12,7 +12,7 @@ Sourcing strength on China's AI sector varies widely. An audited exchange filing
 |---|---|---|
 | `filing` | Exchange filing, prospectus, audited report, Federal Register | Cambricon revenue from annual report |
 | `official` | Government body stating a fact it administers | NDRC on cluster commissioning; MIIT scenario counts |
-| `operator` | The operator or developer stating a fact about itself | Huawei on Ascend 960 performance; a lab's model card |
+| `operator` | The operator or developer stating a fact about itself | Huawei on Ascend 910C performance; a lab's model card |
 | `press` | Credible journalism, not traceable to a primary document | Reuters on Tencent budget reallocation |
 | `inferred` | Derived by this tracker from other figures | MW estimated from rack count |
 
@@ -32,7 +32,7 @@ Each entry also gets an **entry grade**: the *weakest* grade among its key facts
 | AI factories | Status, compute, accelerators, investment |
 | Accelerators | Specifications, fabrication, mass-production date |
 | Models | Weights, total parameters, training hardware, release date |
-| Labs | Funding or valuation, disclosed compute |
+| Labs | Funding, valuation, disclosed compute |
 | Applications | The claimed effect |
 
 Hub nodes in the energy layer carry no entry grade. No key fact is named for them, and every claim on a hub entry comes from one document, the letter that approved it, so a badge would only repeat what the entry already shows.

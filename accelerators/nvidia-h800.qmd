@@ -79,8 +79,8 @@ No cited source ties this part to a site in this tracker.
 
 ## Models Trained on This Part
 
-- DeepSeek says: [DeepSeek-V3](/models/deepseek-v3.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-- Moonshot AI says: [Kimi K2](/models/kimi-k2.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+- DeepSeek says: [DeepSeek-V3](../models/deepseek-v3.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+- Moonshot AI says: [Kimi K2](../models/kimi-k2.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Sources
 

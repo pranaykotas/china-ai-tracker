@@ -50,7 +50,7 @@ This lab has disclosed nothing about the silicon it trains on that this tracker 
 
 ## Releases Tracked Here
 
-- [MiniCPM4-8B](/models/minicpm4-8b.html), 06 Jun 2025
+- [MiniCPM4-8B](../models/minicpm4-8b.html), 06 Jun 2025
     - Trained on: Not disclosed
 
 ## Sources

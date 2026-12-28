@@ -1,30 +1,38 @@
 ---
 title: "What Changed"
 subtitle: "Every update to the tracker's data, newest first"
-date: last-modified
+date-modified: last-modified
 description: "Every update to the China AI Tracker's data, newest first — one line per change, linked to its git diff."
 ---
 
-This page is built automatically from the project's version history: each line is one change to the data files. Click a change to see exactly which fields were edited on GitHub.
+This page is built automatically from the project's version history: each line is one change to the data files. Click a change to see exactly which fields were edited on GitHub. The record starts at first publication; the commits that built the dataset before it are in the repository but are not listed here.
 
 ```{r changes, echo=FALSE, results='asis', warning=FALSE, message=FALSE}
 # Read the git log for commits that touched data/*.yml.
 # %H = full hash, %ad = date, %s = subject line; fields separated by tabs.
 # system2 goes through a shell, so the pattern is quoted for git to expand.
 git <- function(args) {
-  tryCatch(system2("git", args, stdout = TRUE, stderr = FALSE),
+  tryCatch(suppressWarnings(system2("git", args, stdout = TRUE, stderr = FALSE)),
            error = function(e) character(0))
 }
+# The record starts at the tag marking first publication. Commits before it are
+# the dataset being built, not changes to a figure anyone had read.
+start_tag <- "v1.0-data"
+tagged <- length(git(c("rev-parse", "--verify", "--quiet",
+                       paste0(start_tag, "^{commit}")))) > 0
 # A shallow clone lists its oldest commit as having changed every file, so its
 # log is not a history: show nothing rather than a false one
-log_lines <- if (!identical(git(c("rev-parse", "--is-shallow-repository")), "false")) {
+readable <- identical(git(c("rev-parse", "--is-shallow-repository")), "false") && tagged
+log_lines <- if (!readable) {
   character(0)
 } else {
-  git(c("log", "--date=short", "--format=%H%x09%ad%x09%s", "--", shQuote("data/*.yml")))
+  git(c("log", "--date=short", "--format=%H%x09%ad%x09%s", paste0(start_tag, "..HEAD"),
+        "--", shQuote("data/*.yml")))
 }
 
 if (length(log_lines) == 0) {
-  cat("*Change history is not available in this build.*\n")
+  cat(if (readable) "*No change to the data since first publication.*\n"
+      else "*Change history is not available in this build.*\n")
 } else {
   parts <- strsplit(log_lines, "\t", fixed = TRUE)
   hashes <- vapply(parts, `[`, character(1), 1)

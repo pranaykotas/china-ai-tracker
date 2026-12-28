@@ -1,6 +1,7 @@
 ---
 title: "China AI Tracker"
 subtitle: "A sourced reference map of China's AI sector above the silicon layer"
+description: "Where China's AI compute, chips, models, labs, power and deployments are, what each claims, and how strong the evidence is behind every figure."
 toc: false
 ---
 

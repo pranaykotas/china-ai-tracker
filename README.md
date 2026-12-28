@@ -24,7 +24,19 @@ A list of accelerator chips, both Chinese and foreign, links the infrastructure 
 
 ## Building locally
 
+Validate first, regenerate the profile pages and downloads, then render. A hand
+edit to any `data/*.yml` needs the whole sequence; `quarto render` alone leaves
+the generated pages and the CSV/JSON downloads behind the data.
+
 ```bash
+.venv/bin/python scripts/validate_data.py   # --offline skips the cross-repo maker_id check
+Rscript R/generate_factory_pages.R
+Rscript R/generate_accelerator_pages.R
+Rscript R/generate_model_pages.R
+Rscript R/generate_lab_pages.R
+Rscript R/export_data.R
+Rscript R/write_boundary_files.R
+Rscript R/generate_social_cards.R
 quarto render
 ```
 

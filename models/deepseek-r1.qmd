@@ -26,7 +26,7 @@ R1 was built on the V3 base, but DeepSeek published no training hardware for it,
 
 | | |
 |---|---|
-| **Developer** | <a href="/labs/deepseek.html">DeepSeek</a> |
+| **Developer** | <a href="../labs/deepseek.html">DeepSeek</a> |
 | **Released** | Epoch AI reported: 20 January 2025 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Weights** | DeepSeek says: Open (MIT) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Parameters** | DeepSeek says: 671B parameters in total, 37B activated per token <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
