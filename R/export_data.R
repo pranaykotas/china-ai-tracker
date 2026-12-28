@@ -43,11 +43,9 @@ datasets <- list(
   labs = load_labs,
   models = load_models,
   energy = load_energy,
-  applications = load_applications
+  applications = load_applications,
+  policy = load_policy
 )
-
-# The date the Epoch AI rows were retrieved, for its citation
-epoch_accessed <- load_model_stats()$as_of
 
 for (name in names(datasets)) {
   records <- export_records(file.path("data", paste0(name, ".yml")), name, datasets[[name]])
@@ -55,13 +53,24 @@ for (name in names(datasets)) {
   drawn <- vapply(records, uses_epoch, logical(1))
   credit <- NULL
   if (any(drawn)) {
-    credit <- epoch_attribution(epoch_accessed)
+    accessed <- lapply(records[drawn], epoch_accessed_date)
+    credit <- epoch_attribution(do.call(c, accessed))
+    row_credit <- rep(list(NULL), length(records))
+    row_credit[drawn] <- lapply(accessed, epoch_attribution)
     # A CSV has no header block, so the citation sits on each row that needs it
-    table$third_party_attribution <- ifelse(drawn, credit, NA)
-    records <- Map(function(r, d) c(r, list(third_party_attribution = if (d) credit)),
-                   records, drawn)
+    table$third_party_attribution <- unlist(lapply(row_credit, export_cell))
+    records <- Map(function(r, text) c(r, list(third_party_attribution = text)),
+                   records, row_credit)
   }
   write_utf8_csv(table, file.path("downloads", paste0(name, ".csv")))
   write_json_export(records, name, file.path("downloads", paste0(name, ".json")), credit)
   cat("Exported", nrow(table), name, "\n")
 }
+
+# ---- The MIIT register is one record, not a list of entries: a single object in
+# JSON and a single row in CSV, with its headings held in one cell ----
+register <- yaml::read_yaml("data/applications.yml",
+                            handlers = list(seq = function(x) x))$miit_register
+write_utf8_csv(export_table(list(flatten_entry(register))), "downloads/miit-register.csv")
+write_json_export(register, "miit_register", "downloads/miit-register.json")
+cat("Exported the MIIT register\n")

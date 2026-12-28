@@ -1,11 +1,12 @@
 # R script to generate OpenGraph/Twitter link-preview cards (1200x630 PNG)
-# for every factory, accelerator, lab, model and application.
+# for every factory, accelerator, lab and model. Applications have no page of
+# their own to carry a card.
 # Run: Rscript R/generate_social_cards.R
 #
-# Cards are Latin-only (pinyin, not hanzi) so rendering is identical on any
-# machine — they are generated locally and COMMITTED, not built in CI.
-# A card travels without the page's evidence badges, so it names the kind of
-# claimant in words.
+# Names are shown in pinyin; a claimant is named as entered, which may be in
+# Chinese. Cards are generated locally and COMMITTED, not built in CI.
+# A card travels without the page's evidence badges, so it names the claimant
+# and credits Epoch AI where the claim is Epoch's.
 source("R/helpers.R")
 library(sf)
 library(rnaturalearth)
@@ -66,8 +67,8 @@ draw_stack <- function(layer) {
 # widest one fits the panel ----
 fit_text <- function(label, cex, font = 1, max_width = 0.9, max_lines = 1) {
   for (size in seq(cex, cex * 0.4, by = -0.05)) {
-    # strwrap breaks before `width`, so one line needs nchar + 1
-      for (width in seq(nchar(label) + 1, 8)) {
+    # strwrap breaks before `width` and counts a Chinese character as two
+      for (width in seq(nchar(label, type = "width") + 1, 8)) {
       lines <- strwrap(label, width = width)
       if (length(lines) <= max_lines &&
           max(strwidth(lines, cex = size, font = font)) <= max_width) {
@@ -84,7 +85,8 @@ draw_line <- function(label, y, cex, col, font = 1, max_lines = 1) {
   text(0.05, y, fitted$text, adj = c(0, 0.5), col = col, cex = fitted$cex, font = font)
 }
 
-draw_text_panel <- function(kicker, name, subline, place_line, status_line, grade_line) {
+draw_text_panel <- function(kicker, name, subline, place_line, status_line, grade_line,
+                            credit_line = "") {
   plot.new(); plot.window(xlim = c(0, 1), ylim = c(0, 1))
   rect(0, 0.955, 1, 1, col = PANEL, border = NA)
   draw_line(toupper(kicker), 0.86, 0.95, MUTED, font = 2)
@@ -92,7 +94,8 @@ draw_text_panel <- function(kicker, name, subline, place_line, status_line, grad
   draw_line(subline, 0.40, 1.25, "#D8CFBE", max_lines = 2)
   draw_line(place_line, 0.31, 1.15, MUTED)
   draw_line(status_line, 0.22, 1.1, "#C89A2B", font = 3)
-  draw_line(grade_line, 0.15, 0.95, MUTED)
+  draw_line(grade_line, 0.16, 0.95, MUTED)
+  draw_line(credit_line, 0.11, 0.95, MUTED)
   draw_line("China AI Tracker · ai-china.pranaykotas.com", 0.06, 0.95, MUTED)
 }
 
@@ -103,12 +106,12 @@ join_parts <- function(...) {
 }
 
 make_entity_card <- function(out, kicker, name, subline, place_line, status_line, grade,
-                             right_panel) {
+                             right_panel, credit_line = "") {
   agg_png(out, W, H, units = "px", res = 96)
   canvas_setup()
   grade_line <- if (is.na(grade)) "Entry not graded" else
     paste0("Entry grade: ", grade, " (weakest among its key facts)")
-  draw_text_panel(kicker, name, subline, place_line, status_line, grade_line)
+  draw_text_panel(kicker, name, subline, place_line, status_line, grade_line, credit_line)
   right_panel()
   invisible(dev.off())
 }
@@ -118,7 +121,6 @@ factories <- load_factories("data/factories.yml")
 accelerators <- load_accelerators("data/accelerators.yml")
 labs <- load_labs("data/labs.yml")
 models <- load_models("data/models.yml")
-applications <- load_applications("data/applications.yml")
 
 all_pts <- factories[!is.na(factories$lat) & !is.na(factories$lon), c("lat", "lon")]
 lab_names <- setNames(labs$name_en, labs$id)
@@ -140,7 +142,7 @@ for (i in seq_len(nrow(factories))) {
     name = f$name_en,
     subline = join_parts(f$name_pinyin),
     place_line = paste(na.omit(c(f$city, f$province)), collapse = ", "),
-    status_line = card_claim("Status", f$status, f$status_grade),
+    status_line = card_claim("Status", f$status, f$status_grade, f$status_claimant),
     grade = f$entry_grade,
     right_panel = function() draw_map(all_pts, data.frame(lat = f$lat, lon = f$lon))
   )
@@ -191,29 +193,16 @@ for (i in seq_len(nrow(models))) {
     kicker = "Model release",
     name = m$name_en,
     subline = join_parts(name_or(lab_names, m$developer_id)),
-    place_line = card_claim("Weights", m$weights, m$weights_grade),
-    status_line = card_claim("Release date", released, m$release_date_grade),
+    place_line = card_claim("Weights", m$weights, m$weights_grade, m$weights_claimant),
+    status_line = card_claim("Release date", released, m$release_date_grade,
+                             m$release_date_claimant),
     grade = m$entry_grade,
-    right_panel = function() draw_stack("Models")
+    right_panel = function() draw_stack("Models"),
+    credit_line = if ("Epoch AI" %in% c(m$weights_claimant, m$release_date_claimant))
+      "Epoch AI, CC BY 4.0" else ""
   )
 }
 cat("Model cards:", nrow(models), "\n")
-
-# Applications
-for (i in seq_len(nrow(applications))) {
-  a <- applications[i, ]
-  make_entity_card(
-    out = card_path("applications", a$id),
-    kicker = join_parts("Application", a$sector),
-    name = a$name_en,
-    subline = join_parts(if (!is.na(a$deployed_by_en)) paste("Deployed by", a$deployed_by_en)),
-    place_line = join_parts(if (!is.na(a$supplier_en)) paste("Supplier:", a$supplier_en)),
-    status_line = "",
-    grade = a$entry_grade,
-    right_panel = function() draw_stack("Applications")
-  )
-}
-cat("Application cards:", nrow(applications), "\n")
 
 # Delete cards whose entry has gone (a renamed id would otherwise stay published)
 orphans <- setdiff(list.files("images/cards", "\\.png$", full.names = TRUE), written)

@@ -17,11 +17,6 @@ applications <- load_applications("data/applications.yml")
 
 totals <- factory_totals(factories)
 sets <- factory_subsets(factories)
-figure <- function(x, prefix = "") {
-  if (is.na(x)) "Not disclosed" else paste0(prefix, format_number(x))
-}
-denominator <- function(n, of, what) paste0("Disclosed by ", n, " of ", of, " ", what)
-
 # Every count on this page is read from the data at render time
 count <- function(n, one, many) {
   paste0("[", n, "]{.card-value} ", if (n == 1) one else many)
@@ -39,7 +34,7 @@ layer_card <- function(number, name, href, counts, description, link_text, class
 }
 ```
 
-Five layers, each depending on the one beneath it. The framing is Jensen Huang's and is explained on the [About](about.qmd#the-five-layers) page. Every entry is sourced and carries an [evidence grade](evidence.qmd), and the data is [free to download](about.qmd#downloads).
+Five layers, each depending on the one beneath it. The framing is Jensen Huang's and is explained on the [About](about.qmd#the-five-layers) page. Every entry is sourced, claims carry [evidence grades](evidence.qmd), and the data is [free to download](about.qmd#downloads).
 
 ```{r stack, echo=FALSE, results="asis"}
 layer_card(5, "Applications", "applications.qmd",
@@ -78,54 +73,11 @@ layer_card(1, "Energy", "energy.qmd",
 
 These totals cover `r totals$count` of `r nrow(factories)` AI factories on record; cancelled and idle projects are left out. Each adds only the sites that disclose the figure, so none is an estimate for China. This tracker audits none of them.
 
-::::: {.grid}
-:::: {.g-col-12 .g-col-md-6}
-::: {.summary-card}
-[`r figure(totals$claimed_flops_p)`]{.card-value}
-[PFLOPS claimed at operational sites]{.card-label}
+```{r totals, echo=FALSE, results="asis"}
+factory_summary_cards(totals, sets)
+```
 
-`r denominator(totals$n_claimed_flops_p, totals$count_operational, "sites reported operational")`. Precision is mostly unstated, so the figures may not be like for like.
-
-`r total_basis_html(sets$claimed_flops_p, "claimed_flops_p", "compute")`
-:::
-::::
-
-:::: {.g-col-12 .g-col-md-6}
-::: {.summary-card}
-[`r figure(totals$target_flops_p)`]{.card-value}
-[PFLOPS announced or targeted, not yet operational]{.card-label}
-
-`r denominator(totals$n_target_flops_p, totals$count_not_operational, "sites not yet operational")`. A design or planned figure, not installed capacity.
-
-`r total_basis_html(sets$target_flops_p, "claimed_flops_p", "compute")`
-:::
-::::
-
-:::: {.g-col-12 .g-col-md-6}
-::: {.summary-card}
-[`r figure(totals$investment_rmb_100m, "¥")``r if (!is.na(totals$investment_rmb_100m)) "亿"`]{.card-value}
-[Investment committed or spent, RMB]{.card-label}
-
-`r denominator(totals$n_investment_rmb_100m, totals$count, "sites in scope")`.
-
-`r total_basis_html(sets$investment_rmb_100m, "investment_rmb_100m", "investment")`
-:::
-::::
-
-:::: {.g-col-12 .g-col-md-6}
-::: {.summary-card}
-[`r figure(totals$planned_investment_rmb_100m, "¥")``r if (!is.na(totals$planned_investment_rmb_100m)) "亿"`]{.card-value}
-[Investment planned, RMB]{.card-label}
-
-`r denominator(totals$n_planned_investment_rmb_100m, totals$count, "sites in scope")`. A project plan, not money shown to have been spent.
-
-`r total_basis_html(sets$planned_investment_rmb_100m, "investment_rmb_100m", "investment")`
-:::
-::::
-
-:::::
-
-Dollar figures and the full method are on the [AI factories](factories.qmd) page.
+The full method is on the [AI factories](factories.qmd) page.
 
 ## Model releases
 

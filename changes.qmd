@@ -11,12 +11,17 @@ This page is built automatically from the project's version history: each line i
 # Read the git log for commits that touched data/*.yml.
 # %H = full hash, %ad = date, %s = subject line; fields separated by tabs.
 # system2 goes through a shell, so the pattern is quoted for git to expand.
-log_lines <- tryCatch(
-  system2("git", c("log", "--date=short", "--format=%H%x09%ad%x09%s", "--",
-                   shQuote("data/*.yml")),
-          stdout = TRUE, stderr = FALSE),
-  error = function(e) character(0)
-)
+git <- function(args) {
+  tryCatch(system2("git", args, stdout = TRUE, stderr = FALSE),
+           error = function(e) character(0))
+}
+# A shallow clone lists its oldest commit as having changed every file, so its
+# log is not a history: show nothing rather than a false one
+log_lines <- if (!identical(git(c("rev-parse", "--is-shallow-repository")), "false")) {
+  character(0)
+} else {
+  git(c("log", "--date=short", "--format=%H%x09%ad%x09%s", "--", shQuote("data/*.yml")))
+}
 
 if (length(log_lines) == 0) {
   cat("*Change history is not available in this build.*\n")

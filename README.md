@@ -2,7 +2,7 @@
 
 An open, sourced reference map of China's AI sector above the silicon layer: AI data centres, accelerator chips, model developers, model releases, energy hubs and deployed applications.
 
-**Status:** early build. The site structure is in place; the data is not yet published.
+**Status:** early build.
 
 Maintained by [Pranay Kotasthane](https://pranaykotas.com) at the [Takshashila Institution](https://takshashila.org.in). Sibling project: [China Semiconductor Tracker](https://github.com/pranaykotas/china-semiconductor-tracker).
 

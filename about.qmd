@@ -61,10 +61,12 @@ One row per entry, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0
 | Models | [models.csv](downloads/models.csv) | [models.json](downloads/models.json) |
 | Energy hubs | [energy.csv](downloads/energy.csv) | [energy.json](downloads/energy.json) |
 | Applications (deployments) | [applications.csv](downloads/applications.csv) | [applications.json](downloads/applications.json) |
+| Policy instruments | [policy.csv](downloads/policy.csv) | [policy.json](downloads/policy.json) |
+| MIIT register of application cases | [miit-register.csv](downloads/miit-register.csv) | [miit-register.json](downloads/miit-register.json) |
 
 How to read them:
 
-- `entry_grade` is the weakest [evidence grade](evidence.qmd) among the entry's key facts. Energy hubs have no key facts defined, so theirs is empty.
+- `entry_grade` is the weakest [evidence grade](evidence.qmd) among the entry's key facts. Energy hubs and policy instruments have no key facts defined, so theirs is empty.
 - Each claim keeps its own grade and claimant in neighbouring columns, such as `compute_evidence_grade` and `compute_claimant`. A figure graded `operator` or `press` is that claimant's claim, so keep the two together.
 - A figure that is not recorded is `NA` in the CSV files and `null` in the JSON files. It does not mean zero.
 - Compare accelerator peak figures only where `specs_sparsity_enabled` and `specs_precision` match.

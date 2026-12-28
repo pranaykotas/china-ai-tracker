@@ -44,9 +44,53 @@ test_that("an absent figure stays null in the table, never zero or blank", {
   df <- export_table(export_records(fixture(), "models", load_models))
   expect_true(is.numeric(df$params_total_value))
   expect_equal(df$params_total_value, c(7, NA, NA))
+})
+
+# The writers live in R/export_data.R, which exports everything when sourced, so
+# only its function definitions are evaluated here
+for (expr in parse(testthat::test_path("../../R/export_data.R"))) {
+  if (is.call(expr) && identical(expr[[1]], as.name("<-")) &&
+      is.call(expr[[3]]) && identical(expr[[3]][[1]], as.name("function"))) eval(expr)
+}
+
+test_that("the CSV writer marks missing values NA, keeps Chinese names and quotes commas", {
   path <- tempfile(fileext = ".csv")
-  write.table(df, path, sep = ",", row.names = FALSE, na = "NA", qmethod = "double")
-  expect_false(any(grepl(",,|,\"\"(,|$)", readLines(path))))
+  write_utf8_csv(data.frame(name = 'A, "B" 武汉', n = NA_real_), path)
+  expect_equal(readBin(path, "raw", 3), as.raw(c(0xEF, 0xBB, 0xBF)))
+  back <- read.csv(path, fileEncoding = "UTF-8-BOM", encoding = "UTF-8")
+  expect_equal(back$name, 'A, "B" 武汉')
+  expect_true(is.na(back$n))
+  expect_match(readLines(path, encoding = "UTF-8")[2], ",NA$")
+})
+
+test_that("the JSON writer keeps null as null and figures at full precision", {
+  path <- tempfile(fileext = ".json")
+  write_json_export(list(list(a = NULL, b = NA, c = 30.592812)), "rows", path)
+  text <- paste(readLines(path), collapse = " ")
+  expect_match(text, '"a": null')
+  expect_match(text, '"b": null')
+  expect_match(text, "30.592812")
+})
+
+test_that("a list of records becomes a JSON cell that keeps claimants and nulls", {
+  cell <- export_cell(list(list(score = NULL, claimant = "A Lab")))
+  expect_equal(cell, '[{"score":null,"claimant":"A Lab"}]')
+})
+
+test_that("an empty dataset exports as an empty table", {
+  path <- yaml_file("models: []")
+  records <- export_records(path, "models", load_models)
+  expect_length(records, 0)
+  expect_equal(nrow(export_table(records)), 0)
+})
+
+test_that("the citation carries Epoch AI's wording and the date its source was read", {
+  record <- list(id = "a", sources = list(list(url = "https://epoch.ai/x", date = "2026-01-02")))
+  text <- epoch_attribution(epoch_accessed_date(record))
+  expect_match(text, "Epoch AI, 'Data on AI models'. Published online at epoch.ai.", fixed = TRUE)
+  expect_match(text, "Accessed 02 Jan 2026.", fixed = TRUE)
+  expect_match(text, "CC BY 4.0", fixed = TRUE)
+  expect_error(epoch_accessed_date(list(id = "b", sources = list())), "no dated epoch.ai source")
 })
 
 test_that("a one-item sequence stays an array", {
@@ -60,9 +104,11 @@ test_that("Epoch AI's citation is added to exactly the rows that draw on it", {
   expect_equal(drawn, c(TRUE, FALSE, TRUE))
 })
 
-test_that("card claims name the kind of claimant", {
-  expect_equal(card_claim("Status", "Operational", "press"), "Reported status: Operational")
-  expect_equal(card_claim("Status", "Operational", "operator"), "Operator-stated status: Operational")
+test_that("card claims name the claimant", {
+  expect_equal(card_claim("Release date", "April 2025", "press", "Epoch AI"),
+               "Epoch AI reported release date: April 2025")
+  expect_equal(card_claim("Weights", "Open", "operator", "A Lab"), "A Lab says weights: Open")
   expect_equal(card_claim("Status", "Operational", "official"), "Status: Operational")
   expect_equal(card_claim("Status", NA, "press"), "")
+  expect_error(card_claim("Status", "Operational", "press"), "needs a claimant")
 })

@@ -12,8 +12,6 @@ Design spec: `docs/superpowers/specs/2026-12-28-china-ai-tracker-design.md`. Pla
 
 ## Build
 
-This is the target pipeline. `validate_data.py`, `R/write_data_date.R` and `quarto render` work; the generators, the exporters and `fetch_model_stats.py` are still being added. Remove this sentence when they all exist.
-
 ```bash
 .venv/bin/python scripts/fetch_model_stats.py   # refreshes Epoch AI specs and Hugging Face counts
 .venv/bin/python scripts/validate_data.py       # always first after any hand edit; CI stops on errors

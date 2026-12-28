@@ -572,6 +572,12 @@ model_cadence_plot <- function(models_df, accelerators_df, labs_df = NULL) {
            " releases here disclose no training hardware at all. Grey is missing ",
            "evidence, not a finding about the chips used.")
   }
+  # A saved or shared chart keeps the credit for the dates that are Epoch AI's
+  from_epoch <- sum(plot_data$release_date_claimant %in% "Epoch AI")
+  if (from_epoch > 0) {
+    caption <- paste0(caption, "\n", from_epoch, " of ", nrow(plot_data),
+                      " release dates are from Epoch AI, 'Data on AI models' (epoch.ai), CC BY 4.0.")
+  }
 
   ggplot2::ggplot(plot_data, ggplot2::aes(x = release_date, y = lab, colour = origin)) +
     ggplot2::geom_point(size = 3.4, alpha = 0.9) +
@@ -1293,6 +1299,7 @@ export_cell <- function(value) {
 }
 
 export_table <- function(records) {
+  if (length(records) == 0) return(data.frame())
   columns <- names(records[[1]])
   # unlist() keeps a column of numbers numeric, with NA where nothing is recorded
   cells <- lapply(columns, function(column) {
@@ -1309,22 +1316,81 @@ uses_epoch <- function(record) {
   any(claimants == "Epoch AI") || any(grepl("https://epoch.ai/", values, fixed = TRUE))
 }
 
+# ---- The day this record's Epoch AI source was read, as the entry dates it ----
+epoch_accessed_date <- function(record) {
+  dates <- unlist(lapply(record$sources, function(s) {
+    if (grepl("https://epoch.ai/", s$url, fixed = TRUE)) s$date
+  }))
+  if (length(dates) == 0) {
+    stop("An entry draws on Epoch AI but has no dated epoch.ai source: ", record$id)
+  }
+  max(as.Date(dates))
+}
+
 # ---- Epoch AI's own citation wording, which travels with its figures ----
 epoch_attribution <- function(accessed) {
   paste0("Figures and statements attributed to Epoch AI are Epoch AI's, under CC BY 4.0 ",
          "(https://creativecommons.org/licenses/by/4.0/): Epoch AI, 'Data on AI models'. ",
          "Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' ",
-         "[online resource]. Accessed ", format(as.Date(accessed), "%d %b %Y"),
+         "[online resource]. Accessed ",
+         paste(format(sort(unique(as.Date(accessed))), "%d %b %Y"), collapse = ", "),
          ". Changes made: selected values are quoted in this tracker's entries.")
 }
 
 # ---- A line on a social card says who is making a claim; a card travels without
-# the page's badges ----
-card_claim <- function(label, value, grade) {
+# the page's badges. Operator and press claims name the claimant, as
+# claim_voice() does on the pages. ----
+card_claim <- function(label, value, grade, claimant = NA_character_) {
   if (is.null(value) || is.na(value) || !nzchar(value)) return("")
+  if (!is.na(grade) && grade %in% c("operator", "press")) {
+    if (is.na(claimant) || !nzchar(claimant)) stop("A claim graded ", grade, " needs a claimant: ", value)
+    verb <- if (grade == "operator") "says" else "reported"
+    return(paste0(claimant, " ", verb, " ", tolower(label), ": ", value))
+  }
   lead <- switch(if (is.na(grade)) "none" else grade,
-                 operator = "Operator-stated ", press = "Reported ",
                  inferred = "Inferred ", none = "Ungraded ", "")
-  text <- paste0(lead, if (nzchar(lead)) tolower(label) else label, ": ", value)
-  paste0(toupper(substr(text, 1, 1)), substring(text, 2))
+  paste0(lead, if (nzchar(lead)) tolower(label) else label, ": ", value)
+}
+
+# =============================================================================
+# Front page and AI factories page: the four headline totals
+# =============================================================================
+
+total_figure <- function(x, prefix = "", suffix = "") {
+  if (is.na(x)) "Not disclosed" else paste0(prefix, format_number(x), suffix)
+}
+
+total_denominator <- function(n, of, what) paste0("Disclosed by ", n, " of ", of, " ", what)
+
+# ---- Prints the four cards; call from a chunk with results="asis" ----
+factory_summary_cards <- function(totals, sets) {
+  card <- function(value, label, text, basis) {
+    cat(":::: {.g-col-12 .g-col-md-6}\n::: {.summary-card}\n",
+        "[", value, "]{.card-value}\n",
+        "[", label, "]{.card-label}\n\n",
+        text, "\n\n", basis, "\n:::\n::::\n\n", sep = "")
+  }
+  cat("::::: {.grid}\n")
+  card(total_figure(totals$claimed_flops_p),
+       "PFLOPS claimed at operational sites",
+       paste0(total_denominator(totals$n_claimed_flops_p, totals$count_operational,
+                                "sites reported operational"),
+              ". Precision is mostly unstated, so the figures may not be like for like."),
+       total_basis_html(sets$claimed_flops_p, "claimed_flops_p", "compute"))
+  card(total_figure(totals$target_flops_p),
+       "PFLOPS announced or targeted, not yet operational",
+       paste0(total_denominator(totals$n_target_flops_p, totals$count_not_operational,
+                                "sites not yet operational"),
+              ". A design or planned figure, not installed capacity."),
+       total_basis_html(sets$target_flops_p, "claimed_flops_p", "compute"))
+  card(total_figure(totals$investment_rmb_100m, "¥", "亿"),
+       "Investment committed or spent, RMB",
+       paste0(total_denominator(totals$n_investment_rmb_100m, totals$count, "entries in scope"), "."),
+       total_basis_html(sets$investment_rmb_100m, "investment_rmb_100m", "investment"))
+  card(total_figure(totals$planned_investment_rmb_100m, "¥", "亿"),
+       "Investment planned, RMB",
+       paste0(total_denominator(totals$n_planned_investment_rmb_100m, totals$count, "entries in scope"),
+              ". A project plan, not money shown to have been spent."),
+       total_basis_html(sets$planned_investment_rmb_100m, "investment_rmb_100m", "investment"))
+  cat(":::::\n")
 }

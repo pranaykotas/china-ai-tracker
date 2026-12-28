@@ -15,67 +15,20 @@ sets <- factory_subsets(factories)
 n_cancelled <- sum(factories$status == "Cancelled")
 n_idle <- sum(factories$status == "Idle")
 
-figure <- function(x, prefix = "", suffix = "") {
-  if (is.na(x)) "Not disclosed" else paste0(prefix, format_number(x), suffix)
-}
 usd_sentence <- if (totals$n_investment_usd_million + totals$n_planned_investment_usd_million == 0) {
   "No entry in scope discloses investment in US dollars."
 } else {
-  paste0("Investment disclosed in US dollars: ", figure(totals$investment_usd_million, "$", "M"),
-         " committed or spent, ", figure(totals$planned_investment_usd_million, "$", "M"),
+  paste0("Investment disclosed in US dollars: ", total_figure(totals$investment_usd_million, "$", "M"),
+         " committed or spent, ", total_figure(totals$planned_investment_usd_million, "$", "M"),
          " planned. Not converted or added to the RMB figures.")
 }
-denominator <- function(n, of, what) paste0("Disclosed by ", n, " of ", of, " ", what)
 ```
 
 The totals cover `r totals$count` of `r nrow(factories)` entries. Cancelled (`r n_cancelled`) and idle (`r n_idle`) projects stay on record but are excluded, because compute that was never installed or is reported unused is not capacity. Operational figures are never added to announced or planned ones. Each total adds only the entries that disclose the figure, so it is not an estimate for all sites. None of these figures is audited by this tracker.
 
-::::: {.grid}
-:::: {.g-col-12 .g-col-md-6}
-::: {.summary-card}
-[`r figure(totals$claimed_flops_p)`]{.card-value}
-[PFLOPS claimed at operational sites]{.card-label}
-
-`r denominator(totals$n_claimed_flops_p, totals$count_operational, "sites reported operational")`. Precision is mostly unstated, so the figures may not be like for like.
-
-`r total_basis_html(sets$claimed_flops_p, "claimed_flops_p", "compute")`
-:::
-::::
-
-:::: {.g-col-12 .g-col-md-6}
-::: {.summary-card}
-[`r figure(totals$target_flops_p)`]{.card-value}
-[PFLOPS announced or targeted, not yet operational]{.card-label}
-
-`r denominator(totals$n_target_flops_p, totals$count_not_operational, "sites not yet operational")`. A design or planned figure, not installed capacity.
-
-`r total_basis_html(sets$target_flops_p, "claimed_flops_p", "compute")`
-:::
-::::
-
-:::: {.g-col-12 .g-col-md-6}
-::: {.summary-card}
-[`r figure(totals$investment_rmb_100m, "¥", "亿")`]{.card-value}
-[Investment committed or spent, RMB]{.card-label}
-
-`r denominator(totals$n_investment_rmb_100m, totals$count, "entries in scope")`.
-
-`r total_basis_html(sets$investment_rmb_100m, "investment_rmb_100m", "investment")`
-:::
-::::
-
-:::: {.g-col-12 .g-col-md-6}
-::: {.summary-card}
-[`r figure(totals$planned_investment_rmb_100m, "¥", "亿")`]{.card-value}
-[Investment planned, RMB]{.card-label}
-
-`r denominator(totals$n_planned_investment_rmb_100m, totals$count, "entries in scope")`. A project plan, not money shown to have been spent.
-
-`r total_basis_html(sets$planned_investment_rmb_100m, "investment_rmb_100m", "investment")`
-:::
-::::
-
-:::::
+```{r totals, echo=FALSE, results="asis"}
+factory_summary_cards(totals, sets)
+```
 
 `r usd_sentence`
 
