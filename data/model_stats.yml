@@ -11,7 +11,8 @@
 # this tracker's model entries. Parameter counts are stored as Epoch gives them; the
 # model pages convert them to billions.
 #
-# `hugging_face.downloads` is Hugging Face's own count for that repository, last 30 days.
+# `hugging_face.downloads` is Hugging Face's own count for that repository, in the 30 days
+# to that block's `as_of`.
 # null means not recorded.
 as_of: '2026-12-28'
 models:
@@ -30,6 +31,7 @@ models:
     hugging_face:
       repo: deepseek-ai/DeepSeek-V3
       downloads: 1048633
+      as_of: '2026-12-28'
       evidence_grade: operator
       claimant: Hugging Face
   deepseek-r1:
@@ -47,6 +49,7 @@ models:
     hugging_face:
       repo: deepseek-ai/DeepSeek-R1
       downloads: 2426784
+      as_of: '2026-12-28'
       evidence_grade: operator
       claimant: Hugging Face
   qwen3-235b-a22b:
@@ -64,6 +67,7 @@ models:
     hugging_face:
       repo: Qwen/Qwen3-235B-A22B
       downloads: 141197
+      as_of: '2026-12-28'
       evidence_grade: operator
       claimant: Hugging Face
   minicpm4-8b:
@@ -71,6 +75,7 @@ models:
     hugging_face:
       repo: openbmb/MiniCPM4-8B
       downloads: 6732
+      as_of: '2026-12-28'
       evidence_grade: operator
       claimant: Hugging Face
   kimi-k2:
@@ -88,6 +93,7 @@ models:
     hugging_face:
       repo: moonshotai/Kimi-K2-Instruct
       downloads: 144944
+      as_of: '2026-12-28'
       evidence_grade: operator
       claimant: Hugging Face
   glm-4-5:
@@ -105,6 +111,7 @@ models:
     hugging_face:
       repo: zai-org/GLM-4.5
       downloads: 197115
+      as_of: '2026-12-28'
       evidence_grade: operator
       claimant: Hugging Face
   glm-image:
@@ -112,6 +119,7 @@ models:
     hugging_face:
       repo: zai-org/GLM-Image
       downloads: 28040
+      as_of: '2026-12-28'
       evidence_grade: operator
       claimant: Hugging Face
   xing4-1-preview:
@@ -119,5 +127,6 @@ models:
     hugging_face:
       repo: XingChen-AGI/Xing4.1-Preview
       downloads: 10982
+      as_of: '2026-12-28'
       evidence_grade: operator
       claimant: Hugging Face
