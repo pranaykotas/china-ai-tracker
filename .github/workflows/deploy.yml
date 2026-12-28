@@ -2,9 +2,8 @@ name: Build and Deploy to GitHub Pages
 # Publishes from the data already committed. It does not run
 # scripts/fetch_model_stats.py: an outage at Epoch AI or a renamed Hugging Face
 # repository must not block a deploy. The digest workflow does the refresh.
-#
-# Optional repo secret: CARTO_API_KEY (no page reads it at present; the maps use
-# Esri tiles, so the build is unaffected when it is absent).
+# It validates offline for the same reason: test.yml does the cross-repo
+# maker_id check, so an outage of the sibling site cannot block a deploy.
 
 on:
   push:
@@ -16,8 +15,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -39,13 +36,13 @@ jobs:
       - name: Validate data
         run: |
           pip install pyyaml requests
-          python scripts/validate_data.py
+          python scripts/validate_data.py --offline
 
-      - uses: r-lib/actions/setup-r@v2
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
           use-public-rspm: true
 
-      - uses: r-lib/actions/setup-r-dependencies@v2
+      - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
           packages: |
             any::yaml
@@ -64,7 +61,7 @@ jobs:
             any::knitr
             any::rmarkdown
 
-      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2
 
       - name: Generate factory pages
         run: Rscript R/generate_factory_pages.R
@@ -88,8 +85,6 @@ jobs:
 
       - name: Render site
         run: quarto render
-        env:
-          CARTO_API_KEY: ${{ secrets.CARTO_API_KEY }}
 
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -98,6 +93,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

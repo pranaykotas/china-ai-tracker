@@ -10,6 +10,8 @@ body:
         sources (发改委 notices, exchange filings, 财联社, 第一财经 and others)
         are welcome. See CONTRIBUTING.md for the sourcing standard.
 
+        Name the publication that wrote the story, not the portal that reposted it.
+
   - type: input
     id: name
     attributes:

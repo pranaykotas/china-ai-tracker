@@ -2,6 +2,9 @@
 # for every factory, accelerator, lab and model. Applications have no page of
 # their own to carry a card.
 # Run: Rscript R/generate_social_cards.R
+# Also writes images/card-hashes.tsv, one hash per card of what the card says,
+# so that scripts/check_generated_pages.sh can tell when a card is out of date.
+# `--hashes <path>` writes only that list to <path> and draws nothing.
 #
 # Names are shown in pinyin; a claimant is named as entered, which may be in
 # Chinese. Cards are generated locally and COMMITTED, not built in CI.
@@ -18,7 +21,22 @@ W <- 1200; H <- 630
 BG <- "#1B1B21"; PANEL <- "#620d3c"; INK <- "#F2EDE6"; MUTED <- "#A39B94"; DIM <- "#2C2C35"
 ACCENT <- "#f1a222"
 
-boundaries <- load_boundaries()
+args <- commandArgs(trailingOnly = TRUE)
+hashes_only <- length(args) == 2 && args[1] == "--hashes"
+if (length(args) > 0 && !hashes_only) stop("Usage: generate_social_cards.R [--hashes <path>]")
+
+boundaries <- if (hashes_only) NULL else load_boundaries()
+
+# ---- Hash of the words (and map point) on one card. md5sum() reads only files,
+# and the bytes are written as UTF-8 so that every machine gets the same hash ----
+card_hashes <- character(0)
+text_hash <- function(parts) {
+  file <- tempfile()
+  on.exit(unlink(file))
+  parts <- ifelse(is.na(parts), "NA", parts)
+  writeBin(charToRaw(enc2utf8(paste(parts, collapse = "\n"))), file)
+  unname(tools::md5sum(file))
+}
 
 canvas_setup <- function() {
   par(mar = c(0, 0, 0, 0), bg = BG, fg = INK)
@@ -106,7 +124,10 @@ join_parts <- function(...) {
 }
 
 make_entity_card <- function(out, kicker, name, subline, place_line, status_line, grade,
-                             right_panel, credit_line = "") {
+                             right_panel, credit_line = "", point = "") {
+  card_hashes[[out]] <<- text_hash(as.character(c(kicker, name, subline, place_line,
+                                                  status_line, grade, credit_line, point)))
+  if (hashes_only) return(invisible())
   agg_png(out, W, H, units = "px", res = 96)
   canvas_setup()
   grade_line <- if (is.na(grade)) "Entry not graded" else
@@ -144,7 +165,8 @@ for (i in seq_len(nrow(factories))) {
     place_line = paste(na.omit(c(f$city, f$province)), collapse = ", "),
     status_line = card_claim("Status", f$status, f$status_grade, f$status_claimant),
     grade = f$entry_grade,
-    right_panel = function() draw_map(all_pts, data.frame(lat = f$lat, lon = f$lon))
+    right_panel = function() draw_map(all_pts, data.frame(lat = f$lat, lon = f$lon)),
+    point = paste(f$lat, f$lon)
   )
 }
 cat("Factory cards:", nrow(factories), "\n")
@@ -204,9 +226,14 @@ for (i in seq_len(nrow(models))) {
 }
 cat("Model cards:", nrow(models), "\n")
 
+# ---- The hash list, sorted the same way on every machine ----
+paths <- sort(names(card_hashes), method = "radix")
+writeLines(paste(paths, unname(card_hashes[paths]), sep = "\t"),
+           if (hashes_only) args[2] else "images/card-hashes.tsv")
+
 # Delete cards whose entry has gone (a renamed id would otherwise stay published)
 orphans <- setdiff(list.files("images/cards", "\\.png$", full.names = TRUE), written)
-if (length(orphans) > 0) {
+if (!hashes_only && length(orphans) > 0) {
   file.remove(orphans)
   cat("Removed orphaned cards:", paste(basename(orphans), collapse = ", "), "\n")
 }

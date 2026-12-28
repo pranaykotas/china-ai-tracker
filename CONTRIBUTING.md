@@ -22,6 +22,7 @@ State a grade for each claim you submit.
 
 - `inferred` needs an `inference_note` showing the derivation.
 - `operator` and `press` claims need a `claimant` and are written in the claimant's voice ("Huawei says", "Reuters reported"). Name the publication or body that reported it, not a portal that reposted it: read the byline, not the masthead.
+- An investment figure says whether it is `planned`, `committed` or `spent` (`investment.basis`). Only committed and spent money enters the investment total; a figure with no basis counts as planned.
 - Grades are not quality scores and are never averaged. An entry's grade is the weakest grade among its key facts.
 - Epoch AI rows are graded `press`.
 

@@ -184,7 +184,7 @@ Use exactly this format:
 - What changed: 1-2 sentences, in the claimant's voice where the grade is operator or press
 - Evidence grade: filing | official | operator | press | inferred, and why
 - Source: [URL] (date)
-- Suggested YAML edit:
+- Suggested YAML edit (candidate: open the source before entering):
   ```yaml
   <changed fields only, each with evidence_grade (and claimant), plus a sources[] entry>
   ```
@@ -213,6 +213,11 @@ The ids of tracked entries that appear in no section above.
 Rules:
 - Every suggested change carries an evidence grade. No exceptions.
 - Every claim cites a URL from the search results. No invented sources or figures.
+- A figure goes into a YAML edit only if it appears verbatim in the headline you
+  cite. Otherwise leave that field null.
+- Label every suggested edit "candidate: open the source before entering".
+- A query marked SEARCH FAILED was not checked. Never list an entry it covers
+  under "No news"; list it under "Not checked" instead.
 - You see headlines, not articles. Grade by who is making the claim: a press
   report of a filing is "press" until the filing itself has been read.
 - operator and press claims name the claimant: the publication or body that
@@ -247,6 +252,8 @@ HTML_TEMPLATE = """\
 </head>
 <body>
 <h2>{subject}</h2>
+<p><strong>Every suggested edit below is a candidate: open the source before entering it.</strong>
+The digest is written from headlines; no article has been read.</p>
 {content}
 </body>
 </html>"""
@@ -376,16 +383,20 @@ MARKET_NOISE = re.compile(
 )
 
 
-def fetch_snippets(queries: list[tuple[str, str]], max_results: int = 5) -> str:
+def fetch_snippets(queries: list[tuple[str, str]], max_results: int = 5) -> tuple[str, int, int]:
     """
     Fetch news for each query from Bing News and Google News RSS (both free,
     no key), keep items from the past 15 days, drop duplicate headlines.
     Google items come first (better topical matching); Bing adds recent
     items with direct publisher URLs. Google links are resolved later, only
     for items the digest cites. Stock-trading chatter is dropped.
+
+    Returns (text, failed, headlines): `failed` counts the queries for which
+    both sources raised, which are searches never made rather than quiet ones.
     """
     cutoff = datetime.now(timezone.utc) - timedelta(days=15)
     lines = []
+    failed = headlines = 0
 
     for query, locale in queries:
         lines.append(f"\n### Query: {query} [{locale}]")
@@ -406,11 +417,19 @@ def fetch_snippets(queries: list[tuple[str, str]], max_results: int = 5) -> str:
             found += 1
             if found >= max_results:
                 break
-        if found == 0:
+        headlines += found
+        if len(errors) == 2:
+            failed += 1
+            lines.append(f"  SEARCH FAILED, not checked [errors: {'; '.join(errors)}]")
+        elif found == 0:
             lines.append("  (no results in past 15 days)" + (f" [errors: {'; '.join(errors)}]" if errors else ""))
         time.sleep(0.5)
 
-    return "\n".join(lines)
+    return "\n".join(lines), failed, headlines
+
+
+# Above this share of failed queries, no digest is written from what is left
+MAX_FAILED_SHARE = 0.25
 
 def to_html(subject: str, digest_md: str) -> str:
     """Convert markdown digest to a styled HTML email body."""
@@ -423,11 +442,18 @@ def to_html(subject: str, digest_md: str) -> str:
     return HTML_TEMPLATE.format(subject=subject, content=content)
 
 
-def generate_digest(data: dict[str, list], today: str) -> str:
+def generate_digest(data: dict[str, list], today: str) -> tuple[str, str | None]:
+    """(digest, problem). A problem is printed in the email and fails the run."""
     auto_queries = build_auto_queries(data)
     print(f"  Fetching headlines via Google News + Bing News RSS ({len(QUERIES)} curated "
           f"+ {len(auto_queries)} built from the data)...")
-    search_results = fetch_snippets(QUERIES + auto_queries)
+    queries = QUERIES + auto_queries
+    search_results, failed, headlines = fetch_snippets(queries)
+    searches = f"{failed} of {len(queries)} searches failed on both Google News and Bing News."
+    if failed > MAX_FAILED_SHARE * len(queries) or not headlines:
+        problem = (f"The news search did not work: {searches} {headlines} headlines came back. "
+                   "No entry was checked, so this is not a quiet fortnight.")
+        return "", problem
 
     prompt = SYNTHESIS_PROMPT.format(
         dataset_summary=build_dataset_summary(data),
@@ -455,20 +481,19 @@ def generate_digest(data: dict[str, list], today: str) -> str:
     ) as stream:
         response = stream.get_final_message()
 
+    note = f"*{searches} Entries they cover were not checked.*\n\n" if failed else ""
     if response.stop_reason == "refusal":
-        return "The model declined to generate this fortnight's digest. Re-run the workflow manually."
-    if response.stop_reason == "max_tokens":
-        print("  WARNING: digest hit max_tokens and may be cut off.", file=sys.stderr)
+        return note, "The model declined to write this fortnight's digest. Re-run the workflow."
 
     text_blocks = [b.text for b in response.content if b.type == "text" and b.text]
-    if text_blocks:
-        return text_blocks[-1]
-    u = response.usage
-    print(f"  No text returned: stop_reason={response.stop_reason}, "
-          f"input_tokens={u.input_tokens}, output_tokens={u.output_tokens}", file=sys.stderr)
-    return (f"No digest generated (stop reason: {response.stop_reason}; "
-            f"{u.output_tokens} output tokens). Re-run the workflow; if it repeats, "
-            "the search results are too long for the token budget.")
+    if not text_blocks:
+        return note, (f"No digest was written (stop reason: {response.stop_reason}; "
+                      f"{response.usage.output_tokens} output tokens). Re-run the workflow; if "
+                      "it repeats, the search results are too long for the token budget.")
+    problem = None
+    if response.stop_reason == "max_tokens":
+        problem = "The digest hit the token limit and is cut off: entries are missing from it."
+    return note + text_blocks[-1], problem
 
 
 def resolve_digest_links(text: str) -> str:
@@ -516,8 +541,11 @@ def build_stats_section(data: dict[str, list]) -> str:
         if warnings:
             lines += [""] + [f"- {w}" for w in warnings]
     else:
-        lines.append(f"**FAILED** (exit status {status}). Whatever the fetcher wrote has been "
-                     "committed; models it could not read keep their earlier counts.")
+        # The fetcher prints "Wrote ..." only if it got as far as writing the file
+        outcome = ("It wrote the statistics file; models it could not read keep their "
+                   "earlier counts." if "Wrote data/model_stats.yml" in log else
+                   "It wrote nothing; the earlier figures are unchanged.")
+        lines.append(f"**FAILED** (exit status {status}). {outcome}")
         lines += ["", "```", *log.splitlines()[-30:], "```"]
 
     path = "data/model_stats.yml"
@@ -585,8 +613,11 @@ def main():
     subject = f"[China AI Tracker] Fortnightly digest: {today}"
 
     print(f"Generating the digest for {today}...")
-    digest = generate_digest(data, today)
+    digest, problem = generate_digest(data, today)
     digest = resolve_digest_links(digest)
+    if problem:
+        digest = f"**WARNING: {problem}**\n\n{digest}"
+        subject += " (FAILED)"
     digest += "\n\n---\n\n" + build_stats_section(data)
     digest += "\n\n---\n\n" + build_source_quality(data)
 
@@ -599,6 +630,9 @@ def main():
         f.write(to_html(subject, digest))
 
     print(f"Done. Written to data/digest.html ({len(digest):,} chars)")
+    # Exit non-zero only after the files exist, so that the warning is still emailed
+    if problem:
+        sys.exit(problem)
 
 
 if __name__ == "__main__":

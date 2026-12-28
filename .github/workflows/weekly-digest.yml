@@ -9,9 +9,11 @@ name: Fortnightly China AI digest
 on:
   schedule:
     # Mondays at 07:30 UTC = 13:00 IST. The cadence step lets the run proceed
-    # only on odd ISO weeks, so it alternates with the China Semiconductor
-    # Tracker's digest (even weeks). After a 53-week year, weeks 53 and 1 are
-    # both odd and run in successive weeks.
+    # every other Monday, counting whole weeks from Monday 5 January 1970, so a
+    # 53-week year does not break the fortnight (2026-12-14, 2026-12-28,
+    # 2027-01-11). The China Semiconductor Tracker's digest still runs on even
+    # ISO weeks, which from 2027 fall on these same Mondays: to alternate again
+    # it needs this same anchor, running when the count is even.
     - cron: '30 7 * * 1'
   workflow_dispatch: # Manual trigger: always runs, ignores the cadence gate
 
@@ -28,16 +30,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Cadence gate (fortnightly on odd ISO weeks)
+      - name: Cadence gate (every other Monday)
         id: cadence
         run: |
-          week=$(date +%V)
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ $((10#$week % 2)) -eq 1 ]; then
+          weeks=$(( ($(date -u +%s) / 86400 - 4) / 7 ))
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ $((weeks % 2)) -eq 1 ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "ISO week $week: running the digest."
+            echo "Week $weeks: running the digest."
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "ISO week $week (even): off-week, skipping. Next run: following Monday."
+            echo "Week $weeks: off-week, skipping. Next run: following Monday."
           fi
 
       - if: steps.cadence.outputs.run == 'true'
@@ -54,14 +56,15 @@ jobs:
         name: Install dependencies
         run: pip install anthropic pyyaml requests markdown googlenewsdecoder==0.2.2
 
-      # R regenerates the model pages, which print the refreshed figures
+      # R regenerates the model pages, which print the refreshed figures, and
+      # runs the R tests after the commit
       - if: steps.cadence.outputs.run == 'true'
-        uses: r-lib/actions/setup-r@v2
+        uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
           use-public-rspm: true
 
       - if: steps.cadence.outputs.run == 'true'
-        uses: r-lib/actions/setup-r-dependencies@v2
+        uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
           packages: |
             any::yaml
@@ -69,6 +72,16 @@ jobs:
             any::tidyr
             any::glue
             any::htmltools
+            any::htmlwidgets
+            any::jsonlite
+            any::leaflet
+            any::DT
+            any::ggplot2
+            any::sf
+            any::rnaturalearth
+            any::rnaturalearthdata
+            any::ragg
+            any::testthat
 
       # The fetcher writes its file and then exits non-zero if a Hugging Face
       # repository failed. Record the status instead of stopping, so that the
@@ -84,16 +97,24 @@ jobs:
 
       - if: steps.cadence.outputs.run == 'true'
         name: Regenerate model pages
+        id: pages
         run: Rscript R/generate_model_pages.R
 
       - name: Commit refreshed statistics
         if: ${{ !cancelled() && steps.fetch.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          PAGES: ${{ steps.pages.outcome }}
         run: |
           # Never commit a half-written file
           python -c "import yaml; yaml.safe_load(open('data/model_stats.yml'))['models']"
-          git add data/model_stats.yml models
+          git add data/model_stats.yml
+          if [ "$PAGES" = "success" ]; then
+            git add models
+          else
+            # A generator that stopped part-way leaves old and new pages mixed
+            git stash push --include-untracked --quiet -- models
+          fi
           if git diff --cached --quiet; then
             echo "No change to the statistics."
             exit 0
@@ -127,20 +148,22 @@ jobs:
 
       - if: steps.cadence.outputs.run == 'true'
         name: Generate digest
+        id: digest
         run: python scripts/weekly_digest.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           STATS_REFRESH_STATUS: ${{ steps.fetch.outputs.status }}
           STATS_REFRESH_LOG: ${{ runner.temp }}/fetch.log
 
-      - if: steps.cadence.outputs.run == 'true'
+      # The script exits non-zero after writing a warning digest: send that too
+      - if: ${{ !cancelled() && steps.digest.outcome != 'skipped' && hashFiles('data/digest.html') != '' }}
         name: Extract subject line
         id: subject
         run: echo "subject=$(head -1 data/digest.txt)" >> "$GITHUB_OUTPUT"
 
-      - if: steps.cadence.outputs.run == 'true'
+      - if: ${{ !cancelled() && steps.digest.outcome != 'skipped' && hashFiles('data/digest.html') != '' }}
         name: Send email
-        uses: dawidd6/action-send-mail@v24
+        uses: dawidd6/action-send-mail@27bf7a883db6de205849f760badd38a1a3ce0dd0 # v24
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
           server_port: ${{ secrets.SMTP_PORT }}
@@ -156,3 +179,13 @@ jobs:
         run: |
           echo "::error::scripts/fetch_model_stats.py exited with status ${{ steps.fetch.outputs.status }}. See the 'Refresh model statistics' step."
           exit 1
+
+      # A push made with the workflow token does not start test.yml, so the
+      # bot's commit is checked here. A failure leaves the refresh in place.
+      - name: Validate the committed data
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' }}
+        run: python scripts/validate_data.py --offline
+
+      - name: Run R tests on the committed data
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' }}
+        run: Rscript -e 'testthat::test_dir("tests/testthat")'

@@ -3,8 +3,9 @@
 #
 # Runs the four generators again and compares the result with what is committed.
 # The list of page files and of social card files is also compared with the list
-# of entries, which catches the page of a removed entry. Cards are not rebuilt:
-# their bytes differ between machines.
+# of entries, which catches the page of a removed entry. Cards are not redrawn,
+# because their bytes differ between machines. Instead the text each card would
+# carry is hashed and compared with images/card-hashes.tsv.
 #
 # Run from the repo root: scripts/check_generated_pages.sh
 # (CI sets PYTHON=python; locally the repo's virtual environment is used.)
@@ -33,7 +34,7 @@ while IFS= read -r line; do
     continue
   fi
   stale="$stale  $line"$'\n'
-done < <(git status --porcelain --untracked-files=all)
+done < <(git status --porcelain --untracked-files=all -- factories accelerators models labs)
 
 mismatched=$("$PYTHON" - <<'PY'
 import glob
@@ -54,7 +55,18 @@ for path in sorted(have - want):
 PY
 )
 
+hashes=$(mktemp)
+Rscript R/generate_social_cards.R --hashes "$hashes" >/dev/null
+changed=$(diff images/card-hashes.tsv "$hashes" || true)
+
 failed=0
+if [ -n "$changed" ]; then
+  echo
+  echo "ERROR: social cards are out of date (< committed hash, > hash from the data):"
+  echo "$changed"
+  echo "Fix: run Rscript R/generate_social_cards.R and commit images/."
+  failed=1
+fi
 if [ -n "$stale" ]; then
   echo
   echo "ERROR: these files are stale (committed copy differs from a fresh generation):"
