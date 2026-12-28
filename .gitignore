@@ -15,3 +15,7 @@ data/boundaries/
 
 # Generated at render time by R/write_data_date.R
 _variables.yml
+
+# Local python environment for validator and fetch scripts
+.venv/
+.superpowers/
