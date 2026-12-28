@@ -46,7 +46,7 @@ An early public-service 智算中心, and a clear instance of the model: People'
 
 ## Accelerators
 
-- [Ascend 910](/accelerators/ascend-910.html), count not disclosed <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> <span class="inference-note">How this was inferred: 量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on several thousand Huawei Ascend AI processors, without naming the SKU. Huawei's own Atlas 900 material says the cluster "integrates thousands of in-house developed Ascend 910 processors", and in 2021 no later Ascend part existed, so the SKU follows from the system name rather than from any statement about this site. The count is left null: "several thousand" is not a number, and phase two doubled the site's compute without any published account of what it added.</span>
+- [Ascend 910](/accelerators/ascend-910.html), count not disclosed <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> <span class="inference-note">How this was inferred: 量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on several thousand Huawei Ascend AI processors, without naming the SKU. Huawei's own Atlas 900 material says the cluster "integrates thousands of in-house developed Ascend 910 processors", and in 2021 no later Ascend part existed, so the SKU follows from the system name rather than from any statement about this site. No count is given: "several thousand" is not a number, and phase two doubled the site's compute without any published account of what it added.</span>
 
 ## Power
 

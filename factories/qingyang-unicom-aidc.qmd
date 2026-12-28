@@ -50,7 +50,7 @@ No cited source ties a named chip to this site.
 
 ## Power
 
-- 144 MW of power capacity <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> <span class="inference-note">How this was inferred: 陇东报 states a design IT load of 144 MW for the completed site (36 MW for phase one). Recorded here as capacity_mw because no grid connection figure was published. IT load excludes cooling and other non-IT draw, so this is a floor for the site's total electrical demand, not the demand itself.</span>
+- 144 MW of power capacity <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> <span class="inference-note">How this was inferred: 陇东报 states a design IT load of 144 MW for the completed site (36 MW for phase one). Recorded here as the power capacity because no grid connection figure was published. IT load excludes cooling and other non-IT draw, so this is a floor for the site's total electrical demand, not the demand itself.</span>
 
 ## Utilisation
 

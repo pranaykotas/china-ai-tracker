@@ -37,7 +37,7 @@ The clearest case in this dataset of a vendor disclosing architecture and memory
 | **Announced** | 19 Dec 2023 |
 | **Last verified** | 28 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among specifications, fabrication and mass production date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among specifications, fabrication and mass production date. A fact that is not recorded does not count towards it.
 
 ## Specifications
 
@@ -48,19 +48,19 @@ The clearest case in this dataset of a vendor disclosing architecture and memory
 | **Interconnect** | Moore Threads says: MTLink; 240 GB/s I/O interface bandwidth; PCIe 5.0 x16 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Maximum power** | Moore Threads says: 450 W <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 
-**Tracker's note:** Moore Threads' own product page gives 48 GB of memory, 768 GB/s of memory bandwidth, 240 GB/s of I/O interface bandwidth, PCIe 5.0 x16, MTLink die-to-die interconnect and a 450 W maximum draw. Its specification table marks FP32, TF32, FP16 and INT8 only as "supported" and publishes no FLOPS figure for any of them, so peak_flops_p is null rather than filled from third-party numbers, which disagree: launch coverage put FP16/BF16 at either 100 or 200 TFLOPS. The memory type is not stated on the product page either.
+**Tracker's note:** Moore Threads' own product page gives 48 GB of memory, 768 GB/s of memory bandwidth, 240 GB/s of I/O interface bandwidth, PCIe 5.0 x16, MTLink die-to-die interconnect and a 450 W maximum draw. Its specification table marks FP32, TF32, FP16 and INT8 only as "supported" and publishes no FLOPS figure for any of them, so no peak compute figure is given here rather than one taken from third-party numbers, which disagree: launch coverage put FP16/BF16 at either 100 or 200 TFLOPS. The memory type is not stated on the product page either.
 
 ## Fabrication
 
 No foundry or process node is recorded for this part.
 
-**Tracker's note:** No fabrication block: neither Moore Threads' product page nor the launch coverage consulted names a foundry or a process node for this card, and a guess would be the one field in the entry with no document behind it.
+**Tracker's note:** No foundry or process node is given: neither Moore Threads' product page nor the launch coverage consulted names a foundry or a process node for this card, and a guess would be the one detail here with no document behind it.
 
 ## Mass Production
 
-No date recorded. Grade given to this gap, which counts towards the entry grade: <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
+No date recorded.
 
-**Tracker's note:** 量子位 reported on 20 December 2023 that the card was unveiled with the KUAE thousand-GPU computing centre. Moore Threads has published no volume-production date, so value is null.
+**Tracker's note:** 量子位 reported on 20 December 2023 that the card was unveiled with the KUAE thousand-GPU computing centre. Moore Threads has published no volume-production date, so no date is given here.
 
 ## Export Control
 

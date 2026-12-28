@@ -74,7 +74,7 @@ factories:
           own Atlas 900 material says the cluster "integrates thousands of in-house
           developed Ascend 910 processors", and in 2021 no later Ascend part existed, so
           the SKU follows from the system name rather than from any statement about this
-          site. The count is left null: "several thousand" is not a number, and phase two
+          site. No count is given: "several thousand" is not a number, and phase two
           doubled the site's compute without any published account of what it added.
     utilisation:
       state: "Reported operating"
@@ -200,7 +200,8 @@ factories:
       evidence_grade: "inferred"
       inference_note: >-
         陇东报 states a design IT load of 144 MW for the completed site (36 MW for phase one).
-        Recorded here as capacity_mw because no grid connection figure was published. IT load
+        Recorded here as the power capacity because no grid connection figure was
+        published. IT load
         excludes cooling and other non-IT draw, so this is a floor for the site's total
         electrical demand, not the demand itself.
     last_verified: "2026-12-28"

@@ -56,7 +56,7 @@ accelerators:
       note: >-
         VentureBeat reported on 23 August 2019 that the chip had first been detailed in
         October 2018 and that August 2019 marked its commercial debut. No month-precise
-        volume-production date has been published, so value is left null.
+        volume-production date has been published, so no date is given here.
     specs:
       peak_flops_p: 0.256
       precision: "FP16"
@@ -71,7 +71,7 @@ accelerators:
         Huawei's launch claims as reported by VentureBeat on 23 August 2019: 256 TFLOPS
         FP16, 512 TOPS INT8, about 310 W. Eric Xu said at the launch that the chip
         "performs much better than we expected". Huawei published no memory capacity or
-        bandwidth figure in that coverage, so both are null here.
+        bandwidth figure in that coverage, so neither is given here.
     fabrication:
       foundry: "TSMC"
       node: "7nm"
@@ -145,7 +145,7 @@ accelerators:
         AI News reported on 23 April 2025, citing people familiar with the matter, that
         Huawei was expected to begin large-scale shipments "as early as next month" and
         that limited quantities had already shipped. No announced production date exists:
-        Huawei has not launched the part publicly, so value is null.
+        Huawei has not launched the part publicly, so no date is given here.
     specs:
       peak_flops_p: 0.8
       precision: "FP16"
@@ -177,7 +177,8 @@ accelerators:
         that a TechInsights teardown confirmed the sampled chip "is indeed packaging TSMC
         die", with HBM from Samsung and SK Hynix, and that TSMC said those dies were the
         same ones analysed in October 2024 and that shipments to the buyer had been halted
-        since. Read the foundry field as where Huawei is reported to be producing the part,
+        since. Read the foundry named here as where Huawei is reported to be producing the
+        part,
         not as a claim about every package in the field.
     workload: "Both"
     export_control_status:
@@ -230,7 +231,7 @@ accelerators:
       note: >-
         量子位 reported on 20 December 2023 that the card was unveiled with the KUAE
         thousand-GPU computing centre. Moore Threads has published no volume-production
-        date, so value is null.
+        date, so no date is given here.
     specs:
       peak_flops_p: null
       precision: "unspecified"
@@ -245,7 +246,8 @@ accelerators:
         bandwidth, 240 GB/s of I/O interface bandwidth, PCIe 5.0 x16, MTLink die-to-die
         interconnect and a 450 W maximum draw. Its specification table marks FP32, TF32,
         FP16 and INT8 only as "supported" and publishes no FLOPS figure for any of them,
-        so peak_flops_p is null rather than filled from third-party numbers, which
+        so no peak compute figure is given here rather than one taken from third-party
+        numbers, which
         disagree: launch coverage put FP16/BF16 at either 100 or 200 TFLOPS. The memory
         type is not stated on the product page either.
     workload: "Both"
@@ -265,9 +267,10 @@ accelerators:
         utilisation roughly unchanged, on a build time of 30 days. Those are the company's
         claims as published and reported.
       fabrication_note: >-
-        No fabrication block: neither Moore Threads' product page nor the launch coverage
+        No foundry or process node is given: neither Moore Threads' product page nor the
+        launch coverage
         consulted names a foundry or a process node for this card, and a guess would be
-        the one field in the entry with no document behind it.
+        the one detail here with no document behind it.
     sources:
       - url: "https://www.mthreads.com/product/S4000"
         title: "MTT S4000 | 大模型智算加速卡 | 摩尔线程 (official product page)"
@@ -309,12 +312,14 @@ accelerators:
         80 GB HBM2e, 2 TB/s of memory bandwidth, 528 fourth-generation Tensor Cores,
         51 TFLOPS FP32, 1,513 TFLOPS FP16 and BF16, 3,026 TFLOPS FP8, 3,026 TOPS INT8,
         0.8 TFLOPS FP64, NVLink at 400 GB/s and 350 W maximum draw. The guide footnotes
-        every tensor figure as "with structural sparsity enabled", which is why this is the
-        one entry here with sparsity_enabled true: dense throughput is roughly half of each
-        figure, so comparing this peak_flops_p with another entry's without halving it
-        first overstates the H800 against a dense-figure part by about two to one. Lenovo
+        every tensor figure as "with structural sparsity enabled", which is why this is
+        the one part here whose peak compute figure counts sparsity: dense throughput is
+        roughly half of each
+        figure, so comparing this figure with another part's without halving it first
+        overstates the H800 against a dense-figure part by about two to one. Lenovo
         does not publish the dense numbers, so none is recorded: halving its figures here
-        would put a derivation of this tracker's into an operator-graded field. Lenovo states that "the differences between the H100 and
+        would present a derivation of this tracker's as Lenovo's figure. Lenovo states
+        that "the differences between the H100 and
         H800 are the NVLink interface speed and the FP64 performance"; Nvidia's own H100
         page lists 900 GB/s of NVLink for the SXM form factor. SXM H800 modules, which are
         what the Chinese labs describe training on, are not covered by this guide.
@@ -389,8 +394,8 @@ accelerators:
         listings rather than in any Nvidia document. Nvidia publishes no public product page or
         datasheet for the H20 — the usual nvidia.com and nvidia.cn product paths return
         404 — and the widely repeated 96 GB HBM3 at 4.0 TB/s figures trace to resellers and
-        spec aggregators rather than to any Nvidia document, so memory is left null rather
-        than filled from them.
+        spec aggregators rather than to any Nvidia document, so no memory figure is given
+        here rather than one taken from them.
     workload: "Inference"
     export_control_status:
       value: >-
@@ -418,7 +423,8 @@ accelerators:
         Nishball and Myron Xie, 9 November 2023), so that figure is SemiAnalysis's
         estimate at one remove, and no measurement was made here.
       fabrication_note: >-
-        No fabrication block: no source consulted names a foundry or a process node for
+        No foundry or process node is given: no source consulted names a foundry or a
+        process node for
         this SKU, and inferring one from the Hopper architecture would be a guess dressed
         as a fact.
     sources:

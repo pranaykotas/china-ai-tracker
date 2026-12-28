@@ -48,17 +48,17 @@ The test case for whether a performance threshold can separate training from inf
 | **Interconnect** | The Institute for Progress reported: NVLink up to 900 GB/s <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Maximum power** | Not recorded |
 
-**Tracker's note:** From the Institute for Progress analysis of 15 April 2025: "296 TFLOPS of INT8, 148 TFLOPS of FP16, 74 TFLOPS of TF32, 44 TFLOPS of FP32", and 4th-generation NVLink connections of up to 900 GB/s. The Institute is not the origin of those four figures: its appendix 2 links them to a Wccftech specification table and to an archived page it does not name, so the chain ends in trade coverage of unofficial listings rather than in any Nvidia document. Nvidia publishes no public product page or datasheet for the H20 — the usual nvidia.com and nvidia.cn product paths return 404 — and the widely repeated 96 GB HBM3 at 4.0 TB/s figures trace to resellers and spec aggregators rather than to any Nvidia document, so memory is left null rather than filled from them.
+**Tracker's note:** From the Institute for Progress analysis of 15 April 2025: "296 TFLOPS of INT8, 148 TFLOPS of FP16, 74 TFLOPS of TF32, 44 TFLOPS of FP32", and 4th-generation NVLink connections of up to 900 GB/s. The Institute is not the origin of those four figures: its appendix 2 links them to a Wccftech specification table and to an archived page it does not name, so the chain ends in trade coverage of unofficial listings rather than in any Nvidia document. Nvidia publishes no public product page or datasheet for the H20 — the usual nvidia.com and nvidia.cn product paths return 404 — and the widely repeated 96 GB HBM3 at 4.0 TB/s figures trace to resellers and spec aggregators rather than to any Nvidia document, so no memory figure is given here rather than one taken from them.
 
 ## Fabrication
 
 No foundry or process node is recorded for this part.
 
-**Tracker's note:** No fabrication block: no source consulted names a foundry or a process node for this SKU, and inferring one from the Hopper architecture would be a guess dressed as a fact.
+**Tracker's note:** No foundry or process node is given: no source consulted names a foundry or a process node for this SKU, and inferring one from the Hopper architecture would be a guess dressed as a fact.
 
 ## Mass Production
 
-No date recorded. Grade given to this gap, which counts towards the entry grade: <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
+No date recorded.
 
 **Tracker's note:** No production date is recorded here. Reporting on the H20's production schedule was not verified against a document that could be opened for this entry, and Nvidia publishes no datasheet for the SKU.
 

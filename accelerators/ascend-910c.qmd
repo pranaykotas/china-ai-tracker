@@ -55,13 +55,13 @@ The part the domestic-substitution argument rests on, and the one whose supply c
 - **Foundry:** AI News reported: SMIC <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 - **Process node:** AI News reported: N+2 (7nm-class) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
-**Tracker's note:** AI News reported in April 2025 that SMIC "is producing some of the main components for the 910C" on a 7nm-class process and that yields remained a concern. What is inside a shipped package is contested: Notebookcheck reported on 3 October 2025 that a TechInsights teardown confirmed the sampled chip "is indeed packaging TSMC die", with HBM from Samsung and SK Hynix, and that TSMC said those dies were the same ones analysed in October 2024 and that shipments to the buyer had been halted since. Read the foundry field as where Huawei is reported to be producing the part, not as a claim about every package in the field.
+**Tracker's note:** AI News reported in April 2025 that SMIC "is producing some of the main components for the 910C" on a 7nm-class process and that yields remained a concern. What is inside a shipped package is contested: Notebookcheck reported on 3 October 2025 that a TechInsights teardown confirmed the sampled chip "is indeed packaging TSMC die", with HBM from Samsung and SK Hynix, and that TSMC said those dies were the same ones analysed in October 2024 and that shipments to the buyer had been halted since. Read the foundry named here as where Huawei is reported to be producing the part, not as a claim about every package in the field.
 
 ## Mass Production
 
-No date recorded. Grade given to this gap, which counts towards the entry grade: <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
+No date recorded.
 
-**Tracker's note:** AI News reported on 23 April 2025, citing people familiar with the matter, that Huawei was expected to begin large-scale shipments "as early as next month" and that limited quantities had already shipped. No announced production date exists: Huawei has not launched the part publicly, so value is null.
+**Tracker's note:** AI News reported on 23 April 2025, citing people familiar with the matter, that Huawei was expected to begin large-scale shipments "as early as next month" and that limited quantities had already shipped. No announced production date exists: Huawei has not launched the part publicly, so no date is given here.
 
 ## Export Control
 

@@ -51,7 +51,7 @@ The most consequential foreign SKU in the dataset. It is the part DeepSeek and o
 | **Interconnect** | Lenovo says: NVLink 400 GB/s; PCIe Gen5 x16 at 128 GB/s <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Maximum power** | Lenovo says: 350 W <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 
-**Tracker's note:** Figures for the PCIe Gen5 80GB card, from Lenovo's ThinkSystem product guide: 80 GB HBM2e, 2 TB/s of memory bandwidth, 528 fourth-generation Tensor Cores, 51 TFLOPS FP32, 1,513 TFLOPS FP16 and BF16, 3,026 TFLOPS FP8, 3,026 TOPS INT8, 0.8 TFLOPS FP64, NVLink at 400 GB/s and 350 W maximum draw. The guide footnotes every tensor figure as "with structural sparsity enabled", which is why this is the one entry here with sparsity_enabled true: dense throughput is roughly half of each figure, so comparing this peak_flops_p with another entry's without halving it first overstates the H800 against a dense-figure part by about two to one. Lenovo does not publish the dense numbers, so none is recorded: halving its figures here would put a derivation of this tracker's into an operator-graded field. Lenovo states that "the differences between the H100 and H800 are the NVLink interface speed and the FP64 performance"; Nvidia's own H100 page lists 900 GB/s of NVLink for the SXM form factor. SXM H800 modules, which are what the Chinese labs describe training on, are not covered by this guide.
+**Tracker's note:** Figures for the PCIe Gen5 80GB card, from Lenovo's ThinkSystem product guide: 80 GB HBM2e, 2 TB/s of memory bandwidth, 528 fourth-generation Tensor Cores, 51 TFLOPS FP32, 1,513 TFLOPS FP16 and BF16, 3,026 TFLOPS FP8, 3,026 TOPS INT8, 0.8 TFLOPS FP64, NVLink at 400 GB/s and 350 W maximum draw. The guide footnotes every tensor figure as "with structural sparsity enabled", which is why this is the one part here whose peak compute figure counts sparsity: dense throughput is roughly half of each figure, so comparing this figure with another part's without halving it first overstates the H800 against a dense-figure part by about two to one. Lenovo does not publish the dense numbers, so none is recorded: halving its figures here would present a derivation of this tracker's as Lenovo's figure. Lenovo states that "the differences between the H100 and H800 are the NVLink interface speed and the FP64 performance"; Nvidia's own H100 page lists 900 GB/s of NVLink for the SXM form factor. SXM H800 modules, which are what the Chinese labs describe training on, are not covered by this guide.
 
 ## Fabrication
 
@@ -59,7 +59,7 @@ No foundry or process node is recorded for this part.
 
 ## Mass Production
 
-No date recorded. Grade given to this gap, which counts towards the entry grade: <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+No date recorded.
 
 **Tracker's note:** Lenovo's product guide for the ThinkSystem H800 80GB PCIe card was first published on 12 September 2023 and last updated on 31 October 2023, when the cards were withdrawn from marketing. That brackets the card's sale period; Nvidia published no production date for the SKU.
 
