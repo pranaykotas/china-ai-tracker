@@ -47,6 +47,12 @@ After editing any `data/*.yml`, re-run the matching generator. Profile pages are
 
 Shared fields: `id`, `name_en` / `name_zh` / `name_pinyin`, `location` with `lat` / `lon`, `status` where applicable, `last_verified`, `sources` (`url`, `title`, `date`), `narrative.significance`, investment as `total_rmb_100m` (¥亿) and/or `total_usd_million`.
 
+Fields the renderer requires, validated by `scripts/validate_data.py`:
+
+- `claimant`: who made the claim. Required on every `operator` and `press` block stating a value (a block with an explicit `value: null` states none). Pages print "<claimant> says…" or "<claimant> reported…". Name the publication or body that reported it, never a portal that reposted it: 10jqka, 21经济网 and the like carry other papers' stories under their own masthead.
+- `investment.basis`: `planned` | `committed` | `spent`. Only `committed` and `spent` enter the investment total; `planned`, and a figure with no basis, are totalled separately. A missing basis counts as planned, so money is never promoted to spent.
+- `compute.qualifier` and `power.pue_qualifier`: optional wording kept from the source — `about`, `at least`, `more than`, `up to`, `as low as`, `below`. Each needs its figure.
+
 ## Evidence grades
 
 Every claim-bearing field carries `evidence_grade`, strongest first:
