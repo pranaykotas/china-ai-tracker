@@ -1,6 +1,6 @@
 ---
 title: "Xingchen AGI Lab · 星辰"
-subtitle: "Industry Incumbent | 1 release tracked"
+subtitle: "Industry Incumbent | 2 releases tracked"
 description: "A carrier's in-house lab rather than a start-up, and the one developer here whose own technical report names the domestic part it trained on by SKU."
 format:
   html:
@@ -50,10 +50,12 @@ Xingchen AGI Lab says: Training for the 285B-parameter Xing 4 model used 8,192 A
 
 - **Accelerators named:** [Ascend 910C](../accelerators/ascend-910c.html)
 
-**Tracker's note:** This is the only disclosure in the file that names a domestic accelerator SKU rather than a server or a chip family, which is what lets models.yml join a release to ascend-910c.
+**Tracker's note:** This is the only disclosure in the file in which a lab itself names a domestic accelerator SKU rather than a server or a chip family, which is what lets models.yml join a release to ascend-910c.
 
 ## Releases Tracked Here
 
+- [TeleChat3-105B-A4.7B-Thinking](../models/telechat3-105b.html), 23 Dec 2025
+    - Trained on: RCR Wireless reported: <a href="../accelerators/ascend-910b.html">Ascend 910B</a> <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 - [Xing4.1-Preview](../models/xing4-1-preview.html), 23 Nov 2026
     - Trained on: Xingchen AGI Lab says: <a href="../accelerators/ascend-910c.html">Ascend 910C</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 

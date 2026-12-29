@@ -77,7 +77,7 @@ No cited source ties this part to a site in this tracker.
 
 ## Models Trained on This Part
 
-No model in this tracker is recorded as trained on this part.
+- RCR Wireless reported: [TeleChat3-105B-A4.7B-Thinking](../models/telechat3-105b.html) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
 ## Sources
 

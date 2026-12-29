@@ -14,8 +14,9 @@
 #   dense model and a 1,000B mixture-of-experts one read on the same scale.
 #
 # trained_on is the export-controls-relevant field and the one most often empty. It holds
-#   accelerator SKU ids only where a developer disclosed the SKU. Most do not: of the eight
-#   releases here, three carry a SKU. A release with an empty trained_on says nothing about
+#   accelerator SKU ids only where a document names the SKU. Most name none: of the eighteen
+#   releases here, four carry a SKU, and only three of those four were named by the
+#   developer itself. A release with an empty trained_on says nothing about
 #   what trained it, and must never be read as implying Nvidia by omission — which is why
 #   the cadence chart shades those points explicitly as "Not disclosed" and says how many
 #   they are.
@@ -523,8 +524,9 @@ models:
         The repository README states "8,192 Ascend 910C chips + MindSpore training
         framework", and the technical report puts the figure at 8,192 Ascend 910C cards with
         pretraining infrastructure built on MindSpore HyperParallel. This is the only
-        domestic SKU disclosure in the dataset specific enough to resolve to an entry in
-        accelerators.yml.
+        domestic SKU disclosure a developer has made about its own run anywhere in this
+        dataset; TeleChat3's 910B link, from the same lab, rests on press reporting
+        instead.
     benchmark_claims:
       - benchmark: "MMLU-Pro"
         score: 85.2
@@ -567,3 +569,785 @@ models:
         title: "XingChen-AGI/Xing4.1-Preview repository README"
       - url: "https://huggingface.co/XingChen-AGI/Xing4.1-Preview"
         title: "XingChen-AGI/Xing4.1-Preview, Hugging Face"
+
+  - id: deepseek-v4-pro
+    name_en: "DeepSeek-V4-Pro"
+    developer_id: deepseek
+    release_date:
+      value: "2026-04-24"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI's notable-models dataset gives 24 April 2026 for both V4-Pro and the
+        smaller V4-Flash. The model card carries no release date and no changelog;
+        TrendForce's report on the day-zero chip adaptations is dated 29 April 2026.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+      note: >-
+        The model card's metadata declares the licence as MIT and the card says the
+        repository and the weights are both licensed under it, which is the same footing
+        as R1 and a step beyond V3's separate Model License.
+    params_total:
+      value: 1600
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+    params_active:
+      value: 49
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+    architecture: "MoE"
+    modality: "Text"
+    benchmark_claims:
+      - benchmark: "MMLU-Pro"
+        score: 87.5
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+        note: "The instruct figures on the card are given for V4-Pro Max."
+      - benchmark: "GPQA Diamond"
+        score: 90.1
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+      - benchmark: "SWE Verified, resolved"
+        score: 80.6
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+      - benchmark: "Agents' Last Exam, overall pass rate"
+        score: 12.39
+        evidence_grade: "press"
+        claimant: "Agents' Last Exam leaderboard"
+        note: >-
+          The card marks this row as an export from the benchmark's own leaderboard rather
+          than a figure DeepSeek measured, which is why it is graded press and not
+          operator. It is the only score on the card not run by the developer.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "API"
+    epoch_model_name: "DeepSeek-V4-Pro"
+    hf_repo: "deepseek-ai/DeepSeek-V4-Pro"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The release that drew the domestic accelerator makers in on the day it shipped, for
+        inference and not for training. TrendForce reported that Huawei Ascend, Cambricon,
+        Hygon and Moore Threads completed day-zero adaptation, with Cambricon's work built
+        on the vLLM inference framework and Moore Threads' described as day-zero inference
+        adaptation; Baidu Kunlunxin, T-Head and Iluvatar CoreX were reported as enabling
+        the smaller V4-Flash. Running a model is not training one, and DeepSeek has
+        published nothing about what trained this release, so trained_on is absent rather
+        than filled from the adaptation list.
+      what_it_is: >-
+        A mixture-of-experts model with 1.6 trillion total parameters, 49 billion
+        activated per token and a 1-million-token context, using a hybrid of Compressed
+        Sparse Attention and Heavily Compressed Attention with FP4 expert weights.
+    sources:
+      - url: "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+        title: "deepseek-ai/DeepSeek-V4-Pro · Hugging Face"
+      - url: "https://www.trendforce.com/news/2026/04/29/news-huawei-ascend-cambricon-and-hygon-completed-day-0-adaptation-to-deepseek-v4/"
+        title: "[News] Huawei Ascend, Cambricon and Hygon Completed Day 0 Adaptation to DeepSeek-V4"
+        date: "2026-04-29"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: longcat-2-0
+    name_en: "LongCat-2.0"
+    developer_id: meituan
+    release_date:
+      value: "2026-06-30"
+      evidence_grade: "press"
+      claimant: "Reuters"
+      note: >-
+        Reuters reported from Beijing on 30 June 2026 that Meituan "said on Tuesday it had
+        released and would open-source its next-generation LongCat large language model".
+        Epoch AI's dataset gives 29 June 2026, and a chart file in the repository is named
+        for that date; neither the model card nor the GitHub README states a release date
+        at all.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "Meituan"
+      note: >-
+        The model card declares the licence as MIT in its metadata and says it grants no
+        rights to Meituan's trademarks or patents, which is a notice rather than a
+        condition on use.
+    params_total:
+      value: 1600
+      evidence_grade: "operator"
+      claimant: "Meituan"
+      note: >-
+        The card's text gives 1.6 trillion total parameters while the Hugging Face
+        metadata panel counts 1.8 trillion, which is the figure the stored tensors come to.
+        The developer's own stated total is recorded.
+    params_active:
+      value: 48
+      evidence_grade: "operator"
+      claimant: "Meituan"
+      note: >-
+        The card says "~48 billion activated per token". The approximation is Meituan's
+        and is kept.
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value: null
+      evidence_grade: "press"
+      claimant: "Reuters"
+      note: >-
+        This is the strongest domestic-silicon claim in the dataset and it resolves to
+        nothing. Reuters reported that Meituan said LongCat-2.0 "was trained from scratch
+        using 50,000 domestic chips" and made the claim "without naming the chipmaker".
+        The model card says only that "[b]oth the full training run and the large-scale
+        deployment are built entirely on AI ASIC superpods" — ASICs rather than GPUs, and
+        no part, no maker and no cluster count. Nothing in either document identifies a
+        SKU, so this list is empty. Meituan's own stability work has been reported as
+        using Huawei's collective communication library, but a communication library is
+        not a part, and no source opened for this entry names one.
+    benchmark_claims:
+      - benchmark: "SWE-bench Pro"
+        score: 59.5
+        evidence_grade: "operator"
+        claimant: "Meituan"
+        note: >-
+          The card states that every figure in its table other than those marked with an
+          asterisk, which are quoted from other developers' own reports, was "measured
+          in-house under a unified harness". Every LongCat-2.0 score here is therefore
+          Meituan's own measurement of its own model.
+      - benchmark: "Terminal-Bench 2.1"
+        score: 70.8
+        evidence_grade: "operator"
+        claimant: "Meituan"
+      - benchmark: "GPQA-Diamond"
+        score: 88.9
+        evidence_grade: "operator"
+        claimant: "Meituan"
+      - benchmark: "BrowseComp"
+        score: 79.9
+        evidence_grade: "operator"
+        claimant: "Meituan"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+        - "ModelScope"
+    epoch_model_name: "LongCat-2.0"
+    hf_repo: "meituan-longcat/LongCat-2.0"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The largest domestic training run any developer has claimed in this dataset, and
+        the one this tracker can link to no accelerator at all. Reuters reported Meituan's
+        claim of a 50,000-chip cluster of Chinese-made processors doing both the
+        pre-training and the serving, and reported in the same sentence that the company
+        would not say whose chips they were. That is a finding rather than a gap: at the
+        scale where the export-control argument is actually decided, the developer
+        publishes the number of chips and withholds the only fact that would let anyone
+        check the claim against a part.
+      what_it_is: >-
+        A mixture-of-experts language model with 1.6 trillion total parameters, about 48
+        billion activated per token, pre-trained on more than 35 trillion tokens, with a
+        1-million-token context and weights under MIT.
+    sources:
+      - url: "https://huggingface.co/meituan-longcat/LongCat-2.0"
+        title: "meituan-longcat/LongCat-2.0 · Hugging Face"
+      - url: "https://finance.yahoo.com/technology/ai/articles/chinas-meituan-says-ai-model-084400924.html"
+        title: "China's Meituan says new AI model trained on domestic chips"
+        date: "2026-06-30"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: kimi-k3
+    name_en: "Kimi K3"
+    developer_id: moonshot-ai
+    release_date:
+      value: "2026-07-16"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI's dataset gives 16 July 2026. The model card carries no release date; its
+        benchmark citations are dated 9, 16 and 23 July 2026, and Artificial Analysis
+        published its own evaluation of the model on 21 July 2026. The downloadable
+        weights followed the launch by some days, and no source opened here fixes that
+        second date, so only the launch date is recorded.
+    weights:
+      value: "Open-with-restrictions"
+      licence: "Kimi K3 License"
+      licence_url: "https://huggingface.co/moonshotai/Kimi-K3/raw/main/LICENSE"
+      evidence_grade: "operator"
+      claimant: "Moonshot AI"
+      note: >-
+        The licence carries two conditions a permissive licence does not. A
+        model-as-a-service business whose revenue passes $20 million over any twelve
+        consecutive months "must enter into a separate agreement with Moonshot AI" before
+        commercial use; and a product with more than 100 million monthly active users or
+        more than $20 million in monthly revenue must display "Kimi K3" prominently in its
+        interface. Both are carried over in spirit from K2's Modified MIT License, with the
+        revenue gate added.
+    params_total:
+      value: 2800
+      evidence_grade: "operator"
+      claimant: "Moonshot AI"
+      note: >-
+        2.8 trillion is the figure on both the GitHub README and the Hugging Face card, and
+        Epoch AI's row agrees. No source opened for this entry gives any other total.
+    params_active:
+      value: 104
+      evidence_grade: "operator"
+      claimant: "Moonshot AI"
+    architecture: "MoE"
+    modality: "Vision-Language"
+    benchmark_claims:
+      - benchmark: "GPQA Diamond"
+        score: 93.5
+        evidence_grade: "operator"
+        claimant: "Moonshot AI"
+        note: >-
+          Moonshot runs every Kimi K3 row itself, mostly through its own Kimi Code harness,
+          at reasoning effort "max" and temperature 1.0, and cites other developers' and
+          leaderboards' figures for the comparison columns.
+      - benchmark: "Terminal-Bench 2.1"
+        score: 88.3
+        evidence_grade: "operator"
+        claimant: "Moonshot AI"
+      - benchmark: "BrowseComp"
+        score: 91.2
+        evidence_grade: "operator"
+        claimant: "Moonshot AI"
+      - benchmark: "Artificial Analysis Intelligence Index"
+        score: 57
+        evidence_grade: "press"
+        claimant: "Artificial Analysis"
+        note: >-
+          Artificial Analysis wrote on 21 July 2026 that Kimi K3 "scores 57 on the
+          Artificial Analysis Intelligence Index, comparable to models such as Opus 4.8 and
+          GPT-5.5". Index versions are rebased over time, so this score belongs to the
+          version current on that date and is not comparable with a later one.
+      - benchmark: "AA-Briefcase, Elo"
+        score: 1543
+        evidence_grade: "press"
+        claimant: "Artificial Analysis"
+        note: >-
+          Artificial Analysis called this "the second highest score recorded, behind only
+          Claude Fable 5 (1574)". Moonshot's own card gives 1548 on the same benchmark; the
+          evaluator's figure is the one recorded here, with the developer's noted.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+        - "API"
+    epoch_model_name: "Kimi K3"
+    hf_repo: "moonshotai/Kimi-K3"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        Within one lab's own reporting, the hardware disclosure stopped. Moonshot's K2
+        report named the H800 and the node layout; the K3 README, a year later and at
+        nearly three times the parameter count, names no training hardware at all. The only
+        chips it mentions are the H20s used to calibrate two evaluation harnesses. K3 is
+        also the rare entry here carrying a third party's measurement alongside the
+        developer's own, because Artificial Analysis evaluated it independently.
+      what_it_is: >-
+        A mixture-of-experts model with 2.8 trillion total parameters and 104 billion
+        activated per token, routing 16 of 896 experts plus 2 shared experts, built on
+        Kimi Delta Attention and Attention Residuals, with a 1,048,576-token context and
+        image as well as text input.
+    sources:
+      - url: "https://huggingface.co/moonshotai/Kimi-K3"
+        title: "moonshotai/Kimi-K3 · Hugging Face"
+      - url: "https://github.com/MoonshotAI/Kimi-K3"
+        title: "GitHub - MoonshotAI/Kimi-K3: Open Frontier Intelligence"
+      - url: "https://huggingface.co/moonshotai/Kimi-K3/raw/main/LICENSE"
+        title: "Kimi K3 License"
+      - url: "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark"
+        title: "Kimi K3: second only to Fable 5 on AA-Briefcase"
+        date: "2026-07-21"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: qwen3-8-2-4t-a95b
+    name_en: "Qwen3.8-2.4T-A95B"
+    developer_id: alibaba-qwen
+    release_date:
+      value: "2026-08-08"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI's dataset gives 8 August 2026. The model card carries no release date;
+        its citation block gives August 2026 without a day.
+    weights:
+      value: "Open-with-restrictions"
+      licence: "qwen3.8-max"
+      evidence_grade: "operator"
+      claimant: "Alibaba"
+      note: >-
+        The licence field on the card names a bespoke `qwen3.8-max` licence rather than
+        the Apache 2.0 under which the Qwen3 open-weight models shipped, so the release is
+        recorded as open with restrictions. The terms themselves were not read for this
+        entry, so nothing is said here about what they restrict.
+    params_total:
+      value: 2400
+      evidence_grade: "operator"
+      claimant: "Alibaba"
+    params_active:
+      value: 95
+      evidence_grade: "operator"
+      claimant: "Alibaba"
+    architecture: "Hybrid"
+    modality: "Text"
+    benchmark_claims:
+      - benchmark: "Terminal Bench 2.1"
+        score: 86.6
+        evidence_grade: "operator"
+        claimant: "Alibaba"
+        note: >-
+          The card's benchmark column is headed Qwen3.8-Max, and the card says the API
+          version of Qwen3.8-Max carries features this open-weight release does not,
+          including vision input. The scores are therefore not necessarily measurements of
+          the weights published here.
+      - benchmark: "SWE-bench Pro"
+        score: 67.7
+        evidence_grade: "operator"
+        claimant: "Alibaba"
+      - benchmark: "GPQA Diamond"
+        score: 92.6
+        evidence_grade: "operator"
+        claimant: "Alibaba"
+    distribution:
+      channels:
+        - "Hugging Face"
+    epoch_model_name: "Qwen3.8-2.4T-A95B"
+    hf_repo: "Qwen/Qwen3.8-2.4T-A95B"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        Set beside this tracker's Qwen3-235B-A22B entry from April 2025, the same programme
+        has gone from 235 billion parameters to 2.4 trillion, and from Apache 2.0 to a
+        licence of its own name, while publishing exactly as much about its training
+        hardware as before: nothing. Scale and openness moved in opposite directions;
+        disclosure did not move.
+      what_it_is: >-
+        A 2.4-trillion-parameter model with 95 billion parameters active per token,
+        alternating Gated DeltaNet and Gated Attention blocks ahead of mixture-of-experts
+        layers, with a native 262,144-token context extensible past a million. Multimodal
+        input is not supported.
+    sources:
+      - url: "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+        title: "Qwen/Qwen3.8-2.4T-A95B · Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: minimax-m3
+    name_en: "MiniMax-M3"
+    developer_id: minimax
+    release_date:
+      value: "2026-06-01"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI's dataset gives 1 June 2026. The model card carries no release date; the
+        paper it links was published on 11 June 2026.
+    weights:
+      value: "Open-with-restrictions"
+      licence: "minimax-community"
+      evidence_grade: "operator"
+      claimant: "MiniMax"
+      note: >-
+        The card's metadata names the licence `minimax-community`, a bespoke community
+        licence rather than an OSI one, which is why the release is recorded as open with
+        restrictions. Its terms were not read for this entry.
+    params_total:
+      value: 428
+      evidence_grade: "operator"
+      claimant: "MiniMax"
+      note: >-
+        The card's text gives about 428 billion and its metadata panel 427 billion; Epoch
+        AI's row gives 428 billion.
+    params_active:
+      value: 23
+      evidence_grade: "operator"
+      claimant: "MiniMax"
+      note: "The card gives about 23 billion; Epoch AI's row gives 22 billion."
+    architecture: "MoE"
+    modality: "Vision-Language"
+    distribution:
+      channels:
+        - "Hugging Face"
+    epoch_model_name: "MiniMax-M3"
+    hf_repo: "MiniMaxAI/MiniMax-M3"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The entry with no benchmark block, because MiniMax attributes the figures on its
+        card to outside leaderboards and datasets — tbench.ai, the Mercor APEX-Agents set,
+        ScaleAI's SWE-bench Pro — without naming who ran each one against this model.
+        A score whose claimant cannot be identified is not recorded here, even when the
+        benchmark is.
+      what_it_is: >-
+        A natively multimodal mixture-of-experts model handling text, image and video,
+        with about 428 billion total parameters, about 23 billion active per token,
+        MiniMax Sparse Attention and a 1-million-token context.
+    sources:
+      - url: "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+        title: "MiniMaxAI/MiniMax-M3 · Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: step-5-preview
+    name_en: "Step-5-Preview"
+    developer_id: stepfun
+    release_date:
+      value: "2026-09-18"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI's dataset gives 18 September 2026. The model card carries no release
+        date; the evaluation results on it are marked as of 20 September 2026.
+    weights:
+      value: "Open-with-restrictions"
+      licence: "StepFun Model License 1.0"
+      evidence_grade: "operator"
+      claimant: "StepFun"
+      note: >-
+        The card's metadata licence field reads "other" and its licence section names the
+        StepFun Model License 1.0, which it describes as Apache-2.0-style with added
+        attribution and commercial-use conditions. Those conditions are why the release is
+        recorded as open with restrictions rather than as Apache 2.0.
+    params_total:
+      value: 600
+      evidence_grade: "operator"
+      claimant: "StepFun"
+      note: "The card gives 600 billion; its metadata panel counts 604 billion."
+    params_active:
+      value: 27
+      evidence_grade: "operator"
+      claimant: "StepFun"
+    architecture: "MoE"
+    modality: "Vision-Language"
+    distribution:
+      channels:
+        - "Hugging Face"
+    epoch_model_name: "Step 5 Preview"
+    hf_repo: "stepfun-ai/Step-5-Preview"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        StepFun publishes its headline comparison as a chart image rather than a table, so
+        none of the figures in it can be read off the page as text and none is recorded
+        here. The only hardware the card names is the B300 and H200 GPUs in its deployment
+        instructions, which say what the model can be served on and nothing about what
+        trained it.
+      what_it_is: >-
+        A sparse mixture-of-experts model with 600 billion total parameters and 27 billion
+        active per token, taking text and image input, with a context of up to a million
+        tokens across input and output together.
+    sources:
+      - url: "https://huggingface.co/stepfun-ai/Step-5-Preview"
+        title: "stepfun-ai/Step-5-Preview · Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: ernie-5-5-flash-preview
+    name_en: "ERNIE 5.5 Flash Preview"
+    name_zh: "文心大模型5.5 Flash Preview"
+    developer_id: baidu
+    release_date:
+      value: "2026-11-11"
+      evidence_grade: "press"
+      claimant: "TechNode"
+      note: >-
+        TechNode reported on 12 November 2026 that "Baidu released ERNIE 5.5 Flash Preview
+        on Wednesday and opened API access through its Qianfan platform", which puts the
+        release on 11 November. The model card carries no release date and no news
+        section, and Epoch AI's dataset carries no row for any ERNIE release after March
+        2025.
+    weights:
+      value: "Open"
+      licence: "Apache 2.0"
+      evidence_grade: "operator"
+      claimant: "Baidu"
+      note: >-
+        The card declares apache-2.0 in its metadata and says the licence covers the
+        Preview weights only; ERNIE 5.5 Flash Base is published under separate terms.
+        TechNode reported Baidu's intention to release the weights under Apache 2.0 before
+        they appeared.
+    params_total:
+      value: 280
+      evidence_grade: "operator"
+      claimant: "Baidu"
+      note: >-
+        The card's text gives 280 billion; its metadata panel counts 300 billion.
+        TechNode reported the same 280 billion figure.
+    params_active:
+      value: 14
+      evidence_grade: "operator"
+      claimant: "Baidu"
+    architecture: "MoE"
+    modality: "Text"
+    benchmark_claims:
+      - benchmark: "Terminal-Bench 4.0"
+        score: 46.5
+        evidence_grade: "operator"
+        claimant: "Baidu"
+        note: >-
+          The card states that "All ERNIE 5.5 Flash Preview scores are from our own
+          evaluations", which is an unusually plain statement of the thing most cards here
+          leave to a footnote.
+      - benchmark: "DeepSWE v1.1"
+        score: 71.2
+        evidence_grade: "operator"
+        claimant: "Baidu"
+      - benchmark: "BrowseComp"
+        score: 87.4
+        evidence_grade: "operator"
+        claimant: "Baidu"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "API"
+    epoch_model_name: null
+    hf_repo: "baidu/ERNIE-5.5-Flash-Preview"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The join this tracker ought to be able to make and cannot. Baidu designs its own
+        accelerator through Kunlunxin, whose P800 has an entry in the accelerator register
+        and which Robin Li said in April 2025 was running in a 30,000-chip cluster able to
+        train models of the DeepSeek class. Baidu's model card for this release says
+        nothing about what trained it. A firm can own the silicon layer and the model layer
+        and still publish no link between them.
+      what_it_is: >-
+        A mixture-of-experts model with 280 billion total parameters and 14 billion active
+        per token, post-trained from ERNIE 5.5 Flash Base, text in and text out, with a
+        1-million-token context.
+    sources:
+      - url: "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+        title: "baidu/ERNIE-5.5-Flash-Preview · Hugging Face"
+      - url: "https://technode.com/2026/11/12/baidu-opens-api-access-to-ernie-5-5-flash-preview/"
+        title: "Baidu opens API access to ERNIE 5.5 Flash Preview"
+        date: "2026-11-12"
+
+  - id: hy4-1-flash
+    name_en: "Hy4.1 flash"
+    developer_id: tencent-hunyuan
+    weights:
+      value: "Open-with-restrictions"
+      licence: "Tencent Hy License"
+      evidence_grade: "operator"
+      claimant: "Tencent"
+      note: >-
+        The card's metadata names the licence tencent-hy-license and the card calls it the
+        Tencent Hy License. Its terms were not read for this entry, so the release is
+        recorded as open with restrictions on the strength of the bespoke licence alone.
+    params_total:
+      value: 220
+      evidence_grade: "operator"
+      claimant: "Tencent"
+      note: >-
+        The card gives 220 billion including 64 billion Engram n-gram embedding
+        parameters, and 155.5 billion excluding Engram, the vision encoder and the
+        speculative-decoding drafter. The inclusive figure is recorded.
+    params_active:
+      value: 12
+      evidence_grade: "operator"
+      claimant: "Tencent"
+      note: >-
+        About 12 billion per token on the card, broken down as 11.3 billion text and 0.43
+        billion vision.
+    architecture: "MoE"
+    modality: "Vision-Language"
+    benchmark_claims:
+      - benchmark: "MMLU, 5-shot"
+        score: 88.7
+        evidence_grade: "operator"
+        claimant: "Tencent"
+        note: >-
+          Tencent's own few-shot results for the base model. The card warns that the base
+          model sometimes fails to follow the expected answer format under few-shot
+          evaluation, which may depress these scores, and its own table shows the earlier
+          Hy4 Base ahead on most rows.
+      - benchmark: "C-Eval, 5-shot"
+        score: 92.0
+        evidence_grade: "operator"
+        claimant: "Tencent"
+      - benchmark: "OSWorld 2.1, task success"
+        score: 74.9
+        evidence_grade: "operator"
+        claimant: "Tencent"
+        note: "A post-training figure, which Tencent gives as 6.8 points above Hy4 flash."
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "ModelScope"
+    epoch_model_name: null
+    hf_repo: "tencent/Hy4.1-flash"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The only release in this register whose date is not recorded. Tencent's card sets out
+        the architecture in more detail than any other card read for this dataset — 42
+        backbone layers, 512 routed experts with 16 active, a SigLIP2 vision encoder, a
+        separate 0.85-billion-parameter drafter for speculative decoding — and states
+        neither when the weights were published, nor how many tokens trained them, nor
+        what hardware did it. Aggregator sites give a December 2026 date; none of them is
+        a source this tracker will cite, so the field is left out rather than filled.
+      what_it_is: >-
+        A mixture-of-experts model with 220 billion total parameters and about 12 billion
+        active per token, taking text and image input, with a 1,048,576-token context.
+    sources:
+      - url: "https://huggingface.co/tencent/Hy4.1-flash"
+        title: "tencent/Hy4.1-flash · Hugging Face"
+
+  - id: seed-oss-36b-instruct
+    name_en: "Seed-OSS-36B-Instruct"
+    developer_id: bytedance-seed
+    release_date:
+      value: "2025-08-20"
+      evidence_grade: "operator"
+      claimant: "ByteDance Seed"
+      note: >-
+        From the News section of the model card: ByteDance released Seed-OSS-36B-Base and
+        Seed-OSS-36B-Instruct on 2025/08/20. Epoch AI's dataset carries no row for the
+        Seed-OSS models.
+    weights:
+      value: "Open"
+      licence: "Apache 2.0"
+      evidence_grade: "operator"
+      claimant: "ByteDance Seed"
+    params_total:
+      value: 36
+      evidence_grade: "operator"
+      claimant: "ByteDance Seed"
+    architecture: "Dense"
+    modality: "Text"
+    benchmark_claims:
+      - benchmark: "MMLU-Pro"
+        score: 82.7
+        evidence_grade: "operator"
+        claimant: "ByteDance Seed"
+        note: >-
+          All figures on the card are the Seed team's own, run at temperature 1.1 and
+          top_p 0.95.
+      - benchmark: "AIME 2025"
+        score: 84.7
+        evidence_grade: "operator"
+        claimant: "ByteDance Seed"
+      - benchmark: "SWE-Bench Verified, OpenHands"
+        score: 56
+        evidence_grade: "operator"
+        claimant: "ByteDance Seed"
+      - benchmark: "RULER, 128K"
+        score: 94.6
+        evidence_grade: "operator"
+        claimant: "ByteDance Seed"
+    distribution:
+      channels:
+        - "Hugging Face"
+    epoch_model_name: null
+    hf_repo: "ByteDance-Seed/Seed-OSS-36B-Instruct"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        Here because it is the newest ByteDance release whose weights, licence and
+        training data a reader can check. ByteDance's frontier line is served through an API;
+        Epoch AI's dataset carries Doubao-Seed-2.0 Pro from February 2026 with no
+        parameter count at all. What a developer ships and what it documents are different
+        questions, and for ByteDance the gap between them is about sixteen months.
+      what_it_is: >-
+        A 36-billion-parameter dense model with a 512,000-token context, trained as part
+        of a series the Seed team says used only 12 trillion tokens.
+    sources:
+      - url: "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
+        title: "ByteDance-Seed/Seed-OSS-36B-Instruct · Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: telechat3-105b
+    name_en: "TeleChat3-105B-A4.7B-Thinking"
+    name_zh: "星辰语义大模型TeleChat3"
+    developer_id: xingchen-agi-lab
+    release_date:
+      value: "2025-12-23"
+      evidence_grade: "operator"
+      claimant: "TeleAI"
+      note: >-
+        The repository's news section records the open-sourcing on 2025.12.23. The
+        companion training report reached arXiv a week later, on 30 December 2025. Epoch
+        AI's dataset carries no row for TeleChat3; its most recent China Telecom row is
+        Telechat2-115B from September 2024.
+    weights:
+      value: "Open"
+      evidence_grade: "operator"
+      claimant: "TeleAI"
+      note: >-
+        TeleAI publishes the weights, inference code and usage examples itself, but the
+        repository README names no licence, so none is recorded. An open release with no
+        stated licence terms is a gap in the developer's documentation, not a licence this
+        tracker can infer.
+    params_total:
+      value: 105
+      evidence_grade: "operator"
+      claimant: "TeleAI"
+    params_active:
+      value: 4.7
+      evidence_grade: "operator"
+      claimant: "TeleAI"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value:
+        - ascend-910b
+      evidence_grade: "press"
+      claimant: "RCR Wireless"
+      note: >-
+        The SKU here comes from the press, not from the developer. RCR Wireless reported
+        on 20 January 2026 that "[t]raining was conducted exclusively on Huawei's Ascend
+        910B AI chips" paired with MindSpore, and Silicon UK reported the next day that
+        TeleAI said it trained the models "using Huawei's Ascend 910B chips and its open
+        source AI framework MindSpore". TeleAI's own documents stop short of the part:
+        the repository says the series was trained wholly on domestic compute and names
+        the Ascend Atlas 800T A2 training server, and the arXiv training report says only
+        "Ascend NPU cluster", giving device counts of 4,096 and 8,192 without a chip
+        model. The link is recorded because two outlets name the same part and attribute
+        it to the developer, and it is graded press because the developer did not say it.
+    distribution:
+      channels:
+        - "GitHub"
+        - "ModelScope"
+    epoch_model_name: null
+    hf_repo: null
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The release this tracker could not record until the accelerator register grew:
+        there was no Ascend 910B entry for its training hardware to point at, and a model
+        whose only interesting fact is a silicon link is not worth an entry that cannot
+        make it. It is now the one release here whose domestic part is named by reporters
+        rather than by the developer, which is why its trained_on is graded press while
+        Xing4.1-Preview's, from the same lab eleven months later, is graded operator. The
+        same lab moved from a 910B cluster it would not name in public to a 910C cluster
+        it names in its own technical report.
+      what_it_is: >-
+        A fine-grained mixture-of-experts model with 105 billion total parameters and 4.7
+        billion active per token, released alongside a 36-billion-parameter dense model,
+        with a thinking mode.
+    sources:
+      - url: "https://github.com/Tele-AI/TeleChat3"
+        title: "Tele-AI/TeleChat3 repository README"
+      - url: "https://arxiv.org/abs/2512.24157"
+        title: "Training Report of TeleChat3-MoE"
+        date: "2025-12-30"
+      - url: "https://rcrwireless.com/20260120/ai/china-telecom-telechat3"
+        title: "China Telecom built its own AI models with home-grown hardware"
+        date: "2026-01-20"
+      - url: "https://www.silicon.co.uk/e-innovation/artificial-intelligence/china-telecom-huawei-628418"
+        title: "China Telecom Trains Demanding AI Model Using Huawei Chips"
+        date: "2026-01-21"

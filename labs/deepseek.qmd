@@ -1,6 +1,6 @@
 ---
 title: "DeepSeek · 深度求索"
-subtitle: "Independent Lab | 2 releases tracked"
+subtitle: "Independent Lab | 3 releases tracked"
 description: "DeepSeek's V3 technical report names the training cluster, the interconnect and the GPU-hour cost."
 format:
   html:
@@ -57,6 +57,8 @@ DeepSeek says: DeepSeek-V3 was trained on a cluster equipped with 2,048 NVIDIA H
 - [DeepSeek-V3](../models/deepseek-v3.html), 24 Dec 2024
     - Trained on: DeepSeek says: <a href="../accelerators/nvidia-h800.html">H800</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - [DeepSeek-R1](../models/deepseek-r1.html), 20 Jan 2025
+    - Trained on: Not disclosed
+- [DeepSeek-V4-Pro](../models/deepseek-v4-pro.html), 24 Apr 2026
     - Trained on: Not disclosed
 
 ## Sources

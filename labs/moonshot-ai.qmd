@@ -1,6 +1,6 @@
 ---
 title: "Moonshot AI · 月之暗面"
-subtitle: "Independent Lab | 1 release tracked"
+subtitle: "Independent Lab | 2 releases tracked"
 description: "Moonshot publishes a technical report with each Kimi release, and those reports are the only reason this tracker can say anything about the silicon behind …"
 format:
   html:
@@ -56,6 +56,8 @@ Moonshot AI says: Kimi K2 was trained on a cluster equipped with NVIDIA H800 GPU
 
 - [Kimi K2](../models/kimi-k2.html), 11 Jul 2025
     - Trained on: Moonshot AI says: <a href="../accelerators/nvidia-h800.html">H800</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+- [Kimi K3](../models/kimi-k3.html), 16 Jul 2026
+    - Trained on: Not disclosed
 
 ## Sources
 

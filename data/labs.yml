@@ -203,9 +203,9 @@ labs:
       evidence_grade: "operator"
       claimant: "Xingchen AGI Lab"
       note: >-
-        This is the only disclosure in the file that names a domestic accelerator SKU rather
-        than a server or a chip family, which is what lets models.yml join a release to
-        ascend-910c.
+        This is the only disclosure in the file in which a lab itself names a domestic
+        accelerator SKU rather than a server or a chip family, which is what lets models.yml
+        join a release to ascend-910c.
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -221,3 +221,177 @@ labs:
         date: "2026-11-17"
       - url: "https://github.com/XingChen-AGI/Xing4.1-Preview"
         title: "XingChen-AGI/Xing4.1-Preview repository README"
+
+  - id: meituan
+    name_en: "Meituan LongCat"
+    name_zh: "美团"
+    name_pinyin: "Měituán"
+    category: "Tech-Giant Programme"
+    parent_org: "Meituan"
+    compute_disclosed:
+      value: >-
+        Meituan says LongCat-2.0 was trained from scratch and is served entirely on
+        domestic silicon, which Reuters reported as a cluster of 50,000 Chinese-made
+        processors. The model card calls the hardware "AI ASIC superpods" and names no
+        maker and no part.
+      accelerators: []
+      evidence_grade: "press"
+      claimant: "Reuters"
+      note: >-
+        Reuters wrote that Meituan made the claim "without naming the chipmaker". This is
+        the largest domestic training cluster any developer in this file has claimed, and
+        it is also the only one for which nothing can be linked: a part has to be named
+        before it can be joined to accelerators.yml, and an ASIC is not a SKU.
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The food-delivery company became a frontier model developer, and then made the
+        strongest domestic-silicon claim in this file while declining to say whose silicon
+        it was. Both halves of that matter: the claim moves the argument about whether
+        Chinese accelerators can carry a trillion-parameter pre-training run, and the
+        omission means no page here can show which accelerator carried it.
+      what_it_builds: >-
+        The LongCat series, from the 560-billion-parameter LongCat-Flash to the
+        1.6-trillion-parameter LongCat-2.0, released with downloadable weights.
+    sources:
+      - url: "https://huggingface.co/meituan-longcat/LongCat-2.0"
+        title: "meituan-longcat/LongCat-2.0 · Hugging Face"
+      - url: "https://finance.yahoo.com/technology/ai/articles/chinas-meituan-says-ai-model-084400924.html"
+        title: "China's Meituan says new AI model trained on domestic chips"
+        date: "2026-06-30"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: baidu
+    name_en: "Baidu ERNIE"
+    name_zh: "文心大模型"
+    name_pinyin: "Wénxīn Dà Móxíng"
+    category: "Tech-Giant Programme"
+    parent_org: "Baidu"
+    compute_disclosed:
+      value: >-
+        Robin Li announced at Baidu's 2025 developer conference a cluster "powered by
+        30,000 of its self-developed third-generation Kunlun P800 chips", which he said
+        was capable of training large models similar to DeepSeek's.
+      accelerators:
+        - kunlunxin-p800
+      evidence_grade: "press"
+      claimant: "TMTPOST"
+      note: >-
+        This is a statement about a cluster Baidu owns, made in April 2025, not about what
+        trained any ERNIE release. Baidu publishes no training hardware on its model cards,
+        so the link here runs from the firm to a part it designs itself, and not from any
+        model in this tracker to that part.
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The one developer here that designs the accelerator as well as the model: Kunlunxin
+        is Baidu's own chip unit, and the Kunlunxin P800 has its own entry in this
+        tracker's accelerator register. Baidu has still published no training hardware for
+        any ERNIE release, so the join that should be easiest to make in this dataset is
+        not made.
+      what_it_builds: >-
+        The ERNIE series, most recently the ERNIE 5.5 Flash line released with
+        downloadable weights.
+    sources:
+      - url: "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+        title: "baidu/ERNIE-5.5-Flash-Preview · Hugging Face"
+      - url: "https://en.tmtpost.com/news/7547992"
+        title: "Baidu Activates Kunlun Chip Cluster Capable of Training DeepSeek-Like AI Models| TMTPOST"
+        date: "2025-04-25"
+      - url: "https://technode.com/2026/11/12/baidu-opens-api-access-to-ernie-5-5-flash-preview/"
+        title: "Baidu opens API access to ERNIE 5.5 Flash Preview"
+        date: "2026-11-12"
+
+  - id: tencent-hunyuan
+    name_en: "Tencent Hunyuan"
+    name_zh: "腾讯混元"
+    name_pinyin: "Téngxùn Hùnyuán"
+    category: "Tech-Giant Programme"
+    parent_org: "Tencent"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        Tencent publishes an unusually complete architecture — layer counts, routed and
+        shared expert counts, the vision encoder, a separate speculative-decoding drafter —
+        and no training hardware, no training token count and, on the card read here, no
+        release date. The model cards have also dropped the Hunyuan name for an "Hy"
+        prefix, which keeps the lineage out of the file name.
+      what_it_builds: >-
+        The Hunyuan series, published on Hugging Face under the Hy prefix, most recently
+        the Hy4.1 flash open-weight model.
+    sources:
+      - url: "https://huggingface.co/tencent/Hy4.1-flash"
+        title: "tencent/Hy4.1-flash · Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: bytedance-seed
+    name_en: "ByteDance Seed"
+    name_zh: "字节跳动"
+    name_pinyin: "Zìjié Tiàodòng"
+    category: "Tech-Giant Programme"
+    parent_org: "ByteDance"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The clearest gap in this file between what a developer ships and what it publishes.
+        Epoch AI's notable-models dataset carries ByteDance's Doubao-Seed-2.0 Pro with no
+        parameter count at all, while the only ByteDance release this tracker can record in
+        full is Seed-OSS-36B, a 36-billion-parameter dense model from August 2025. The
+        frontier line is closed; the open line is two generations behind it.
+      what_it_builds: >-
+        The Doubao and Seed model families, of which only the Seed-OSS small models are
+        released with downloadable weights.
+    sources:
+      - url: "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct"
+        title: "ByteDance-Seed/Seed-OSS-36B-Instruct · Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: stepfun
+    name_en: "StepFun"
+    name_zh: "阶跃星辰"
+    name_pinyin: "Jiēyuè Xīngchén"
+    category: "Independent Lab"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        StepFun publishes the headline comparison for its flagship as a chart image rather
+        than as a table, so the scores a reader can lift from the page as text are only the
+        handful the Hugging Face evaluation panel carries. Nothing is published about the
+        money behind the lab or the hardware behind the model.
+      what_it_builds: >-
+        The Step series, most recently the 600-billion-parameter Step-5-Preview released
+        with downloadable weights.
+    sources:
+      - url: "https://huggingface.co/stepfun-ai/Step-5-Preview"
+        title: "stepfun-ai/Step-5-Preview · Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: minimax
+    name_en: "MiniMax"
+    name_zh: "稀宇科技"
+    name_pinyin: "Xīyǔ Kējì"
+    category: "Independent Lab"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        MiniMax attributes the benchmark figures on its model card to outside leaderboards
+        and datasets rather than to its own harness, which is rarer in this file than it
+        should be. It publishes nothing about training hardware, and nothing about its
+        finances that can be opened.
+      what_it_builds: >-
+        The MiniMax M series of mixture-of-experts models, most recently the natively
+        multimodal MiniMax-M3.
+    sources:
+      - url: "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+        title: "MiniMaxAI/MiniMax-M3 · Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"

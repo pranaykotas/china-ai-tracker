@@ -47,7 +47,7 @@ A 285-billion-parameter mixture-of-experts model with 17 billion parameters acti
 
 Xingchen AGI Lab says: <a href="../accelerators/ascend-910c.html">Ascend 910C</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
-**Tracker's note:** The repository README states "8,192 Ascend 910C chips + MindSpore training framework", and the technical report puts the figure at 8,192 Ascend 910C cards with pretraining infrastructure built on MindSpore HyperParallel. This is the only domestic SKU disclosure in the dataset specific enough to resolve to an entry in accelerators.yml.
+**Tracker's note:** The repository README states "8,192 Ascend 910C chips + MindSpore training framework", and the technical report puts the figure at 8,192 Ascend 910C cards with pretraining infrastructure built on MindSpore HyperParallel. This is the only domestic SKU disclosure a developer has made about its own run anywhere in this dataset; TeleChat3's 910B link, from the same lab, rests on press reporting instead.
 
 ## Claimed Benchmark Scores
 
@@ -65,7 +65,7 @@ These are scores as their claimant published them. This tracker has run none of 
 - ModelScope
 - GitHub
 
-Hugging Face says: the platform's own download count for the repository XingChen-AGI/Xing4.1-Preview alone was 10,982 in the 30 days to 28 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository XingChen-AGI/Xing4.1-Preview alone was 10,982 in the 30 days to 29 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 

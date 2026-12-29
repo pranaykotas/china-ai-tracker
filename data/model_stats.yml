@@ -3,9 +3,9 @@
 # The `epoch` blocks are Epoch AI's data, not this tracker's:
 #
 #   Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from
-#   'https://epoch.ai/data/ai-models' [online resource]. Accessed 28 Dec 2026.
+#   'https://epoch.ai/data/ai-models' [online resource]. Accessed 29 Dec 2026.
 #
-# Date retrieved: 2026-12-28
+# Date retrieved: 2026-12-29
 # Licence: https://creativecommons.org/licenses/by/4.0/
 # Changes: filtered to Chinese organisations, selected columns renamed, and joined to
 # this tracker's model entries. Parameter counts are stored as Epoch gives them; the
@@ -18,7 +18,7 @@
 #   null with `fetch_failed: true`: the fetch failed and there is no earlier count;
 #   `hugging_face: null`: no repository is recorded for the model.
 # In an `epoch` block null means Epoch records no value; `epoch: null` means no row.
-as_of: '2026-12-28'
+as_of: '2026-12-29'
 models:
   deepseek-v3:
     epoch:
@@ -35,7 +35,7 @@ models:
     hugging_face:
       repo: deepseek-ai/DeepSeek-V3
       downloads: 1048633
-      as_of: '2026-12-28'
+      as_of: '2026-12-29'
       evidence_grade: operator
       claimant: Hugging Face
   deepseek-r1:
@@ -53,7 +53,7 @@ models:
     hugging_face:
       repo: deepseek-ai/DeepSeek-R1
       downloads: 2426784
-      as_of: '2026-12-28'
+      as_of: '2026-12-29'
       evidence_grade: operator
       claimant: Hugging Face
   qwen3-235b-a22b:
@@ -71,7 +71,7 @@ models:
     hugging_face:
       repo: Qwen/Qwen3-235B-A22B
       downloads: 141197
-      as_of: '2026-12-28'
+      as_of: '2026-12-29'
       evidence_grade: operator
       claimant: Hugging Face
   minicpm4-8b:
@@ -79,7 +79,7 @@ models:
     hugging_face:
       repo: openbmb/MiniCPM4-8B
       downloads: 6732
-      as_of: '2026-12-28'
+      as_of: '2026-12-29'
       evidence_grade: operator
       claimant: Hugging Face
   kimi-k2:
@@ -97,7 +97,7 @@ models:
     hugging_face:
       repo: moonshotai/Kimi-K2-Instruct
       downloads: 144944
-      as_of: '2026-12-28'
+      as_of: '2026-12-29'
       evidence_grade: operator
       claimant: Hugging Face
   glm-4-5:
@@ -115,7 +115,7 @@ models:
     hugging_face:
       repo: zai-org/GLM-4.5
       downloads: 197115
-      as_of: '2026-12-28'
+      as_of: '2026-12-29'
       evidence_grade: operator
       claimant: Hugging Face
   glm-image:
@@ -123,7 +123,7 @@ models:
     hugging_face:
       repo: zai-org/GLM-Image
       downloads: 28040
-      as_of: '2026-12-28'
+      as_of: '2026-12-29'
       evidence_grade: operator
       claimant: Hugging Face
   xing4-1-preview:
@@ -131,6 +131,141 @@ models:
     hugging_face:
       repo: XingChen-AGI/Xing4.1-Preview
       downloads: 10982
-      as_of: '2026-12-28'
+      as_of: '2026-12-29'
       evidence_grade: operator
       claimant: Hugging Face
+  deepseek-v4-pro:
+    epoch:
+      publication_date: '2026-04-24'
+      parameters: 1600000000000.0
+      active_parameters: 49000000000.0
+      training_compute_flop: 9.702e+24
+      training_hardware: null
+      hardware_quantity: null
+      open_weights: 'Yes'
+      confidence: Likely
+      evidence_grade: press
+      claimant: Epoch AI
+    hugging_face:
+      repo: deepseek-ai/DeepSeek-V4-Pro
+      downloads: 168887
+      as_of: '2026-12-29'
+      evidence_grade: operator
+      claimant: Hugging Face
+  longcat-2-0:
+    epoch:
+      publication_date: '2026-06-29'
+      parameters: 1600000000000.0
+      active_parameters: 48000000000.0
+      training_compute_flop: 1.008e+25
+      training_hardware: null
+      hardware_quantity: 50000
+      open_weights: 'Yes'
+      confidence: Likely
+      evidence_grade: press
+      claimant: Epoch AI
+    hugging_face:
+      repo: meituan-longcat/LongCat-2.0
+      downloads: 1896
+      as_of: '2026-12-29'
+      evidence_grade: operator
+      claimant: Hugging Face
+  kimi-k3:
+    epoch:
+      publication_date: '2026-07-16'
+      parameters: 2800000000000.0
+      active_parameters: 104000000000.0
+      training_compute_flop: 2.0001e+25
+      training_hardware: null
+      hardware_quantity: null
+      open_weights: 'Yes'
+      confidence: Speculative
+      evidence_grade: press
+      claimant: Epoch AI
+    hugging_face:
+      repo: moonshotai/Kimi-K3
+      downloads: 307011
+      as_of: '2026-12-29'
+      evidence_grade: operator
+      claimant: Hugging Face
+  qwen3-8-2-4t-a95b:
+    epoch:
+      publication_date: '2026-08-08'
+      parameters: 2400000000000.0
+      active_parameters: 95000000000.0
+      training_compute_flop: null
+      training_hardware: null
+      hardware_quantity: null
+      open_weights: 'Yes'
+      confidence: Confident
+      evidence_grade: press
+      claimant: Epoch AI
+    hugging_face:
+      repo: Qwen/Qwen3.8-2.4T-A95B
+      downloads: 24340
+      as_of: '2026-12-29'
+      evidence_grade: operator
+      claimant: Hugging Face
+  minimax-m3:
+    epoch:
+      publication_date: '2026-06-01'
+      parameters: 428000000000.0
+      active_parameters: 22000000000.0
+      training_compute_flop: null
+      training_hardware: null
+      hardware_quantity: null
+      open_weights: 'Yes'
+      confidence: Confident
+      evidence_grade: press
+      claimant: Epoch AI
+    hugging_face:
+      repo: MiniMaxAI/MiniMax-M3
+      downloads: 110987
+      as_of: '2026-12-29'
+      evidence_grade: operator
+      claimant: Hugging Face
+  step-5-preview:
+    epoch:
+      publication_date: '2026-09-18'
+      parameters: 600000000000.0
+      active_parameters: 27000000000.0
+      training_compute_flop: null
+      training_hardware: null
+      hardware_quantity: null
+      open_weights: 'No'
+      confidence: Likely
+      evidence_grade: press
+      claimant: Epoch AI
+    hugging_face:
+      repo: stepfun-ai/Step-5-Preview
+      downloads: 15668
+      as_of: '2026-12-29'
+      evidence_grade: operator
+      claimant: Hugging Face
+  ernie-5-5-flash-preview:
+    epoch: null
+    hugging_face:
+      repo: baidu/ERNIE-5.5-Flash-Preview
+      downloads: 28354
+      as_of: '2026-12-29'
+      evidence_grade: operator
+      claimant: Hugging Face
+  hy4-1-flash:
+    epoch: null
+    hugging_face:
+      repo: tencent/Hy4.1-flash
+      downloads: 7959
+      as_of: '2026-12-29'
+      evidence_grade: operator
+      claimant: Hugging Face
+  seed-oss-36b-instruct:
+    epoch: null
+    hugging_face:
+      repo: ByteDance-Seed/Seed-OSS-36B-Instruct
+      downloads: 81779
+      as_of: '2026-12-29'
+      evidence_grade: operator
+      claimant: Hugging Face
+  telechat3-105b:
+    epoch: null
+    hugging_face: null

@@ -47,7 +47,7 @@ test_that("silicon origin is Not disclosed when trained_on is empty or unresolva
 # ---- The seed datasets ----
 
 test_that("the lab seed data loads with the expected grades", {
-  expect_equal(nrow(seed_labs), 6)
+  expect_equal(nrow(seed_labs), 12)
   grades <- setNames(seed_labs$entry_grade, seed_labs$id)
   expect_equal(grades[["deepseek"]], "operator")
   expect_equal(grades[["zai"]], "press")
@@ -59,7 +59,7 @@ test_that("the lab seed data loads with the expected grades", {
 })
 
 test_that("the model seed data loads with its graded blocks and Epoch join keys", {
-  expect_equal(nrow(seed_models), 8)
+  expect_equal(nrow(seed_models), 18)
   by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
   expect_equal(by_id("params_total", "deepseek-v3"), 671)
   expect_equal(by_id("params_active", "kimi-k2"), 32)
