@@ -1,7 +1,7 @@
 ---
 title: "Hanguang 800 · 含光800"
 subtitle: "T-Head Semiconductor | Domestic accelerator"
-description: "The first part from Alibaba's T-Head in this register, and the oldest entry here."
+description: "The first part from Alibaba's T-Head in this register, and a 2019 design, contemporary with the first Ascend."
 format:
   html:
     open-graph:
@@ -19,7 +19,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The first part from Alibaba's T-Head in this register, and the oldest entry here. It is also the clearest case of a maker publishing performance in the unit that suits its workload rather than the one a cross-vendor table wants: Alibaba states 825 INT8 TOPS and 78,563 ResNet-50 images per second, and no floating-point figure at any precision, so this tracker's peak-compute column is empty for it by design and not by omission. The entry also closes a gap the labs file flagged: Alibaba was in this tracker as the developer of Qwen and nowhere in the silicon layer, although its T-Head unit designs chips.
+The first part from Alibaba's T-Head in this register, and a 2019 design, contemporary with the first Ascend. It is also the clearest case of a maker publishing performance in the unit that suits its workload rather than the one a cross-vendor table wants: Alibaba states 825 INT8 TOPS and 78,563 ResNet-50 images per second, and no floating-point figure at any precision, so this tracker's peak-compute column is empty for it by design and not by omission. The entry also closes a gap the labs file flagged: Alibaba was in this tracker as the developer of Qwen and nowhere in the silicon layer, although its T-Head unit designs chips.
 :::
 
 **Chinese name:** 含光800 (Hánguāng 800)

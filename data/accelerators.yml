@@ -398,8 +398,8 @@ accelerators:
         No specification is recorded because Cambricon publishes none. Its own site lists
         accelerator products for the Siyuan 220, 270 and 370 and nothing later, and its
         2025 annual report names the Siyuan 100, 220, 270, 290 and 370 and no part after
-        them, so the 590 appears in neither. TrendForce estimated on 15 December 2025 that
-        the gain over the Siyuan 290 is "estimated at around 15-20%", attributing it to
+        them, so the 590 appears in neither. TrendForce wrote on 15 December 2025 that
+        the gain over the Siyuan 290 is "estimated at around 15–20%", attributing it to
         more advanced HBM and additional compute units; that is a relative estimate against
         an earlier part rather than a figure for this one, and TrendForce gives no capacity
         or type for the HBM, so nothing is entered in the fields above. The workload shown
@@ -426,7 +426,7 @@ accelerators:
         than asserted: the product listing and the annual report are both in the sources.
       performance_claims: >-
         TrendForce estimated in December 2025 that the Siyuan 590's gain over the Siyuan
-        290 is "around 15-20%", and reported that Bloomberg's sources put Cambricon's 2026
+        290 is "around 15–20%", and reported that Bloomberg's sources put Cambricon's 2026
         shipment target at about 500,000 AI accelerators, including as many as 300,000
         Siyuan 590 and Siyuan 690 units combined. The first is TrendForce's own estimate;
         the second reaches this entry at two removes, and Cambricon has confirmed neither.
@@ -477,9 +477,13 @@ accelerators:
         published abstract could be read for this entry; the analysis itself is behind a
         subscription, and it states no memory, power or packaging figure there. Kunlunxin
         publishes no product page for the P800 — its own site carries the K100, K200, R100,
-        R200 and RG800 cards and the first- and second-generation chips — so the 96 GB
-        memory figure that circulates has no vendor document behind it and no memory figure
-        is given here.
+        R200 and RG800 cards, the R480-X8 accelerator group and the first- and
+        second-generation chips — so the 96 GB memory figure that circulates has no vendor
+        document behind it and no memory figure is given here. TechInsights does not say
+        whether 345 TFLOPS is a dense or a sparse figure. It is recorded as dense here
+        because TechInsights sets it beside the A100, whose comparable published FP16
+        tensor figure is the dense 312 TFLOPS; that is this tracker's reading of the
+        comparison, not a statement by TechInsights.
     workload: "Both"
     last_verified: "2026-12-29"
     narrative:
@@ -587,8 +591,8 @@ accelerators:
     last_verified: "2026-12-29"
     narrative:
       significance: >-
-        The part in this dataset whose maker published a full specification table itself,
-        slide by slide at Hot Chips in 2022, and whose maker was then placed on the US
+        The one part in this dataset whose maker published peak figures at four separate
+        precisions, slide by slide at Hot Chips in 2022, and whose maker was then placed on the US
         Entity List the following year. That pairing is the point of the entry: the figures
         are better documented than for most domestic accelerators here, and the commercial
         path behind them was cut by an export-control action rather than by anything in the
@@ -866,7 +870,8 @@ accelerators:
     last_verified: "2026-12-29"
     narrative:
       significance: >-
-        The first part from Alibaba's T-Head in this register, and the oldest entry here.
+        The first part from Alibaba's T-Head in this register, and a 2019 design,
+        contemporary with the first Ascend.
         It is also the clearest case of a maker publishing performance in the unit that
         suits its workload rather than the one a cross-vendor table wants: Alibaba states
         825 INT8 TOPS and 78,563 ResNet-50 images per second, and no floating-point figure

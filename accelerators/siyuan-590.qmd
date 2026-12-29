@@ -48,7 +48,7 @@ The entry that records an absence. Cambricon has published no product page and n
 | **Interconnect** | Not recorded |
 | **Maximum power** | Not recorded |
 
-**Tracker's note:** No specification is recorded because Cambricon publishes none. Its own site lists accelerator products for the Siyuan 220, 270 and 370 and nothing later, and its 2025 annual report names the Siyuan 100, 220, 270, 290 and 370 and no part after them, so the 590 appears in neither. TrendForce estimated on 15 December 2025 that the gain over the Siyuan 290 is "estimated at around 15-20%", attributing it to more advanced HBM and additional compute units; that is a relative estimate against an earlier part rather than a figure for this one, and TrendForce gives no capacity or type for the HBM, so nothing is entered in the fields above. The workload shown in the key facts follows the cloud line the part belongs to, not a datasheet.
+**Tracker's note:** No specification is recorded because Cambricon publishes none. Its own site lists accelerator products for the Siyuan 220, 270 and 370 and nothing later, and its 2025 annual report names the Siyuan 100, 220, 270, 290 and 370 and no part after them, so the 590 appears in neither. TrendForce wrote on 15 December 2025 that the gain over the Siyuan 290 is "estimated at around 15–20%", attributing it to more advanced HBM and additional compute units; that is a relative estimate against an earlier part rather than a figure for this one, and TrendForce gives no capacity or type for the HBM, so nothing is entered in the fields above. The workload shown in the key facts follows the cloud line the part belongs to, not a datasheet.
 
 ## Fabrication
 
@@ -69,7 +69,7 @@ No export control status is recorded for this part.
 
 ## Performance Claims
 
-TrendForce estimated in December 2025 that the Siyuan 590's gain over the Siyuan 290 is "around 15-20%", and reported that Bloomberg's sources put Cambricon's 2026 shipment target at about 500,000 AI accelerators, including as many as 300,000 Siyuan 590 and Siyuan 690 units combined. The first is TrendForce's own estimate; the second reaches this entry at two removes, and Cambricon has confirmed neither.
+TrendForce estimated in December 2025 that the Siyuan 590's gain over the Siyuan 290 is "around 15–20%", and reported that Bloomberg's sources put Cambricon's 2026 shipment target at about 500,000 AI accelerators, including as many as 300,000 Siyuan 590 and Siyuan 690 units combined. The first is TrendForce's own estimate; the second reaches this entry at two removes, and Cambricon has confirmed neither.
 
 ## AI Factories Linked to This Part
 

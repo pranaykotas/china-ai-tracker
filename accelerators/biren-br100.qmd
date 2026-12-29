@@ -1,7 +1,7 @@
 ---
 title: "BR100 · 壁砺100"
 subtitle: "Biren Technology | Domestic accelerator"
-description: "The part in this dataset whose maker published a full specification table itself, slide by slide at Hot Chips in 2022, and whose maker was then placed on t…"
+description: "The one part in this dataset whose maker published peak figures at four separate precisions, slide by slide at Hot Chips in 2022, and whose maker was then …"
 format:
   html:
     open-graph:
@@ -19,7 +19,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The part in this dataset whose maker published a full specification table itself, slide by slide at Hot Chips in 2022, and whose maker was then placed on the US Entity List the following year. That pairing is the point of the entry: the figures are better documented than for most domestic accelerators here, and the commercial path behind them was cut by an export-control action rather than by anything in the silicon. The foundry is the weak link in the record even so, because Biren's deck names a node and a packaging technology but no fab.
+The one part in this dataset whose maker published peak figures at four separate precisions, slide by slide at Hot Chips in 2022, and whose maker was then placed on the US Entity List the following year. That pairing is the point of the entry: the figures are better documented than for most domestic accelerators here, and the commercial path behind them was cut by an export-control action rather than by anything in the silicon. The foundry is the weak link in the record even so, because Biren's deck names a node and a packaging technology but no fab.
 :::
 
 **Chinese name:** 壁砺100 (Bìlì 100)
