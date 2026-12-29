@@ -81,7 +81,7 @@ No model in this tracker is recorded as trained on this part.
 ## Sources
 
 - [MTT S4000 | 大模型智算加速卡 | 摩尔线程 (official product page)](https://www.mthreads.com/product/S4000)
-- [摩尔线程发布国产千卡千亿模型训练平台：夸娥智算中心](https://www.qbitai.com/2023/12/107684.html) (20 Dec 2023)
+- [国产千卡千亿模型训练平台落地：70B到130B大模型训练，线性加速比达91%](https://www.qbitai.com/2023/12/107684.html) (20 Dec 2023)
 
 ---
 
