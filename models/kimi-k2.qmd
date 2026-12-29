@@ -65,7 +65,7 @@ These are scores as their claimant published them. This tracker has run none of 
 - GitHub
 - API
 
-Hugging Face says: the platform's own download count for the repository moonshotai/Kimi-K2-Instruct alone was 144,944 in the 30 days to 29 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository moonshotai/Kimi-K2-Instruct alone was 143,094 in the 30 days to 29 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 

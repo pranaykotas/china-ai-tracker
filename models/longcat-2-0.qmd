@@ -71,7 +71,7 @@ These are scores as their claimant published them. This tracker has run none of 
 - GitHub
 - ModelScope
 
-Hugging Face says: the platform's own download count for the repository meituan-longcat/LongCat-2.0 alone was 1,896 in the 30 days to 29 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository meituan-longcat/LongCat-2.0 alone was 1,918 in the 30 days to 29 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 

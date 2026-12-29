@@ -19,7 +19,7 @@ images/cards/factories-yangquan-baidu-aicc.png	13cbd596d6decdd66fc1e23eb53e7a31
 images/cards/labs-alibaba-qwen.png	2ccefa394f6d89a4fd02f840e896e231
 images/cards/labs-baidu.png	9d5a88fead820512feb32984e33d347e
 images/cards/labs-bytedance-seed.png	8b5023ebfd3fb4c76c58859fbdfdde83
-images/cards/labs-deepseek.png	9ffec8e77340f51d4505528fc068a2ae
+images/cards/labs-deepseek.png	5cf12e3942831075ed33452f25194fbd
 images/cards/labs-meituan.png	bf05525ea43ff66e7e7a4e86e70a4b0a
 images/cards/labs-minimax.png	8cbaa0e50c516207b3371cdece856612
 images/cards/labs-modelbest.png	bb5c1c369d2f921ba0f274a92e679ea1
@@ -27,12 +27,16 @@ images/cards/labs-moonshot-ai.png	cbaed4df268add85fd065bd966006848
 images/cards/labs-stepfun.png	08c30adbb9c973e8772017734d177da4
 images/cards/labs-tencent-hunyuan.png	047e63bdee40690177f0531e8acee7ed
 images/cards/labs-xingchen-agi-lab.png	5d144faa6a9b356184af11c9aa20bff8
-images/cards/labs-zai.png	404646ed8ac802a4fb942cfcb7b23c52
+images/cards/labs-zai.png	8e82252c8a9de2b9ea4dd2b3ee28b2fd
 images/cards/models-deepseek-r1.png	a5d3ce71647fcb0ccf2f82d7cc2daab2
 images/cards/models-deepseek-v3.png	33b6a9054cefd678d3864ebe844d1773
+images/cards/models-deepseek-v4-1-flash.png	81d208b03443eb0070b1717419ddfeca
 images/cards/models-deepseek-v4-pro.png	3c26ce483dc579d5f68630d106df31ff
 images/cards/models-ernie-5-5-flash-preview.png	e553454fa4155e23d5358122e72a7e4e
 images/cards/models-glm-4-5.png	56ea49a8b8b33ce33b3ab8b315e541a3
+images/cards/models-glm-5-3.png	85b5492e0f8c46d53da394d9d3e85495
+images/cards/models-glm-5-4.png	afba4a23d600636b9674f52016d5820b
+images/cards/models-glm-5.png	960f37630903591a94667c177f0112a7
 images/cards/models-glm-image.png	fc19cce0f6b4bb51618955ad63b930a1
 images/cards/models-hy4-1-flash.png	fedb4150ac614f18111a29892eaef808
 images/cards/models-kimi-k2.png	42d240b3b4881a807a45df2af3fb3924
@@ -46,4 +50,4 @@ images/cards/models-seed-oss-36b-instruct.png	a39cab09d9794401baad7ff22cb3f7df
 images/cards/models-step-5-preview.png	6ec33977b8288b5cd2d8a64cd4e48d72
 images/cards/models-telechat3-105b.png	63ea44ff6fd0dae2ec4d879b0ff2d9b7
 images/cards/models-xing4-1-preview.png	31df9684682b864a84c7dfbfbe0aa6bf
-images/cards/site.png	44f16350885f68ac231d44fa766f372c
+images/cards/site.png	56f28f24574dfb20936bd5048026d7d9

@@ -62,7 +62,7 @@ These are scores as their claimant published them. This tracker has run none of 
 
 - Hugging Face
 
-Hugging Face says: the platform's own download count for the repository Qwen/Qwen3.8-2.4T-A95B alone was 24,340 in the 30 days to 29 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository Qwen/Qwen3.8-2.4T-A95B alone was 24,474 in the 30 days to 29 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 

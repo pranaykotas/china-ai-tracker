@@ -14,9 +14,12 @@
 #   dense model and a 1,000B mixture-of-experts one read on the same scale.
 #
 # trained_on is the export-controls-relevant field and the one most often empty. It holds
-#   accelerator SKU ids only where a document names the SKU. Most name none: of the eighteen
-#   releases here, four carry a SKU, and only three of those four were named by the
-#   developer itself. A release with an empty trained_on says nothing about
+#   accelerator SKU ids only where a document names the SKU. Most name none: of the
+#   twenty-two releases here, four carry a SKU, and only three of those four were named by
+#   the developer itself. A fifth developer disclosure names a part this register cannot
+#   join — DeepSeek-V4.1-Flash, where DeepSeek names the Ascend 950DT, a SKU
+#   accelerators.yml does not carry — so the field is empty there too, with the disclosure
+#   in its note. A release with an empty trained_on says nothing about
 #   what trained it, and must never be read as implying Nvidia by omission — which is why
 #   the cadence chart shades those points explicitly as "Not disclosed" and says how many
 #   they are.
@@ -110,8 +113,11 @@ models:
     narrative:
       significance: >-
         One of three releases in this tracker whose developer named the part it was trained
-        on, and the only one whose report also gives the GPU-hour cost. That is a statement
-        about the evidence, not about the model.
+        on and whose part resolves to an entry in accelerators.yml, and the only one whose
+        report also gives the GPU-hour cost. DeepSeek has since named the silicon behind
+        DeepSeek-V4.1-Flash as well, in an API change log rather than a report, and named a
+        part this tracker's accelerator register does not carry. That is a statement about
+        the evidence, not about the model.
       what_it_is: >-
         A mixture-of-experts language model pre-trained on 14.8 trillion tokens.
     sources:
@@ -489,6 +495,329 @@ models:
         title: "Zhipu AI open-sources advanced multimodal model trained on Huawei Ascend chips"
         date: "2026-01-14"
 
+  - id: glm-5
+    name_en: "GLM-5"
+    developer_id: zai
+    release_date:
+      value: "2026-02-12"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Z.ai's own launch post carries 12 February 2026, and its API release-notes page
+        dates the GLM-5 API to the same day. The model card states no date. The Hugging
+        Face repository was created on 11 February 2026, the day before the post, which is
+        the usual order: the weights are staged, then announced. Epoch AI's dataset gives
+        12 February and agrees with the post.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The card's metadata declares MIT and the repository carries no LICENSE file of its
+        own, so the metadata field is the whole of the grant on offer. That is looser than
+        the bespoke licences Z.ai attached to GLM-5.3 and GLM-5.4, which followed.
+    params_total:
+      value: 744
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The card gives 744 billion. Hugging Face's metadata panel counts 753,864,139,008
+        parameters from the same weight files, because it also counts the embeddings and
+        the multi-token-prediction head that the card's headline figure leaves out.
+    params_active:
+      value: 40
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Neither the card, the launch post nor the technical report names any accelerator
+        the run used. The card's deployment section names inference frameworks, which say
+        what GLM-5 can be served on and nothing about what trained it.
+    benchmark_claims:
+      - benchmark: "Humanity's Last Exam"
+        score: 30.5
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          Z.ai's footnote says the figure is the text-only subset, judged by GPT-5.2
+          (medium), which is another model scoring this one.
+      - benchmark: "SWE-bench Verified"
+        score: 77.8
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "GPQA-Diamond"
+        score: 86.0
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "Terminal-Bench 2.0, Terminus 2 harness"
+        score: 56.2
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          The card gives 56.2 on the published benchmark and 60.7 on a version of it that
+          Z.ai itself corrected and published as a dataset. Only the first is comparable
+          with anyone else's figure.
+      - benchmark: "Vending Bench 2, net worth in US dollars"
+        score: 4432.12
+        evidence_grade: "press"
+        claimant: "Andon Labs"
+        note: >-
+          The card says Andon Labs ran this one independently, which is why it is graded
+          press and not operator. It is a dollar figure, not a percentage.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+        - "API"
+    epoch_model_name: "GLM-5"
+    hf_repo: "zai-org/GLM-5"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The base that GLM-5.4 later looped. Z.ai says GLM-5 cut its layer count to 80 and
+        scaled to 256 experts to hold down expert-parallel communication, and the same
+        744-billion-parameter base carries through GLM-5.1 and GLM-5.2 to GLM-5.3, which
+        Z.ai says changed nothing but the post-training. One pre-training run therefore
+        stands behind most of a year of Z.ai releases, which is worth holding in view
+        before reading each as a fresh scaling step.
+      what_it_is: >-
+        A mixture-of-experts language model with 744 billion total parameters and 40
+        billion active per token, pre-trained on 28.5 trillion tokens, up from GLM-4.5's
+        355 billion parameters and 23 trillion tokens, and using DeepSeek Sparse Attention
+        to hold down long-context serving cost.
+    sources:
+      - url: "https://huggingface.co/zai-org/GLM-5"
+        title: "zai-org/GLM-5 · Hugging Face"
+      - url: "https://z.ai/blog/glm-5"
+        title: "GLM-5: From Vibe Coding to Agentic Engineering"
+        date: "2026-02-12"
+      - url: "https://arxiv.org/abs/2602.15763"
+        title: "GLM-5: from Vibe Coding to Agentic Engineering (technical report)"
+      - url: "https://docs.z.ai/release-notes/new-released.md"
+        title: "New Released, Z.AI Developer Document"
+        date: "2026-12-29"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: glm-5-3
+    name_en: "GLM-5.3"
+    developer_id: zai
+    release_date:
+      value: "2026-08-14"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Three dates, deliberately not averaged. Z.ai's launch post is dated 14 August 2026
+        and that is what is recorded here; its own API release-notes page dates the GLM-5.3
+        API to 18 August; the Hugging Face repository holding the weights was created on 25
+        August. The model card states no date. Epoch AI's dataset gives 14 August and
+        agrees with the post.
+    weights:
+      value: "Open-with-restrictions"
+      licence: "GLM-5.3 License"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The repository's LICENSE file, read in both its English and Chinese texts, is an
+        MIT-style grant with one condition on top: a licensee running a "Model as a
+        Service" business whose group revenue passes US$10 billion (超过100亿美元) over any
+        consecutive twelve months must pass a Z.AI security review, of a scope Z.AI sets,
+        before any commercial use. That condition is why the release is recorded as open
+        with restrictions rather than as MIT, which is what GLM-5 shipped under.
+    params_total:
+      value: 744
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Z.ai publishes no parameter figure for GLM-5.3 at all. The card says only that it
+        uses the same base model as GLM-5.2, and Epoch AI's row reads 744 billion total and
+        40 billion active on exactly that reasoning, quoting the card's "same base model"
+        line. Hugging Face's metadata panel counts 753,329,940,480 parameters in the FP8
+        weight files. This figure is Epoch AI's inference from Z.ai's words, not a number
+        Z.ai stated, and it is what drives this entry's grade down to press.
+    params_active:
+      value: 40
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Z.ai says GLM-5.3 adds no pre-training to GLM-5.2's base, so the question is what
+        trained that base, and nothing published names a part. The card does carry Ascend
+        NPU deployment instructions pointing at vLLM-Ascend, xLLM and SGLang, but those say
+        what GLM-5.3 can be served on, not what trained it, and they name no SKU either.
+    benchmark_claims:
+      - benchmark: "Terminal Bench 3.0"
+        score: 28.3
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "DeepSWE v1.1"
+        score: 66.9
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "CyberGym"
+        score: 84.5
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          Z.ai's release note claims 2,436 vulnerabilities found on real targets with
+          partner security teams, 1,097 of them medium or high severity. Nothing published
+          lets a reader check either count, so neither is recorded as a figure here.
+      - benchmark: "GDPval-AA v2"
+        score: 1769
+        evidence_grade: "press"
+        claimant: "Artificial Analysis"
+        note: >-
+          The card's footnote says Artificial Analysis ran this one, which is why it is
+          graded press. It is an index score, not a percentage.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "API"
+    epoch_model_name: "GLM-5.3"
+    hf_repo: "zai-org/GLM-5.3"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        A release with no parameter count of its own. Z.ai states that every gain over
+        GLM-5.2 comes from post-training on an unchanged base, publishes no figure for
+        either, and the only total a reader can cite is Epoch AI's, carried forward from
+        the earlier model. Set against GLM-5's plain MIT six months before, the licence
+        also moved: the same MIT-style text now carries a revenue-triggered security review
+        that Z.AI alone scopes.
+      what_it_is: >-
+        A post-training revision of the GLM-5.2 base, with a thinking budget selectable as
+        low, high or max, and a long-horizon coding and cyber-capability focus.
+    sources:
+      - url: "https://huggingface.co/zai-org/GLM-5.3"
+        title: "zai-org/GLM-5.3 · Hugging Face"
+      - url: "https://huggingface.co/zai-org/GLM-5.3/raw/main/LICENSE"
+        title: "GLM-5.3 License"
+      - url: "https://z.ai/blog/glm-5.3"
+        title: "GLM-5.3: Frontier Coding with Emergent Cyber Capabilities"
+        date: "2026-08-14"
+      - url: "https://docs.z.ai/release-notes/new-released.md"
+        title: "New Released, Z.AI Developer Document"
+        date: "2026-12-29"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
+  - id: glm-5-4
+    name_en: "GLM-5.4"
+    developer_id: zai
+    release_date:
+      value: "2026-11-23"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Announcement, weights and API are three different dates and are not averaged here.
+        Z.ai's own post is dated 23 November 2026 and that is the date recorded. On that
+        day the post listed the API as "Coming Soon" and said the weights would be
+        open-sourced "after completing necessary safety hardening"; the Hugging Face
+        repositories were created on 1 December 2026, which is when the weights appeared.
+        Z.ai's API release-notes page still stops at 26 August 2026 and does not list
+        GLM-5.4 at all, while its GLM-5.4 model page describes the API and the Coding Plan
+        as live, so no dated operator source for the API opening exists and none is
+        recorded. Epoch AI's row gives 23 November and still records accessibility as "API
+        access": that row was written before the weights were published.
+    weights:
+      value: "Open-with-restrictions"
+      licence: "GLM-5.4 License"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The repository's LICENSE file, read in both its English and Chinese texts, is the
+        same MIT-style grant Z.ai used for GLM-5.3 with the revenue trigger moved by a
+        factor of ten: a licensee running a "Model as a Service" business must pass a
+        Z.AI-scoped security review once group revenue passes US$1 billion (超过10亿美元)
+        over any consecutive twelve months, where GLM-5.3's text set that threshold at
+        US$10 billion. Embedding the model in an end-user product, or relaying requests to
+        someone else's hosting, is carved out of the definition. Epoch AI's row disagrees,
+        recording GLM-5.4 as having no open weights: that row was written on the day of the
+        announcement, eight days before the weight files appeared.
+    params_total:
+      value: 754
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        This counts unique stored parameters, once each, not effective depth. The model
+        card publishes no figure and Z.ai's post gives only a round "750B scale"; the
+        figure here is the count Hugging Face reads off Z.ai's own weight files,
+        753,985,860,610, identical in the MXFP8 and the BF16 repository. A Loop
+        Transformer invites the opposite reading, so to be explicit: the 28 looped layers
+        are stored once and executed twice, which makes the forward pass behave like a
+        deeper network than 78 layers without adding a parameter. Z.ai's own framing is
+        "a deeper network without increasing the parameter count", and the stored total is
+        within 0.02 per cent of GLM-5's, which is consistent with it. Z.ai publishes no
+        active-parameter figure, so none is given.
+    architecture: "MoE"
+    modality: "Vision-Language"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Z.ai names no accelerator for the continued training that converted the GLM-5 base
+        into a looped model, and names none for the 1B, 4B, 30B and 750B validation runs
+        the post describes either. Its sister release GLM-Image was said to have been
+        trained on Huawei hardware; nothing says that about this one, and the absence must
+        not be read either way.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "API"
+        - "Web app"
+    epoch_model_name: "GLM-5.4"
+    hf_repo: "zai-org/GLM-5.4"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The one release in this register that buys capability with depth rather than with
+        parameters. Z.ai converted an already pre-trained base into a weight-shared loop by
+        continued training, which it says reaches "intelligence levels comparable to 2T-3T
+        parameter models" at about 754 billion stored parameters, and the stored total
+        barely moves from GLM-5's. Whether that comparison holds cannot be checked here:
+        Z.ai publishes no benchmark table for GLM-5.4 and no third party has, so this entry
+        carries no benchmark claims at all, which is unusual for a flagship release. What
+        can be checked is the licence, and it tightened: the revenue at which Z.AI's
+        security review bites fell tenfold between GLM-5.3 and this release.
+      what_it_is: >-
+        A mixture-of-experts model that Z.ai calls its first Loop Transformer. Its
+        configuration holds 78 layers, of which a 28-layer block runs for two iterations
+        between a 26-layer prelude and a 24-layer coda, with per-token gates writing each
+        iteration back into the residual stream, 256 routed experts and one shared expert
+        with eight routed experts per token, a 1,048,576-token context and 128K maximum
+        output. Z.ai's documentation gives the input modalities as video, image, text and
+        file, and the output as text.
+    sources:
+      - url: "https://huggingface.co/zai-org/GLM-5.4"
+        title: "zai-org/GLM-5.4 · Hugging Face"
+      - url: "https://huggingface.co/zai-org/GLM-5.4/raw/main/config.json"
+        title: "zai-org/GLM-5.4 config.json"
+      - url: "https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE"
+        title: "GLM-5.4 License"
+      - url: "https://z.ai/blog/glm-5.4"
+        title: "Toward Generalized Coding with Our First Loop Transformer"
+        date: "2026-11-23"
+      - url: "https://docs.z.ai/guides/llm/glm-5.4"
+        title: "GLM-5.4 Overview, Z.AI Developer Document"
+        date: "2026-12-29"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
+
   - id: xing4-1-preview
     name_en: "Xing4.1-Preview"
     name_zh: "星辰4.1-Preview"
@@ -653,6 +982,161 @@ models:
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
         date: "2026-12-29"
+
+  - id: deepseek-v4-1-flash
+    name_en: "DeepSeek-V4.1-Flash"
+    developer_id: deepseek
+    release_date:
+      value: "2026-09-10"
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+      note: >-
+        DeepSeek's own change log heads 10 September 2026 with "DeepSeek-V4.1-Flash
+        Release" and opens "Today, we officially release the DeepSeek-V4.1-Flash model",
+        which settles a date that secondary write-ups give variously as September or
+        October. The October date belongs to a later build. This entry covers the V4.1
+        Flash line as one release, because DeepSeek does: the change log heads 17 October
+        2026 "DeepSeek-V4.1-Flash-1017 Update" and 14 December 2026
+        "DeepSeek-V4.1-Flash-1214 Update", says in each that the API name and pricing are
+        unchanged, and ships both as dated post-training refreshes in the manner of
+        DeepSeek-V3-0324 and DeepSeek-V4-Flash-0731, which this register also folds into
+        their parent entries. All three repositories report the same parameter total to the
+        byte. The December card calls 1214 "an upgraded release building on" the two
+        earlier builds, so the word release is DeepSeek's too, and a reader who wants the
+        December build treated separately has a case; the model card carries no date of its
+        own, the repository was created on 12 December and last modified on 14 December,
+        and the build name says the 14th. Epoch AI's dataset carries no row for any V4.1
+        build.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+      note: >-
+        The repository's LICENSE file is the unmodified MIT text and both cards say the
+        repository and the weights are licensed under it, carrying forward the footing of
+        R1 and V4-Pro. Read against the GLM line, which moved from MIT to a bespoke licence
+        with a revenue-triggered security review over the same year, DeepSeek has not
+        narrowed its terms.
+    params_total:
+      value: 552
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+      note: >-
+        552 billion is DeepSeek's own "# Backbone Params" figure, given in the card's base
+        model table and repeated in its launch post. Hugging Face's metadata panel counts
+        763,205,315,794 parameters in the same files, and the gap is not an error in
+        either: the card describes a separate Engram conditional memory of 196 billion
+        parameters, reached by token-based lookup rather than through the backbone, and the
+        file total also counts the vision encoder and the speculative-decoding head. 552
+        plus 196 is 748, with the remainder in those heads. The backbone figure is recorded
+        because it is the one the developer states and the one its own comparison table
+        uses.
+    params_active:
+      value: 16
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+      note: >-
+        The card gives two numbers, not one: 8 billion parameters active per token during
+        prefill and 16 billion during decode, a split its Causal Encoder-Decoder design is
+        built to produce. The larger is recorded so that nothing here understates the cost
+        of generating a token, and the smaller is in this note rather than lost.
+    architecture: "MoE"
+    modality: "Vision-Language"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      claimant: "DeepSeek"
+      note: >-
+        DeepSeek named its training silicon here, and the list is still empty. Its change
+        log entry of 14 December 2026 opens "DeepSeek V4.1 Flash was jointly trained on
+        NVIDIA and Ascend 950DT GPUs" — one of the few times any developer in this register
+        has said a frontier run used domestic parts alongside Nvidia ones. Neither part can
+        be joined: accelerators.yml carries no Ascend 950DT entry, its newest Ascend SKU
+        being the 910C, and "NVIDIA" names no SKU at all. Filling the field would mean
+        inventing a join, so it states nothing and the disclosure is recorded in words. The
+        950DT is the entry this register is missing, not a fact this one lacks.
+    benchmark_claims:
+      - benchmark: "GPQA Diamond, Pass@1"
+        score: 90.9
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+      - benchmark: "Codeforces, rating"
+        score: 3471
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+        note: "A rating, not a percentage."
+      - benchmark: "DeepSWE v1.1, resolved"
+        score: 74.2
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+        note: >-
+          The card shows this score swinging from 65.5 to 74.2 for the same weights across
+          eight agent harnesses, which is a caution about every agentic figure in this
+          register: 74.2 is the best of them, run under mini-SWE.
+      - benchmark: "Terminal-Bench 4.1, Pass@1"
+        score: 61.1
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+        note: >-
+          A December build figure, from the 1214 card and DeepSeek's change log of 14
+          December 2026, against 39.2 for the October build on the same card. The
+          comparison is DeepSeek's own and was run in the Claude Code harness.
+      - benchmark: "SWE-sweep"
+        score: 13.1
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+        note: "A December build figure, against 4.9 for the October build."
+      - benchmark: "THU-ResearchMath"
+        score: 65.7
+        evidence_grade: "operator"
+        claimant: "DeepSeek"
+        note: >-
+          A December build figure on a 65-problem research-mathematics set the card calls
+          private to Tsinghua University. A private benchmark cannot be reproduced by any
+          reader, which is a stronger caveat than the grade alone carries.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "API"
+        - "Web app"
+    epoch_model_name: null
+    hf_repo: "deepseek-ai/DeepSeek-V4.1-Flash"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The hardware disclosure this register had stopped expecting. DeepSeek's V3 report
+        named an Nvidia cluster and its GPU hours; everything since, V4-Pro included, named
+        nothing. Here the developer states that a frontier run used Ascend 950DT parts
+        jointly with Nvidia ones — and it arrives in a one-line API change log, not a
+        technical report, and names a SKU this tracker's accelerator register does not yet
+        carry, so the field that exists to hold exactly this fact stays empty. The join
+        broke on the chip layer this time rather than on the disclosure.
+      what_it_is: >-
+        A multimodal mixture-of-experts model with a 552-billion-parameter backbone and a
+        Causal Encoder-Decoder layout: 20 encoder layers followed by 20 decoder layers, with
+        the decoder's global key-value cache projected from the final encoder states rather
+        than from each decoder layer, which is what lets 8 billion parameters carry the
+        prefill and 16 billion the decode. One shared and 384 routed experts per
+        mixture-of-experts layer with six routed per token, a separately addressed
+        196-billion-parameter conditional memory, a vision encoder trained from scratch, a
+        one-million-token context and, DeepSeek says, a global key-value cache of about 890
+        bytes per token, roughly a quarter of DeepSeek-V4-Flash's. Pre-training is given as
+        45 trillion multimodal tokens.
+    sources:
+      - url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+        title: "deepseek-ai/DeepSeek-V4.1-Flash · Hugging Face"
+      - url: "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        title: "deepseek-ai/DeepSeek-V4.1-Flash-1214 · Hugging Face"
+      - url: "https://api-docs.deepseek.com/updates.md"
+        title: "Change Log, DeepSeek API Docs"
+        date: "2026-12-29"
+      - url: "https://api-docs.deepseek.com/news/news260910.md"
+        title: "DeepSeek-V4.1-Flash: Smarter, Faster, More Efficient"
+        date: "2026-09-10"
+      - url: "https://api-docs.deepseek.com/news/news261214.md"
+        title: "DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort"
+        date: "2026-12-14"
 
   - id: longcat-2-0
     name_en: "LongCat-2.0"
