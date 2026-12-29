@@ -37,9 +37,11 @@
 #   note cites a Federal Register rule alongside an OEM product guide is graded operator,
 #   not official: the badge promises what the whole block is worth, not its best ingredient.
 #
-# Alibaba T-Head (平头哥, Hanguang 800 and the PPU) is absent on purpose. It is not yet
-#   in china-semicon's design.yml, and a null maker here would break the join. It is
-#   added to that repo first, and the SKUs follow.
+# Alibaba T-Head (平头哥) joined china-semicon's design.yml in December 2026, so the
+#   Hanguang 800 is now carried here. Its newer training-and-inference part, shown as
+#   真武810E (Zhenwu 810E) on T-Head's own site, is not: that page renders its
+#   specification table in JavaScript and could not be read, and the figures in
+#   circulation reach this tracker only through trade coverage of other outlets' reporting.
 
 accelerators:
 
@@ -132,6 +134,89 @@ accelerators:
       - url: "https://www.notebookcheck.net/TSMC-die-and-Samsung-memory-confirmed-in-Huawei-910C-set-to-replace-Nvidia-AI-chips.1130790.0.html"
         title: "TSMC die and Samsung memory confirmed in Huawei 910C"
         date: "2025-10-03"
+
+  - id: ascend-910b
+    name_en: "Ascend 910B"
+    name_zh: "昇腾910B"
+    name_pinyin: "Shēngténg 910B"
+    maker_id: hisilicon
+    maker_external: null
+    maker_name_en: "HiSilicon"
+    origin: "Domestic"
+    generation: "Ascend 910 series, second generation, documented as four models (910B1 to 910B4)"
+    announced_date: null
+    mass_production_date:
+      value: null
+      evidence_grade: "press"
+      note: >-
+        CSET wrote in June 2024 that "the 910B series first appeared in documentation in
+        October 2022" and that "it is unlikely that the chips were marketed to an external
+        audience before early 2023". Neither statement is a production date, and Huawei has
+        published none for the part, so no date is given here.
+    specs:
+      peak_flops_p: 0.4
+      precision: "FP16"
+      qualifier: "up to"
+      sparsity_enabled: false
+      memory_gb: 64
+      memory_type: "HBM2e"
+      interconnect: null
+      power_w: null
+      evidence_grade: "press"
+      claimant: "CSET"
+      note: >-
+        From the CSET data snapshot of 17 June 2024 by Jacob Feldgoise and Hanna Dohmen,
+        which reads Huawei's own technical documentation. CSET writes that the top 910B
+        model "appears to be capable of 400 FP16 TFLOPS" and that all four models have
+        "fewer active AI cores, ranging from 20-25"; the hedge and the "up to" above are
+        both there because the figure is the ceiling of a four-model series and because
+        CSET presents it as an appearance rather than a measurement. CSET also warns that
+        the generations are not counted the same way: "For the second generation, however,
+        Huawei counted operations from both the matrix and vector units", so on a
+        like-for-like count the first-generation part would reach about 340 TFLOPS and
+        "the real improvement in maximum theoretical performance is only 60 TFLOPS rather
+        than 80 TFLOPS". The memory figure is for the 910B1, 910B2 and 910B3, which CSET
+        says "each appear to reach this 1600 GB/s maximum with four stacks of 16 GB HBM
+        (64 GB in total per chip)"; the 910B4 carries 32 GB at 800 GB/s. Huawei publishes
+        no datasheet for the part, so no power figure is recorded.
+    fabrication:
+      foundry: null
+      node: "7nm-class"
+      evidence_grade: "press"
+      claimant: "CSET"
+      note: >-
+        No foundry is named here, because the sources consulted do not settle one. CSET
+        writes that the 910B series "is believed to be fabricated on SMIC's 7nm (N+2)
+        process", which is a belief reported as such. SemiAnalysis wrote on 8 September
+        2025 that "Huawei got Ascend die fabricated at TSMC while SMIC ramped", that Huawei
+        "ended up receiving more than 2.9M Ascend die, which can be used for both 910B and
+        910C", and that "all high volume chip production is outsourced to SMIC". Both
+        accounts are press grade, so the block is too. The node is the part both support;
+        which fab made any given package is not.
+    workload: "Both"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The generation this register was missing. With only the 910 and the 910C on file, a
+        Chinese developer naming an "Ascend 910B" could not be joined to anything here. It
+        is also the clearest worked example in this dataset of why a headline compute figure
+        needs reading twice: CSET found that Huawei changed what it counted between the two
+        generations, so part of the advertised jump from 320 to 400 TFLOPS is an accounting
+        change rather than silicon. Where the dies were made is unsettled, and the entry
+        records the disagreement rather than picking a foundry.
+      performance_claims: >-
+        CSET reports Huawei's official claim of 400 FP16 TFLOPS for the top 910B model,
+        against 320 for the first generation, and writes that about 75 per cent of the
+        claimed increase reflects actual hardware gains rather than the change in how the
+        figure is counted. Those are CSET's readings of Huawei's documentation, not
+        measurements made here.
+    sources:
+      - url: "https://cset.georgetown.edu/publication/pushing-the-limits-huaweis-ai-chip-tests-u-s-export-controls/"
+        title: "Pushing the Limits: Huawei's AI Chip Tests U.S. Export Controls | Center for Security and Emerging Technology"
+        date: "2024-06-17"
+      - url: "https://newsletter.semianalysis.com/p/huawei-ascend-production-ramp"
+        title: "Huawei Ascend Production Ramp: Die Banks, TSMC Continued Production, HBM is The Bottleneck"
+        date: "2025-09-08"
 
   - id: ascend-910c
     name_en: "Ascend 910C"
@@ -282,6 +367,531 @@ accelerators:
       - url: "https://www.qbitai.com/2023/12/107684.html"
         title: "摩尔线程发布国产千卡千亿模型训练平台：夸娥智算中心"
         date: "2023-12-20"
+
+  - id: siyuan-590
+    name_en: "Siyuan 590"
+    name_zh: "思元590"
+    name_pinyin: "Sīyuán 590"
+    maker_id: cambricon
+    maker_external: null
+    maker_name_en: "Cambricon Technologies"
+    origin: "Domestic"
+    generation: "Siyuan (思元) cloud accelerator line"
+    announced_date: null
+    mass_production_date:
+      value: null
+      evidence_grade: "press"
+      note: >-
+        TrendForce wrote on 15 December 2025 that the Siyuan 590 is "reported to have
+        entered volume production in the third quarter of 2024". A quarter is not a date,
+        and Cambricon has announced none, so no date is given here.
+    specs:
+      peak_flops_p: null
+      precision: "unspecified"
+      memory_gb: null
+      memory_type: null
+      interconnect: null
+      power_w: null
+      evidence_grade: "press"
+      claimant: "TrendForce"
+      note: >-
+        No specification is recorded because Cambricon publishes none. Its own site lists
+        accelerator products for the Siyuan 220, 270 and 370 and nothing later, and its
+        2025 annual report names the Siyuan 100, 220, 270, 290 and 370 and no part after
+        them, so the 590 appears in neither. TrendForce estimated on 15 December 2025 that
+        the gain over the Siyuan 290 is "estimated at around 15-20%", attributing it to
+        more advanced HBM and additional compute units; that is a relative estimate against
+        an earlier part rather than a figure for this one, and TrendForce gives no capacity
+        or type for the HBM, so nothing is entered in the fields above. The workload shown
+        in the key facts follows the cloud line the part belongs to, not a datasheet.
+    fabrication:
+      foundry: "SMIC"
+      node: "N+2 (7nm-class)"
+      evidence_grade: "press"
+      claimant: "TrendForce"
+      note: >-
+        TrendForce wrote on 15 December 2025 that the part is "estimated to be manufactured
+        using SMIC's N+2 process". That is a market-research estimate, not a teardown
+        finding: no teardown of this part could be opened for this entry, and Cambricon
+        names no foundry.
+    workload: "Training"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The entry that records an absence. Cambricon has published no product page and no
+        datasheet for the Siyuan 590, and its 2025 annual report names no part later than
+        the Siyuan 370, so nothing on this page comes from the company that makes the chip.
+        What is recorded is TrendForce's estimate of the foundry, the process and the
+        quarter volume production began, and nothing else. The absence is checkable rather
+        than asserted: the product listing and the annual report are both in the sources.
+      performance_claims: >-
+        TrendForce estimated in December 2025 that the Siyuan 590's gain over the Siyuan
+        290 is "around 15-20%", and reported that Bloomberg's sources put Cambricon's 2026
+        shipment target at about 500,000 AI accelerators, including as many as 300,000
+        Siyuan 590 and Siyuan 690 units combined. The first is TrendForce's own estimate;
+        the second reaches this entry at two removes, and Cambricon has confirmed neither.
+    sources:
+      - url: "https://www.trendforce.com/news/2025/12/15/insights-cambricon-remains-chinas-top-ai-chip-startup-rumored-2026-triple-output-faces-smic-limits/"
+        title: "[Insights] Cambricon Remains China’s Top AI Chip Startup; Rumored 2026 Triple Output Faces SMIC Limits"
+        date: "2025-12-15"
+      - url: "https://static.cninfo.com.cn/finalpage/2026-03-13/1225007336.PDF"
+        title: "中科寒武纪科技股份有限公司 2025 年年度报告"
+        date: "2026-03-13"
+      - url: "https://www.cambricon.com/"
+        title: "寒武纪 (official site, product listing)"
+        date: null
+
+  - id: kunlunxin-p800
+    name_en: "Kunlunxin P800"
+    name_zh: "昆仑芯P800"
+    name_pinyin: "Kūnlúnxīn P800"
+    maker_id: kunlunxin
+    maker_external: null
+    maker_name_en: "Kunlunxin (Beijing) Technology"
+    origin: "Domestic"
+    generation: "Kunlunxin third generation"
+    announced_date: null
+    mass_production_date:
+      value: null
+      evidence_grade: "press"
+      note: >-
+        No production date is published. TMTPOST reported on 25 April 2025 that Baidu had
+        activated a cluster "powered by 30,000 of its self-developed third-generation
+        Kunlun P800 chips", which puts the part in volume use by that date but is not a
+        production date.
+    specs:
+      peak_flops_p: 0.345
+      precision: "FP16"
+      sparsity_enabled: false
+      memory_gb: null
+      memory_type: null
+      interconnect: null
+      power_w: null
+      evidence_grade: "press"
+      claimant: "TechInsights"
+      note: >-
+        TechInsights' floorplan analysis of 7 May 2026 describes the P800 as "a
+        third-generation AI accelerator with computing power of 345 FP16 TFLOPS", against
+        128 FP16 TFLOPS for the second-generation Kunlun part, and says its computing power
+        "is comparable to that of the NVIDIA A100 and Huawei Ascend 910B". Only the
+        published abstract could be read for this entry; the analysis itself is behind a
+        subscription, and it states no memory, power or packaging figure there. Kunlunxin
+        publishes no product page for the P800 — its own site carries the K100, K200, R100,
+        R200 and RG800 cards and the first- and second-generation chips — so the 96 GB
+        memory figure that circulates has no vendor document behind it and no memory figure
+        is given here.
+    workload: "Both"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        A part documented through the size of its cluster rather than its specification.
+        TMTPOST reported in April 2025 that Baidu had switched on a cluster of 30,000 P800s
+        and said it could train models of the DeepSeek class; Kunlunxin, meanwhile,
+        publishes no product page for the chip, and the only compute figure this tracker
+        can source comes from a TechInsights floorplan analysis rather than from Baidu. The
+        entry exists to carry that asymmetry.
+      performance_claims: >-
+        TechInsights says the P800's 345 FP16 TFLOPS "is comparable to that of the NVIDIA
+        A100 and Huawei Ascend 910B". TMTPOST reported that Robin Li announced the
+        30,000-chip cluster at Baidu's 2025 developer conference and that it can train
+        large AI models similar to DeepSeek's. Caixin Global reported in November 2025 that
+        Baidu's "M100 and M300 AI chips will debut in 2026 and 2027, respectively", the
+        M100 for inference and the M300 for both training and inference. None of these is a
+        measurement made here.
+      fabrication_note: >-
+        No foundry or process node is recorded: the TechInsights abstract states neither,
+        Kunlunxin publishes no datasheet, and the 7nm figure that circulates comes from
+        blog posts rather than from a teardown or a filing.
+    sources:
+      - url: "https://www.techinsights.com/node/61526"
+        title: "Baidu Kunlunxin P800 AI Accelerator Processor Floorplan Analysis | TechInsights"
+        date: "2026-05-07"
+      - url: "https://en.tmtpost.com/news/7547992"
+        title: "Baidu Activates Kunlun Chip Cluster Capable of Training DeepSeek-Like AI Models| TMTPOST"
+        date: "2025-04-25"
+      - url: "https://www.caixinglobal.com/2025-11-14/baidu-unveils-ambitious-ai-chip-roadmap-targeting-1-million-card-cluster-by-2030-102382580.html"
+        title: "Baidu Unveils Ambitious AI Chip Roadmap, Targeting 1 Million-Card Cluster by 2030 - Caixin Global"
+        date: "2025-11-14"
+      - url: "https://www.kunlunxin.com/"
+        title: "昆仑芯（北京）科技股份有限公司 (official site, product listing)"
+        date: null
+
+  - id: biren-br100
+    name_en: "BR100"
+    name_zh: "壁砺100"
+    name_pinyin: "Bìlì 100"
+    maker_id: biren-technology
+    maker_external: null
+    maker_name_en: "Biren Technology"
+    origin: "Domestic"
+    generation: "Biren's first GPGPU family, OAM module"
+    announced_date: null
+    mass_production_date:
+      value: null
+      evidence_grade: "press"
+      note: >-
+        No production date is published. Tom's Hardware reported in August 2022 that Biren
+        worked with Inspur on an eight-way BR100 OAM server "that will be sampling starting
+        Q4 2022", which is a sampling schedule and not a production date. Seven Biren
+        entities were added to the US Entity List the following year; see below.
+    specs:
+      peak_flops_p: 1.024
+      precision: "BF16"
+      sparsity_enabled: false
+      memory_gb: 64
+      memory_type: "HBM2E"
+      interconnect: "8 BLink; 2.3 TB/s external I/O bandwidth; PCIe Gen 5 x16 with CXL"
+      power_w: 550
+      evidence_grade: "operator"
+      claimant: "Biren Technology"
+      note: >-
+        Figures from Biren's own Hot Chips 34 presentation of August 2022, whose
+        specification slide gives peak performance as "2048 TOPS @ INT8", "1024 TFLOPS @
+        BF16", "512 TFLOPS @ TF32+" and "256 TFLOPS @ FP32" for an area of "1074mm2 @7nm"
+        with a transistor count of "77Billion", memory of "64GB HBM2E", "8 BLink" links
+        carrying "2.3TB/s external I/O bandwidth", a host interface of "PCIe Gen 5 x16 w/
+        CXL" and a form factor of "OAM with 550W Max TDP". The BF16 figure is recorded
+        above because it is the lower-precision floating-point figure the deck states. No
+        figure in the deck is marked as counting structural sparsity, and Tom's Hardware's
+        comparison table of 10 August 2022 marks the Nvidia tensor figures "With sparsity"
+        and the Biren figures not at all, so the figure above is read as dense. Biren's own
+        disclaimer on the deck is that the material is provided "as is" without warranty.
+    fabrication:
+      foundry: "TSMC"
+      node: "7nm"
+      evidence_grade: "press"
+      claimant: "Tom's Hardware"
+      note: >-
+        Biren's own deck gives "1074mm2 @7nm" and says the part is a "7nm chiplet design
+        with CoWoS packaging", but names no foundry. Tom's Hardware reported on 10 August
+        2022 that "Biren says that both of its chips are made using TSMC's 7nm-class
+        fabrication process (without elaborating whether it uses N7, N7+, or N7P)". The
+        foundry therefore rests on a trade publication's account of what Biren said rather
+        than on the deck, which is why the whole block is graded press although its node
+        comes from the maker.
+    workload: "Both"
+    export_control_status:
+      value: >-
+        Seven Biren entities, among them Shanghai Biren Intelligent Technology Co., Ltd.
+        (listed with the aliases Biren and Biren Technology), were added to the Entity List
+        effective 17 October 2023, with a licence requirement for all items subject to the
+        EAR and a licence review policy of presumption of denial.
+      evidence_grade: "filing"
+      note: >-
+        From the Bureau of Industry and Security rule "Entity List Additions", published in
+        the Federal Register of 19 October 2023 and effective 17 October 2023. The rule
+        gives the reason as "This activity is contrary to U.S. national security and
+        foreign policy interests under Sec. 744.11 of the EAR". It names companies, not
+        products, and this tracker has not established what the listing changed for any
+        particular part.
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The part in this dataset whose maker published a full specification table itself,
+        slide by slide at Hot Chips in 2022, and whose maker was then placed on the US
+        Entity List the following year. That pairing is the point of the entry: the figures
+        are better documented than for most domestic accelerators here, and the commercial
+        path behind them was cut by an export-control action rather than by anything in the
+        silicon. The foundry is the weak link in the record even so, because Biren's deck
+        names a node and a packaging technology but no fab.
+      performance_claims: >-
+        Biren's Hot Chips 34 deck claims an average speedup of about 2.6 times over an
+        Nvidia A100 across the deep-learning workloads it benchmarks, with individual
+        results between 2.4 and 2.8 times. Those are Biren's own measurements, presented
+        with its disclaimer that the material is provided "as is", and no test condition
+        was checked here.
+    sources:
+      - url: "https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf"
+        title: "壁仞 BR100 GPGPU: Accelerating Datacenter Scale AI Computing (Hot Chips 34)"
+        date: "2022-08-22"
+      - url: "https://www.tomshardware.com/news/chinese-biren-rolls-out-new-gpus-with-77-billion-transistors-2-pflops-of-ai-performance"
+        title: "Chinese Biren's New GPUs Have 77 Billion Transistors, 2 PFLOPS of AI Performance"
+        date: "2022-08-10"
+      - url: "https://www.govinfo.gov/content/pkg/FR-2023-10-19/html/2023-23048.htm"
+        title: "Entity List Additions"
+        date: "2023-10-19"
+
+  - id: biren-br104
+    name_en: "BR104"
+    name_zh: "壁砺104"
+    name_pinyin: "Bìlì 104"
+    maker_id: biren-technology
+    maker_external: null
+    maker_name_en: "Biren Technology"
+    origin: "Domestic"
+    generation: "Biren's first GPGPU family, PCIe card"
+    announced_date: null
+    mass_production_date:
+      value: null
+      evidence_grade: "press"
+      note: >-
+        No production date is published for this card, and the launch coverage consulted
+        gives a sampling schedule only for the BR100 OAM server. Seven Biren entities were
+        added to the US Entity List in October 2023; see below.
+    specs:
+      peak_flops_p: 0.512
+      precision: "BF16"
+      sparsity_enabled: false
+      memory_gb: 32
+      memory_type: "HBM2E"
+      interconnect: "PCIe 5.0 x16 with CXL; up to 3-way multi-GPU"
+      power_w: 300
+      evidence_grade: "press"
+      claimant: "Tom's Hardware"
+      note: >-
+        Figures from Tom's Hardware of 10 August 2022, whose comparison table gives the
+        BR104 128 FP32 TFLOPS, 256 TF32+ TFLOPS, 512 BF16 TFLOPS and 1024 INT8 in an "FHFL
+        Card" form factor at 300 W, and whose text says the card has "32GB of HBM2E memory
+        with a 2048-bit interface (819 GB/s)" and "will ship in a FHFL dual-wide PCIe card
+        form-factor and support up to 3-way multi-GPU configuration". The table marks the
+        Nvidia tensor figures "With sparsity" and the Biren figures not at all, so the BF16
+        figure above is read as dense; the table leaves the BR104's transistor count as a
+        question mark, so none is recorded. The publication adds that "we can speculate
+        that BR100 basically uses two BR104s, though the developer has not formally
+        confirmed that", which is its speculation and is not recorded as a fact here.
+        Biren's own Hot Chips 34 deck shows the BR104 on its product-line slide and
+        publishes no figure for it, which is why this entry is graded press where the
+        BR100's specifications are graded operator.
+    fabrication:
+      foundry: "TSMC"
+      node: "7nm"
+      evidence_grade: "press"
+      claimant: "Tom's Hardware"
+      note: >-
+        Tom's Hardware reported on 10 August 2022 that "Biren says that both of its chips
+        are made using TSMC's 7nm-class fabrication process (without elaborating whether it
+        uses N7, N7+, or N7P)". Biren's own deck names no foundry for either part.
+    workload: "Both"
+    export_control_status:
+      value: >-
+        Seven Biren entities, among them Shanghai Biren Intelligent Technology Co., Ltd.
+        (listed with the aliases Biren and Biren Technology), were added to the Entity List
+        effective 17 October 2023, with a licence requirement for all items subject to the
+        EAR and a licence review policy of presumption of denial.
+      evidence_grade: "filing"
+      note: >-
+        From the Bureau of Industry and Security rule "Entity List Additions", published in
+        the Federal Register of 19 October 2023 and effective 17 October 2023. The rule
+        names companies, not products.
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The PCIe sibling of the BR100, and the entry that shows where a maker's own
+        disclosure stopped. Biren presented the BR100's full specification table at Hot
+        Chips 34 and put the BR104 on the same product-line slide without a figure beside
+        it, so everything recorded here comes from trade coverage of the launch instead and
+        is graded accordingly. The same Entity List action covers both parts.
+    sources:
+      - url: "https://www.tomshardware.com/news/chinese-biren-rolls-out-new-gpus-with-77-billion-transistors-2-pflops-of-ai-performance"
+        title: "Chinese Biren's New GPUs Have 77 Billion Transistors, 2 PFLOPS of AI Performance"
+        date: "2022-08-10"
+      - url: "https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf"
+        title: "壁仞 BR100 GPGPU: Accelerating Datacenter Scale AI Computing (Hot Chips 34)"
+        date: "2022-08-22"
+      - url: "https://www.govinfo.gov/content/pkg/FR-2023-10-19/html/2023-23048.htm"
+        title: "Entity List Additions"
+        date: "2023-10-19"
+
+  - id: metax-c500
+    name_en: "MetaX C500"
+    name_zh: "曦云C500"
+    name_pinyin: "Xīyún C500"
+    maker_id: metax
+    maker_external: null
+    maker_name_en: "MetaX Integrated Circuits"
+    origin: "Domestic"
+    generation: "Xiyun (曦云) C-series, PCIe flagship"
+    announced_date: null
+    mass_production_date:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        MetaX's own milestones page records "MetaX C500 entered mass production and
+        shipment" in December 2023, after a tape out in December 2022 and testing completed
+        within five hours of bring up in June 2023. The page gives months, not days, so no
+        date is entered.
+    specs:
+      peak_flops_p: null
+      precision: "unspecified"
+      memory_gb: 64
+      memory_type: null
+      interconnect: "MetaXLink, 2-way or 4-way card-to-card"
+      power_w: 350
+      evidence_grade: "operator"
+      claimant: "MetaX"
+      note: >-
+        MetaX's own product page lists a "Single card equipped with 64GB GPU Memory,
+        featuring end-to-end ECC protection", "MetaXLink interconnect technology supports
+        high-speed 2-way or 4-way card-to-card interconnection", virtualisation "with
+        software-defined partitioning at a granularity as fine as 1%", and a "Full-height,
+        full-length, dual-slot PCIe card with a Maximum Board Power of 350W". It describes
+        the card as delivering "powerful multi-precision computing power" and publishes no
+        FLOPS figure at any precision, and it does not state the memory type, so neither is
+        entered. A 128 TFLOPS FP16 figure and an HBM2e label circulate in third-party
+        specification databases; neither could be traced to a MetaX document for this
+        entry, so neither is used.
+    workload: "Both"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The part behind MetaX's listing. The company's own milestones page dates the C500's
+        tape out to December 2022 and its entry into mass production and shipment to
+        December 2023, then records 1,000-card clusters in Shanghai and Hong Kong, a
+        3,000-card OAM cluster in Beijing and a liquid-cooled 3,000-card cluster in
+        Hangzhou; MetaX listed on the STAR Market in December 2025. What the product page
+        does not carry is a compute figure at any precision, which puts the C500 alongside
+        the MTT S4000 here: architecture, memory and board power disclosed, performance
+        withheld.
+      fabrication_note: >-
+        No foundry or process node is recorded: MetaX's page for the C500 names neither,
+        and unlike its page for the newer C600 it makes no claim about where the part is
+        made.
+    sources:
+      - url: "https://www.metax-tech.com/en/goods/prod.html?cid=107&id=21"
+        title: "MetaX C500 (official product page)"
+        date: null
+      - url: "https://www.metax-tech.com/en/about/milestone.html"
+        title: "Milestones — About METAX (official page)"
+        date: null
+
+  - id: metax-c600
+    name_en: "MetaX C600"
+    name_zh: "曦云C600"
+    name_pinyin: "Xīyún C600"
+    maker_id: metax
+    maker_external: null
+    maker_name_en: "MetaX Integrated Circuits"
+    origin: "Domestic"
+    generation: "Xiyun (曦云) C-series, OAM 2.0 module"
+    announced_date: null
+    mass_production_date:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        MetaX's own milestones page records the C600 tape out in October 2024 and its bring
+        up in July 2025, and records no mass-production milestone for it, where it records
+        one for the C500. No production date is therefore given.
+    specs:
+      peak_flops_p: null
+      precision: "unspecified"
+      memory_gb: null
+      memory_type: null
+      interconnect: "MetaXLink and MetaXLink-E, supporting supernodes of up to 128 GPUs"
+      power_w: 1000
+      evidence_grade: "operator"
+      claimant: "MetaX"
+      note: >-
+        MetaX's own product page lists an "OAM 2.0 compliant form factor module with a
+        Maximum Board Power of 1000W" and an "Ultra-low-latency MetaXLink interconnect and
+        flexible, scalable MetaXLink-E interface, supporting supernodes of up to 128 GPUs".
+        On memory it says only that the module is "equipped with of ultra-high-capacity GPU
+        memory, featuring end-to-end ECC protection" — the English sentence is incomplete on
+        the page and states no capacity, and the Chinese page likewise says only 超大容量高带宽显存,
+        ultra-high-capacity high-bandwidth memory. No FLOPS figure is published at any
+        precision either, so neither a capacity, a memory type nor a compute figure is
+        entered.
+    workload: "Both"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        MetaX's OAM generation, and so far a part described rather than specified. Its
+        product page states a 1,000 W board power, OAM 2.0 compliance and support for
+        128-GPU supernodes, and states no memory capacity and no compute figure at any
+        precision. It is also the one entry here whose maker says the part is built on a
+        domestic process, a claim MetaX does not make for the C500 and the kind of claim
+        the Ascend entries' foundry disputes turn on.
+      fabrication_note: >-
+        No foundry or process node is recorded. MetaX names neither, but it does say the
+        C600 is "engineered on its proprietary GPGPU architecture and domestic advanced
+        process technology" and is "A new generation of general-purpose GPU product based
+        on a domestic supply chain, ensuring stability and controllability". A claim to be
+        made domestically is not a foundry, so no foundry is entered; MetaX makes no such
+        claim on its C500 page.
+    sources:
+      - url: "https://www.metax-tech.com/en/goods/prod.html?cid=107&id=68"
+        title: "MetaX C600 (official product page)"
+        date: null
+      - url: "https://www.metax-tech.com/en/about/milestone.html"
+        title: "Milestones — About METAX (official page)"
+        date: null
+
+  - id: hanguang-800
+    name_en: "Hanguang 800"
+    name_zh: "含光800"
+    name_pinyin: "Hánguāng 800"
+    maker_id: t-head
+    maker_external: null
+    maker_name_en: "T-Head Semiconductor"
+    origin: "Domestic"
+    generation: "T-Head's first AI inference NPU"
+    announced_date: "2019-09-25"
+    mass_production_date:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        No production date is published. Alibaba Cloud's launch post of 28 October 2019
+        says the chip "has already been applied and tested in some of the core business
+        units of Alibaba Group" and that "An AI cloud service developed based on Hanguang
+        800 was also launched" at the 2019 Apsara Conference. Alibaba offers the part as a
+        cloud service rather than publishing a card datasheet, so there is no commercial
+        production date to record.
+    specs:
+      peak_flops_p: null
+      precision: "INT8"
+      memory_gb: null
+      memory_type: null
+      interconnect: "PCIe gen4 x16"
+      power_w: 280
+      evidence_grade: "operator"
+      claimant: "Alibaba Group"
+      note: >-
+        Figures from the Hot Chips 32 presentation of August 2020 by Yang Jiao, Liang Han,
+        Xin Long and team of Alibaba Group. Its implementation table gives the Hanguang 800
+        a peak performance of 825 INT8 TOPS at 700 MHz, a TDP of 280 W and a die area of
+        709 mm²; the architecture slide gives four cores on a ring bus, a "PCIE gen4 X16"
+        host interface and "192MB Local Memory (LM)" of distributed on-chip SRAM with "No
+        DDR", which is why no memory capacity is recorded. Alibaba publishes no
+        floating-point figure for the part, so peak compute is left empty rather than
+        filled with an integer-operations figure in a field this tracker prints as PFLOPS.
+    fabrication:
+      foundry: "TSMC"
+      node: "12nm"
+      evidence_grade: "operator"
+      claimant: "Alibaba Group"
+      note: >-
+        The same Hot Chips 32 implementation table gives the process as TSMC 12nm alongside
+        the 709 mm² die area. This is Alibaba's own statement about its own part, made in a
+        conference presentation rather than in a datasheet.
+    workload: "Inference"
+    last_verified: "2026-12-29"
+    narrative:
+      significance: >-
+        The first part from Alibaba's T-Head in this register, and the oldest entry here.
+        It is also the clearest case of a maker publishing performance in the unit that
+        suits its workload rather than the one a cross-vendor table wants: Alibaba states
+        825 INT8 TOPS and 78,563 ResNet-50 images per second, and no floating-point figure
+        at any precision, so this tracker's peak-compute column is empty for it by design
+        and not by omission. The entry also closes a gap the labs file flagged: Alibaba was
+        in this tracker as the developer of Qwen and nowhere in the silicon layer, although
+        its T-Head unit designs chips.
+      performance_claims: >-
+        Alibaba Cloud's launch post of October 2019 says "the peak performance of the new
+        chip reached a whopping 78,563 images per second" on the ResNet-50 test and that
+        "The peak efficiency of the chip also reached 500 IPS/W", calling the first "four
+        times higher than the second best AI chip in the world" and the second "3.3 times
+        higher than the second best option". It also says "A Hanguang 800 chip can offer
+        the computing power equivalent to 10 traditional GPUs" and that in the Hangzhou
+        City Brain deployment "previously 40 GPUs were needed" where "the same job could be
+        done with only 4 Hanguang 800 chips", cutting latency "from 300 to 150
+        milliseconds". Those are Alibaba's claims, published with no test conditions for
+        the comparisons, and none was verified here.
+    sources:
+      - url: "https://www.alibabacloud.com/blog/announcing-hanguang-800-alibabas-first-ai-inference-chip_595482"
+        title: "Announcing Hanguang 800: Alibaba's First AI-Inference Chip"
+        date: "2019-10-28"
+      - url: "https://hc32.hotchips.org/assets/program/conference/day2/HotChips2020_ML_Inference_Alibaba_HanguangNPU_final.pdf"
+        title: "Hanguang 800 NPU – The Ultimate AI Inference Solution for Data Centers (Hot Chips 32)"
+        date: "2020-08-18"
 
   - id: nvidia-h800
     name_en: "H800"

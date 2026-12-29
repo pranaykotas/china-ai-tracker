@@ -1,8 +1,16 @@
 images/cards/accelerators-ascend-910.png	ba999fad83c43e4695b107acb98fd5b0
+images/cards/accelerators-ascend-910b.png	3054f4bbf5ab78ea9215bea820ea3c3e
 images/cards/accelerators-ascend-910c.png	7bd1f14f7d102df2e38476a605fcd924
+images/cards/accelerators-biren-br100.png	d4b32df659f60bb365bee6629443b093
+images/cards/accelerators-biren-br104.png	57a5ab4adc8dbd66a0dda239bcf0a05c
+images/cards/accelerators-hanguang-800.png	1e7ceb8e394662c378dcaadea8375933
+images/cards/accelerators-kunlunxin-p800.png	23ac84c634053e6e6899e17f1d331dda
+images/cards/accelerators-metax-c500.png	deb02fc18cab65af46aadaa14aff3e70
+images/cards/accelerators-metax-c600.png	a8caf49e611e54a685ab0a3349765cdd
 images/cards/accelerators-mtt-s4000.png	1ad1217467572135370b89fc88d163ab
 images/cards/accelerators-nvidia-h20.png	641b21ad7f67c674d938b1142dc56526
 images/cards/accelerators-nvidia-h800.png	a2c2af6969b34538ee730adb024922ae
+images/cards/accelerators-siyuan-590.png	02721248e6f08bef7799e626eafa45cd
 images/cards/factories-hohhot-cmcc-aidc.png	5fb91d6d7433c891b8856665073e0ea2
 images/cards/factories-qingyang-unicom-aidc.png	5b03aebb181bbeb65c4c7eacd3d12806
 images/cards/factories-wuhan-aicc.png	44c4fe85ea339bd3af9d7976b95759d9
@@ -22,4 +30,4 @@ images/cards/models-kimi-k2.png	42d240b3b4881a807a45df2af3fb3924
 images/cards/models-minicpm4-8b.png	c78d91453f25aed6c4ef799736c27ac0
 images/cards/models-qwen3-235b-a22b.png	9bb1abdd569a036aa88a4fe16a3e20d1
 images/cards/models-xing4-1-preview.png	31df9684682b864a84c7dfbfbe0aa6bf
-images/cards/site.png	bb93a809501c7e297ea160b1f2bfbf05
+images/cards/site.png	b140f1097fe8419b69a4aa6a52908cbc

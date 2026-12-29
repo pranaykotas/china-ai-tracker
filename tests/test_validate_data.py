@@ -438,8 +438,8 @@ def test_a_block_that_states_no_value_does_not_count_towards_the_grade(empty):
 
 
 def test_accelerator_entry_grade_ignores_an_absent_fabrication_block():
-    """Three of the five seed entries name no foundry; an absent block must not be
-    read as well evidenced, and must not drag the badge down either."""
+    """Several entries name no foundry; an absent block must not be read as well
+    evidenced, and must not drag the badge down either."""
     e = {"specs": {"value": 1, "evidence_grade": "operator"},
          "mass_production_date": {"value": None, "evidence_grade": "operator"}}
     assert entry_grade(e, vd.ACCELERATOR_KEY_FACTS) == "operator"
@@ -452,7 +452,10 @@ def test_seed_accelerator_entry_grades_are_known_values():
     repo = Path(__file__).resolve().parents[1]
     entries = vd.load_dataset(str(repo / "data" / "accelerators.yml"), "accelerators")
     grades = {a["id"]: entry_grade(a, vd.ACCELERATOR_KEY_FACTS) for a in entries}
-    assert set(grades) == {"ascend-910", "ascend-910c", "mtt-s4000", "nvidia-h800", "nvidia-h20"}
+    assert set(grades) == {"ascend-910", "ascend-910b", "ascend-910c", "mtt-s4000",
+                           "siyuan-590", "kunlunxin-p800", "biren-br100", "biren-br104",
+                           "metax-c500", "metax-c600", "hanguang-800",
+                           "nvidia-h800", "nvidia-h20"}
     assert all(g in vd.EVIDENCE_GRADES for g in grades.values())
 
 

@@ -4,7 +4,7 @@
 # One entry per model developer. A lab is here because it ships models, not because it
 #   makes chips: the chip firms belong to the China Semiconductor Tracker
 #   (../china-semicon, fabs-china.pranaykotas.com). Alibaba appears here as the developer
-#   of Qwen, and nowhere in accelerators.yml, even though its T-Head unit designs silicon.
+#   of Qwen; its T-Head unit's Hanguang 800 is in accelerators.yml, under T-Head, not here.
 #
 # Category:        Independent Lab | Tech-Giant Programme | Industry Incumbent | Academic/Institute
 # Listing status:  Private | Listed | Subsidiary of a listed parent | Not disclosed
