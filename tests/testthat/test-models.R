@@ -130,9 +130,21 @@ test_that("a named training part that resolves to no SKU leaves trained_on empty
   expect_length(seed_models$trained_on[[which(seed_models$id == "deepseek-v4-1-flash")]], 0)
   expect_equal(by_id("trained_on_grade", "deepseek-v4-1-flash"), "operator")
   expect_equal(by_id("entry_grade", "deepseek-v4-1-flash"), "operator")
-  # GLM-5.4's parameter total is a count of unique stored weights, not effective depth
+})
+
+test_that("a parameter total this tracker summed itself is inferred, not operator", {
+  by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
+  # GLM-5.4: Z.ai states no total, so 754 is this tracker's sum over the published
+  # safetensors files. It is a count of unique stored weights, not effective depth.
+  # Grading it operator would put words in Z.ai's mouth on the page, and Epoch AI's
+  # identical sum for GLM-5.1 is press, so this cannot stand stronger than inferred.
+  # The entry grade follows the weakest key fact wherever that lands: a grade is not
+  # a quality score, and nothing here may be graded upward to flatter the entry.
   expect_equal(by_id("params_total", "glm-5-4"), 754)
-  expect_equal(by_id("entry_grade", "glm-5-4"), "operator")
+  expect_equal(by_id("params_total_grade", "glm-5-4"), "inferred")
+  expect_equal(by_id("weights_grade", "glm-5-4"), "operator")
+  expect_equal(by_id("release_date_grade", "glm-5-4"), "operator")
+  expect_equal(by_id("entry_grade", "glm-5-4"), "inferred")
 })
 
 test_that("every benchmark claim in the dataset names its claimant and is graded as a claim", {
