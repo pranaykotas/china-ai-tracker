@@ -1,7 +1,7 @@
 ---
 title: "Hy4.1 flash"
-subtitle: "Tencent Hunyuan | released date unrecorded"
-description: "The only release in this register whose date is not recorded."
+subtitle: "Tencent Hunyuan | released December 2026"
+description: "Tencent's card sets out the architecture in more detail than any other card read for this dataset — 42 backbone layers, 512 routed experts with 16 active, …"
 format:
   html:
     open-graph:
@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The only release in this register whose date is not recorded. Tencent's card sets out the architecture in more detail than any other card read for this dataset — 42 backbone layers, 512 routed experts with 16 active, a SigLIP2 vision encoder, a separate 0.85-billion-parameter drafter for speculative decoding — and states neither when the weights were published, nor how many tokens trained them, nor what hardware did it. Aggregator sites give a December 2026 date; none of them is a source this tracker will cite, so the field is left out rather than filled.
+Tencent's card sets out the architecture in more detail than any other card read for this dataset — 42 backbone layers, 512 routed experts with 16 active, a SigLIP2 vision encoder, a separate 0.85-billion-parameter drafter for speculative decoding — and states neither when the weights were published, nor how many tokens trained them, nor what hardware did it. Even the release date here is the Hugging Face repository's creation timestamp, because the developer supplied none and the aggregator sites that give one are not sources this tracker will cite.
 :::
 
 
@@ -27,7 +27,7 @@ The only release in this register whose date is not recorded. Tencent's card set
 | | |
 |---|---|
 | **Developer** | <a href="../labs/tencent-hunyuan.html">Tencent Hunyuan</a> |
-| **Released** | Not disclosed |
+| **Released** | Hugging Face says: 22 December 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Weights** | Tencent says: Open-with-restrictions (Tencent Hy License) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Parameters** | Tencent says: 220B parameters in total, 12B activated per token <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Architecture** | MoE |
@@ -37,7 +37,9 @@ The only release in this register whose date is not recorded. Tencent's card set
 
 **Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
 
-**Tracker's note on the weights:** The card's metadata names the licence tencent-hy-license and the card calls it the Tencent Hy License. Its terms were not read for this entry, so the release is recorded as open with restrictions on the strength of the bespoke licence alone.
+**Tracker's note on the release date:** Tencent's card states no release date. The Hugging Face API gives the repository a createdAt of 2026-12-22T12:27:47Z and a last modification two days later, so the date recorded here is when the weights were published, not when Tencent announced anything. Epoch AI carries no row for this release.
+
+**Tracker's note on the weights:** The Tencent Hy License, Version 1.0 says of itself that it "is derived from the Apache License, Version 2.0" "with modifications, mainly the additional commercial terms for large Model-as-a-Service" businesses in Section 10, and that it "is not the Apache License, Version 2.0". Section 10.2 sets those terms at US$50 million of revenue in any consecutive twelve-month period or more than 100 million monthly active users in any calendar month.
 
 **Tracker's note on the parameter counts:** The card gives 220 billion including 64 billion Engram n-gram embedding parameters, and 155.5 billion excluding Engram, the vision encoder and the speculative-decoding drafter. The inclusive figure is recorded.
 
@@ -56,7 +58,7 @@ No accelerator is recorded for this release. That is an absence of evidence abou
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Tencent says: MMLU, 5-shot: 88.7 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** Tencent's own few-shot results for the base model. The card warns that the base model sometimes fails to follow the expected answer format under few-shot evaluation, which may depress these scores, and its own table shows the earlier Hy4 Base ahead on most rows.
+    - **Tracker's note:** Tencent's own few-shot results for the base model. The card warns that the base model sometimes fails to follow the expected answer format under few-shot evaluation, which may depress these scores, and its own table shows the earlier Hy4 Base ahead on all 27 rows of it, with no tie.
 - Tencent says: C-Eval, 5-shot: 92 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Tencent says: OSWorld 2.1, task success: 74.9 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
     - **Tracker's note:** A post-training figure, which Tencent gives as 6.8 points above Hy4 flash.

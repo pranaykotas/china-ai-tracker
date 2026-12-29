@@ -83,7 +83,7 @@ Changes made: the rows are filtered to Chinese organisations and selected column
 ## Sources
 
 - [moonshotai/Kimi-K3 · Hugging Face](https://huggingface.co/moonshotai/Kimi-K3)
-- [GitHub - MoonshotAI/Kimi-K3: Open Frontier Intelligence](https://github.com/MoonshotAI/Kimi-K3)
+- [MoonshotAI/Kimi-K3 repository README](https://github.com/MoonshotAI/Kimi-K3)
 - [Kimi K3 License](https://huggingface.co/moonshotai/Kimi-K3/raw/main/LICENSE)
 - [Kimi K3: second only to Fable 5 on AA-Briefcase](https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark) (21 Jul 2026)
 - [Notable AI Models dataset (CSV), Epoch AI](https://epoch.ai/data/notable_ai_models.csv) (29 Dec 2026)

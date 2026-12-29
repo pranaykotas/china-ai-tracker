@@ -49,9 +49,9 @@ labs:
     narrative:
       significance: >-
         DeepSeek's V3 technical report names the training cluster, the interconnect and the
-        GPU-hour cost. It is the fullest hardware disclosure in this file: the two other
-        labs that name a part, Moonshot and the Xingchen AGI Lab, give the part without the
-        hours.
+        GPU-hour cost. It is the fullest hardware disclosure in this file: the three other
+        labs that name a part — Moonshot, the Xingchen AGI Lab and Baidu — give the part
+        without the hours.
       what_it_builds: >-
         The DeepSeek-V3 and DeepSeek-R1 lines, released with downloadable weights.
     sources:
@@ -153,11 +153,12 @@ labs:
         In the copy of Epoch AI's notable-models dataset read on 28 December 2026, Alibaba
         was the sole organisation credited on 38 of the Chinese-organisation rows, against
         DeepSeek's 11; counting rows where it shares the credit gives 40. Epoch rebuilds
-        that file daily, so the counts move. Alibaba is also the developer about which this
-        file records least: it publishes model cards and licences but no training hardware,
-        and the programme has no finances of its own to read.
+        that file daily, so the counts move. Alibaba publishes model cards and licences in
+        detail and no training hardware at all, and the programme has no finances of its own
+        to read, so the entry rests on its releases alone.
       what_it_builds: >-
-        The Qwen open-weight series, released under Apache 2.0.
+        The Qwen open-weight series, from the Apache 2.0 Qwen3 models to
+        Qwen3.8-2.4T-A95B under a licence of Qwen's own.
     sources:
       - url: "https://huggingface.co/Qwen/Qwen3-235B-A22B"
         title: "Qwen/Qwen3-235B-A22B model card, Hugging Face"
@@ -210,9 +211,10 @@ labs:
     narrative:
       significance: >-
         A carrier's in-house lab rather than a start-up, and the one developer here whose
-        own technical report names the domestic part it trained on by SKU. Its weights are
-        published under Apache 2.0 by China Telecom Artificial Intelligence Technology
-        (Beijing) Co., Ltd.
+        own technical report names the domestic part it trained on by SKU. The
+        Xing4.1-Preview weights are published under Apache 2.0 by China Telecom Artificial
+        Intelligence Technology (Beijing) Co., Ltd.; the TeleChat3 repository names no
+        licence at all.
       what_it_builds: >-
         The TeleChat lineage and the Xing 4 agentic models.
     sources:
@@ -231,9 +233,8 @@ labs:
     compute_disclosed:
       value: >-
         Meituan says LongCat-2.0 was trained from scratch and is served entirely on
-        domestic silicon, which Reuters reported as a cluster of 50,000 Chinese-made
-        processors. The model card calls the hardware "AI ASIC superpods" and names no
-        maker and no part.
+        domestic silicon, on a cluster of 50,000 Chinese-made processors. The model card
+        calls the hardware "AI ASIC superpods" and names no maker and no part.
       accelerators: []
       evidence_grade: "press"
       claimant: "Reuters"

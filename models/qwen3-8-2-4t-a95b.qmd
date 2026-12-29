@@ -39,7 +39,7 @@ Set beside this tracker's Qwen3-235B-A22B entry from April 2025, the same progra
 
 **Tracker's note on the release date:** Epoch AI's dataset gives 8 August 2026. The model card carries no release date; its citation block gives August 2026 without a day.
 
-**Tracker's note on the weights:** The licence field on the card names a bespoke `qwen3.8-max` licence rather than the Apache 2.0 under which the Qwen3 open-weight models shipped, so the release is recorded as open with restrictions. The terms themselves were not read for this entry, so nothing is said here about what they restrict.
+**Tracker's note on the weights:** The card names a bespoke Qwen3.8-Max License rather than the Apache 2.0 under which the Qwen3 open-weight models shipped. The grant is MIT-style, with two conditions: a product with more than 100,000,000 monthly active users or US$20,000,000 in monthly revenue must display the model name prominently in its interface; and a Model-as-a-Service or "AI Work Assistant" business whose aggregate revenue passes US$50,000,000 over any consecutive twelve months "shall obtain a separate license from Qwen before Using the Software" commercially, internal use excepted.
 
 ## What It Is
 

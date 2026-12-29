@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-A carrier's in-house lab rather than a start-up, and the one developer here whose own technical report names the domestic part it trained on by SKU. Its weights are published under Apache 2.0 by China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd.
+A carrier's in-house lab rather than a start-up, and the one developer here whose own technical report names the domestic part it trained on by SKU. The Xing4.1-Preview weights are published under Apache 2.0 by China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd.; the TeleChat3 repository names no licence at all.
 :::
 
 **Chinese name:** 星辰 (Xīngchén)

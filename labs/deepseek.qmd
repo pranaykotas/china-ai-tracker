@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-DeepSeek's V3 technical report names the training cluster, the interconnect and the GPU-hour cost. It is the fullest hardware disclosure in this file: the two other labs that name a part, Moonshot and the Xingchen AGI Lab, give the part without the hours.
+DeepSeek's V3 technical report names the training cluster, the interconnect and the GPU-hour cost. It is the fullest hardware disclosure in this file: the three other labs that name a part — Moonshot, the Xingchen AGI Lab and Baidu — give the part without the hours.
 :::
 
 **Chinese name:** 深度求索 (Shēndù Qiúsuǒ)

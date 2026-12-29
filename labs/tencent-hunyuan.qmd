@@ -50,7 +50,7 @@ This lab has disclosed nothing about the silicon it trains on that this tracker 
 
 ## Releases Tracked Here
 
-- [Hy4.1 flash](../models/hy4-1-flash.html), date unrecorded
+- [Hy4.1 flash](../models/hy4-1-flash.html), 22 Dec 2026
     - Trained on: Not disclosed
 
 ## Sources

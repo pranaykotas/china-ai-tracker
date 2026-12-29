@@ -53,7 +53,7 @@ A mixture-of-experts language model with 1.6 trillion total parameters, about 48
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** This is the strongest domestic-silicon claim in the dataset and it resolves to nothing. Reuters reported that Meituan said LongCat-2.0 "was trained from scratch using 50,000 domestic chips" and made the claim "without naming the chipmaker". The model card says only that "[b]oth the full training run and the large-scale deployment are built entirely on AI ASIC superpods" — ASICs rather than GPUs, and no part, no maker and no cluster count. Nothing in either document identifies a SKU, so this list is empty. Meituan's own stability work has been reported as using Huawei's collective communication library, but a communication library is not a part, and no source opened for this entry names one.
+**Tracker's note:** This is the strongest domestic-silicon claim in the dataset and it resolves to nothing. Reuters reported that Meituan said LongCat-2.0 "was trained from scratch using 50,000 domestic chips" and made the claim "without naming the chipmaker". The model card says only that "[b]oth the full training run and the large-scale deployment are built entirely on AI ASIC superpods" — ASICs rather than GPUs, and no part, no maker and no cluster count. Nothing in either document identifies a SKU, so this list is empty.
 
 ## Claimed Benchmark Scores
 

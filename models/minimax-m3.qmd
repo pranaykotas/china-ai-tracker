@@ -39,7 +39,7 @@ The entry with no benchmark block, because MiniMax attributes the figures on its
 
 **Tracker's note on the release date:** Epoch AI's dataset gives 1 June 2026. The model card carries no release date; the paper it links was published on 11 June 2026.
 
-**Tracker's note on the weights:** The card's metadata names the licence `minimax-community`, a bespoke community licence rather than an OSI one, which is why the release is recorded as open with restrictions. Its terms were not read for this entry.
+**Tracker's note on the weights:** The MiniMax Community License grants permission "to deal in the Software for non-commercial purposes"; commercial use is a carve-out with conditions attached, not the default. A commercial user must display "Built with MiniMax M3", notify MiniMax once, and above US$20 million of yearly revenue obtain prior written authorisation. An appendix prohibits military use, content that exploits or harms minors, deliberate disinformation and discriminatory content. The weights are downloadable, so the release is recorded as open with restrictions, but the restriction reaches further here than on any other entry in this register.
 
 **Tracker's note on the parameter counts:** The card's text gives about 428 billion and its metadata panel 427 billion; Epoch AI's row gives 428 billion.
 

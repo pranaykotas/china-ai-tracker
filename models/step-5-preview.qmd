@@ -39,7 +39,7 @@ StepFun publishes its headline comparison as a chart image rather than a table, 
 
 **Tracker's note on the release date:** Epoch AI's dataset gives 18 September 2026. The model card carries no release date; the evaluation results on it are marked as of 20 September 2026.
 
-**Tracker's note on the weights:** The card's metadata licence field reads "other" and its licence section names the StepFun Model License 1.0, which it describes as Apache-2.0-style with added attribution and commercial-use conditions. Those conditions are why the release is recorded as open with restrictions rather than as Apache 2.0.
+**Tracker's note on the weights:** The card's metadata licence field reads "other" and its licence section names the StepFun Model License 1.0, which it describes as Apache-2.0-style with added attribution and commercial-use conditions. Those conditions are why the release is recorded as open with restrictions rather than as Apache 2.0. Epoch AI's row disagrees, giving the model's accessibility as "API access" and no open weights, and links StepFun's API documentation: the row describes the hosted product. The Hugging Face repository is public and ungated and carries the weights in 28 safetensors shards, which is what is recorded here.
 
 **Tracker's note on the parameter counts:** The card gives 600 billion; its metadata panel counts 604 billion.
 

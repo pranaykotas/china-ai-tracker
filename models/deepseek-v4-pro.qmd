@@ -37,7 +37,7 @@ The release that drew the domestic accelerator makers in on the day it shipped, 
 
 **Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
 
-**Tracker's note on the release date:** Epoch AI's notable-models dataset gives 24 April 2026 for both V4-Pro and the smaller V4-Flash. The model card carries no release date and no changelog; TrendForce's report on the day-zero chip adaptations is dated 29 April 2026.
+**Tracker's note on the release date:** Epoch AI's notable-models dataset gives 24 April 2026 for both V4-Pro and the smaller V4-Flash. The model card carries no release date and no changelog; the paper it links is shown on that page as published on 26 April, and TrendForce's report on the day-zero chip adaptations is dated 29 April 2026.
 
 **Tracker's note on the weights:** The model card's metadata declares the licence as MIT and the card says the repository and the weights are both licensed under it, which is the same footing as R1 and a step beyond V3's separate Model License.
 

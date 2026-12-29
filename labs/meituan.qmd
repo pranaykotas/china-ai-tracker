@@ -46,7 +46,7 @@ The LongCat series, from the 560-billion-parameter LongCat-Flash to the 1.6-tril
 
 ## Compute It Has Disclosed
 
-Reuters reported: Meituan says LongCat-2.0 was trained from scratch and is served entirely on domestic silicon, which Reuters reported as a cluster of 50,000 Chinese-made processors. The model card calls the hardware "AI ASIC superpods" and names no maker and no part. <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
+Reuters reported: Meituan says LongCat-2.0 was trained from scratch and is served entirely on domestic silicon, on a cluster of 50,000 Chinese-made processors. The model card calls the hardware "AI ASIC superpods" and names no maker and no part. <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
 - **Accelerators named:** none this tracker can resolve to a SKU.
 
