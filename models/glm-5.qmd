@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The base that GLM-5.4 later looped. Z.ai says GLM-5 cut its layer count to 80 and scaled to 256 experts to hold down expert-parallel communication, and the same 744-billion-parameter base carries through GLM-5.1 and GLM-5.2 to GLM-5.3, which Z.ai says changed nothing but the post-training. One pre-training run therefore stands behind most of a year of Z.ai releases, which is worth holding in view before reading each as a fresh scaling step.
+The base that GLM-5.4 later looped. Z.ai says GLM-5 cut its layer count to 80 and scaled to 256 experts to hold down expert-parallel communication, and the same base carries into GLM-5.1, whose weight files hold the same 753,864,139,008 parameters as GLM-5's. It does not carry unchanged all the way to GLM-5.3: the GLM-5.2 and GLM-5.3 files hold 753,329,940,480, a different number, so something changed in the weights between GLM-5.1 and GLM-5.2 that Z.ai has not described. What Z.ai does say is that GLM-5.3 adds no pre-training to GLM-5.2's base. Those two statements are worth holding in view before reading each release in the line as a fresh scaling step.
 :::
 
 
@@ -41,7 +41,7 @@ The base that GLM-5.4 later looped. Z.ai says GLM-5 cut its layer count to 80 an
 
 **Tracker's note on the weights:** The card's metadata declares MIT and the repository carries no LICENSE file of its own, so the metadata field is the whole of the grant on offer. That is looser than the bespoke licences Z.ai attached to GLM-5.3 and GLM-5.4, which followed.
 
-**Tracker's note on the parameter counts:** The card gives 744 billion. Hugging Face's metadata panel counts 753,864,139,008 parameters from the same weight files, because it also counts the embeddings and the multi-token-prediction head that the card's headline figure leaves out.
+**Tracker's note on the parameter counts:** The card and the technical report give 744 billion, and the two figures a reader can reach do not reconcile. Table 10 of the report states the convention: "When counting parameters, for all models we include the parameters of MTP layers but not word embeddings and the output layer." Hugging Face's metadata panel counts 753,864,139,008 in the same files, about 9.86 billion more. The excluded word embeddings and output layer account for only about 1.90 billion of that, on the table's own vocabulary of 154,880 and hidden dimension of 6,144 counted twice, the embeddings being untied from the output layer; the remainder is close to the size of a single one of the model's mixture-of-experts layers at these dimensions. The arithmetic here is this tracker's. No published figure reconciles the two, so 744 billion is recorded as the developer's number and the file count is given beside it rather than explained away.
 
 ## What It Is
 
@@ -51,7 +51,7 @@ A mixture-of-experts language model with 744 billion total parameters and 40 bil
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** Neither the card, the launch post nor the technical report names any accelerator the run used. The card's deployment section names inference frameworks, which say what GLM-5 can be served on and nothing about what trained it.
+**Tracker's note:** Neither the card, the launch post nor the technical report names any accelerator the run used. The card's deployment section names inference frameworks, which say what GLM-5 can be served on and nothing about what trained it, and every mention of Ascend in the report is likewise about deployment. Epoch AI's row for GLM-5 does state one, "Huawei Ascend 910C", and this field refuses it rather than passing over it in silence. The refusal is deliberate and arguable: this register does carry ascend-910c, and TeleChat3's link to ascend-910b rests on press reporting too. The difference is that the TeleChat3 figure comes from journalism written about that model, which states the hardware, whereas Epoch's is an uncited field on a row its own confidence column marks "Likely", contradicted by every primary document this entry cites. Joining it would put a domestic-silicon point on the cadence chart that no document supports. The disagreement is recorded in data/model_stats.yml, which carries Epoch's value, and on this page.
 
 ## Claimed Benchmark Scores
 
@@ -86,8 +86,8 @@ Changes made: the rows are filtered to Chinese organisations and selected column
 
 - [zai-org/GLM-5 · Hugging Face](https://huggingface.co/zai-org/GLM-5)
 - [GLM-5: From Vibe Coding to Agentic Engineering](https://z.ai/blog/glm-5) (12 Feb 2026)
-- [GLM-5: from Vibe Coding to Agentic Engineering (technical report)](https://arxiv.org/abs/2602.15763)
-- [New Released, Z.AI Developer Document](https://docs.z.ai/release-notes/new-released.md) (29 Dec 2026)
+- [GLM-5: from Vibe Coding to Agentic Engineering](https://arxiv.org/abs/2602.15763)
+- [New Released - Overview - Z.AI DEVELOPER DOCUMENT](https://docs.z.ai/release-notes/new-released.md) (29 Dec 2026)
 - [Notable AI Models dataset (CSV), Epoch AI](https://epoch.ai/data/notable_ai_models.csv) (29 Dec 2026)
 
 ---

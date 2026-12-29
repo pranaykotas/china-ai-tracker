@@ -37,11 +37,11 @@ The hardware disclosure this register had stopped expecting. DeepSeek's V3 repor
 
 **Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
 
-**Tracker's note on the release date:** DeepSeek's own change log heads 10 September 2026 with "DeepSeek-V4.1-Flash Release" and opens "Today, we officially release the DeepSeek-V4.1-Flash model", which settles a date that secondary write-ups give variously as September or October. The October date belongs to a later build. This entry covers the V4.1 Flash line as one release, because DeepSeek does: the change log heads 17 October 2026 "DeepSeek-V4.1-Flash-1017 Update" and 14 December 2026 "DeepSeek-V4.1-Flash-1214 Update", says in each that the API name and pricing are unchanged, and ships both as dated post-training refreshes in the manner of DeepSeek-V3-0324 and DeepSeek-V4-Flash-0731, which this register also folds into their parent entries. All three repositories report the same parameter total to the byte. The December card calls 1214 "an upgraded release building on" the two earlier builds, so the word release is DeepSeek's too, and a reader who wants the December build treated separately has a case; the model card carries no date of its own, the repository was created on 12 December and last modified on 14 December, and the build name says the 14th. Epoch AI's dataset carries no row for any V4.1 build.
+**Tracker's note on the release date:** DeepSeek's own change log heads 10 September 2026 with "DeepSeek-V4.1-Flash Release" and opens "Today, we officially release the DeepSeek-V4.1-Flash model", which settles a date that secondary write-ups give variously as September or October. DeepSeek's own news page carries the same day. The October date belongs to a later build. Epoch AI dates the release to 9 September, one day earlier, and gives no reason; DeepSeek's two statements are preferred here, and a Beijing announcement falling on the previous day in UTC would account for the gap without anyone being wrong, though neither source says so. This entry covers the V4.1 Flash line as one release, because DeepSeek presents it that way: the change log heads 17 October 2026 "DeepSeek-V4.1-Flash-1017 Update" and 14 December 2026 "DeepSeek-V4.1-Flash-1214 Update", says in each that the API name and pricing are unchanged, and all three repositories report the same parameter total to the byte. The evidence cuts both ways and both sides are recorded. Epoch AI splits the line, carrying "DeepSeek V4.1 Flash" and "DeepSeek V4.1 Flash 1017" as separate rows with the same parameters and the same compute estimate, the second annotated "Same base model as original DeepSeek V4.1 Flash". The December card likewise calls 1214 "an upgraded release building on" the two earlier builds, so the word release is DeepSeek's too. A reader who wants the December build treated separately therefore has a case; its model card carries no date of its own, its repository was created on 12 December and last modified on 14 December, and the build name says the 14th.
 
 **Tracker's note on the weights:** The repository's LICENSE file is the unmodified MIT text and both cards say the repository and the weights are licensed under it, carrying forward the footing of R1 and V4-Pro. Read against the GLM line, which moved from MIT to a bespoke licence with a revenue-triggered security review over the same year, DeepSeek has not narrowed its terms.
 
-**Tracker's note on the parameter counts:** 552 billion is DeepSeek's own "# Backbone Params" figure, given in the card's base model table and repeated in its launch post. Hugging Face's metadata panel counts 763,205,315,794 parameters in the same files, and the gap is not an error in either: the card describes a separate Engram conditional memory of 196 billion parameters, reached by token-based lookup rather than through the backbone, and the file total also counts the vision encoder and the speculative-decoding head. 552 plus 196 is 748, with the remainder in those heads. The backbone figure is recorded because it is the one the developer states and the one its own comparison table uses.
+**Tracker's note on the parameter counts:** 552 billion is DeepSeek's own "# Backbone Params" figure, the heading used in the card's base-model comparison table; its launch post gives the same number as a "552B-parameter MoE" without naming the backbone. Epoch AI records 552 billion too, its row noting the figure is "not counting 196B Engram parameters", which is the same reading taken here. Hugging Face's metadata panel counts 763,205,315,794 parameters in the same files, and the gap is not an error in either: the card describes a separate Engram conditional memory of 196 billion parameters, reached by token-based lookup rather than through the backbone, and the file total also counts the vision encoder and the speculative-decoding head. 552 plus 196 is 748, with the remainder in those heads. The backbone figure is recorded because it is the one the developer states and the one its own comparison table uses.
 
 **Tracker's note on the activated parameters:** The card gives two numbers, not one: 8 billion parameters active per token during prefill and 16 billion during decode, a split its Causal Encoder-Decoder design is built to produce. The larger is recorded so that nothing here understates the cost of generating a token, and the smaller is in this note rather than lost.
 
@@ -81,7 +81,15 @@ Hugging Face says: the platform's own download count for the repository deepseek
 
 ## Epoch AI
 
-Epoch AI carries no row for this release, so its specifications are not cross-checked against the [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv).
+Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `DeepSeek V4.1 Flash`. Epoch rows are independently compiled and cited, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.
+
+> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 29 Dec 2026.
+
+Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.
+
+Figures that differ, as of 29 Dec 2026:
+
+- **Release date:** entered here as 10 September 2026. Epoch AI reported: 09 September 2026 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
 ## Sources
 
@@ -90,6 +98,8 @@ Epoch AI carries no row for this release, so its specifications are not cross-ch
 - [Change Log, DeepSeek API Docs](https://api-docs.deepseek.com/updates.md) (29 Dec 2026)
 - [DeepSeek-V4.1-Flash: Smarter, Faster, More Efficient](https://api-docs.deepseek.com/news/news260910.md) (10 Sep 2026)
 - [DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort](https://api-docs.deepseek.com/news/news261214.md) (14 Dec 2026)
+- [Introducing DeepSeek-V4.1-Flash: smarter, faster, more efficient.](https://www.deepseek.com/en/news/deepseek-v4-1-flash/) (10 Sep 2026)
+- [Notable AI Models dataset (CSV), Epoch AI](https://epoch.ai/data/notable_ai_models.csv) (29 Dec 2026)
 
 ---
 

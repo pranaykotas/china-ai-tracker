@@ -50,7 +50,7 @@ Reuters reported: Meituan says LongCat-2.0 was trained from scratch and is serve
 
 - **Accelerators named:** none this tracker can resolve to a SKU.
 
-**Tracker's note:** Reuters wrote that Meituan made the claim "without naming the chipmaker". This is the largest domestic training cluster any developer in this file has claimed, and it is also the only one for which nothing can be linked: a part has to be named before it can be joined to accelerators.yml, and an ASIC is not a SKU.
+**Tracker's note:** Reuters wrote that Meituan made the claim "without naming the chipmaker". This is the largest domestic training cluster any developer in this file has claimed, and nothing in it can be linked: a part has to be named before it can be joined to accelerators.yml, and an ASIC is not a SKU. It is no longer the only such case. DeepSeek's Ascend 950DT disclosure names a part and still links to nothing, because the accelerator register does not carry it — a different failure with the same result.
 
 ## Releases Tracked Here
 

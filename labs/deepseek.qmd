@@ -1,7 +1,7 @@
 ---
 title: "DeepSeek · 深度求索"
 subtitle: "Independent Lab | 4 releases tracked"
-description: "The only lab here that has named training silicon twice, four years apart, and the two disclosures are not alike."
+description: "The only lab here that has named training silicon twice, two years apart, and the two disclosures are not alike."
 format:
   html:
     open-graph:
@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The only lab here that has named training silicon twice, four years apart, and the two disclosures are not alike. The V3 technical report gives the cluster, the interconnect and the GPU-hour cost; the 2026 statement that V4.1-Flash was trained jointly on Nvidia and Ascend 950DT parts arrives as one sentence in an API change log, with no count, no hours and a SKU this tracker's accelerator register has yet to carry. The report remains the fullest hardware disclosure in this file: the three other labs that name a part — Moonshot, the Xingchen AGI Lab and Baidu — give the part without the hours.
+The only lab here that has named training silicon twice, two years apart, and the two disclosures are not alike. The V3 technical report gives the cluster, the interconnect and the GPU-hour cost; the 2026 statement that V4.1-Flash was trained jointly on Nvidia and Ascend 950DT parts arrives as one sentence in an API change log, with no count, no hours and a SKU this tracker's accelerator register has yet to carry. The report remains the fullest hardware disclosure in this file: the three other labs that name a part — Moonshot, the Xingchen AGI Lab and Baidu — give the part without the hours.
 :::
 
 **Chinese name:** 深度求索 (Shēndù Qiúsuǒ)
@@ -46,7 +46,7 @@ The V, R and OCR lines, released with downloadable weights, from DeepSeek-V3 and
 
 ## Compute It Has Disclosed
 
-DeepSeek says: DeepSeek-V3 was trained on a cluster equipped with 2,048 NVIDIA H800 GPUs, eight per node connected by NVLink and NVSwitch, with InfiniBand between nodes. Four years on, DeepSeek's API change log of 14 December 2026 states that DeepSeek-V4.1- Flash "was jointly trained on NVIDIA and Ascend 950DT GPUs". <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+DeepSeek says: DeepSeek-V3 was trained on a cluster equipped with 2,048 NVIDIA H800 GPUs, eight per node connected by NVLink and NVSwitch, with InfiniBand between nodes. Two years on, DeepSeek's API change log of 14 December 2026 states that DeepSeek-V4.1- Flash "was jointly trained on NVIDIA and Ascend 950DT GPUs". <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 - **Accelerators named:** [H800](../accelerators/nvidia-h800.html)
 

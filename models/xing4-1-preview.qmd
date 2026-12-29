@@ -47,7 +47,7 @@ A 285-billion-parameter mixture-of-experts model with 17 billion parameters acti
 
 Xingchen AGI Lab says: <a href="../accelerators/ascend-910c.html">Ascend 910C</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
-**Tracker's note:** The repository README states "8,192 Ascend 910C chips + MindSpore training framework", and the technical report puts the figure at 8,192 Ascend 910C cards with pretraining infrastructure built on MindSpore HyperParallel. This is the only domestic SKU disclosure a developer has made about its own run anywhere in this dataset; TeleChat3's 910B link, from the same lab, rests on press reporting instead.
+**Tracker's note:** The repository README states "8,192 Ascend 910C chips + MindSpore training framework", and the technical report puts the figure at 8,192 Ascend 910C cards with pretraining infrastructure built on MindSpore HyperParallel. It is the only developer disclosure of a domestic SKU in this dataset that resolves to an entry in accelerators.yml; TeleChat3's 910B link, from the same lab, rests on press reporting instead, and DeepSeek's Ascend 950DT disclosure for V4.1-Flash names a part the accelerator register does not carry, so it resolves to nothing.
 
 ## Claimed Benchmark Scores
 

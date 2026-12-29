@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-A release with no parameter count of its own. Z.ai states that every gain over GLM-5.2 comes from post-training on an unchanged base, publishes no figure for either, and the only total a reader can cite is Epoch AI's, carried forward from the earlier model. Set against GLM-5's plain MIT six months before, the licence also moved: the same MIT-style text now carries a revenue-triggered security review that Z.AI alone scopes.
+A release with no parameter count of its own. Z.ai states that every gain over GLM-5.2 comes from post-training on an unchanged base and publishes no figure for either, so every total available for it is someone else's: Epoch AI's 744 billion, carried forward from the earlier model, and the 753,329,940,480 Hugging Face counts in the weight files. Set against GLM-5's plain MIT six months before, the licence also moved: the same MIT-style text now carries a revenue-triggered security review that Z.AI alone scopes.
 :::
 
 
@@ -41,7 +41,7 @@ A release with no parameter count of its own. Z.ai states that every gain over G
 
 **Tracker's note on the weights:** The repository's LICENSE file, read in both its English and Chinese texts, is an MIT-style grant with one condition on top: a licensee running a "Model as a Service" business whose group revenue passes US$10 billion (超过100亿美元) over any consecutive twelve months must pass a Z.AI security review, of a scope Z.AI sets, before any commercial use. That condition is why the release is recorded as open with restrictions rather than as MIT, which is what GLM-5 shipped under.
 
-**Tracker's note on the parameter counts:** Z.ai publishes no parameter figure for GLM-5.3 at all. The card says only that it uses the same base model as GLM-5.2, and Epoch AI's row reads 744 billion total and 40 billion active on exactly that reasoning, quoting the card's "same base model" line. Hugging Face's metadata panel counts 753,329,940,480 parameters in the FP8 weight files. This figure is Epoch AI's inference from Z.ai's words, not a number Z.ai stated, and it is what drives this entry's grade down to press.
+**Tracker's note on the parameter counts:** Z.ai publishes no parameter figure for GLM-5.3 at all. The card says only that it uses the same base model as GLM-5.2, and Epoch AI's row reads 744 billion total and 40 billion active on exactly that reasoning, quoting the card's "same base model" line. Hugging Face's metadata panel counts 753,329,940,480 parameters in the FP8 weight files. This figure is Epoch AI's inference from Z.ai's words, not a number Z.ai stated, and it is what drives this entry's grade down to press. Where a developer states no total, this register prefers a figure a third party has published, graded press, to one it would have to sum itself, graded inferred: that is why GLM-5.3 carries Epoch AI's 744 billion while GLM-5.4, for which Epoch publishes none, carries this tracker's own sum over the weight files.
 
 ## What It Is
 
@@ -84,7 +84,7 @@ Changes made: the rows are filtered to Chinese organisations and selected column
 - [zai-org/GLM-5.3 · Hugging Face](https://huggingface.co/zai-org/GLM-5.3)
 - [GLM-5.3 License](https://huggingface.co/zai-org/GLM-5.3/raw/main/LICENSE)
 - [GLM-5.3: Frontier Coding with Emergent Cyber Capabilities](https://z.ai/blog/glm-5.3) (14 Aug 2026)
-- [New Released, Z.AI Developer Document](https://docs.z.ai/release-notes/new-released.md) (29 Dec 2026)
+- [New Released - Overview - Z.AI DEVELOPER DOCUMENT](https://docs.z.ai/release-notes/new-released.md) (29 Dec 2026)
 - [Notable AI Models dataset (CSV), Epoch AI](https://epoch.ai/data/notable_ai_models.csv) (29 Dec 2026)
 
 ---

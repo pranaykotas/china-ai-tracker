@@ -29,19 +29,19 @@ The one release in this register that buys capability with depth rather than wit
 | **Developer** | <a href="../labs/zai.html">Z.ai (Zhipu AI)</a> |
 | **Released** | Z.ai says: 23 November 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Weights** | Z.ai says: Open-with-restrictions (GLM-5.4 License) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
-| **Parameters** | Z.ai says: 754B parameters in total <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
+| **Parameters** | 754B parameters in total <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> <span class="inference-note">How this was inferred: Z.ai states no total. Its post gives only a round "750B scale" and the model card gives no figure at all, so this tracker summed the parameter counts Hugging Face reports for the tensors in Z.ai's own weight files: 753,985,860,610, identical in the MXFP8 and the BF16 repository, rounded here to 754 billion. That is arithmetic over published files, not a developer statement, which is why it is graded inferred and not operator. Epoch AI performs the same sum for GLM-5.1, annotating it "Based on HF page", and this register grades every Epoch row press; its own arithmetic cannot stand stronger than that.</span> |
 | **Architecture** | MoE |
 | **Modality** | Vision-Language |
 | **Trained on** | Not disclosed |
 | **Last verified** | 29 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
 
 **Tracker's note on the release date:** Announcement, weights and API are three different dates and are not averaged here. Z.ai's own post is dated 23 November 2026 and that is the date recorded. On that day the post listed the API as "Coming Soon" and said the weights would be open-sourced "after completing necessary safety hardening"; the Hugging Face repositories were created on 1 December 2026, which is when the weights appeared. Z.ai's API release-notes page still stops at 26 August 2026 and does not list GLM-5.4 at all, while its GLM-5.4 model page describes the API and the Coding Plan as live, so no dated operator source for the API opening exists and none is recorded. Epoch AI's row gives 23 November and still records accessibility as "API access": that row was written before the weights were published.
 
 **Tracker's note on the weights:** The repository's LICENSE file, read in both its English and Chinese texts, is the same MIT-style grant Z.ai used for GLM-5.3 with the revenue trigger moved by a factor of ten: a licensee running a "Model as a Service" business must pass a Z.AI-scoped security review once group revenue passes US$1 billion (超过10亿美元) over any consecutive twelve months, where GLM-5.3's text set that threshold at US$10 billion. Embedding the model in an end-user product, or relaying requests to someone else's hosting, is carved out of the definition. Epoch AI's row disagrees, recording GLM-5.4 as having no open weights: that row was written on the day of the announcement, eight days before the weight files appeared.
 
-**Tracker's note on the parameter counts:** This counts unique stored parameters, once each, not effective depth. The model card publishes no figure and Z.ai's post gives only a round "750B scale"; the figure here is the count Hugging Face reads off Z.ai's own weight files, 753,985,860,610, identical in the MXFP8 and the BF16 repository. A Loop Transformer invites the opposite reading, so to be explicit: the 28 looped layers are stored once and executed twice, which makes the forward pass behave like a deeper network than 78 layers without adding a parameter. Z.ai's own framing is "a deeper network without increasing the parameter count", and the stored total is within 0.02 per cent of GLM-5's, which is consistent with it. Z.ai publishes no active-parameter figure, so none is given.
+**Tracker's note on the parameter counts:** This counts unique stored parameters, once each, not effective depth. A Loop Transformer invites the opposite reading, so to be explicit: the 28 looped layers are stored once and executed twice, which makes the forward pass behave like a deeper network than 78 layers without adding a parameter. Z.ai's own framing is "a deeper network without increasing the parameter count", and the stored total is within 0.02 per cent of GLM-5's, which is consistent with it. Z.ai publishes no active-parameter figure, so none is given.
 
 ## What It Is
 
@@ -84,8 +84,8 @@ Figures that differ, as of 29 Dec 2026:
 - [zai-org/GLM-5.4 · Hugging Face](https://huggingface.co/zai-org/GLM-5.4)
 - [zai-org/GLM-5.4 config.json](https://huggingface.co/zai-org/GLM-5.4/raw/main/config.json)
 - [GLM-5.4 License](https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE)
-- [Toward Generalized Coding with Our First Loop Transformer](https://z.ai/blog/glm-5.4) (23 Nov 2026)
-- [GLM-5.4 Overview, Z.AI Developer Document](https://docs.z.ai/guides/llm/glm-5.4) (29 Dec 2026)
+- [GLM-5.4: Toward Generalized Coding with Our First Loop Transformer](https://z.ai/blog/glm-5.4) (23 Nov 2026)
+- [GLM-5.4 - Overview - Z.AI DEVELOPER DOCUMENT](https://docs.z.ai/guides/llm/glm-5.4) (29 Dec 2026)
 - [Notable AI Models dataset (CSV), Epoch AI](https://epoch.ai/data/notable_ai_models.csv) (29 Dec 2026)
 
 ---

@@ -522,9 +522,18 @@ models:
       evidence_grade: "operator"
       claimant: "Z.ai"
       note: >-
-        The card gives 744 billion. Hugging Face's metadata panel counts 753,864,139,008
-        parameters from the same weight files, because it also counts the embeddings and
-        the multi-token-prediction head that the card's headline figure leaves out.
+        The card and the technical report give 744 billion, and the two figures a reader
+        can reach do not reconcile. Table 10 of the report states the convention: "When
+        counting parameters, for all models we include the parameters of MTP layers but not
+        word embeddings and the output layer." Hugging Face's metadata panel counts
+        753,864,139,008 in the same files, about 9.86 billion more. The excluded word
+        embeddings and output layer account for only about 1.90 billion of that, on the
+        table's own vocabulary of 154,880 and hidden dimension of 6,144 counted twice, the
+        embeddings being untied from the output layer; the remainder is close to the size
+        of a single one of the model's mixture-of-experts layers at these dimensions. The
+        arithmetic here is this tracker's. No published figure reconciles the two, so 744
+        billion is recorded as the developer's number and the file count is given beside it
+        rather than explained away.
     params_active:
       value: 40
       evidence_grade: "operator"
@@ -538,7 +547,17 @@ models:
       note: >-
         Neither the card, the launch post nor the technical report names any accelerator
         the run used. The card's deployment section names inference frameworks, which say
-        what GLM-5 can be served on and nothing about what trained it.
+        what GLM-5 can be served on and nothing about what trained it, and every mention of
+        Ascend in the report is likewise about deployment. Epoch AI's row for GLM-5 does
+        state one, "Huawei Ascend 910C", and this field refuses it rather than passing over
+        it in silence. The refusal is deliberate and arguable: this register does carry
+        ascend-910c, and TeleChat3's link to ascend-910b rests on press reporting too. The
+        difference is that the TeleChat3 figure comes from journalism written about that
+        model, which states the hardware, whereas Epoch's is an uncited field on a row its
+        own confidence column marks "Likely", contradicted by every primary document this
+        entry cites. Joining it would put a domestic-silicon point on the cadence chart that
+        no document supports. The disagreement is recorded in data/model_stats.yml, which
+        carries Epoch's value, and on this page.
     benchmark_claims:
       - benchmark: "Humanity's Last Exam"
         score: 30.5
@@ -582,10 +601,13 @@ models:
       significance: >-
         The base that GLM-5.4 later looped. Z.ai says GLM-5 cut its layer count to 80 and
         scaled to 256 experts to hold down expert-parallel communication, and the same
-        744-billion-parameter base carries through GLM-5.1 and GLM-5.2 to GLM-5.3, which
-        Z.ai says changed nothing but the post-training. One pre-training run therefore
-        stands behind most of a year of Z.ai releases, which is worth holding in view
-        before reading each as a fresh scaling step.
+        base carries into GLM-5.1, whose weight files hold the same 753,864,139,008
+        parameters as GLM-5's. It does not carry unchanged all the way to GLM-5.3: the
+        GLM-5.2 and GLM-5.3 files hold 753,329,940,480, a different number, so something
+        changed in the weights between GLM-5.1 and GLM-5.2 that Z.ai has not described.
+        What Z.ai does say is that GLM-5.3 adds no pre-training to GLM-5.2's base. Those
+        two statements are worth holding in view before reading each release in the line as
+        a fresh scaling step.
       what_it_is: >-
         A mixture-of-experts language model with 744 billion total parameters and 40
         billion active per token, pre-trained on 28.5 trillion tokens, up from GLM-4.5's
@@ -598,9 +620,9 @@ models:
         title: "GLM-5: From Vibe Coding to Agentic Engineering"
         date: "2026-02-12"
       - url: "https://arxiv.org/abs/2602.15763"
-        title: "GLM-5: from Vibe Coding to Agentic Engineering (technical report)"
+        title: "GLM-5: from Vibe Coding to Agentic Engineering"
       - url: "https://docs.z.ai/release-notes/new-released.md"
-        title: "New Released, Z.AI Developer Document"
+        title: "New Released - Overview - Z.AI DEVELOPER DOCUMENT"
         date: "2026-12-29"
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
@@ -641,7 +663,11 @@ models:
         40 billion active on exactly that reasoning, quoting the card's "same base model"
         line. Hugging Face's metadata panel counts 753,329,940,480 parameters in the FP8
         weight files. This figure is Epoch AI's inference from Z.ai's words, not a number
-        Z.ai stated, and it is what drives this entry's grade down to press.
+        Z.ai stated, and it is what drives this entry's grade down to press. Where a
+        developer states no total, this register prefers a figure a third party has
+        published, graded press, to one it would have to sum itself, graded inferred: that
+        is why GLM-5.3 carries Epoch AI's 744 billion while GLM-5.4, for which Epoch
+        publishes none, carries this tracker's own sum over the weight files.
     params_active:
       value: 40
       evidence_grade: "press"
@@ -691,9 +717,10 @@ models:
     narrative:
       significance: >-
         A release with no parameter count of its own. Z.ai states that every gain over
-        GLM-5.2 comes from post-training on an unchanged base, publishes no figure for
-        either, and the only total a reader can cite is Epoch AI's, carried forward from
-        the earlier model. Set against GLM-5's plain MIT six months before, the licence
+        GLM-5.2 comes from post-training on an unchanged base and publishes no figure for
+        either, so every total available for it is someone else's: Epoch AI's 744 billion,
+        carried forward from the earlier model, and the 753,329,940,480 Hugging Face counts
+        in the weight files. Set against GLM-5's plain MIT six months before, the licence
         also moved: the same MIT-style text now carries a revenue-triggered security review
         that Z.AI alone scopes.
       what_it_is: >-
@@ -708,7 +735,7 @@ models:
         title: "GLM-5.3: Frontier Coding with Emergent Cyber Capabilities"
         date: "2026-08-14"
       - url: "https://docs.z.ai/release-notes/new-released.md"
-        title: "New Released, Z.AI Developer Document"
+        title: "New Released - Overview - Z.AI DEVELOPER DOCUMENT"
         date: "2026-12-29"
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
@@ -749,13 +776,18 @@ models:
         announcement, eight days before the weight files appeared.
     params_total:
       value: 754
-      evidence_grade: "operator"
-      claimant: "Z.ai"
+      evidence_grade: "inferred"
+      inference_note: >-
+        Z.ai states no total. Its post gives only a round "750B scale" and the model card
+        gives no figure at all, so this tracker summed the parameter counts Hugging Face
+        reports for the tensors in Z.ai's own weight files: 753,985,860,610, identical in
+        the MXFP8 and the BF16 repository, rounded here to 754 billion. That is arithmetic
+        over published files, not a developer statement, which is why it is graded inferred
+        and not operator. Epoch AI performs the same sum for GLM-5.1, annotating it "Based
+        on HF page", and this register grades every Epoch row press; its own arithmetic
+        cannot stand stronger than that.
       note: >-
-        This counts unique stored parameters, once each, not effective depth. The model
-        card publishes no figure and Z.ai's post gives only a round "750B scale"; the
-        figure here is the count Hugging Face reads off Z.ai's own weight files,
-        753,985,860,610, identical in the MXFP8 and the BF16 repository. A Loop
+        This counts unique stored parameters, once each, not effective depth. A Loop
         Transformer invites the opposite reading, so to be explicit: the 28 looped layers
         are stored once and executed twice, which makes the forward pass behave like a
         deeper network than 78 layers without adding a parameter. Z.ai's own framing is
@@ -809,10 +841,10 @@ models:
       - url: "https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE"
         title: "GLM-5.4 License"
       - url: "https://z.ai/blog/glm-5.4"
-        title: "Toward Generalized Coding with Our First Loop Transformer"
+        title: "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer"
         date: "2026-11-23"
       - url: "https://docs.z.ai/guides/llm/glm-5.4"
-        title: "GLM-5.4 Overview, Z.AI Developer Document"
+        title: "GLM-5.4 - Overview - Z.AI DEVELOPER DOCUMENT"
         date: "2026-12-29"
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
@@ -852,10 +884,11 @@ models:
       note: >-
         The repository README states "8,192 Ascend 910C chips + MindSpore training
         framework", and the technical report puts the figure at 8,192 Ascend 910C cards with
-        pretraining infrastructure built on MindSpore HyperParallel. This is the only
-        domestic SKU disclosure a developer has made about its own run anywhere in this
-        dataset; TeleChat3's 910B link, from the same lab, rests on press reporting
-        instead.
+        pretraining infrastructure built on MindSpore HyperParallel. It is the only
+        developer disclosure of a domestic SKU in this dataset that resolves to an entry in
+        accelerators.yml; TeleChat3's 910B link, from the same lab, rests on press reporting
+        instead, and DeepSeek's Ascend 950DT disclosure for V4.1-Flash names a part the
+        accelerator register does not carry, so it resolves to nothing.
     benchmark_claims:
       - benchmark: "MMLU-Pro"
         score: 85.2
@@ -994,19 +1027,24 @@ models:
         DeepSeek's own change log heads 10 September 2026 with "DeepSeek-V4.1-Flash
         Release" and opens "Today, we officially release the DeepSeek-V4.1-Flash model",
         which settles a date that secondary write-ups give variously as September or
-        October. The October date belongs to a later build. This entry covers the V4.1
-        Flash line as one release, because DeepSeek does: the change log heads 17 October
-        2026 "DeepSeek-V4.1-Flash-1017 Update" and 14 December 2026
-        "DeepSeek-V4.1-Flash-1214 Update", says in each that the API name and pricing are
-        unchanged, and ships both as dated post-training refreshes in the manner of
-        DeepSeek-V3-0324 and DeepSeek-V4-Flash-0731, which this register also folds into
-        their parent entries. All three repositories report the same parameter total to the
-        byte. The December card calls 1214 "an upgraded release building on" the two
-        earlier builds, so the word release is DeepSeek's too, and a reader who wants the
-        December build treated separately has a case; the model card carries no date of its
-        own, the repository was created on 12 December and last modified on 14 December,
-        and the build name says the 14th. Epoch AI's dataset carries no row for any V4.1
-        build.
+        October. DeepSeek's own news page carries the same day. The October date belongs to
+        a later build. Epoch AI dates the release to 9 September, one day earlier, and gives
+        no reason; DeepSeek's two statements are preferred here, and a Beijing announcement
+        falling on the previous day in UTC would account for the gap without anyone being
+        wrong, though neither source says so.
+        This entry covers the V4.1 Flash line as one release, because DeepSeek presents it
+        that way: the change log heads 17 October 2026 "DeepSeek-V4.1-Flash-1017 Update"
+        and 14 December 2026 "DeepSeek-V4.1-Flash-1214 Update", says in each that the API
+        name and pricing are unchanged, and all three repositories report the same
+        parameter total to the byte. The evidence cuts both ways and both sides are
+        recorded. Epoch AI splits the line, carrying "DeepSeek V4.1 Flash" and "DeepSeek
+        V4.1 Flash 1017" as separate rows with the same parameters and the same compute
+        estimate, the second annotated "Same base model as original DeepSeek V4.1 Flash".
+        The December card likewise calls 1214 "an upgraded release building on" the two
+        earlier builds, so the word release is DeepSeek's too. A reader who wants the
+        December build treated separately therefore has a case; its model card carries no
+        date of its own, its repository was created on 12 December and last modified on 14
+        December, and the build name says the 14th.
     weights:
       value: "Open"
       licence: "MIT"
@@ -1023,8 +1061,11 @@ models:
       evidence_grade: "operator"
       claimant: "DeepSeek"
       note: >-
-        552 billion is DeepSeek's own "# Backbone Params" figure, given in the card's base
-        model table and repeated in its launch post. Hugging Face's metadata panel counts
+        552 billion is DeepSeek's own "# Backbone Params" figure, the heading used in the
+        card's base-model comparison table; its launch post gives the same number as a
+        "552B-parameter MoE" without naming the backbone. Epoch AI records 552 billion too,
+        its row noting the figure is "not counting 196B Engram parameters", which is the
+        same reading taken here. Hugging Face's metadata panel counts
         763,205,315,794 parameters in the same files, and the gap is not an error in
         either: the card describes a separate Engram conditional memory of 196 billion
         parameters, reached by token-based lookup rather than through the backbone, and the
@@ -1100,7 +1141,7 @@ models:
         - "Hugging Face"
         - "API"
         - "Web app"
-    epoch_model_name: null
+    epoch_model_name: "DeepSeek V4.1 Flash"
     hf_repo: "deepseek-ai/DeepSeek-V4.1-Flash"
     last_verified: "2026-12-29"
     narrative:
@@ -1137,6 +1178,12 @@ models:
       - url: "https://api-docs.deepseek.com/news/news261214.md"
         title: "DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort"
         date: "2026-12-14"
+      - url: "https://www.deepseek.com/en/news/deepseek-v4-1-flash/"
+        title: "Introducing DeepSeek-V4.1-Flash: smarter, faster, more efficient."
+        date: "2026-09-10"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-29"
 
   - id: longcat-2-0
     name_en: "LongCat-2.0"

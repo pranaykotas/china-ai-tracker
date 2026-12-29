@@ -37,7 +37,7 @@ Z.ai is the one developer in this file whose money can be read off a market pric
 
 ## What It Builds
 
-The GLM series: the GLM-4.5 and GLM-5 language models, the GLM-Image generator, and GLM-5.4, which Z.ai calls its first Loop Transformer.
+The GLM series: the GLM-4.5, GLM-5 and GLM-5.3 language models, the GLM-Image generator, and GLM-5.4, which Z.ai calls its first Loop Transformer.
 
 ## Money
 
