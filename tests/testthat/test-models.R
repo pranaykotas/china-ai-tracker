@@ -104,7 +104,7 @@ test_that("generated model pages voice every claim and keep notes outside them",
   expect_setequal(names(pages), seed_models$id)
 
   v3 <- pages[["deepseek-v3"]]
-  expect_match(v3, "DeepSeek says: [H800](../accelerators/nvidia-h800.html)", fixed = TRUE)
+  expect_match(v3, 'DeepSeek says: <a href="../accelerators/nvidia-h800.html">H800</a>', fixed = TRUE)
   expect_match(v3, "DeepSeek says: MMLU (EM): 88.5", fixed = TRUE)
   expect_match(v3, "Epoch AI reported: 24 December 2024", fixed = TRUE)
   expect_match(v3, "**Tracker's note:** The technical report states", fixed = TRUE)
@@ -120,7 +120,8 @@ test_that("generated model pages voice every claim and keep notes outside them",
 
   expect_match(pages[["minicpm4-8b"]], "Epoch AI carries no row", fixed = TRUE)
   expect_match(pages[["xing4-1-preview"]],
-               "Xingchen AGI Lab says: [Ascend 910C](../accelerators/ascend-910c.html)",
+               paste0("Xingchen AGI Lab says: ",
+                      '<a href="../accelerators/ascend-910c.html">Ascend 910C</a>'),
                fixed = TRUE)
   expect_match(pages[["glm-4-5"]], "**Tracker's note:** Z.ai publishes this one score",
                fixed = TRUE)
@@ -280,4 +281,31 @@ test_that("a generated page keeps the entered headline when a stat disagrees", {
                             "Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. ",
                             "Accessed ", accessed, "."), fixed = TRUE)
   expect_match(page, "Changes made: the rows are filtered to Chinese organisations")
+})
+
+# The silicon join is written into two places with different depths and
+# different markup rules: a profile page under models/, where markdown would
+# render, and the DT table on models.html, where it would not. One markdown
+# string cannot serve both, so the link is HTML and the depth is a parameter.
+test_that("the trained-on link is HTML, so a DT cell does not print markup", {
+  root <- normalizePath(testthat::test_path("../.."))
+  models <- load_models(file.path(root, "data/models.yml"))
+  accelerators <- load_accelerators(file.path(root, "data/accelerators.yml"))
+  m <- models[models$id == "deepseek-v3", ]
+  cell <- model_trained_on_html(m, accelerators)
+  expect_match(cell, '<a href="../accelerators/nvidia-h800.html">H800</a>', fixed = TRUE)
+  expect_false(grepl("](", cell, fixed = TRUE))
+})
+
+test_that("the trained-on link is root-relative in the models index table", {
+  root <- normalizePath(testthat::test_path("../.."))
+  models <- load_models(file.path(root, "data/models.yml"))
+  accelerators <- load_accelerators(file.path(root, "data/accelerators.yml"))
+  labs <- load_labs(file.path(root, "data/labs.yml"))
+  table <- model_index_table(models, accelerators, labs)
+  cell <- table[["Trained on"]][models$id == "deepseek-v3"]
+  expect_match(cell, '<a href="accelerators/nvidia-h800.html">H800</a>', fixed = TRUE)
+  # "../" from a root-level page would leave the site entirely.
+  expect_false(grepl("../accelerators/", cell, fixed = TRUE))
+  expect_false(grepl("](", cell, fixed = TRUE))
 })

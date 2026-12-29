@@ -32,7 +32,7 @@ The one release in this dataset that a developer says was pre-trained on a named
 | **Parameters** | Xingchen AGI Lab says: 285B parameters in total, 17B activated per token <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Architecture** | MoE |
 | **Modality** | Text |
-| **Trained on** | Xingchen AGI Lab says: [Ascend 910C](../accelerators/ascend-910c.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
+| **Trained on** | Xingchen AGI Lab says: <a href="../accelerators/ascend-910c.html">Ascend 910C</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Last verified** | 28 Dec 2026 |
 
 **Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
@@ -45,7 +45,7 @@ A 285-billion-parameter mixture-of-experts model with 17 billion parameters acti
 
 ## Training Hardware
 
-Xingchen AGI Lab says: [Ascend 910C](../accelerators/ascend-910c.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Xingchen AGI Lab says: <a href="../accelerators/ascend-910c.html">Ascend 910C</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 **Tracker's note:** The repository README states "8,192 Ascend 910C chips + MindSpore training framework", and the technical report puts the figure at 8,192 Ascend 910C cards with pretraining infrastructure built on MindSpore HyperParallel. This is the only domestic SKU disclosure in the dataset specific enough to resolve to an entry in accelerators.yml.
 

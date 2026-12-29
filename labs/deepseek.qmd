@@ -55,7 +55,7 @@ DeepSeek says: DeepSeek-V3 was trained on a cluster equipped with 2,048 NVIDIA H
 ## Releases Tracked Here
 
 - [DeepSeek-V3](../models/deepseek-v3.html), 24 Dec 2024
-    - Trained on: DeepSeek says: [H800](../accelerators/nvidia-h800.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+    - Trained on: DeepSeek says: <a href="../accelerators/nvidia-h800.html">H800</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - [DeepSeek-R1](../models/deepseek-r1.html), 20 Jan 2025
     - Trained on: Not disclosed
 

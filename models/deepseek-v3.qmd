@@ -32,7 +32,7 @@ One of three releases in this tracker whose developer named the part it was trai
 | **Parameters** | DeepSeek says: 671B parameters in total, 37B activated per token <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Architecture** | MoE |
 | **Modality** | Text |
-| **Trained on** | DeepSeek says: [H800](../accelerators/nvidia-h800.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
+| **Trained on** | DeepSeek says: <a href="../accelerators/nvidia-h800.html">H800</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Last verified** | 28 Dec 2026 |
 
 **Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
@@ -47,7 +47,7 @@ A mixture-of-experts language model pre-trained on 14.8 trillion tokens.
 
 ## Training Hardware
 
-DeepSeek says: [H800](../accelerators/nvidia-h800.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+DeepSeek says: <a href="../accelerators/nvidia-h800.html">H800</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 **Tracker's note:** The technical report states the training cluster held 2,048 NVIDIA H800 GPUs and that full training took 2.788 million H800 GPU hours. It is the only pre-training run in this tracker for which a developer published both the part and the hours.
 

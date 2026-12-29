@@ -55,7 +55,7 @@ Moonshot AI says: Kimi K2 was trained on a cluster equipped with NVIDIA H800 GPU
 ## Releases Tracked Here
 
 - [Kimi K2](../models/kimi-k2.html), 11 Jul 2025
-    - Trained on: Moonshot AI says: [H800](../accelerators/nvidia-h800.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+    - Trained on: Moonshot AI says: <a href="../accelerators/nvidia-h800.html">H800</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Sources
 

@@ -705,14 +705,18 @@ model_release_html <- function(m) {
 }
 
 # ---- The silicon join, in the voice of whoever disclosed it ----
-model_trained_on_html <- function(m, accelerators_df) {
+# `prefix` is the path back to the site root from the page this cell lands on:
+# "../" from a profile page under models/ or labs/, "" from a root-level index.
+# The link is HTML, not markdown, because this value is also placed directly
+# into a DT table, where markdown is printed literally rather than rendered.
+model_trained_on_html <- function(m, accelerators_df, prefix = "../") {
   ids <- m$trained_on[[1]]
   ids <- ids[!is.na(ids) & nzchar(ids)]
   if (length(ids) == 0) return("Not disclosed")
   names_by_id <- setNames(accelerators_df$name_en, accelerators_df$id)
   links <- vapply(ids, function(id) {
     shown <- name_or(names_by_id, id)
-    paste0("[", shown, "](../accelerators/", id, ".html)")
+    paste0('<a href="', prefix, 'accelerators/', id, '.html">', shown, "</a>")
   }, character(1))
   graded_claim_html(paste(links, collapse = ", "), m$trained_on_grade,
                     m$trained_on_claimant, m$trained_on_inference_note)
@@ -750,7 +754,7 @@ model_index_table <- function(df, accelerators_df, labs_df) {
       Weights = model_weights_html(m),
       Architecture = if (is.na(m$architecture)) "Not recorded" else m$architecture,
       Parameters = model_params_html(m),
-      Silicon = model_trained_on_html(m, accelerators_df),
+      Silicon = model_trained_on_html(m, accelerators_df, prefix = ""),
       Grade = evidence_grade_badge_html(m$entry_grade),
       released_on = as.numeric(m$release_date),
       params = m$params_total,
