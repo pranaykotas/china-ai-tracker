@@ -72,6 +72,41 @@ test_that("the model seed data loads with its graded blocks and Epoch join keys"
   expect_length(seed_models$trained_on[[which(seed_models$id == "glm-image")]], 0)
 })
 
+# ---- The three entry-grade cases the December 2026 expansion introduced ----
+# Each pins a behaviour of entry_grade(), not a count, so a later data edit that
+# changed the reasoning would fail here rather than pass quietly.
+
+test_that("a trained_on block that states no value feeds no grade into the entry", {
+  grades <- setNames(seed_models$entry_grade, seed_models$id)
+  # LongCat-2.0: weights and both parameter counts are operator, the release date is
+  # press, and trained_on is an explicit null graded press. The null states nothing,
+  # so the entry grade is the release date's press and not the trained_on block's.
+  expect_length(seed_models$trained_on[[which(seed_models$id == "longcat-2-0")]], 0)
+  expect_equal(grades[["longcat-2-0"]], "press")
+})
+
+test_that("one press-graded key fact outweighs three operator ones", {
+  grades <- setNames(seed_models$entry_grade, seed_models$id)
+  # TeleChat3: release date, weights and parameters are all operator; only the
+  # Ascend 910B link is press, and the entry grade is the weakest, never the mode.
+  expect_equal(seed_models$trained_on[[which(seed_models$id == "telechat3-105b")]],
+               "ascend-910b")
+  expect_equal(seed_models$trained_on_grade[seed_models$id == "telechat3-105b"], "press")
+  expect_equal(grades[["telechat3-105b"]], "press")
+})
+
+test_that("Hy4.1 flash carries a release date, so its badge is earned and not skipped", {
+  by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
+  # The date comes from the Hugging Face repository, graded operator, because
+  # Tencent's card states none. An absent date would be skipped by entry_grade()
+  # and would leave the least documented release in the register wearing the
+  # strongest badge on the page.
+  expect_equal(format(by_id("release_date", "hy4-1-flash"), "%Y-%m-%d"), "2026-12-22")
+  expect_equal(by_id("release_date_grade", "hy4-1-flash"), "operator")
+  expect_equal(by_id("release_date_claimant", "hy4-1-flash"), "Hugging Face")
+  expect_equal(seed_models$entry_grade[seed_models$id == "hy4-1-flash"], "operator")
+})
+
 test_that("every benchmark claim in the dataset names its claimant and is graded as a claim", {
   claims <- unlist(seed_models$benchmark_claims, recursive = FALSE)
   expect_gt(length(claims), 0)

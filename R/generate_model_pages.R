@@ -14,7 +14,7 @@ remove_orphan_pages("models", models$id)
 
 template <- '---
 title: "{title}"
-subtitle: "{developer} | released {released_plain}"
+subtitle: "{developer} | {released_plain}"
 description: "{description}"
 format:
   html:
@@ -154,7 +154,7 @@ for (i in seq_len(nrow(models))) {
   page <- glue(template,
     title = yaml_safe(if (has_zh) paste0(m$name_en, " · ", m$name_zh) else m$name_en),
     developer = yaml_safe(developer),
-    released_plain = if (is.na(m$release_date)) "date unrecorded" else format(m$release_date, "%B %Y"),
+    released_plain = if (is.na(m$release_date)) "release date unrecorded" else paste("released", format(m$release_date, "%B %Y")),
     description = yaml_safe(social_description(m$significance)),
     image = paste0(SITE_URL, "/images/cards/models-", m$id, ".png"),
     significance = m$significance,

@@ -698,8 +698,11 @@ model_weights_html <- function(m) {
                     m$weights_inference_note)
 }
 
+# An absent release date is an absence of evidence, not a developer declining to
+# give one, so it reads "Not recorded" here — the wording the accelerator cells use
+# — and never "Not disclosed", which would put a refusal in a developer's mouth.
 model_release_html <- function(m) {
-  if (is.na(m$release_date)) return("Not disclosed")
+  if (is.na(m$release_date)) return("Not recorded")
   graded_claim_html(format(m$release_date, "%d %B %Y"), m$release_date_grade,
                     m$release_date_claimant, m$release_date_inference_note)
 }
