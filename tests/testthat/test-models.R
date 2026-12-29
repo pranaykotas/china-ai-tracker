@@ -59,7 +59,7 @@ test_that("the lab seed data loads with the expected grades", {
 })
 
 test_that("the model seed data loads with its graded blocks and Epoch join keys", {
-  expect_equal(nrow(seed_models), 18)
+  expect_equal(nrow(seed_models), 22)
   by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
   expect_equal(by_id("params_total", "deepseek-v3"), 671)
   expect_equal(by_id("params_active", "kimi-k2"), 32)
@@ -105,6 +105,34 @@ test_that("Hy4.1 flash carries a release date, so its badge is earned and not sk
   expect_equal(by_id("release_date_grade", "hy4-1-flash"), "operator")
   expect_equal(by_id("release_date_claimant", "hy4-1-flash"), "Hugging Face")
   expect_equal(seed_models$entry_grade[seed_models$id == "hy4-1-flash"], "operator")
+})
+
+# ---- The two grading cases the GLM-5 and DeepSeek-V4.1 additions introduced ----
+
+test_that("a parameter count nobody but Epoch AI states drags the entry down to press", {
+  by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
+  # GLM-5.3: Z.ai dated the release and wrote the licence, so both are operator, and
+  # trained_on states nothing. The only parameter figure anywhere is Epoch AI's, read
+  # off the card's "same base model as GLM-5.2" line, so params_total is press — and
+  # one press key fact sets the entry grade however strong the other three are.
+  expect_equal(by_id("params_total", "glm-5-3"), 744)
+  expect_equal(by_id("params_total_grade", "glm-5-3"), "press")
+  expect_equal(by_id("release_date_grade", "glm-5-3"), "operator")
+  expect_equal(by_id("entry_grade", "glm-5-3"), "press")
+})
+
+test_that("a named training part that resolves to no SKU leaves trained_on empty", {
+  by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
+  # DeepSeek-V4.1-Flash: DeepSeek's change log names the Ascend 950DT, which
+  # accelerators.yml does not carry, so the block states nothing and contributes no
+  # grade. Everything else is operator, which is what the entry must show — the
+  # disclosure lives in the note, never as an invented join.
+  expect_length(seed_models$trained_on[[which(seed_models$id == "deepseek-v4-1-flash")]], 0)
+  expect_equal(by_id("trained_on_grade", "deepseek-v4-1-flash"), "operator")
+  expect_equal(by_id("entry_grade", "deepseek-v4-1-flash"), "operator")
+  # GLM-5.4's parameter total is a count of unique stored weights, not effective depth
+  expect_equal(by_id("params_total", "glm-5-4"), 754)
+  expect_equal(by_id("entry_grade", "glm-5-4"), "operator")
 })
 
 test_that("every benchmark claim in the dataset names its claimant and is graded as a claim", {
