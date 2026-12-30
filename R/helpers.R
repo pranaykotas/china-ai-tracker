@@ -1455,6 +1455,38 @@ total_figure <- function(x, prefix = "", suffix = "") {
 
 total_denominator <- function(n, of, what) paste0("Disclosed by ", n, " of ", of, " ", what)
 
+# ---- What a compute total is made of. PFLOPS figures at different precisions do
+# not order and do not add: FP16, BF16 and FP8 figures for the same machine differ
+# by multiples. Chinese reporting states a precision almost never, so dropping
+# every figure without one would empty these totals rather than improve them. The
+# total is kept and its seam is shown instead: how many of its figures state a
+# precision, and every figure that went into it, by site, with the precision its
+# source stated or the fact that none did. ----
+compute_composition_html <- function(rows) {
+  rows <- rows[!is.na(rows$claimed_flops_p), ]
+  if (nrow(rows) == 0) return("")
+  stated <- !is.na(rows$precision) & rows$precision != "unspecified"
+  parts <- paste0(rows$name_en, ", ", format_number(rows$claimed_flops_p), " PFLOPS (",
+                  ifelse(stated, rows$precision, "precision unstated"), ")")
+  one <- nrow(rows) == 1
+  lead <- if (!any(stated)) {
+    if (one) "This is one figure, not a sum, and its source states no precision for it."
+    else paste0("No source behind any of these ", nrow(rows), " figures states a precision, ",
+                "so this is a sum of figures that may not be like for like.")
+  } else if (all(stated)) {
+    if (one) "Its source states the precision below."
+    else paste0("Every figure in this sum states its precision",
+                if (length(unique(rows$precision[stated])) > 1)
+                  ", but not all at the same one, so the sum is still not like for like."
+                else ".")
+  } else {
+    paste0(sum(stated), " of ", nrow(rows), " figures state a precision and the rest do not, ",
+           "so this is a sum of figures that may not be like for like.")
+  }
+  paste0('<span class="total-composition">', lead, if (one) " It is: " else " Made of: ",
+         paste(parts, collapse = "; "), ".</span>")
+}
+
 # ---- Prints the four cards; call from a chunk with results="asis" ----
 factory_summary_cards <- function(totals, sets) {
   card <- function(value, label, text, basis) {
@@ -1467,14 +1499,15 @@ factory_summary_cards <- function(totals, sets) {
   card(total_figure(totals$claimed_flops_p),
        "PFLOPS claimed at operational sites",
        paste0(total_denominator(totals$n_claimed_flops_p, totals$count_operational,
-                                "sites reported operational"),
-              ". Precision is mostly unstated, so the figures may not be like for like."),
+                                "sites reported operational"), ". ",
+              compute_composition_html(sets$claimed_flops_p)),
        total_basis_html(sets$claimed_flops_p, "claimed_flops_p", "compute"))
   card(total_figure(totals$target_flops_p),
        "PFLOPS announced or targeted, not yet operational",
        paste0(total_denominator(totals$n_target_flops_p, totals$count_not_operational,
                                 "sites not yet operational"),
-              ". A design or planned figure, not installed capacity."),
+              ". A design or planned figure, not installed capacity. ",
+              compute_composition_html(sets$target_flops_p)),
        total_basis_html(sets$target_flops_p, "claimed_flops_p", "compute"))
   card(total_figure(totals$investment_rmb_100m, "¥", "亿"),
        "Investment committed or spent, RMB",

@@ -153,10 +153,21 @@ test_that("loaders stop on a duplicate id", {
 
 test_that("the factory seed data loads with the expected grades", {
   df <- load_factories(data_path("factories.yml"))
-  expect_equal(nrow(df), 5)
+  expect_equal(nrow(df), 7)
   grades <- setNames(df$entry_grade, df$id)
   expect_equal(grades[["wuhan-aicc"]], "inferred")
   expect_equal(grades[["hohhot-cmcc-aidc"]], "press")
+  # The only entry whose status, compute and investment all come from filings
+  expect_equal(grades[["wuhan-guanggu-aidc"]], "filing")
+  expect_equal(sum(df$entry_grade == "filing"), 1)
+  expect_equal(df$claimed_flops_p[df$id == "hohhot-cmcc-aidc"], 16700)
+  expect_equal(df$compute_claimant[df$id == "hohhot-cmcc-aidc"], "\u5185\u8499\u53e4\u65e5\u62a5")
+  expect_true(is.na(df$compute_claimant[df$id == "wuhan-guanggu-aidc"]))
+  # A published carrying capacity is not installed compute and is not recorded as one
+  expect_true(all(is.na(df$claimed_flops_p[df$id %in% c("qingyang-ceec-park", "qingyang-cmcc-dc")])))
+  expect_equal(grades[["qingyang-ceec-park"]], "press")
+  expect_equal(grades[["qingyang-cmcc-dc"]], "press")
+  expect_equal(sum(!is.na(df$claimed_flops_p)), 5)
   expect_type(df$status, "character")
   expect_equal(sum(!is.na(df$investment_rmb_100m)), 2)
   expect_equal(df$utilisation[df$id == "qingyang-unicom-aidc"], "Unknown")

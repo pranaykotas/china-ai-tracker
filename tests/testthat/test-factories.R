@@ -83,6 +83,61 @@ test_that("a total's basis is worded by grade and refuses an ungraded figure", {
   expect_error(total_basis_html(rows, "x", "x"), "grade")
 })
 
+test_that("a compute total shows what it is made of, and whether it is like for like", {
+  rows <- data.frame(name_en = c("A", "B"), claimed_flops_p = c(200, 16700),
+                     precision = c("unspecified", NA_character_))
+  text <- compute_composition_html(rows)
+  expect_match(text, "No source behind any of these 2 figures states a precision", fixed = TRUE)
+  expect_match(text, "may not be like for like", fixed = TRUE)
+  expect_match(text, "Made of: A, 200 PFLOPS (precision unstated); B, 16,700 PFLOPS (precision unstated).",
+               fixed = TRUE)
+
+  # One figure is not a sum, and is not described as one
+  one <- compute_composition_html(rows[2, ])
+  expect_match(one, "This is one figure, not a sum", fixed = TRUE)
+  expect_false(grepl("like for like", one, fixed = TRUE))
+
+  # A stated precision is printed instead of the disclaimer
+  rows$precision <- c("FP16", "FP16")
+  both <- compute_composition_html(rows)
+  expect_match(both, "Every figure in this sum states its precision.", fixed = TRUE)
+  expect_match(both, "A, 200 PFLOPS (FP16)", fixed = TRUE)
+  expect_false(grepl("may not be like for like", both, fixed = TRUE))
+
+  # Two different stated precisions still do not add
+  rows$precision <- c("FP16", "FP8")
+  expect_match(compute_composition_html(rows), "not all at the same one", fixed = TRUE)
+
+  # A partly stated set names how many state one
+  rows$precision <- c("FP16", NA_character_)
+  expect_match(compute_composition_html(rows), "1 of 2 figures state a precision", fixed = TRUE)
+
+  expect_equal(compute_composition_html(rows[0, ]), "")
+})
+
+test_that("the real compute totals carry their composition, not a silent sum", {
+  f <- load_factories(testthat::test_path("../../data/factories.yml"))
+  sets <- factory_subsets(f)
+  totals <- factory_totals(f)
+  # 200 + 16,700 + 4,000: three of the five sites reported operating disclose a figure
+  expect_equal(totals$claimed_flops_p, 20900)
+  expect_equal(totals$n_claimed_flops_p, 3)
+  expect_equal(totals$count_operational, 5)
+  text <- compute_composition_html(sets$claimed_flops_p)
+  expect_match(text, "any of these 3 figures", fixed = TRUE)
+  disclosed <- sets$claimed_flops_p[!is.na(sets$claimed_flops_p$claimed_flops_p), ]
+  for (site in disclosed$name_en) expect_match(text, site, fixed = TRUE)
+  # A site that discloses no figure is in no sum and is named in no composition
+  silent <- sets$claimed_flops_p[is.na(sets$claimed_flops_p$claimed_flops_p), ]
+  expect_equal(nrow(silent), 2)
+  for (site in silent$name_en) expect_false(grepl(site, text, fixed = TRUE))
+  # No figure in the file states a precision yet, so none may be printed as if it did
+  expect_false(grepl("FP16", text, fixed = TRUE))
+  cards <- paste(utils::capture.output(factory_summary_cards(totals, sets)), collapse = "\n")
+  expect_match(cards, "total-composition", fixed = TRUE)
+  expect_match(cards, "16,700 PFLOPS (precision unstated)", fixed = TRUE)
+})
+
 test_that("cancelled sites do not shrink the circles of built ones", {
   r <- marker_radius(c(100, 25000, NA), c("Operational", "Cancelled", "Operational"))
   expect_equal(r[1], 22)
@@ -112,10 +167,39 @@ test_that("generated profile pages voice press claims and show inference notes",
   expect_match(wuhan, "so the SKU follows from the system name", fixed = TRUE)
   expect_match(wuhan, "Not disclosed", fixed = TRUE)
 
+  # The zone's own caption corroborates the SKU without replacing the derivation
+  expect_match(wuhan, "in a display case rather than in any stated", fixed = TRUE)
+
   expect_match(pages[["qingyang-unicom-aidc"]], "IT load excludes cooling", fixed = TRUE)
   expect_match(pages[["yangquan-baidu-aicc"]], "量子位 reported: ¥47.08亿元 planned", fixed = TRUE)
   expect_match(pages[["wuhan-guanggu-aidc"]], "excluded from the investment and compute totals", fixed = TRUE)
   expect_false(grepl("excluded from the investment and compute totals", wuhan, fixed = TRUE))
+})
+
+test_that("filing-graded facts are stated plainly, with no claimant voice over them", {
+  page <- generate_pages()[["wuhan-guanggu-aidc"]]
+  # A filing states the fact; it is not "上海证券报 reported" any more
+  expect_match(page, "evidence-filing", fixed = TRUE)
+  expect_false(grepl("上海证券报 reported:", page, fixed = TRUE))
+  expect_match(page, "at least 25,000 PFLOPS planned (precision unstated)", fixed = TRUE)
+  expect_match(page, "1225633028.PDF", fixed = TRUE)
+  expect_match(page, "1220338072.PDF", fixed = TRUE)
+})
+
+test_that("the Hohhot entry carries its expanded compute and the paper that reported it", {
+  page <- generate_pages()[["hohhot-cmcc-aidc"]]
+  expect_match(page, "内蒙古日报 reported: 16,700 PFLOPS (precision unstated)", fixed = TRUE)
+  expect_false(grepl("| 6,700 PFLOPS", page, fixed = TRUE))
+  # The contract value published for the expansion is named and kept out of investment
+  expect_match(page, "¥2.7 billion", fixed = TRUE)
+  expect_match(page, "**Investment (as reported)** | Not disclosed", fixed = TRUE)
+})
+
+test_that("the Qingyang figure is marked as the site's own, not the cluster's", {
+  page <- generate_pages()[["qingyang-unicom-aidc"]]
+  expect_match(page, "largest compute figure anywhere in this file", fixed = TRUE)
+  expect_match(page, "306,000 P", fixed = TRUE)
+  expect_match(page, "陇东报 reported: 120,000 PFLOPS planned (precision unstated)", fixed = TRUE)
 })
 
 test_that("a factory page links to its hub node, and says so when none is recorded", {
