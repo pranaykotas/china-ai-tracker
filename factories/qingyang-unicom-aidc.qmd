@@ -17,7 +17,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-A site under construction in the Gansu hub of the 东数西算 scheme, which makes it a useful test of the gap between planned and installed compute. The 120,000 PFLOPS figure is a design target for a building shell that topped out in June 2025, not compute anyone has switched on, and the dataset keeps the two apart. No investment figure has been published, so the entry carries none.
+A site under construction in the Gansu hub of the 东数西算 scheme, which makes it a useful test of the gap between planned and installed compute. The 120,000 PFLOPS figure is a design target for a building shell that topped out in June 2025, not compute anyone has switched on, and the dataset keeps the two apart. It is also the largest compute figure anywhere in this file, resting on its thinnest source, so it was taken apart in December 2026 and nothing found improved it. It is the site's figure and not the hub's: 科技日报 reported on 21 October 2026 that the whole 庆阳 cluster had reached 306,000 P, up from 114,000 P at the end of 2025, and 经济参考报 put the cluster past 400,000 P in December 2026, so this one site's 120,000 P is a component of a cluster figure and not a restatement of it. No source read states a precision for it. And no source stronger than 陇东报, the Qingyang municipal paper that wrote it, has been found carrying it at all. No investment figure has been published, so the entry carries none.
 :::
 
 **Chinese name:** 中国联通庆阳智算中心 (Zhōngguó Liántōng Qìngyáng Zhìsuàn Zhōngxīn)
@@ -37,13 +37,13 @@ A site under construction in the Gansu hub of the 东数西算 scheme, which mak
 | **Status** | 陇东报 reported: Under Construction <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | 陇东报 reported: 120,000 PFLOPS planned (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Investment (as reported)** | Not disclosed |
-| **Last verified** | 28 Dec 2026 |
+| **Last verified** | 30 Dec 2026 |
 
 **Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among status, compute, accelerators and investment. A fact that is not disclosed does not count towards it. Power and utilisation are graded separately below.
 
 ## What It Runs
 
-陇东报 reported in July 2025 that China Unicom's Gansu branch launched the project in October 2023, that the structure topped out on 27 June, and that the finished site is designed for 8,000 high-density racks and 120,000 PFLOPS. No chip SKU is named.
+陇东报 reported in July 2025 that China Unicom's Gansu branch launched the project in October 2023, that the structure topped out on 27 June, and that the finished site is designed for 8,000 high-density racks and 120,000 PFLOPS across four data centre buildings, a 110 kV substation and an operations building on about 100 mu. The same report put phase one, building A, at 36 MW of IT load, 1,943 racks and 30,000 PFLOPS once in production. No chip SKU is named. Nothing later has been found that reports this site in operation: the two surveys of the cluster published since name other operators' sites in Qingyang — 科技日报 names 移动云's western token centre, 金山云 and 魔门塔, and 经济参考报 names 中国移动（甘肃·庆阳）数据中心 and 甘肃首云智算 — and neither names this one, so the June 2025 topping-out stands as the latest recorded state of it.
 
 ## Accelerators
 
@@ -60,6 +60,8 @@ Unknown. No cited source establishes whether the site is in use.
 ## Sources
 
 - [中国联通庆阳智算中心项目主体结构封顶（陇东报）](https://www.peopleapp.com/rmharticle/30049547232) (10 Jul 2025)
+- [甘肃庆阳算力规模突破30万P（科技日报）](https://www.stdaily.com/web/gdxw/2026-10/21/content_600102.html) (21 Oct 2026)
+- [智算如何再造西部城市产业版图——“算力西行”走访调研（经济参考报，新华网转载）](https://www.news.cn/20261215/fddb39dce8db492a86f9738a79cd4ea0/c.html) (15 Dec 2026)
 
 ---
 

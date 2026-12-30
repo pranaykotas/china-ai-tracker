@@ -12,7 +12,13 @@
 #   `compute.qualifier` and `power.pue_qualifier` keep wording such as "at least".
 # Compute: claimed_flops_p is PFLOPS as claimed. Chinese reporting writes this as
 #   "P" (1 P = 1 PFLOPS) and "E" (1 EFLOPS = 1,000 PFLOPS). Precision is almost never
-#   stated, so it is recorded as "unspecified" rather than assumed to be FP16.
+#   stated, so it is recorded as "unspecified" rather than assumed to be FP16. The
+#   headline totals still add these figures: dropping every figure with no stated
+#   precision would empty the totals rather than improve them, and a register of claims
+#   can total claims. What it cannot do is hide the seam, so every card that prints a
+#   compute total itemises what the total is made of — each site, its figure and its
+#   precision, stated or not — and says in as many words how many of the figures state
+#   one. A sum of possibly incomparable numbers is never shown without its parts.
 # Investment: total_rmb_100m in ¥亿 (100 million yuan); total_usd_million in $ million.
 #   `basis` is planned | committed | spent. Only committed or spent money enters the
 #   investment total; a planned figure, or one with no basis, is totalled apart.
@@ -23,10 +29,13 @@
 #   investment totals: announced compute that was never installed is not capacity.
 #
 # Accelerators: a block is filled only where a cited source ties a named SKU to the site.
-#   Four of the five entries below carry none, because their sources name no chip. The
-#   Wuhan entry carries one at inferred grade, with the derivation in its inference_note:
-#   the source names the system, and the system has one published chip. A guessed sku_id
-#   would be worse than an honest gap.
+#   Six of the seven entries below carry none, because their sources name no chip: the
+#   Hohhot entry's sources give a domestic percentage and no part, the Yangquan entry's
+#   hedges that an "XPU" share "should mainly refer to" Kunlun, and the three Qingyang
+#   entries and the Guanggu one describe buildings, racks and megawatts only. Wuhan carries
+#   one at inferred grade, with the derivation in its inference_note: the source names the
+#   system, and the system has one published chip. A guessed sku_id would be worse than an
+#   honest gap.
 
 factories:
 
@@ -67,8 +76,15 @@ factories:
           own Atlas 900 material says the cluster "integrates thousands of in-house
           developed Ascend 910 processors", and in 2021 no later Ascend part existed, so
           the SKU follows from the system name rather than from any statement about this
-          site. No count is given: "several thousand" is not a number, and phase two
-          doubled the site's compute without any published account of what it added.
+          site. chinaopticsvalley.com, the East Lake High-tech Zone's own portal, captioned
+          a February 2022 photograph taken at the centre "The Ascend 910 and Ascend 310
+          processor on display at the Wuhan Artificial Intelligence (AI) Computing Center",
+          which puts the part at the site but in a display case rather than in any stated
+          count of installed accelerators, so it corroborates the derivation without
+          replacing it. Ascend 310 is an inference part with no entry in accelerators.yml
+          and is named here rather than linked. No count is given: "several thousand" is
+          not a number, and phase two doubled the site's compute without any published
+          account of what it added.
     utilisation:
       state: "Reported operating"
       evidence_grade: "press"
@@ -86,9 +102,14 @@ factories:
       what_it_runs: >-
         量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on
         several thousand Huawei Ascend AI processors. 人民日报 reported in July 2023
-        that the centre had served 186 enterprises and research institutions. Neither
-        report names the Ascend SKU; the Ascend 910 link below is inferred from the Atlas
-        900 system name and is graded accordingly.
+        that the centre had served 186 enterprises and research institutions.
+        chinaopticsvalley.com, the East Lake High-tech Zone's own portal, reported on
+        8 February 2022 that the second phase was completed on 7 February and took the
+        centre from 100 P to 200 P; the 200 PFLOPS recorded above is that post-phase-two
+        figure. That page attributes the completion date to local news reports rather than
+        to a record of its own, so it is a relay and the figure stays at press grade. None
+        of the three reports names the Ascend SKU; the Ascend 910 link below is inferred
+        from the Atlas 900 system name and is graded accordingly.
     sources:
       - url: "https://www.peopleapp.com/article/7153502/7000735"
         title: "人民日报一线调研武汉人工智能计算中心：算力基础设施 赋能千行百业"
@@ -99,6 +120,9 @@ factories:
       - url: "https://www.cio.com/article/3449558/huawei-unveils-atlas-900-the-worlds-fastest-ai-training-cluster.html"
         title: "Huawei Unveils Atlas 900, the World's Fastest AI Training Cluster (Huawei BrandPost)"
         date: "2019-10-30"
+      - url: "https://regional.chinadaily.com.cn/eastlakehightechzone/2022-02/08/c_705412.htm"
+        title: "Phase-two of Wuhan AI center begins operation (chinaopticsvalley.com，中国日报区域频道转载)"
+        date: "2022-02-08"
 
   - id: hohhot-cmcc-aidc
     name_en: "China Mobile Intelligent Computing Centre (Hohhot)"
@@ -120,33 +144,55 @@ factories:
       evidence_grade: "press"
       claimant: "新华社"
     compute:
-      claimed_flops_p: 6700
+      claimed_flops_p: 16700
       precision: "unspecified"
       evidence_grade: "press"
-      claimant: "新华社"
+      claimant: "内蒙古日报"
     utilisation:
       state: "Reported operating"
       evidence_grade: "press"
       claimant: "新华社"
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
-        On the figures their operators have disclosed, the largest domestic-silicon AI site
-        in this dataset: a state telecom
-        operator running a site it says is built overwhelmingly on Chinese accelerators.
-        The 6.7 EFLOPS and the domestic share are both China Mobile's own claims as
-        reported, so the ranking is a ranking of claims. It sits in the Horinger New
+        On the figures reported for them, the largest of the sites this dataset records as
+        operating, and the one carrying the strongest domestic-silicon claim. Two entries
+        here carry a bigger number and neither is comparable: Qingyang Unicom's is a design
+        target for a site under construction and Guanggu's was cancelled. Two more Qingyang
+        sites are recorded as operating with no compute figure at all, because what has been
+        published for them is what their halls could carry rather than what is in them. It is a state telecom operator's site, and the operator says
+        it is built overwhelmingly on Chinese accelerators. The 16,700 PFLOPS and
+        the domestic share are both claims as reported, not figures this tracker has
+        checked, and neither carries a stated precision, so the ranking is a ranking of
+        claims. It sits in the Horinger New
         Area, inside the Inner Mongolia hub of the 东数西算 scheme, which is why the entry
         is typed as a national hub node rather than a standalone computing centre.
-        No investment figure has been published, so the entry carries none.
+        One money figure has been published and it is not the site's investment: 内蒙古日报
+        reported a contract value of ¥2.7 billion for the B25 and B27 expansion buildings,
+        which is one contractor's award for one phase. The investment field stays empty
+        rather than letting a part stand in for a whole it cannot measure.
       what_it_runs: >-
-        第一财经 reported in April 2024 that the site runs about 20,000 AI accelerator cards
+        第一财经 reported in April 2024 that the site ran about 20,000 AI accelerator cards
         for 6.7 EFLOPS of AI compute, and that China Mobile put the domestic share of its
         AI chips above 85 per cent. 新华社 reported in June 2026 that the domestic share had
         passed 89 per cent and described it as the largest single liquid-cooled AI computing
-        centre run by any telecom operator. Neither report names a chip SKU, and neither
-        states the precision the 6.7 EFLOPS figure is measured at.
+        centre run by any telecom operator. 内蒙古日报 reported in October 2026, in a report
+        carried by 财联社, that the expansion buildings B25 and B27 had been completed by
+        中建三局 and that the site would reach 20,100 P of compute in all once in operation,
+        of which 16,700 P is intelligent compute. The figure recorded above is that
+        intelligent-compute figure and not the 20,100 P total, because the rest of the total
+        is general compute and this is a register of AI compute. 人民日报 reported in
+        December 2026 that the centre held about 20,000 AI chips at a domestic share above
+        89 per cent and that its compute was more than 20,000 PFLOPS. Every one of these
+        reports gives the domestic content as a percentage and names no part, so there is no
+        SKU to link, and none of them states the precision its figure is measured at.
     sources:
+      - url: "https://www.news.cn/local/20261206/baf8bd2b99ad49b4a5481bc13d650958/c.html"
+        title: "呼和浩特深耕绿色算力新赛道（人民日报，新华网转载）"
+        date: "2026-12-06"
+      - url: "https://www.cls.cn/detail/2501869"
+        title: "全球运营商最大单体智算中心扩容项目在内蒙古竣工（财联社，转述内蒙古日报）"
+        date: "2026-10-12"
       - url: "https://www.news.cn/fortune/20260622/1de21d9921d242e4a551630eb8825b8a/c.html"
         title: "呼和浩特绿色算力产业发展观察"
         date: "2026-06-22"
@@ -188,21 +234,44 @@ factories:
         published. IT load
         excludes cooling and other non-IT draw, so this is a floor for the site's total
         electrical demand, not the demand itself.
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         A site under construction in the Gansu hub of the 东数西算 scheme, which makes it a
         useful test of the gap between planned and installed compute. The 120,000 PFLOPS
         figure is a design target for a building shell that topped out in June 2025, not
-        compute anyone has switched on, and the dataset keeps the two apart. No investment figure has been published, so the entry carries none.
+        compute anyone has switched on, and the dataset keeps the two apart. It is also the
+        largest compute figure anywhere in this file, resting on its thinnest source, so it
+        was taken apart in December 2026 and nothing found improved it. It is the site's
+        figure and not the hub's: 科技日报 reported on 21 October 2026 that the whole 庆阳
+        cluster had reached 306,000 P, up from 114,000 P at the end of 2025, and 经济参考报
+        put the cluster past 400,000 P in December 2026, so this one site's 120,000 P is a
+        component of a cluster figure and not a restatement of it. No source read states a
+        precision for it. And no source stronger than 陇东报, the Qingyang municipal paper
+        that wrote it, has been found carrying it at all. No investment figure has been
+        published, so the entry carries none.
       what_it_runs: >-
         陇东报 reported in July 2025 that China Unicom's Gansu branch launched the project in
         October 2023, that the structure topped out on 27 June, and that the finished site is
-        designed for 8,000 high-density racks and 120,000 PFLOPS. No chip SKU is named.
+        designed for 8,000 high-density racks and 120,000 PFLOPS across four data centre
+        buildings, a 110 kV substation and an operations building on about 100 mu. The same
+        report put phase one, building A, at 36 MW of IT load, 1,943 racks and 30,000 PFLOPS
+        once in production. No chip SKU is named. Nothing later has been found that reports
+        this site in operation: the two surveys of the cluster published since name other
+        operators' sites in Qingyang — 科技日报 names 移动云's western token centre, 金山云
+        and 魔门塔, and 经济参考报 names 中国移动（甘肃·庆阳）数据中心 and 甘肃首云智算 —
+        and neither names this one, so the June 2025 topping-out stands as the latest
+        recorded state of it.
     sources:
       - url: "https://www.peopleapp.com/rmharticle/30049547232"
         title: "中国联通庆阳智算中心项目主体结构封顶（陇东报）"
         date: "2025-07-10"
+      - url: "https://www.stdaily.com/web/gdxw/2026-10/21/content_600102.html"
+        title: "甘肃庆阳算力规模突破30万P（科技日报）"
+        date: "2026-10-21"
+      - url: "https://www.news.cn/20261215/fddb39dce8db492a86f9738a79cd4ea0/c.html"
+        title: "智算如何再造西部城市产业版图——“算力西行”走访调研（经济参考报，新华网转载）"
+        date: "2026-12-15"
 
   - id: yangquan-baidu-aicc
     name_en: "Baidu Yangquan Intelligent Cloud Computing Centre"
@@ -245,7 +314,7 @@ factories:
       state: "Reported operating"
       evidence_grade: "press"
       claimant: "量子位"
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         The counterweight to the state-backed sites: a hyperscaler's own site, which 量子位
@@ -260,11 +329,18 @@ factories:
         opened to external customers in December 2022, runs on a CPU, GPU and XPU mix, and
         can hold about 280,000 servers across roughly 120,000 m² at a PUE as low as 1.08.
         The same report hedges that the XPU share "should mainly refer to" Baidu's Kunlun
-        chips, so no accelerator is linked here.
+        chips, so no accelerator is linked here. 科技日报 reported in August 2026 that
+        Yangquan's local intelligent compute stood at 7,000 P across the Baidu and 云峰
+        centres together and that both were to be expanded and upgraded; it published no
+        figure for this site on its own, so the 4 EFLOPS of March 2023 remains the most
+        recent figure published for it.
     sources:
       - url: "https://www.qbitai.com/2023/03/42859.html"
         title: "文心一言算力从哪来？自家最大智算中心：算力规模4EFLOPS，base李彦宏老家"
         date: "2023-03-16"
+      - url: "https://www.stdaily.com/web/gdxw/2026-08/19/content_566181.html"
+        title: "山西阳泉：建设数智新城 做强算力经济（科技日报）"
+        date: "2026-08-19"
 
   - id: wuhan-guanggu-aidc
     name_en: "Guanggu Intelligent Computing Centre"
@@ -284,39 +360,178 @@ factories:
     hub: null
     status:
       value: "Cancelled"
-      evidence_grade: "press"
-      claimant: "上海证券报"
+      evidence_grade: "filing"
     compute:
       claimed_flops_p: 25000
       qualifier: "at least"
       precision: "unspecified"
-      evidence_grade: "press"
-      claimant: "上海证券报"
+      evidence_grade: "filing"
     investment:
       total_rmb_100m: 25
       total_usd_million: null
       source: "Private"
       basis: "planned"
-      evidence_grade: "press"
-      claimant: "上海证券报"
-    last_verified: "2026-12-28"
+      evidence_grade: "filing"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
-        On record precisely because, on the reported facts, it was never built. 上海证券报 reported that 湖北广电
-        and 武汉华鑫信 agreed the project in June 2024 at a stated ¥2.5 billion and no less
-        than 25,000 P, and that 湖北广电 announced in October 2026 that it was terminating
-        the agreement because 华鑫信 had not provided the ¥300 million it had committed.
-        That account of the cause is the company's, as reported, and no filing has been read
-        against it here. Both figures sit in the dataset and in neither total: on the
-        reported facts the compute was never installed and the money was never spent.
-        Entries like this one are what keep the headline compute figure honest, and this one rests on a single press report.
+        On record precisely because, on the filed record, it was never built — and the only
+        entry in this file whose key facts rest on exchange filings rather than on
+        journalism. 湖北广电 (000665.SZ) told the Shenzhen exchange on 13 June 2024, in
+        announcement 2024-029, that its board had approved a joint investment with
+        武汉华鑫信 to build the Guanggu intelligent computing centre, at a construction
+        investment of ¥2.5 billion and a deployment of no less than 25,000 P. It told the
+        exchange on 29 October 2026, in announcement 2026-054, that the board had resolved
+        on 27 October to terminate the agreement. Both figures sit in the dataset and in
+        neither total: on the filed record the compute was never installed and the money was
+        never spent. Entries like this one are what keep the headline compute figure honest,
+        and this one no longer rests on a press account of a filing when the filings
+        themselves are public.
       what_it_runs: >-
-        Nothing, on the reported facts. 上海证券报 reported on 29 October 2026 that Hubei Broadcasting had announced
-        the previous evening that it was terminating the cooperation agreement signed on
-        12 June 2024. The reported design was a six-storey building of 43,600 m² on 42 mu
-        at Guanggu Fourth Road, holding up to 4,050 standard racks, with the shell costing
-        about ¥293 million.
+        Nothing, on the filed record. The 2024 announcement describes a building and not a
+        fit-out: a six-storey data centre hall of 43,600 m² on 42 mu at Guanggu Fourth Road,
+        built to national class A and international T3+ standards, able to hold at most
+        4,050 standard racks, with the building itself costing ¥293 million and its main
+        structure already complete. It names no chip and no vendor. It also records that the
+        project company, 湖北广电网络数字科技有限公司, was the registered filing entity for
+        the project and had obtained the Hubei provincial development and reform commission's
+        energy-conservation review approval. The 2026 announcement states the condition that
+        failed: 华鑫信 was to place no less than ¥300 million in a jointly held escrow account
+        as the precondition for the agreement taking effect; the money had not arrived by
+        10 April 2026; a formal demand letter delivered on 21 April 2026 set a final deadline
+        of 10 July 2026; and 华鑫信 did not pay. The board gave that, together with
+        controlling investment risk and reallocating resources, as its reasons, and said the
+        termination would not materially harm the company.
     sources:
+      - url: "https://static.cninfo.com.cn/finalpage/2026-10-29/1225633028.PDF"
+        title: "湖北广电关于终止与华鑫信共同投资建设光谷智算中心的公告（公告编号2026-054，巨潮资讯）"
+        date: "2026-10-29"
+      - url: "https://static.cninfo.com.cn/finalpage/2024-06-13/1220338072.PDF"
+        title: "湖北广电关于与华鑫信共同投资建设光谷智算中心的公告（公告编号2024-029，巨潮资讯）"
+        date: "2024-06-13"
       - url: "https://www.21jingji.com/article/20261029/herald/052ddf22c951e5b3f4068969ce4dff1d.html"
         title: "热潮中的冷遇：湖北广电终止25亿元智算中心合作（上海证券报，21经济网转载）"
         date: "2026-10-29"
+
+  - id: qingyang-ceec-park
+    name_en: "China Energy Engineering Qingyang Big Data Centre Industrial Park"
+    name_zh: "中国能建庆阳大数据中心产业园"
+    name_pinyin: "Zhōngguó Néngjiàn Qìngyáng Dà Shùjù Zhōngxīn Chǎnyèyuán"
+    operator_en: "China Power Engineering Consulting Group (China Energy Engineering Corporation)"
+    operator_zh: "中国能建中国电力工程顾问集团有限公司"
+    partners:
+      - "China Energy Engineering Group Guangdong Electric Power Design Institute (中电工程广东院), general contractor"
+    location:
+      city: "Qingyang"
+      province: "Gansu"
+      lat: 35.7092
+      lon: 107.6383
+    type: "Intelligent Computing Centre"
+    category: "State-Backed"
+    hub: gansu-hub
+    status:
+      value: "Operational"
+      evidence_grade: "press"
+      claimant: "科技日报"
+    compute:
+      claimed_flops_p: null
+      precision: "unspecified"
+      evidence_grade: "press"
+      claimant: "中国能源报"
+    power:
+      capacity_mw: 60
+      pue: null
+      evidence_grade: "press"
+      claimant: "科技日报"
+    utilisation:
+      state: "Reported operating"
+      evidence_grade: "press"
+      claimant: "科技日报"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The Gansu hub's largest built project, and the clearest case in this file of a
+        number that reads like installed compute and is not. 中国能源报 reported in July 2026
+        that the park's 总算力峰值承载规模 — the peak compute it is built to carry — is about
+        60,000 PFLOPS. That is a ceiling on what the halls could hold, not a count of what
+        is installed in them, so no compute figure is recorded above and none of it enters
+        the site totals. Recording the ceiling as capacity is the mistake this register
+        exists to avoid. 科技日报 reported in June 2026 that 中电工程 invests in, builds and
+        operates the park, that 中电工程广东院 is the general contractor, and that the
+        National Data Administration picked it as an exemplary case in the national
+        integrated computing network. No investment figure has been published for it, so
+        the entry carries none.
+      what_it_runs: >-
+        科技日报 reported on 11 June 2026 that building A2 had been lit and put into
+        operation, that A1 had been operating since September 2024 with rack occupancy above
+        99 per cent, that A4's construction was complete and it was expected to operate by
+        the end of 2026, and that A3, on full liquid cooling, was expected by the end of
+        June 2027. The same report puts the park at about 110 mu and about 88,000 m² across
+        four data centre buildings, planned for about 7,000 racks of 12 to 140 kW and a
+        designed IT power of more than 60,000 kW; the 60 MW recorded above is that designed
+        IT load, which is a floor for the site's total electrical draw rather than the draw
+        itself. 中国能源报 reported in July 2026 that A1 and A2 were both in full production
+        and that the park buys renewable power directly through the regional market, putting
+        its green-power share at 100 per cent. Neither report names a chip, a vendor or an
+        accelerator count.
+    sources:
+      - url: "https://www.stdaily.com/web/gdxw/2026-06/11/content_530588.html"
+        title: "中国能建庆阳大数据中心产业园A2楼点亮投运（科技日报）"
+        date: "2026-06-11"
+      - url: "https://paper.people.com.cn/zgnyb/pc/content/202607/06/content_30167496.html"
+        title: "甘肃庆阳：黄土高原上跃动的绿色符号——探访“东数西算”国家算力枢纽节点（中国能源报）"
+        date: "2026-07-06"
+
+  - id: qingyang-cmcc-dc
+    name_en: "China Mobile (Gansu Qingyang) Data Centre"
+    name_zh: "中国移动（甘肃·庆阳）数据中心"
+    name_pinyin: "Zhōngguó Yídòng (Gānsù·Qìngyáng) Shùjù Zhōngxīn"
+    operator_en: "China Mobile"
+    operator_zh: "中国移动"
+    partners: []
+    location:
+      city: "Qingyang"
+      province: "Gansu"
+      lat: 35.7092
+      lon: 107.6383
+    type: "Intelligent Computing Centre"
+    category: "State-Backed"
+    hub: gansu-hub
+    status:
+      value: "Operational"
+      evidence_grade: "press"
+      claimant: "中国能源报"
+    compute:
+      claimed_flops_p: null
+      precision: "unspecified"
+      evidence_grade: "press"
+      claimant: "中国能源报"
+    utilisation:
+      state: "Reported operating"
+      evidence_grade: "press"
+      claimant: "中国能源报"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        China Mobile's own site in the Gansu hub, and the second entry here whose published
+        compute figure is a carrying capacity rather than installed compute: 中国能源报
+        reported in July 2026 that it 可承载算力9.2万PFLOPS, that is, that it can carry about
+        92,000 PFLOPS. A figure of what a building could hold is not capacity anyone has
+        switched on, so none is recorded above and none enters the site totals. What the
+        same report does give for the site is occupancy, which the ceiling figure does not:
+        85 per cent of its racks were filled. No investment figure has been published, so
+        the entry carries none.
+      what_it_runs: >-
+        中国能源报 reported on 6 July 2026 that the site plans seven class-A machine halls,
+        of which four were built, and that rack occupancy stood at 85 per cent. 经济参考报
+        reported on 15 December 2026 that the 移动云（西部）Token中心 is in operation at this
+        site, which is the only account read here of what the compute is used for. Neither
+        report names a chip, a vendor or an accelerator count, and neither states a
+        precision for the carrying-capacity figure.
+    sources:
+      - url: "https://paper.people.com.cn/zgnyb/pc/content/202607/06/content_30167496.html"
+        title: "甘肃庆阳：黄土高原上跃动的绿色符号——探访“东数西算”国家算力枢纽节点（中国能源报）"
+        date: "2026-07-06"
+      - url: "https://www.news.cn/20261215/fddb39dce8db492a86f9738a79cd4ea0/c.html"
+        title: "智算如何再造西部城市产业版图——“算力西行”走访调研（经济参考报，新华网转载）"
+        date: "2026-12-15"

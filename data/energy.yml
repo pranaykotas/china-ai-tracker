@@ -203,9 +203,10 @@ energy:
         The western hub closest to the eastern demand, and the only one of the four whose
         approval letter asks it to support real-time work as well as the batch jobs sent
         west.
-        Its cluster's starting area, Horinger New Area, holds the site this tracker's
-        factory dataset records as the largest domestic-silicon one, on its operator's
-        own figures.
+        Its cluster's starting area, Horinger New Area, holds the largest of the sites
+        this tracker's factory dataset records as operating, and the one with the
+        strongest domestic-silicon claim — a claim made by its operator and a compute
+        figure reported by a provincial paper, neither checked here.
     sources:
       - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310524.html"
         title: "关于同意内蒙古自治区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1843号）"
@@ -278,9 +279,13 @@ energy:
     narrative:
       significance: >-
         Qingyang is the test of whether a hub approved on paper turns into installed
-        compute. Its approval letter asks for market discipline and quality over speed,
-        and the site this tracker records there is a design target rather than capacity
-        anyone has switched on.
+        compute, and the answer the tracker can give is partial. Its approval letter asks
+        for market discipline and quality over speed. Three Qingyang sites are recorded in
+        the factory dataset: China Unicom's, still under construction, whose 120,000 PFLOPS
+        is a design target rather than capacity anyone has switched on, and China Energy
+        Engineering's park and China Mobile's data centre, both reported operating and
+        neither carrying a compute figure, because what has been published for each is the
+        compute its halls could carry rather than the compute installed in them.
     sources:
       - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310522.html"
         title: "关于同意甘肃省启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1844号）"

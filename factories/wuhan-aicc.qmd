@@ -43,11 +43,11 @@ An early public-service 智算中心, and a clear instance of the model: 人民�
 
 ## What It Runs
 
-量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on several thousand Huawei Ascend AI processors. 人民日报 reported in July 2023 that the centre had served 186 enterprises and research institutions. Neither report names the Ascend SKU; the Ascend 910 link below is inferred from the Atlas 900 system name and is graded accordingly.
+量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on several thousand Huawei Ascend AI processors. 人民日报 reported in July 2023 that the centre had served 186 enterprises and research institutions. chinaopticsvalley.com, the East Lake High-tech Zone's own portal, reported on 8 February 2022 that the second phase was completed on 7 February and took the centre from 100 P to 200 P; the 200 PFLOPS recorded above is that post-phase-two figure. That page attributes the completion date to local news reports rather than to a record of its own, so it is a relay and the figure stays at press grade. None of the three reports names the Ascend SKU; the Ascend 910 link below is inferred from the Atlas 900 system name and is graded accordingly.
 
 ## Accelerators
 
-- [Ascend 910](../accelerators/ascend-910.html), count not disclosed <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> <span class="inference-note">How this was inferred: 量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on several thousand Huawei Ascend AI processors, without naming the SKU. Huawei's own Atlas 900 material says the cluster "integrates thousands of in-house developed Ascend 910 processors", and in 2021 no later Ascend part existed, so the SKU follows from the system name rather than from any statement about this site. No count is given: "several thousand" is not a number, and phase two doubled the site's compute without any published account of what it added.</span>
+- [Ascend 910](../accelerators/ascend-910.html), count not disclosed <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> <span class="inference-note">How this was inferred: 量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on several thousand Huawei Ascend AI processors, without naming the SKU. Huawei's own Atlas 900 material says the cluster "integrates thousands of in-house developed Ascend 910 processors", and in 2021 no later Ascend part existed, so the SKU follows from the system name rather than from any statement about this site. chinaopticsvalley.com, the East Lake High-tech Zone's own portal, captioned a February 2022 photograph taken at the centre "The Ascend 910 and Ascend 310 processor on display at the Wuhan Artificial Intelligence (AI) Computing Center", which puts the part at the site but in a display case rather than in any stated count of installed accelerators, so it corroborates the derivation without replacing it. Ascend 310 is an inference part with no entry in accelerators.yml and is named here rather than linked. No count is given: "several thousand" is not a number, and phase two doubled the site's compute without any published account of what it added.</span>
 
 ## Power
 
@@ -62,6 +62,7 @@ No power figure disclosed.
 - [人民日报一线调研武汉人工智能计算中心：算力基础设施 赋能千行百业](https://www.peopleapp.com/article/7153502/7000735) (25 Jul 2023)
 - [武汉速度：100000000000000000（别数了，这是十亿亿）](https://www.qbitai.com/2021/07/26416.html) (13 Jul 2021)
 - [Huawei Unveils Atlas 900, the World's Fastest AI Training Cluster (Huawei BrandPost)](https://www.cio.com/article/3449558/huawei-unveils-atlas-900-the-worlds-fastest-ai-training-cluster.html) (30 Oct 2019)
+- [Phase-two of Wuhan AI center begins operation (chinaopticsvalley.com，中国日报区域频道转载)](https://regional.chinadaily.com.cn/eastlakehightechzone/2022-02/08/c_705412.htm) (08 Feb 2022)
 
 ---
 
