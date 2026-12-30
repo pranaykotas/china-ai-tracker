@@ -94,7 +94,7 @@ test_that("the lab seed data loads with the expected grades", {
 })
 
 test_that("the model seed data loads with its graded blocks and Epoch join keys", {
-  expect_equal(nrow(seed_models), 22)
+  expect_equal(nrow(seed_models), 27)
   by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
   expect_equal(by_id("params_total", "deepseek-v3"), 671)
   expect_equal(by_id("params_active", "kimi-k2"), 32)
@@ -184,6 +184,72 @@ test_that("a parameter total this tracker summed itself is inferred, not operato
   expect_equal(by_id("weights_grade", "glm-5-4"), "operator")
   expect_equal(by_id("release_date_grade", "glm-5-4"), "operator")
   expect_equal(by_id("entry_grade", "glm-5-4"), "inferred")
+})
+
+# ---- The grading cases the GLM-4.6/4.7 and GLM-5.1/5.2/5.3-Flash additions introduced ----
+
+test_that("GLM-4.6 and GLM-4.7 fall to press on a parameter count only Epoch AI states", {
+  by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
+  # Z.ai published a total for GLM-4.5 and for nothing between it and GLM-5. Both
+  # bridge releases take Epoch AI's figure, so both are press however strong their
+  # dates and licences are — Z.ai dated each one on its own release-notes page.
+  for (id in c("glm-4-6", "glm-4-7")) {
+    expect_equal(by_id("params_total_grade", id), "press", info = id)
+    expect_equal(by_id("params_total_claimant", id), "Epoch AI", info = id)
+    expect_equal(by_id("release_date_grade", id), "operator", info = id)
+    expect_equal(by_id("weights_grade", id), "operator", info = id)
+    expect_equal(by_id("entry_grade", id), "press", info = id)
+  }
+  expect_equal(by_id("params_total", "glm-4-6"), 357)
+  expect_equal(by_id("params_total", "glm-4-7"), 358)
+  # GLM-4.5's own total is Z.ai's; it reaches press by its Epoch-supplied date instead
+  expect_equal(by_id("params_total_grade", "glm-4-5"), "operator")
+  expect_equal(by_id("release_date_grade", "glm-4-5"), "press")
+})
+
+test_that("GLM-5.2 joins no Epoch row yet still takes Epoch AI's figure", {
+  by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
+  # Epoch AI carries no GLM-5.2 row, so epoch_model_name is null and the Epoch join
+  # must not resolve. The 744 comes from the parameters note on Epoch's GLM-5.3 row,
+  # which is still a published third-party figure and still press — never operator,
+  # because Z.ai states no total, and never inferred, because this tracker did not
+  # sum it.
+  expect_true(is.na(by_id("epoch_model_name", "glm-5-2")))
+  expect_equal(by_id("params_total", "glm-5-2"), 744)
+  expect_equal(by_id("params_total_grade", "glm-5-2"), "press")
+  expect_equal(by_id("params_total_claimant", "glm-5-2"), "Epoch AI")
+  expect_equal(by_id("entry_grade", "glm-5-2"), "press")
+  # GLM-5.1 takes Epoch's file sum, which is a different method on the same line
+  expect_equal(by_id("params_total", "glm-5-1"), 754)
+  expect_equal(by_id("params_total_grade", "glm-5-1"), "press")
+})
+
+test_that("GLM-5.3-Flash is its own entry and the only post-GLM-5 Z.ai total Z.ai states", {
+  by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
+  # It is not a faster GLM-5.3: a different parameter count that Z.ai publishes
+  # itself, a different modality, and plain MIT where GLM-5.3 carries a revenue
+  # trigger. Recording it inside glm-5-3 would have lost all three.
+  expect_equal(by_id("params_total", "glm-5-3-flash"), 320)
+  expect_equal(by_id("params_total_grade", "glm-5-3-flash"), "operator")
+  expect_equal(by_id("modality", "glm-5-3-flash"), "Vision-Language")
+  expect_equal(by_id("weights_licence", "glm-5-3-flash"), "MIT")
+  expect_equal(by_id("weights", "glm-5-3-flash"), "Open")
+  expect_equal(by_id("weights_licence", "glm-5-3"), "GLM-5.3 License")
+  expect_equal(by_id("weights", "glm-5-3"), "Open-with-restrictions")
+  expect_equal(by_id("entry_grade", "glm-5-3-flash"), "operator")
+  # Of the Z.ai releases after GLM-5, this is the only operator-graded total
+  later <- seed_models[seed_models$developer_id == "zai" &
+                         seed_models$release_date > as.Date("2026-02-12"), ]
+  expect_equal(later$id[later$params_total_grade == "operator"], "glm-5-3-flash")
+})
+
+test_that("Z.ai's line is complete between GLM-4.5 and GLM-5.4", {
+  zai <- seed_models[seed_models$developer_id == "zai", ]
+  expect_equal(zai$id[order(zai$release_date)],
+               c("glm-4-5", "glm-4-6", "glm-4-7", "glm-image", "glm-5", "glm-5-1",
+                 "glm-5-2", "glm-5-3", "glm-5-3-flash", "glm-5-4"))
+  # Every GLM release carries a licence; none is left unnamed
+  expect_true(all(nzchar(zai$weights_licence)))
 })
 
 test_that("every benchmark claim in the dataset names its claimant and is graded as a claim", {
