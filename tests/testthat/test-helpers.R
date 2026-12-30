@@ -296,13 +296,13 @@ test_that("an ungraded badge is styled apart from a press one", {
   expect_true(any(grepl(".evidence-none", scss, fixed = TRUE)))
 })
 
-# ---- What three maps share, and what they deliberately do not ----
+# ---- What four maps share, and what they deliberately do not ----
 
 test_that("the shared base map opens at a zoom that can separate two close pins", {
   # maxZoom 10 is about 130 m to the pixel: two correct coordinates 300 m apart
   # render as one dot and the pin underneath cannot be clicked. This was one of the
   # two causes of the factories map's defect, and it would have been a cause on the
-  # labs and energy maps too, so the ceiling lives in one place.
+  # labs, energy and landing maps too, so the ceiling lives in one place.
   skip_if_not_installed("leaflet")
   map <- tracker_map()
   expect_equal(map$x$options$maxZoom, 16)

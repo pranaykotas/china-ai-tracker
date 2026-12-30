@@ -8,6 +8,7 @@ toc: false
 ```{r setup, include=FALSE}
 source("R/helpers.R")
 library(ggplot2)
+library(leaflet)
 
 factories <- load_factories("data/factories.yml")
 accelerators <- load_accelerators("data/accelerators.yml")
@@ -15,6 +16,8 @@ labs <- load_labs("data/labs.yml")
 models <- load_models("data/models.yml")
 energy <- load_energy("data/energy.yml")
 applications <- load_applications("data/applications.yml")
+policy <- load_policy("data/policy.yml")
+clusters <- energy_cluster_points(energy)
 
 totals <- factory_totals(factories)
 sets <- factory_subsets(factories)
@@ -69,6 +72,202 @@ layer_card(1, "Energy", "energy.qmd",
            "National hub nodes of the integrated computing network and the data centre clusters inside them.",
            "See the energy layer")
 ```
+
+## Where It All Is
+
+```{r map-setup, include=FALSE}
+# What this map encodes, and what it refuses to.
+#
+# Three layers now share one canvas, and their own maps encode different things in
+# the same two channels: a factory circle puts claimed compute in its radius and
+# reported status in its colour, a lab pin puts the developer's category in its
+# colour and nothing in its radius, a cluster pin puts its hub in its colour. Carried
+# over unchanged, radius would mean compute on a third of the pins and nothing on the
+# rest, and one hue would mean "Operational", "Independent Lab" and "Beijing-Tianjin-
+# Hebei" at once. A reader cannot be expected to hold three keys for one picture.
+#
+# So this map encodes exactly one thing: which layer a pin belongs to. Every pin is
+# the same size — size means nothing here, which is the only honest thing it can mean
+# — and colour, fill and outline say the layer and nothing else. What that gives up
+# is every within-layer encoding: status, the magnitude of claimed compute, a
+# developer's category and a cluster's hub are all absent, and each popup carries the
+# one orienting fact its layer map draws in colour, with a link to that map. The
+# three layer maps keep the detail; this one answers "where is all of it" and hands
+# the reader on.
+#
+# The marks are three separate calls below, for the reason R/helpers.R gives: the
+# base map and the popup furniture are shared, the marks are not. A single mark
+# function taking the union of three encodings would be the abstraction this repo has
+# twice refused.
+factory_popup <- function(f) {
+  paste0(
+    '<div class="facility-popup"><h4>', f$name_en, "</h4>",
+    zh_name_line(f$name_zh, f$name_pinyin),
+    popup_layer_row("factories"),
+    '<div class="popup-row"><span class="popup-label">Status:</span> ',
+    factory_status_html(f), "</div>",
+    '<div class="popup-row"><span class="popup-label">Compute:</span> ',
+    factory_compute_html(f), "</div>",
+    popup_point_row(f$location_precision),
+    popup_profile_row(paste0("factories/", f$id, ".html")),
+    "</div>"
+  )
+}
+
+lab_popup <- function(l) {
+  paste0(
+    '<div class="facility-popup"><h4>', l$name_en, "</h4>",
+    zh_name_line(l$name_zh, l$name_pinyin),
+    popup_layer_row("labs"),
+    '<div class="popup-row"><span class="popup-label">Category:</span> ',
+    category_badge_html(l$category), "</div>",
+    '<div class="popup-row"><span class="popup-label">Based:</span> ',
+    l$city, ", ", l$province, "</div>",
+    lab_models_html(models, l$id),
+    popup_point_row(l$location_precision),
+    popup_profile_row(paste0("labs/", l$id, ".html"), "Lab profile →"),
+    "</div>"
+  )
+}
+
+cluster_popup <- function(c) {
+  area <- if (is.na(c$starting_area_en)) "not recorded" else {
+    paste0(c$starting_area_en,
+           if (is.na(c$starting_area_zh)) "" else paste0(" · ", c$starting_area_zh))
+  }
+  paste0(
+    '<div class="facility-popup"><h4>', c$name_en, "</h4>",
+    if (is.na(c$name_zh)) "" else paste0('<span class="zh-name">', c$name_zh, "</span><br/>"),
+    popup_layer_row("energy"),
+    '<div class="popup-row"><span class="popup-label">Hub:</span> ', c$hub_name_en, "</div>",
+    '<div class="popup-row"><span class="popup-label">Starting area:</span> ', area, "</div>",
+    popup_point_row(c$location_precision),
+    popup_profile_row(paste0("energy.html#", c$hub_id), "What this hub was asked to do →"),
+    "</div>"
+  )
+}
+
+# An entry with no coordinate cannot be drawn and is counted, never dropped quietly.
+factory_pins <- factories[!is.na(factories$lat) & !is.na(factories$lon), ]
+lab_pins <- labs[!is.na(labs$lat) & !is.na(labs$lon), ]
+cluster_pins <- clusters[!is.na(clusters$lat) & !is.na(clusters$lon), ]
+
+factory_pins$popup <- vapply(seq_len(nrow(factory_pins)),
+                             function(i) factory_popup(factory_pins[i, ]), character(1))
+lab_pins$popup <- vapply(seq_len(nrow(lab_pins)),
+                         function(i) lab_popup(lab_pins[i, ]), character(1))
+cluster_pins$popup <- vapply(seq_len(nrow(cluster_pins)),
+                             function(i) cluster_popup(cluster_pins[i, ]), character(1))
+
+# The frame the caption counts and the collision check reads, so neither can disagree
+# with what was drawn.
+all_pins <- rbind(
+  data.frame(layer = "factories", id = factory_pins$id, name_en = factory_pins$name_en,
+             lat = factory_pins$lat, lon = factory_pins$lon, stringsAsFactors = FALSE),
+  data.frame(layer = "labs", id = lab_pins$id, name_en = lab_pins$name_en,
+             lat = lab_pins$lat, lon = lab_pins$lon, stringsAsFactors = FALSE),
+  data.frame(layer = "energy", id = paste0(cluster_pins$hub_id, ":", cluster_pins$name_en),
+             name_en = cluster_pins$name_en, lat = cluster_pins$lat, lon = cluster_pins$lon,
+             stringsAsFactors = FALSE)
+)
+
+# Every number in the caption below is read from the data at render time. The
+# factories map's hand-written honesty caption went stale within hours of being
+# written, because four new entries falsified it without touching the sentence.
+# Query: nrow(load_factories("data/factories.yml")), nrow(load_labs("data/labs.yml")),
+#        nrow(energy_cluster_points(load_energy("data/energy.yml")))
+n_factory_pins <- nrow(factory_pins)
+n_lab_pins <- nrow(lab_pins)
+n_cluster_pins <- nrow(cluster_pins)
+n_pins <- nrow(all_pins)
+
+undrawn <- c(
+  if (nrow(factories) > n_factory_pins)
+    paste0(nrow(factories) - n_factory_pins, " of ", nrow(factories), " AI factories"),
+  if (nrow(labs) > n_lab_pins)
+    paste0(nrow(labs) - n_lab_pins, " of ", nrow(labs), " model developers"),
+  if (nrow(clusters) > n_cluster_pins)
+    paste0(nrow(clusters) - n_cluster_pins, " of ", nrow(clusters), " computing clusters")
+)
+undrawn_sentence <- if (length(undrawn) == 0) {
+  "Every entry in those three layers that carries a coordinate is drawn, and all of them do."
+} else {
+  paste0("Not drawn, because no source opened for this tracker places them: ",
+         and_list(undrawn), ". Each of those entries says so on its own page.")
+}
+
+# The hubs are absent on purpose, not for want of a coordinate.
+# Query: grep -c 'location:' data/energy.yml compared with the cluster count
+n_hubs <- nrow(energy)
+
+# A cross-layer collision would hide one pin under another. The validator warns on
+# one; this names it to the reader rather than letting the map lose a pin in silence.
+collisions <- cross_layer_collisions(all_pins)
+collision_sentence <- if (nrow(collisions) == 0) {
+  paste0("No two of the ", n_pins, " points coincide, so every pin can be clicked.")
+} else {
+  paste0("**", nrow(collisions), " of these points is shared by two layers** (",
+         and_list(unique(collisions$name_en)),
+         "), so one pin is drawn over another and cannot be clicked. Reach those ",
+         "entries from their layer's own map or table.")
+}
+```
+
+Three of this tracker's datasets carry coordinates, and this map holds all three at once: `r n_factory_pins` AI factories, `r n_lab_pins` model developers and `r n_cluster_pins` computing clusters inside the `r n_hubs` 东数西算 hub nodes, `r n_pins` points in all. **Colour and outline show which layer a pin belongs to, and nothing else is encoded: every pin is the same size.** Click any point for what it is, the one fact its layer leads with, and a link onward; a developer's pin lists that lab's releases, each a link to the model's own page. Use the control at the top right to show one layer at a time.
+
+`r collision_sentence` `r undrawn_sentence`
+
+**This is not the whole tracker.** Most of it has no geography to draw. A model is released rather than sited, so it reaches this map only through the developer that shipped it; an application is deployed wherever its buyer operates; a chip is sold rather than built into one place; and a policy instrument acts on a layer rather than on a spot. So `r nrow(applications)` applications, `r nrow(accelerators)` accelerators and `r nrow(policy)` policy instruments appear on no map here. Nor are the `r n_hubs` hub nodes themselves drawn, because a hub node is a designation over whole provinces and a single dot for one would put an instrument on a spot no instrument names.
+
+```{r map, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(all_pins) > 0}
+popup_opts <- tracker_popup_options()
+groups <- c("AI factories", "Model developers", "Computing clusters")
+
+map <- tracker_map()
+
+# Clusters first: they are the largest objects on the map, so a site or a lab inside
+# one is drawn on top of it rather than under it.
+if (nrow(cluster_pins) > 0) {
+  map <- map %>% addCircleMarkers(
+    data = cluster_pins, lng = ~lon, lat = ~lat, radius = 7,
+    color = map_layer_color("energy"), fillColor = map_layer_color("energy"),
+    fillOpacity = 0.15, weight = 2, dashArray = "3,3",
+    popup = ~popup, popupOptions = popup_opts, label = ~name_en,
+    group = "Computing clusters"
+  )
+}
+if (nrow(factory_pins) > 0) {
+  map <- map %>% addCircleMarkers(
+    data = factory_pins, lng = ~lon, lat = ~lat, radius = 7,
+    color = map_layer_color("factories"), fillColor = map_layer_color("factories"),
+    fillOpacity = 0.85, weight = 1.5,
+    popup = ~popup, popupOptions = popup_opts, label = ~name_en,
+    group = "AI factories"
+  )
+}
+if (nrow(lab_pins) > 0) {
+  map <- map %>% addCircleMarkers(
+    data = lab_pins, lng = ~lon, lat = ~lat, radius = 7,
+    color = map_layer_color("labs"), fillColor = "#ffffff", fillOpacity = 0.95, weight = 3,
+    popup = ~popup, popupOptions = popup_opts, label = ~name_en,
+    group = "Model developers"
+  )
+}
+
+map %>%
+  addLayersControl(overlayGroups = groups,
+                   options = layersControlOptions(collapsed = FALSE)) %>%
+  addLegend(
+    position = "bottomright", title = "Layer",
+    colors = unname(vapply(c("factories", "labs", "energy"), map_layer_color,
+                           character(1))),
+    labels = c(paste0("AI factories (solid) · ", n_factory_pins),
+               paste0("Model developers (ring) · ", n_lab_pins),
+               paste0("Computing clusters (dashed) · ", n_cluster_pins))
+  )
+```
+
+A pin here is not always the building. Each popup's **Map point** row says what its own point is, and the [AI factories](factories.qmd), [labs](labs.qmd) and [energy](energy.qmd) pages set out where every coordinate came from.
 
 ## Compute and investment at AI factories
 

@@ -591,7 +591,7 @@ location_point_text <- function(precision) {
 }
 
 # =============================================================================
-# Maps: what three maps genuinely share
+# Maps: what four maps genuinely share
 # =============================================================================
 #
 # factories.qmd, labs.qmd and energy.qmd each draw a map, and their marks mean
@@ -601,8 +601,13 @@ location_point_text <- function(precision) {
 # hub in its colour and nothing in its radius. Forcing one function over all three
 # would have to take the union of those arguments and would be read three ways.
 #
+# index.qmd now draws a fourth, which puts all three layers on one canvas, and it
+# held that line rather than merging the marks: it draws its own, encoding one thing
+# only — which layer a pin belongs to. Its marks are three separate calls in the page
+# for the same reason the other three are.
+#
 # What is shared is the part that was wrong on the factories map until today and
-# would have been wrong on the other two: the base map, and the sentence that says
+# would have been wrong on the other three: the base map, and the sentence that says
 # what a pin is. Both live here so that the next fix is made once.
 
 # ---- The base map every page starts from.
@@ -648,6 +653,74 @@ and_list <- function(x) {
 popup_profile_row <- function(href, label = "Full Profile →") {
   paste0('<div class="popup-row" style="margin-top:6px;"><a href="', href,
          '" class="btn-detail">', label, "</a></div>")
+}
+
+# ---- The layer a pin belongs to.
+#
+# On a single-layer map the heading answers this. On the combined landing map it is
+# the only thing a mark encodes, so it has to be in the popup too: colour alone
+# cannot be read by every reader, and a pin clicked on a phone is often the first
+# thing seen on the page. These three names are the ones the page's own legend and
+# its layer toggles use, so a reader matches the popup to the control. ----
+MAP_LAYER_LABELS <- c(
+  factories = "AI factory",
+  labs      = "Model developer",
+  energy    = "Computing cluster"
+)
+
+# ---- One colour per layer, for the landing map alone.
+#
+# Deliberately not status_color, lab_category_color or hub_color: on the combined map
+# colour says which layer, and reusing a within-layer palette would make the same hue
+# mean "Operational" on one page and "AI factory" on another. The three are taken
+# used by no other palette in this file, so no hue carries two meanings across the
+# four maps, and they are far apart in hue as well as lightness. The mark styles the
+# landing page draws — solid, ring, dashed — repeat the same distinction, so colour is
+# not the only thing a reader has to go on. ----
+# Query, for the "used by no other palette" claim:
+#   grep -nE '"#[0-9A-Fa-f]{6}"' R/helpers.R
+MAP_LAYER_COLORS <- c(
+  factories = "#1b5e8c",
+  labs      = "#b3541e",
+  energy    = "#4a2f6b"
+)
+
+map_layer_color <- function(layer) {
+  if (is.null(layer) || is.na(layer) || !layer %in% names(MAP_LAYER_COLORS)) return("#757575")
+  unname(MAP_LAYER_COLORS[[layer]])
+}
+
+map_layer_label <- function(layer) {
+  if (is.null(layer) || is.na(layer) || !layer %in% names(MAP_LAYER_LABELS)) {
+    return(NA_character_)
+  }
+  unname(MAP_LAYER_LABELS[[layer]])
+}
+
+popup_layer_row <- function(layer) {
+  label <- map_layer_label(layer)
+  if (is.na(label)) label <- "not recorded"
+  paste0('<div class="popup-row popup-layer"><span class="popup-label">Layer:</span> ',
+         label, "</div>")
+}
+
+# ---- Points two layers put on the same spot.
+#
+# scripts/validate_data.py warns on these; this recomputes them at render time so the
+# landing page can name a hidden pin to the reader instead of drawing a map that
+# quietly loses one. It takes the frame the page has already assembled, so it cannot
+# disagree with what was drawn. Returns a data frame of the pins that would be drawn
+# over, which is empty today.
+# Query: .venv/bin/python scripts/validate_data.py --offline | grep 'map points'
+cross_layer_collisions <- function(pins) {
+  if (nrow(pins) == 0) return(pins[0, , drop = FALSE])
+  key <- paste(pins$lat, pins$lon)
+  shared <- key %in% key[duplicated(key)]
+  if (!any(shared)) return(pins[0, , drop = FALSE])
+  # Only a key that two different layers use: two pins of one layer on one point is
+  # that layer's own error, which the validator refuses to let into the data at all.
+  layers <- tapply(pins$layer, key, function(x) length(unique(x)))
+  pins[shared & layers[key] > 1, , drop = FALSE]
 }
 
 # =============================================================================
