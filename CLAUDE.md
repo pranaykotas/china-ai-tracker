@@ -37,6 +37,12 @@ The `pre-render` line in `_quarto.yml` is live: it runs `R/write_data_date.R`, w
 
 After editing any `data/*.yml`, re-run the matching generator. Profile pages are generated, never hand-edited.
 
+Every expansion checks three things, not one. Adding entries is the visible part and the smallest:
+
+1. **Which developers, SKUs or facilities are absent.** A missing lab is obvious.
+2. **Which present entries have newer releases than their newest record.** A lab that is already in the file looks covered and is the likelier gap: the register once sat four versions behind on the developer whose entry was otherwise its best documented.
+3. **Which standing sentences the additions falsify.** Entries make claims *about the dataset* — counts, "the only", "the two other", "the newest", recency rankings — and new data turns them false without touching them. Grep both `data/models.yml` and `data/labs.yml`: a superlative is usually written twice, once per file, and fixing the copy you happened to open leaves its twin live on a published page.
+
 ## Data files
 
 - `data/factories.yml`: intelligent computing centres and AI data centres. `status` includes `Idle` and `Cancelled`; both stay on record but are excluded from investment and compute totals. `utilisation.state` defaults to `Unknown`; any other value needs a cited source.
@@ -73,6 +79,8 @@ Every claim-bearing field carries `evidence_grade`, strongest first:
 - Grades are not quality scores and are never averaged.
 - Entry grade = the weakest grade among key facts. Factories: `status`, `compute`, `accelerators`, `investment`. Accelerators: `specs`, `fabrication`, `mass_production_date`. Models: `weights`, `params_total`, `trained_on`, `release_date`. Labs: funding/valuation, `compute_disclosed`. Applications: the claimed effect. `power` and `utilisation` are excluded on purpose.
 - Epoch AI rows are graded `press`.
+- **A platform is not an operator.** Hugging Face is the operator of its own platform, not of the model. Its repository metadata (`createdAt`, download counts) and any figure its panel computes from a developer's files — a parameter sum, a file total — are the platform's statement, not the developer's. Cite such a figure as `operator` with Hugging Face as the claimant only where the platform is stating its own record; where it is arithmetic over someone else's files, the grade is `inferred` with an `inference_note`, or the field is left null with the reason. A page must never print "<developer> says" over a number the developer has not published. Where a developer states no total and a third party has published one, prefer the third party's figure (`press`) to a sum this tracker would perform itself (`inferred`).
+- **Absence is a claim and needs the same evidence as a presence.** Never write that a source carries no row, states no date, or does not name a part on the strength of a search that returned nothing. Name the thing the source does say in its place — the rows it does carry for that developer, the dates its change log does head, the hardware its card does mention. A failed query is not an absence, and a query that missed because of a naming convention looks exactly like one. Epoch AI names rows with spaces (`DeepSeek V4.1 Flash`), not hyphens.
 
 ## Sourcing standard
 
