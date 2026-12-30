@@ -25,6 +25,23 @@
 #   name cannot be resolved to one without inventing the part inside it.
 #
 # usd_million and rmb_100m hold money; rmb_100m is ¥亿, matching factories.yml.
+#
+# Coordinates follow factories.yml. `location.precision` says what the point is — city
+#   (the municipal or prefecture centroid), district (a zone, park or named area a source
+#   gives), street (a road a source names) or facility (a building a source names) — and
+#   `location.precision_note` states two things: the closest a cited source places the
+#   lab, and where the coordinate itself came from. No source read for this file publishes
+#   coordinates, so every point is taken from a named OpenStreetMap feature, cited by its
+#   node, way or relation id; OpenStreetMap data is under the ODbL. Where the
+#   identification of an OSM feature with the address a source gives is this tracker's
+#   rather than the source's, the note says so.
+# Four entries — alibaba-qwen, meituan, baidu and tencent-hunyuan — are teams inside much
+#   larger firms that publish no address of their own. Each records the parent's
+#   headquarters and says so in the first line of its precision_note, because recording
+#   the parent openly is honest and promoting it silently to the unit's own is not.
+# Two labs may not share a coordinate: a pin underneath another cannot be clicked at any
+#   zoom. Where two sit in one district the separation comes from a better-sourced point,
+#   never from nudging a figure no source supports.
 
 labs:
 
@@ -33,6 +50,42 @@ labs:
     name_zh: "深度求索"
     name_pinyin: "Shēndù Qiúsuǒ"
     category: "Independent Lab"
+    location:
+      city: "Hangzhou"
+      province: "Zhejiang"
+      lat: 30.2760835
+      lon: 120.1691934
+      precision: "facility"
+      precision_note: >-
+        每日商报, republished by 杭州网, writes that DeepSeek released the Harness preview and
+        the V4-Pro build "at Hangzhou's Huijin International Building" (在杭州汇金国际大厦),
+        in a piece whose subject is Gongshu District; it gives no street number. The
+        coordinate is OpenStreetMap way 519348652, the building named 汇金国际大厦 in Gongshu
+        District. Reading that building as DeepSeek's office is this tracker's reading of
+        that sentence rather than a statement the paper makes, and the firm's own privacy
+        policy, which names 杭州深度求索人工智能基础技术研究有限公司, says only that it has "its
+        registered address in China".
+    funding:
+      value: >-
+        Caixin reported on 17 July 2026 that DeepSeek had raised about 50 billion yuan,
+        some $7.4 billion, in its first external funding round, and that the round became
+        public through a regulatory filing by the listed luggage maker Anhui Korrun Co.,
+        Ltd., whose wholly owned subsidiary invested indirectly through a private-equity
+        fund.
+      rmb_100m: 500
+      round: "First external round"
+      as_of: "2026-07-17"
+      evidence_grade: "press"
+      claimant: "Caixin"
+    valuation:
+      value: >-
+        Caixin reported that the same round put DeepSeek's post-money valuation at more
+        than 350 billion yuan, about $52 billion.
+      rmb_100m: 3500
+      usd_million: 52000
+      as_of: "2026-07-17"
+      evidence_grade: "press"
+      claimant: "Caixin"
     compute_disclosed:
       value: >-
         DeepSeek-V3 was trained on a cluster equipped with 2,048 NVIDIA H800 GPUs, eight
@@ -52,7 +105,7 @@ labs:
         without a SKU. Reading the two links as one fleet would be wrong — they are two
         years and two models apart. Nothing here says what DeepSeek trains on now, and
         nothing says what trained V4-Pro, which falls between the two.
-    last_verified: "2026-12-29"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         The only lab here that has named training silicon twice, two years apart, and the
@@ -75,12 +128,33 @@ labs:
       - url: "https://api-docs.deepseek.com/updates.md"
         title: "Change Log, DeepSeek API Docs"
         date: "2026-12-29"
+      - url: "https://hznews.hangzhou.com.cn/jingji/content/2026-09/04/content_9298154.htm"
+        title: "算谷畅想｜站在算力潮头 (每日商报, via 杭州网)"
+        date: "2026-09-04"
+      - url: "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+        title: "DeepSeek Privacy Policy"
+        date: "2026-02-10"
+      - url: "https://www.caixinglobal.com/2026-07-17/deepseek-reaches-52-billion-valuation-in-round-backed-by-tencent-catl-102465358.html"
+        title: "DeepSeek Reaches $52 Billion Valuation in Round Backed by Tencent, CATL"
+        date: "2026-07-17"
 
   - id: moonshot-ai
     name_en: "Moonshot AI"
     name_zh: "月之暗面"
     name_pinyin: "Yuè Zhī Àn Miàn"
     category: "Independent Lab"
+    location:
+      city: "Beijing"
+      province: "Beijing"
+      lat: 39.9751475
+      lon: 116.3433457
+      precision: "street"
+      precision_note: >-
+        经济日报, republished by 新华网, places Moonshot in "a building on Zhichun Road in
+        Beijing's Haidian District" (走进北京海淀区知春路的一座大厦) and names neither the
+        building nor a number. The coordinate is OpenStreetMap way 144929509, the segment
+        of 知春路 in Haidian's 花园路街道; the road runs some two kilometres, so the point is
+        the road the paper names, not the office.
     compute_disclosed:
       value: >-
         Kimi K2 was trained on a cluster equipped with NVIDIA H800 GPUs, each node holding
@@ -93,7 +167,7 @@ labs:
         Moonshot's Kimi K2 report names the GPU model but no total GPU count, so the size of
         the cluster is not recorded here. It says training can run on any number of nodes
         that is a multiple of 32, which bounds nothing.
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         Moonshot publishes a technical report with each Kimi release, and those reports are
@@ -105,6 +179,9 @@ labs:
         title: "Kimi K2: Open Agentic Intelligence"
       - url: "https://huggingface.co/moonshotai/Kimi-K2-Instruct"
         title: "moonshotai/Kimi-K2-Instruct model card, Hugging Face"
+      - url: "https://www.news.cn/tech/20250812/b7cd492c960a48cd80f360c938af0908/c.html"
+        title: "用时间积累换突破——月之暗面专注通用人工智能领域 (经济日报, via 新华网)"
+        date: "2025-08-12"
 
   - id: zai
     name_en: "Z.ai (Zhipu AI)"
@@ -112,6 +189,19 @@ labs:
     name_pinyin: "Zhìpǔ"
     category: "Independent Lab"
     listing_status: "Listed"
+    location:
+      city: "Beijing"
+      province: "Beijing"
+      lat: 39.9936210
+      lon: 116.3246435
+      precision: "district"
+      precision_note: >-
+        Z.ai's own site gives the address of 北京智谱华章科技股份有限公司 as
+        北京市海淀区中关村东路1号院9号楼10层 — floor 10 of building 9, yard 1, Zhongguancun East
+        Road, Haidian District. OpenStreetMap carries no feature for that yard or that
+        building, so the coordinate is way 33460500, the Tsinghua Science Park polygon the
+        yard forms part of; reading the yard as part of that polygon is this tracker's,
+        not the company's.
     valuation:
       usd_million: 7100
       as_of: "2026-01-08"
@@ -122,8 +212,10 @@ labs:
         8.43% above the HK$116.20 offering price at HK$126 in the morning session and
         valuing the company at about HK$55.5 billion, or $7.1 billion.
       note: >-
-        A first-morning market capitalisation is a price, not an audited figure, and it is
-        the only openable valuation for any lab in this file. The rest carry none.
+        A first-morning market capitalisation is a price, not an audited figure. Two other
+        labs here now carry one: MiniMax, which listed in Hong Kong the day after Z.ai,
+        and DeepSeek, whose first external round surfaced in a listed investor's filing in
+        July 2026. Nine of the twelve carry no valuation at all.
     compute_disclosed:
       value: >-
         GLM-Image was trained end to end on Ascend Atlas 800T A2 hardware using the
@@ -184,6 +276,9 @@ labs:
       - url: "https://docs.z.ai/release-notes/new-released.md"
         title: "New Released - Overview - Z.AI DEVELOPER DOCUMENT"
         date: "2026-12-30"
+      - url: "https://www.zhipuai.cn/"
+        title: "智谱 Z.ai homepage, contact details and copyright line"
+        date: "2026-12-30"
 
   - id: alibaba-qwen
     name_en: "Alibaba Qwen"
@@ -191,7 +286,23 @@ labs:
     name_pinyin: "Tōngyì Qiānwèn"
     category: "Tech-Giant Programme"
     parent_org: "Alibaba"
-    last_verified: "2026-12-28"
+    location:
+      city: "Hangzhou"
+      province: "Zhejiang"
+      lat: 30.2832282
+      lon: 120.0193021
+      precision: "facility"
+      precision_note: >-
+        This is Alibaba's location, not the Qwen programme's: Alibaba publishes no address
+        for Qwen. Alibaba's fiscal 2022 annual report states that "the principal executive
+        offices of our main operations are located at 969 West Wen Yi Road, Yu Hang
+        District, Hangzhou 311121". Its fiscal 2025 Form 20-F does not repeat that: the
+        cover gives 26/F Tower One, Times Square, Causeway Bay, Hong Kong as the address
+        of principal executive offices, and in the text of that filing the word Hangzhou
+        appears only in the names of VIE agreements and in references to Ant Group. The
+        coordinate is OpenStreetMap node 12691357678, 阿里巴巴西溪园区 on 文一西路 in Yuhang
+        District, which is the campus the 2022 sentence addresses.
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         In the copy of Epoch AI's notable-models dataset read on 28 December 2026, Alibaba
@@ -209,13 +320,30 @@ labs:
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
         date: "2026-12-28"
+      - url: "https://static.alibabagroup.com/reports/fy2022/ar/ebook/en/106/index.html"
+        title: "Alibaba Group Fiscal Year 2022 Annual Report, Corporate Information"
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601784.pdf"
+        title: "Alibaba Group Holding Limited, Form 20-F for the fiscal year ended 31 March 2025"
+        date: "2025-06-26"
 
   - id: modelbest
     name_en: "ModelBest"
     name_zh: "面壁智能"
     name_pinyin: "Miànbì Zhìnéng"
     category: "Independent Lab"
-    last_verified: "2026-12-28"
+    location:
+      city: "Beijing"
+      province: "Beijing"
+      lat: 39.9925954
+      lon: 116.3230926
+      precision: "facility"
+      precision_note: >-
+        ModelBest's own site gives its address as 北京市海淀区清华科技园科建大厦3F, floor 3 of the
+        Kejian Building in the Tsinghua Science Park, Haidian District, under the name
+        北京面壁智能科技股份有限公司. The coordinate is OpenStreetMap way 84733862, the building
+        named 科建大厦 in Haidian; identifying that building with the one the company names
+        is this tracker's, not the company's.
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         ModelBest builds for the device rather than the data centre, which puts it at the
@@ -230,6 +358,9 @@ labs:
         date: "2025-06-09"
       - url: "https://huggingface.co/openbmb/MiniCPM4-8B"
         title: "openbmb/MiniCPM4-8B model card, Hugging Face"
+      - url: "https://modelbest.cn/"
+        title: "面壁智能 homepage footer: company name, address and ICP registration"
+        date: "2026-12-30"
 
   - id: xingchen-agi-lab
     name_en: "Xingchen AGI Lab"
@@ -239,6 +370,18 @@ labs:
     parent_org: "China Telecom"
     location:
       city: "Beijing"
+      province: "Beijing"
+      lat: 39.9057136
+      lon: 116.3912972
+      precision: "city"
+      precision_note: >-
+        The Xing4.1-Preview repository names the developer as China Telecom Artificial
+        Intelligence Technology (Beijing) Co., Ltd., and the bracketed city in a Chinese
+        company name is its registration locality. Neither that repository nor the
+        TeleChat-to-Xing4 report gives a street, a building or a district. The coordinate
+        is therefore OpenStreetMap relation 912940, the Beijing municipal centroid: it is
+        the city, not the lab, and it is the only entry in this file at city precision in
+        Beijing.
     compute_disclosed:
       value: >-
         Training for the 285B-parameter Xing 4 model used 8,192 Ascend 910C cards, on
@@ -259,7 +402,7 @@ labs:
         run. Of the nine other labs in this file, six disclose nothing about their silicon
         at all, Moonshot names a foreign SKU, Z.ai names a Huawei training server rather
         than the part inside it, and Meituan names neither a maker nor a part.
-    last_verified: "2026-12-29"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         A carrier's in-house lab rather than a start-up, and the one developer here whose
@@ -285,6 +428,19 @@ labs:
     name_pinyin: "Měituán"
     category: "Tech-Giant Programme"
     parent_org: "Meituan"
+    location:
+      city: "Beijing"
+      province: "Beijing"
+      lat: 40.0058814
+      lon: 116.4803039
+      precision: "street"
+      precision_note: >-
+        This is Meituan's location, not the LongCat team's: Meituan publishes no separate
+        address for it. Meituan's 2025 annual report gives the head office and principal
+        place of business in China as "Block B&C, Hengjiweiye Building, No. 4 Wang Jing
+        East Road, Chaoyang District, Beijing 100102". OpenStreetMap carries no feature
+        for that building, so the coordinate is way 435480702, the segment of 望京东路 in
+        Chaoyang that carries the same postcode, 100102.
     compute_disclosed:
       value: >-
         Meituan says LongCat-2.0 was trained from scratch and is served entirely on
@@ -303,7 +459,7 @@ labs:
         it named a part, the register grew to carry it, and it joins.
         The difference between them is not the register. It is that DeepSeek said which
         chip and Meituan has not.
-    last_verified: "2026-12-29"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         The food-delivery company became a frontier model developer, and then made the
@@ -324,6 +480,9 @@ labs:
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
         date: "2026-12-29"
+      - url: "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400179.pdf"
+        title: "Meituan 2025 Annual Report, Corporate Information"
+        date: "2026-04-24"
 
   - id: baidu
     name_en: "Baidu ERNIE"
@@ -331,6 +490,19 @@ labs:
     name_pinyin: "Wénxīn Dà Móxíng"
     category: "Tech-Giant Programme"
     parent_org: "Baidu"
+    location:
+      city: "Beijing"
+      province: "Beijing"
+      lat: 40.0495797
+      lon: 116.2950117
+      precision: "facility"
+      precision_note: >-
+        This is Baidu's location, not the ERNIE team's: Baidu publishes no separate
+        address for it. Baidu's Form 20-F for 2024 gives the business and mailing address
+        as "Baidu Campus, No. 10 Shangdi 10th Street, Haidian District, Beijing 100085".
+        The coordinate is OpenStreetMap relation 3599636, 百度大厦 in Haidian's Shangdi
+        subdistrict; OSM addresses that building to 信息北路 rather than to 上地十街, so
+        identifying it with the campus the filing names is this tracker's.
     compute_disclosed:
       value: >-
         Robin Li announced at Baidu's 2025 developer conference a cluster "powered by
@@ -345,7 +517,7 @@ labs:
         trained any ERNIE release. Baidu publishes no training hardware on its model cards,
         so the link here runs from the firm to a part it designs itself, and not from any
         model in this tracker to that part.
-    last_verified: "2026-12-29"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         The one developer here that designs the accelerator as well as the model: Kunlunxin
@@ -365,6 +537,9 @@ labs:
       - url: "https://technode.com/2026/11/12/baidu-opens-api-access-to-ernie-5-5-flash-preview/"
         title: "Baidu opens API access to ERNIE 5.5 Flash Preview"
         date: "2026-11-12"
+      - url: "https://www.sec.gov/Archives/edgar/data/1329099/000119312525066199/0001193125-25-066199-index.htm"
+        title: "Baidu, Inc. Form 20-F for the year ended 31 December 2024, EDGAR filing index"
+        date: "2025-03-28"
 
   - id: tencent-hunyuan
     name_en: "Tencent Hunyuan"
@@ -372,7 +547,19 @@ labs:
     name_pinyin: "Téngxùn Hùnyuán"
     category: "Tech-Giant Programme"
     parent_org: "Tencent"
-    last_verified: "2026-12-29"
+    location:
+      city: "Shenzhen"
+      province: "Guangdong"
+      lat: 22.5258747
+      lon: 113.9304075
+      precision: "facility"
+      precision_note: >-
+        This is Tencent's location, not the Hunyuan team's: Tencent publishes no separate
+        address for it. Tencent's 2024 annual report gives the group head office under
+        Corporate Information as "Tencent Binhai Towers, No. 33 Haitian 2nd Road, Nanshan
+        District, Shenzhen, 518054". The coordinate is OpenStreetMap way 737149477,
+        腾讯滨海大厦, which OSM addresses to number 33 on that road.
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         Tencent publishes an unusually complete architecture — layer counts, routed and
@@ -389,6 +576,9 @@ labs:
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
         date: "2026-12-29"
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0408/2025040800667.pdf"
+        title: "Tencent Holdings Limited Annual Report 2024, Corporate Information"
+        date: "2025-04-08"
 
   - id: bytedance-seed
     name_en: "ByteDance Seed"
@@ -396,7 +586,21 @@ labs:
     name_pinyin: "Zìjié Tiàodòng"
     category: "Tech-Giant Programme"
     parent_org: "ByteDance"
-    last_verified: "2026-12-29"
+    location:
+      city: "Beijing"
+      province: "Beijing"
+      lat: 39.9661057
+      lon: 116.3378309
+      precision: "district"
+      precision_note: >-
+        This is ByteDance's location, not the Seed team's, and ByteDance publishes
+        neither: its own site shows office cities on a map and gives no address for any of
+        them. 界面新闻, reporting the Beijing housing commission's 2021 key construction
+        plan, places ByteDance's headquarters park in the Beixiaguan area of Haidian
+        District, on the site of the former 大钟寺中坤广场. The coordinate is OpenStreetMap
+        node 12435287603, the 大钟寺 locality in Haidian's 北下关街道, which is the area the
+        report names rather than a building.
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         The clearest gap in this file between what a developer ships and what it publishes.
@@ -413,13 +617,33 @@ labs:
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
         date: "2026-12-29"
+      - url: "https://m.jiemian.com/article/5775155.html"
+        title: "40万方北三环，字节跳动总部园竟然在这儿 (界面新闻)"
+      - url: "https://www.bytedance.com/zh/about"
+        title: "字节跳动 About page, office locations map"
+        date: "2026-12-30"
 
   - id: stepfun
     name_en: "StepFun"
     name_zh: "阶跃星辰"
     name_pinyin: "Jiēyuè Xīngchén"
     category: "Independent Lab"
-    last_verified: "2026-12-29"
+    location:
+      city: "Shanghai"
+      province: "Shanghai"
+      lat: 31.2312707
+      lon: 121.4700152
+      precision: "city"
+      precision_note: >-
+        21世纪经济报道 writes of "StepFun, headquartered in Shanghai" (总部位于上海的阶跃星辰)
+        and names no district. Its App Store listing gives the unified social credit code
+        91310104MACE0YX639 for 上海阶跃星辰智能科技股份有限公司, whose 310104 segment is the
+        registering authority in Xuhui District, but a registering authority is not an
+        address and nothing read here places the office. The coordinate is therefore
+        OpenStreetMap relation 913067, the Shanghai municipal centroid. MiniMax, the other
+        Shanghai lab here, carries a district point because 人民日报 states its district;
+        no source read for StepFun does.
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         StepFun publishes the headline comparison for its flagship as a chart image rather
@@ -435,25 +659,68 @@ labs:
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
         date: "2026-12-29"
+      - url: "https://finance.eastmoney.com/a/202604153706392143.html"
+        title: "AI独角兽阶跃星辰，加速赴港IPO？ (21世纪经济报道, via 东方财富)"
+        date: "2026-04-15"
+      - url: "https://apps.apple.com/cn/app/6502382318"
+        title: "阶跃AI App Store listing, developer registration details"
+        date: "2026-12-30"
 
   - id: minimax
     name_en: "MiniMax"
     name_zh: "稀宇科技"
     name_pinyin: "Xīyǔ Kējì"
     category: "Independent Lab"
-    last_verified: "2026-12-29"
+    listing_status: "Listed"
+    location:
+      city: "Shanghai"
+      province: "Shanghai"
+      lat: 31.1900943
+      lon: 121.4311138
+      precision: "district"
+      precision_note: >-
+        人民日报, republished by 环球网, calls MiniMax "the large-model company registered in
+        Xuhui, Shanghai" (这家注册于上海徐汇的大模型企业) and gives no street. MiniMax's own site
+        carries the public-security filing 沪公网安备31010402337149号 for
+        上海稀宇科技有限公司, whose 310104 segment is the same district. The coordinate is
+        OpenStreetMap relation 1278188, the Xuhui District centroid.
+    valuation:
+      usd_million: 9200
+      as_of: "2026-01-09"
+      evidence_grade: "press"
+      claimant: "Caixin"
+      value: >-
+        MiniMax's shares closed 42.67% above the HK$165 offer price on their Hong Kong
+        trading debut on 9 January 2026, valuing the company at HK$71.9 billion, or $9.2
+        billion.
+      note: >-
+        A debut-day market capitalisation is a price, not an audited figure. The listing
+        is the second of the two Hong Kong AI debuts in the same week: Z.ai on 8 January
+        2026 and MiniMax on 9 January.
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         MiniMax attributes the benchmark figures on its model card to outside leaderboards
         and datasets rather than to its own harness, which is rarer in this file than it
-        should be. It publishes nothing about training hardware, and nothing about its
-        finances that can be opened.
+        should be. It publishes nothing about training hardware. Its money, by contrast,
+        is now readable off a market price: it listed in Hong Kong on 9 January 2026, the
+        day after Z.ai, which makes it the second of the two listed developers in this
+        file.
       what_it_builds: >-
         The MiniMax M series of mixture-of-experts models, most recently the natively
         multimodal MiniMax-M3.
     sources:
       - url: "https://huggingface.co/MiniMaxAI/MiniMax-M3"
         title: "MiniMaxAI/MiniMax-M3 · Hugging Face"
+      - url: "https://tech.huanqiu.com/article/4NLAC5IVdCA"
+        title: "大模型“上海队”进入丰产阶段 (人民日报, via 环球网)"
+        date: "2025-07-03"
+      - url: "https://www.minimax.cn/"
+        title: "MiniMax homepage footer: 上海稀宇科技有限公司, ICP and public-security filings"
+        date: "2026-12-30"
+      - url: "https://www.caixinglobal.com/2026-01-09/chinese-ai-startup-minimax-pops-in-hong-kong-debut-102402143.html"
+        title: "Chinese AI Startup MiniMax Pops in Hong Kong Debut"
+        date: "2026-01-09"
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
         date: "2026-12-29"
