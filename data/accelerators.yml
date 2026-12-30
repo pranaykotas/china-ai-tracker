@@ -284,10 +284,12 @@ accelerators:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        The domestic part this dataset carried the highest peak compute figure for until
-        the Ascend 950DT arrived, and the comparison is not a like-for-like one: 0.8 PFLOPS
-        here is FP16, the 950DT's 1 PFLOPS is FP8, and both are vendor figures rather than
-        measurements. AI
+        The Ascend generation AI News reported Huawei was moving to large-scale shipment
+        in 2025. This entry used to claim the highest peak
+        compute figure in the dataset and that was wrong twice over: Biren's BR100 was
+        already quoted higher, and the peak figures in this file are quoted at different
+        numeric precisions and on different counting conventions, so ordering them
+        compares a Biren BF16 number against a Huawei FP8 one. No ranking is asserted. AI
         News reported in April 2025 that sources familiar with
         the chip say it performs comparably to Nvidia's H100. The open
         question is how many exist, which turns on SMIC's 7nm yield and on HBM supply.
@@ -321,8 +323,11 @@ accelerators:
     mass_production_date:
       value: null
       evidence_grade: "press"
-      claimant: "TMTPOST"
       note: >-
+        No claimant, because this block states nothing: a claimant names who made a
+        claim, and attributing a null date to TMTPOST would credit it with a
+        mass-production figure the note shows it did not give. The grade stays, because
+        the grade is about the evidence that exists for the question.
         None of the sources read for this entry states a volume-production date, and the
         three that state a date state three different kinds of date. Huawei's Connect 2025
         keynote gives an availability quarter: "The Ascend 950DT chip will be available in
@@ -342,9 +347,11 @@ accelerators:
       precision: "FP8"
       sparsity_enabled: false
       memory_gb: 144
+      memory_qualifier: "up to"
       memory_type: "HiZQ 2.0 HBM"
       interconnect: "2 TB/s total interconnect bandwidth"
       power_w: null
+      as_announced: true
       evidence_grade: "operator"
       claimant: "Huawei"
       note: >-
@@ -361,21 +368,29 @@ accelerators:
         there is no field for it here, so it stays in this note rather than being folded
         into the interconnect string. The keynote states no sparsity counting and no power
         figure; the compute figure is recorded as dense, as the other Ascend parts here
-        are, and no power is given. Two further cautions belong on the numbers. They are
-        launch-slide figures for a part Huawei was dating to a future quarter, not a
-        datasheet and not a measurement. And Epoch AI wrote in September 2026 that Huawei
-        lists two 950DT memory configurations at the same 4 TB/s, and that its own
+        are, and no power is given. Every sentence quoted above is in the future tense —
+        "will use", "will be able to deliver", "will reach" — because Huawei was dating
+        the part to a future quarter when it said them. as_announced is set on this block
+        for that reason, so each figure reaches the page labelled "as announced" rather
+        than reading as a datasheet line, and none of these numbers is a measurement.
+        The capacity carries a hedge for a separate reason. Huawei lists two 950DT memory
+        configurations, 144 GB and 96 GB: Epoch AI wrote on 4 September 2026 that its own
         estimates "assume that the 950DT chips shipping in 2026 use the 96 GB
-        configuration rather than the 144 GB version"; 144 GB is the capacity Huawei
-        published, so it is the one recorded, but a shipped card may hold less.
+        configuration rather than the 144 GB version", and said of the two that both are
+        listed by Huawei at the same 4 TB/s of memory bandwidth. 144 GB is the capacity
+        Huawei's keynote published and it is the figure recorded, qualified "up to"
+        because the smaller configuration exists and a card in the field may be it. That
+        bears directly on this entry's strongest claim: DeepSeek's attested run is a 2026
+        run, so on Epoch's reading the cards DeepSeek trained on held 96 GB, not the 144
+        GB this table shows.
     fabrication:
       foundry: "SMIC"
       node: "N+3"
       evidence_grade: "press"
       claimant: "Epoch AI"
       note: >-
-        Epoch AI wrote on 4 September 2026 that "[t]he compute dies in the 950 and 960 are
-        fabricated on SMIC's N+3 process", which it describes as a 5-7 nm-equivalent DUV
+        Epoch AI wrote in a report published on 4 September 2026 and updated on the 24th
+        that "[t]he compute dies in the 950 and 960 are fabricated on SMIC's N+3 process", which it describes as a 5-7 nm-equivalent DUV
         process, and that the 950 generation is expected to lean far more heavily on SMIC
         than the 910C did, whose packages were found to contain TSMC die. Huawei's Connect
         2025 keynote, the only Huawei material read for this entry, gives the memory, the
@@ -416,7 +431,7 @@ accelerators:
         title: "华为云陈林：昇腾950DT 8月上线，一年一代、算力翻倍"
         date: "2026-06-05"
       - url: "https://epoch.ai/publications/huaweis-roadmap-to-2031"
-        title: "Will Huawei catch up to Nvidia by 2030?, Epoch AI"
+        title: "Will Huawei catch up to Nvidia by 2030? (report, Epoch AI)"
         date: "2026-09-04"
       - url: "https://api-docs.deepseek.com/updates"
         title: "Change Log, DeepSeek API Docs"

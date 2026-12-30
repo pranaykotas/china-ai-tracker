@@ -358,7 +358,7 @@ models:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        One of three releases in this tracker whose developer named the training part.
+        One of four releases in this tracker whose developer named the training part.
         Moonshot's report and Epoch AI's independently compiled row agree on the H800, which
         is as close to corroboration as this field gets here.
       what_it_is: >-
@@ -884,9 +884,9 @@ models:
       note: >-
         The repository README states "8,192 Ascend 910C chips + MindSpore training
         framework", and the technical report puts the figure at 8,192 Ascend 910C cards with
-        pretraining infrastructure built on MindSpore HyperParallel. It was for a year the
-        only developer disclosure of a domestic SKU in this dataset that resolved to an
-        entry in accelerators.yml, and it is now one of two: DeepSeek's Ascend 950DT
+        pretraining infrastructure built on MindSpore HyperParallel. It was for five weeks
+        after its release the only developer disclosure of a domestic SKU in this dataset
+        that resolved to an entry in accelerators.yml, and it is now one of two: DeepSeek's Ascend 950DT
         disclosure for V4.1-Flash joins as well, since the register grew to carry that
         part. This one remains the fuller of the two, naming a chip count and a framework
         in a technical report, where DeepSeek's is a single change-log sentence with no
@@ -1089,18 +1089,25 @@ models:
     trained_on:
       value:
         - ascend-950dt
+      unresolved_origins:
+        - "Foreign"
       evidence_grade: "operator"
       claimant: "DeepSeek"
       note: >-
         Half of a two-part disclosure, and only half resolves. DeepSeek's change log entry
         of 14 December 2026 opens "DeepSeek V4.1 Flash was jointly trained on NVIDIA and
         Ascend 950DT GPUs" — one of the few times any developer in this register has said a
-        frontier run used domestic parts alongside Nvidia ones, and the only time one has
-        named a domestic SKU for a run of this size. The Ascend 950DT is now in
+        frontier run used domestic parts alongside Nvidia ones. At 552 billion backbone
+        parameters it is also the largest release in this file whose developer named a
+        domestic part: the other two that do are 285 billion and 105 billion. The Ascend 950DT is now in
         accelerators.yml, so that half joins. "NVIDIA" names no SKU at all, so the Nvidia
         half cannot be joined and no Nvidia id is listed: a guess at H800 or H20 would be
         this tracker's inference wearing DeepSeek's grade. The list is therefore shorter
-        than the sentence it comes from, which is the honest shape of it. "Jointly trained"
+        than the sentence it comes from, which is the honest shape of it.
+        unresolved_origins records the half that is missing as "Foreign", because a
+        shorter list must not become a different claim: the cadence chart shades a
+        release by the origins its disclosure names, and reading one resolved id as the
+        whole disclosure would paint this release "Domestic" and contradict DeepSeek. "Jointly trained"
         is DeepSeek's wording and it says nothing about the split between the two
         fleets — not the share of compute, not the stage of training, not the counts.
     benchmark_claims:

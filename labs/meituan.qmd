@@ -1,7 +1,7 @@
 ---
 title: "Meituan LongCat · 美团"
 subtitle: "Tech-Giant Programme | 1 release tracked"
-description: "The food-delivery company became a frontier model developer, and then made the strongest domestic-silicon claim in this file while declining to say whose s…"
+description: "The food-delivery company became a frontier model developer, and then made the largest domestic-silicon claim in this file while declining to say whose sil…"
 format:
   html:
     open-graph:
@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The food-delivery company became a frontier model developer, and then made the strongest domestic-silicon claim in this file while declining to say whose silicon it was. Both halves of that matter: the claim moves the argument about whether Chinese accelerators can carry a trillion-parameter pre-training run, and the omission means no page here can show which accelerator carried it.
+The food-delivery company became a frontier model developer, and then made the largest domestic-silicon claim in this file while declining to say whose silicon it was. It is the largest and not the strongest: DeepSeek named its part and Meituan did not, which is what decides whether a claim can be checked. Both halves of that matter: the claim moves the argument about whether Chinese accelerators can carry a trillion-parameter pre-training run, and the omission means no page here can show which accelerator carried it.
 :::
 
 **Chinese name:** 美团 (Měituán)

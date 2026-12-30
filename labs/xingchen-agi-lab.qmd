@@ -50,7 +50,7 @@ Xingchen AGI Lab says: Training for the 285B-parameter Xing 4 model used 8,192 A
 
 - **Accelerators named:** [Ascend 910C](../accelerators/ascend-910c.html)
 
-**Tracker's note:** One of two disclosures in the file in which a lab itself names a domestic accelerator SKU that accelerators.yml carries, which is what lets models.yml join a release to ascend-910c. The other is DeepSeek's Ascend 950DT statement for DeepSeek-V4.1-Flash, which joined once the register grew to carry that part. This one is the fuller disclosure of the two: a chip count and a framework in a technical report, against a single sentence in an API change log. Every other lab here names a server or a chip family instead.
+**Tracker's note:** One of three disclosures in the file in which a lab itself names a domestic accelerator SKU that accelerators.yml carries, and the only one that names it for a training run this tracker records as a release, which is what lets models.yml join Xing4.1-Preview to ascend-910c. DeepSeek's Ascend 950DT statement for DeepSeek-V4.1-Flash joined once the register grew to carry that part, and Baidu's Kunlun P800 figure is about a cluster Baidu owns rather than about any run. This is the fullest of the three: a chip count and a framework in a technical report, against a single sentence in an API change log and a conference remark. Every remaining lab here names a server or a chip family instead.
 
 ## Releases Tracked Here
 
