@@ -72,9 +72,16 @@ miit_register:
     because the notice publishes only the total. They check against it: 43, 144, 85, 3
     and 10 sum to the 285 the ministry states, and the 285 rows carry 285 distinct case
     names. What the attachment gives beyond the case name is the 申报单位 that submitted
-    each case and the 推荐单位 that put it forward, the latter a provincial industry and
-    information technology department or a central enterprise in every row. It gives no
-    date, no location, no figure and no outcome for any case. The notice names the
+    each case and the 推荐单位 that put it forward. Tabulating that second column over all
+    285 rows: a provincial or autonomous-region industry and information technology
+    department in 125, a provincial-level municipality's bureau (Beijing 16, Chongqing 12,
+    Shanghai 2, Tianjin 2) in 32, a separately-planned city's bureau in 18 — 深圳市工业和信息化局
+    9, 青岛市工业和信息化局 7, 宁波市经济和信息化局 2, none of which is a provincial body — and a
+    central enterprise or state group in the remaining 110, across 47 named groups, the
+    largest being 中国移动 with 9 and 中国电信 and 国家电网 with 6 each. The notice is addressed
+    to exactly those categories (各省、自治区、直辖市及计划单列市、新疆生产建设兵团工业和信息化主管部门，
+    有关中央企业), though no row is recommended by the 兵团. The attachment gives no date, no
+    location, no figure and no outcome for any case. The notice names the
     instrument the cases were solicited under, 工信厅办函〔2025〕476号, which this tracker
     has not opened and does not record.
   last_verified: "2026-12-30"
@@ -117,9 +124,10 @@ applications:
         differenced. The company also reports more than 1.7 million real-world diagnostic
         interactions a day, which is a rate and not part of the cumulative totals.
       checkable_by: >-
-        The denominators are public and the claim is not. China's health authorities
-        publish the number of primary healthcare institutions in the country, so the
-        coverage share implied by "more than 77,000" can be worked out by anyone; what
+        The denominators are public and the claim is not. The National Health Commission
+        publishes the national count of 基层医疗卫生机构 in its monthly health-institution
+        statistics and its annual statistical yearbook, so the coverage share implied by
+        "more than 77,000" can be worked out by anyone; what
         cannot be worked out from outside is how many of those installations are in daily
         use, which only the company's own telemetry shows. The 2.07 million corrected
         diagnoses would be settled by the patient records of the institutions concerned,
@@ -127,22 +135,35 @@ applications:
     last_verified: "2026-12-30"
     narrative:
       significance: >-
-        A listed company reporting its own coverage in an annual report rather than a
-        press release, which is as good as the paper trail gets in this layer. It is also
-        a deployment a long way from any laboratory benchmark: the system suggests
-        diagnoses to general practitioners at county level and below.
+        A listed company reporting its own coverage in periodic reports rather than a
+        press release: the coverage figures here are the 2026 interim report's, with the
+        2025 annual report kept beside them for what moved. Four of the seven deployments
+        recorded here now rest on filings, so that is no longer what distinguishes this
+        one. What does is the distance from a laboratory benchmark: the system suggests
+        diagnoses to general practitioners at county level and below, and the company
+        publishes several percentages in the nineties across the product and the model
+        behind it, no two of them the same measure and none of them a count of patients
+        diagnosed correctly.
       what_it_does: >-
         A clinical decision support system that reads a consultation record and suggests
         diagnoses, flags prescriptions it judges unreasonable, and helps generate the
-        electronic medical record. The company reports diagnostic accuracy rising from
-        90.0 per cent in 2021 to 95.0 per cent and coverage of more than 2,600 diseases.
-        The 2026 interim report states the same 95 per cent differently, and the
-        difference matters: there it is a consistency rate between the model's analytical
-        result and the diagnostic conclusion of a practising physician, reached "in the
-        vast majority of scenarios". Agreement with the doctor who is already in the room
-        is not accuracy against what the patient turned out to have. The same report says
-        about 5.0 per cent of cases are complex enough that the system refers them to a
-        senior physician for review.
+        electronic medical record. Three different percentages are published about it and
+        none of them is what a reader would call diagnostic accuracy. The 2025 annual
+        report gives two, in one sentence and for the system itself: the rationality rate
+        of auxiliary diagnosis (輔助診斷合理率) has risen from 90.0 per cent in 2021 to 95.0
+        per cent, and prescription review accuracy (處方審核準確率) from 93.0 per cent to
+        95.0 per cent, alongside coverage of more than 2,600 diseases. A rationality rate
+        is a judgement that a suggestion was reasonable, not that it was right. The 2026
+        interim report gives the third, and for the model rather than the product: the
+        Spark Medical Model's analytical results reach a consistency rate of "up to 95
+        per cent" (可達95%) with the diagnostic conclusions of practising physicians "in
+        the vast majority of scenarios", with about 5.0 per cent of cases complex enough
+        that the system refers them up to a senior physician. Agreement with the doctor
+        already in the room is not accuracy against what the patient turned out to have.
+        The annual report does use 診斷準確率, diagnostic accuracy, in one place, and it
+        belongs to none of the above: 93.1 per cent for the Spark Medical Model in
+        outpatient settings, a benchmark of the model and not a measurement of this
+        deployment.
     sources:
       - url: "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041601730.pdf"
         title: "iFlytek Healthcare Co., Ltd. 2025 Annual Report (讯飞医疗科技股份有限公司 2025年年报)"
@@ -163,15 +184,19 @@ applications:
     claimed_effect:
       value: >-
         Fleets accumulated approximately 34 million autonomous kilometres in the third
-        quarter of 2026, fully driverless rides in Shenzhen rose by about 170 per cent
-        quarter on quarter, and the service reached 30 cities as of October 2026
+        quarter of 2026 and more than 390 million cumulatively as of 31 October 2026,
+        fully driverless rides in Shenzhen rose by about 170 per cent quarter on quarter,
+        and the service reached 30 cities as of October 2026
       evidence_grade: "filing"
       note: >-
         Baidu states that the operational data in this filing comes from its internal
-        management accounts, which have not been audited. The filing gives no ride count
-        for the quarter, and the Shenzhen figure is a rate of change with no base: a
-        170 per cent rise says nothing about how many fully driverless rides Shenzhen
-        saw, and the filing does not say.
+        management accounts, which have not been audited. What it gives is distance: 34
+        million kilometres in the quarter and more than 390 million cumulatively, with no
+        ride count for the quarter at all. The Shenzhen figure is a rate of change with
+        no base — a 170 per cent rise says nothing about how many fully driverless rides
+        Shenzhen saw, and the filing does not say. Kilometres are also the measure most
+        favourable to the operator: a fleet accumulates them whether or not anyone is
+        paying to sit in it.
       checkable_by: >-
         Partly checkable, and by regulators rather than by readers. The transport
         authorities of the cities Apollo Go operates in licence each vehicle and receive
@@ -183,9 +208,9 @@ applications:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        A deployment with a filing behind it and, even so, a thin set of numbers in it:
-        Baidu discloses distance covered and a growth rate, not rides, revenue or cost per
-        ride. What the service costs to run is not disclosed.
+        A deployment with a filing behind it and, even so, a selective set of numbers in
+        it: Baidu discloses distance covered and a growth rate, not rides, revenue or cost
+        per ride. What the service costs to run is not disclosed.
       what_it_does: >-
         Driverless taxis hailed through an app, operating commercially in Chinese cities
         and, since 2026, in Dubai, with road testing in London and Hong Kong.
@@ -264,12 +289,9 @@ applications:
       checkable_by: >-
         Nobody, on what has been published. The claim is about the district's own
         internal drafting and its 12345 public-request handling, and the only records
-        that could settle it are the district's own work logs and request timestamps.
-        Shenzhen publishes 12345 hotline performance at city level, which would show a
-        district-level change only if it were large, and the district has published no
-        figure for how many requests the system answers. Among the effects here that
-        state a quantity at all it is the least checkable, and only China Telecom's,
-        which states none, is less so. The entry is kept because the deployment itself — a
+        that could settle it are the district's own work logs and request timestamps,
+        neither of them published. The district has published no figure for how many
+        requests the system answers, and states no quantity for either effect. The entry is kept because the deployment itself — a
         671-billion-parameter model on domestic accelerators inside a government network
         — is a fact worth recording independently of the effect claimed for it.
     last_verified: "2026-12-28"
@@ -317,7 +339,8 @@ applications:
         already compile and report: Baoshan Iron and Steel discloses energy consumption
         per tonne in its annual report and its environmental disclosures, the China Iron
         and Steel Association publishes member fuel-ratio averages, and the plant's
-        emissions are reported to the provincial ecology and environment bureau. A fall
+        emissions are reported to the Shanghai Municipal Bureau of Ecology and
+        Environment, the furnace being in Baoshan district. A fall
         of 2 kg of fuel and about 5 kg of carbon per tonne on one furnace is small
         against a mill's total, so it would not necessarily be visible at company level;
         the furnace-level record that would show it is Baosteel's own.
@@ -362,7 +385,11 @@ applications:
         of putting it there: 81 per cent of service volume, 59 per cent of claims and 57
         per cent of motor investigations say how much went through the AI route and
         nothing about what it cost, how fast it was or whether the customer was
-        satisfied. The sales figure is the weakest of the four despite being the most
+        satisfied. The company does assert an effect for the 81 per cent — it says the AI
+        representatives have effectively reduced the cost of human service
+        representatives by responding to and handling inquiries and complaints swiftly —
+        and states no amount for it, so that assertion is recorded here rather than in
+        the value. The sales figure is the weakest of the four despite being the most
         precise. "AI agents helped realise ¥57,313 million in sales" attributes revenue
         to a tool used somewhere in a sale that a human also worked on; the report names
         the functions involved — demand analysis, personalised recommendation, sales
@@ -370,28 +397,36 @@ applications:
         sales caused. This report states no prior-period comparative for that figure
         either, so it cannot be read as growth.
       checkable_by: >-
-        Audited in part, and not in the part that matters. The ¥57,313 million is carved
-        out of revenue the group's auditors do sign, so the sales exist; what no audit
-        tests is the attribution of them to AI agents, which is the group's own internal
-        tagging. The claim shares are the group's own operational statistics and are not
-        audited at all. Two outside bodies hold adjacent records: the National Financial
-        Regulatory Administration receives claims-settlement and complaint returns from
-        Ping An Life and Ping An P&C, which would show whether faster settlement came
-        with more disputes, and the Insurance Association of China publishes service
-        quality ratings. Neither publishes the AI split.
+        Nothing here has been audited. The report states that the company's interim
+        financial reports are unaudited, and every figure in this entry sits in the
+        management discussion rather than in the financial statements, so none of it is
+        inside the scope of an audit even at year end. The ¥57,313 million is not a
+        carve-out of a reported revenue line; it is an operational statistic the group
+        compiled by tagging sales its own systems associate with an AI agent, and the
+        tagging is what would have to be checked. The 939 million is narrower than it
+        looks for the same reason: the report defines it as inbound and outbound call
+        services by speech and text robots for the credit card and insurance business
+        lines only. Two outside bodies do hold adjacent records and neither publishes the
+        AI split: the National Financial Regulatory Administration receives claims
+        settlement and complaint returns from Ping An Life and Ping An P&C, which is
+        where a faster claims route showing up as more disputes would appear, and the
+        Insurance Association of China publishes service quality ratings.
     last_verified: "2026-12-30"
     narrative:
       significance: >-
         The clearest case in this layer of a strong document carrying a weak claim, and
         the one that moves the most work through a model in a single period: 939 million
-        service instances in six months. That is not the same as the largest deployment
-        here, and the comparison is worth refusing rather than making. iFlytek Healthcare
-        reports a bigger figure, over 1.2 billion AI-assisted diagnostic suggestions, but
+        service instances in six months, on the report's own narrow definition of what
+        that counts. That is not the same as the largest deployment here, and the
+        comparison is worth refusing rather than making. iFlytek Healthcare reports a
+        bigger figure, over 1.2 billion AI-assisted diagnostic suggestions, but
         accumulated since its product launched rather than inside one half, and the two
-        totals count different things in different periods. The figures sit in an interim report
-        from a company whose accounts are audited to Hong Kong listing standards, which
-        is as good as the paper gets, and what they measure is how much work was routed
-        through a machine rather than what routing it there achieved. Finance is also the
+        totals count different things in different periods. "Interim report" is also not
+        "audited report": this one says it is unaudited, and all of these figures sit in
+        the management discussion rather than the statements, which is where the layer's
+        strongest grade stops meaning what a reader might take it to mean. What the
+        figures measure is how much work was routed through a machine, not what routing
+        it there achieved. Finance is also the
         sector where an AI service claim is most easily confused with an outcome: 81 per
         cent of customer service volume handled by AI representatives is a statement
         about Ping An's call routing, not about whether its customers were served better
@@ -403,7 +438,7 @@ applications:
         document upload and a one-minute review; Ping An P&C uses automated investigation
         on motor claims. The group also reports an AI-built model for rating how hard a
         lapsed policy is to reinstate, with a 19 per cent rise in reinstated policies, and
-        reports an AI code penetration rate, which it defines as the share of
+        reports a 62 per cent AI code penetration rate, which it defines as the share of
         AI-generated code in incremental code.
     sources:
       - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0910/2026091000011.pdf"
@@ -422,45 +457,51 @@ applications:
     claimed_effect:
       value: >-
         Twelve categories of digital employees deployed at scale across five internal
-        areas — intelligent operations, services, marketing, research and development,
-        and management — which the company says generated cumulative cost savings and
-        efficiency gains
+        areas — intelligent operation, intelligent services, intelligent marketing,
+        intelligent research and development and intelligent management — delivering
+        what the company states as cumulative cost reductions and efficiency gains
+        totalling over ¥1.4 billion
       as_of: "2026-06-30"
       evidence_grade: "filing"
       note: >-
-        The effect is stated with no figure at all. "Cumulative cost savings and
-        efficiency gains" names no amount, no baseline, no period over which the
-        cumulation runs and no method, in a document that states ten-figure sums to the
-        hundred million yuan everywhere else. The counts that are given — twelve
-        categories of digital employee, more than 420 industry agents, 102 industry
-        Skills — count things built and deployed, not money saved. The company's one
-        adjacent money figure runs the other way: revenue from its Intelligence Business
-        reached ¥31.1 billion in the half, up 7.1 per cent year on year and 12.8 per cent
-        of revenue from principal businesses, which is income earned from selling AI
-        services to others, not cost taken out of its own operations.
+        Two things are bundled in the one figure and the company does not separate them:
+        "cost reductions and efficiency gains" sums money not spent with time not taken,
+        and only the first is a cost. Around it there is no baseline, no statement of the
+        period the cumulation runs over, and no method. ¥1.4 billion is also small
+        against the accounts it would come out of — the company reports ¥244.1 billion of
+        revenue from principal businesses in the same half — so it is about half a per
+        cent of that, and would not be visible as a movement in any published line. The
+        other figures given for the programme count what was built and deployed rather
+        than what it saved: twelve categories of digital employee, more than 420 industry
+        agents, 102 industry Skills. The adjacent money figure runs the other way and
+        should not be read as corroboration: revenue from the Intelligence Business
+        reached ¥31.1 billion in the half, up 7.1 per cent year on year, which is income
+        earned selling AI services to others, not cost taken out of China Telecom's own
+        operations.
       checkable_by: >-
-        Nobody, as stated, and the entry records it for that reason. A cost saving with
-        no figure cannot be checked against anything. Had the company put a number on it,
-        its own audited operating expenses would be where to look, and China Telecom
-        publishes those: a saving of the order implied by "at scale" across five
-        functions would have to show in employee benefit or network operating expense in
-        the same report. It does not say so, and this tracker has not performed that
-        arithmetic, because the saving it would be tested against does not exist as a
-        published figure.
+        Partly checkable in principle, and only by the company. The place a genuine cost
+        reduction would show is employee benefit expense and network operating and
+        support expense, both of which China Telecom publishes in this report and reports
+        again in audited annual accounts at year end, so the claim is not of the kind
+        that can never be tested. What stops it being tested from outside is scale and
+        attribution rather than secrecy: at roughly half a per cent of principal-business
+        revenue the amount is well inside the year-on-year movement in either line, and
+        the company gives no baseline against which to isolate it. The efficiency half
+        corresponds to no published line at all. Nothing is received by an outside body
+        here — this is an internal deployment, so no regulator holds a return on it.
     last_verified: "2026-12-30"
     narrative:
       significance: >-
-        Recorded chiefly as a limiting case of this layer's problem: an effect asserted
-        in the strongest class of document the sourcing standard recognises, with no
-        figure in it at all. It is not the only figure-free claim here — Shenzhen's
-        Longgang district states its drafting and response-time effects without a
-        quantity either — but it is the only one that reaches that state from a filing,
-        and the pair make the point between them. The grade on a claim describes the
-        paper it sits on, not how much the claim says, and an audited interim report can
-        carry less than a municipal press release does. Ping An, also in this file, runs
-        its own in-house models on its own operations too, so that is not what sets this
-        entry apart; what does is that Ping An put numbers on the result and China
-        Telecom did not.
+        An operator applying its own foundation model to its own operations and putting
+        a single number on the result. The number is the interesting part, and not
+        because it is large: ¥1.4 billion is about half a per cent of the company's
+        principal-business revenue for the same half, which makes it a figure too small
+        to verify from the outside and too specific to have been reached without some
+        internal calculation the company has not shown. It is not the only money saving
+        claimed in this layer — 新华社 reports more than ten million yuan a year on one
+        Baosteel furnace — but it is the only one a deploying company states group-wide
+        in its own filing, which is as strong as the paper gets and still leaves a reader
+        with no way to test it.
       what_it_does: >-
         Digital employees built on the Xingchen large model system and run inside China
         Telecom's own operations, across network operations, customer service, marketing,

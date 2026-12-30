@@ -59,8 +59,9 @@ energy:
       evidence_grade: "official"
     role:
       value: >-
-        Takes on the real-time compute demand of the delta's central cities and guides
-        warm and cold workloads westward
+        Takes on the real-time compute demand of the delta's central cities, guides warm
+        and cold workloads westward, and is to build a pattern in which the region's
+        compute is coordinated as one and reaches across the whole of it
       evidence_grade: "official"
     clusters:
       - name_en: "Yangtze Delta ecological green integrated development demonstration zone cluster"
@@ -161,10 +162,14 @@ energy:
     last_verified: "2026-12-30"
     narrative:
       significance: >-
-        The one hub placed inside the demand it serves rather than at a distance from it.
-        Its two clusters sit in Chengdu and Chongqing themselves, and the approval letter
-        asks for the balance between the cities and their outskirts to be managed rather
-        than for work to be pushed west.
+        Its two clusters sit in Chengdu and Chongqing themselves rather than at a distance
+        from the demand, though it is not alone in that: the Yangtze Delta's
+        demonstration-zone cluster starts in 上海市青浦区, a district of one of the central
+        cities its own letter names. What does set this letter apart is what it asks for.
+        It is the only one of the four approved in February 2022 that omits 引导温冷业务向西部迁移,
+        asking instead that the balance between the cities and their outskirts be managed
+        and that the result connect to 东数西算 — managed placement rather than work pushed
+        west.
     sources:
       - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202202/t20220216_1315625.html"
         title: "关于同意成渝地区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2022〕88号）"
@@ -323,12 +328,15 @@ energy:
       significance: >-
         Its approval letter makes renewable generation the reason for siting compute
         there — 充分发挥区域可再生能源富集的优势 — and then asks the cluster to follow an
-        efficient, clean, intensive and circular path. It is not the only letter of the
-        eight to invoke renewable abundance: the Zhangjiakou letter asks that cluster to
-        make full use of its own, so this is a shared argument rather than a distinguishing
-        one, and the four December 2021 letters all repeat the same 可再生能源使用率显著提升.
-        What share of the electricity actually consumed in Zhongwei is renewable is not
-        stated in the letter, and no later figure is recorded here.
+        efficient, clean, intensive and circular path. That is not unique to it: the
+        Beijing-Tianjin-Hebei letter, 发改高技〔2022〕212号, asks the Zhangjiakou cluster to
+        make full use of its own abundant renewables in the same way, so two of the eight
+        letters rest the siting case on renewables and this is a shared argument rather
+        than a distinguishing one. Nothing separates the eight on the target either:
+        可再生能源使用率显著提升 appears in all eight, so a reader should not take it as a
+        western-hub commitment. What share of the electricity actually consumed in
+        Zhongwei is renewable is not stated in the letter, and no later figure is recorded
+        here.
     sources:
       - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310526.html"
         title: "关于同意宁夏回族自治区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1841号）"
