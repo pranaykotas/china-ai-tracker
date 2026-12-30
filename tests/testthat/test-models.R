@@ -252,6 +252,31 @@ test_that("Z.ai's line is complete between GLM-4.5 and GLM-5.4", {
   expect_true(all(nzchar(zai$weights_licence)))
 })
 
+test_that("GLM-5's hardware note names the silicon its own launch post names", {
+  by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
+  # The post lists seven non-Nvidia vendors it supports deploying on. trained_on stays
+  # null because that is a serving claim, but the note may not pass over the sentence
+  # in silence: an absence is a claim, and the register carries parts from five of the
+  # seven. A future edit that trims the note back to "inference frameworks" fails here.
+  note <- by_id("trained_on_note", "glm-5")
+  for (vendor in c("Huawei Ascend", "Moore Threads", "Cambricon", "Kunlun Chip",
+                   "MetaX", "Enflame", "Hygon")) {
+    expect_match(note, vendor, fixed = TRUE, info = vendor)
+  }
+  expect_length(seed_models$trained_on[[which(seed_models$id == "glm-5")]], 0)
+})
+
+test_that("a release is listed on ModelScope only where its own launch post says so", {
+  has_ms <- function(id) "ModelScope" %in%
+    seed_models$channels[[which(seed_models$id == id)]]
+  # Z.ai's posts for these five name HuggingFace and ModelScope together
+  for (id in c("glm-4-6", "glm-4-7", "glm-5", "glm-5-1", "glm-5-2")) {
+    expect_true(has_ms(id), info = id)
+  }
+  # GLM-5.3-Flash's post names HuggingFace alone, so no ModelScope channel is claimed
+  expect_false(has_ms("glm-5-3-flash"))
+})
+
 test_that("every benchmark claim in the dataset names its claimant and is graded as a claim", {
   claims <- unlist(seed_models$benchmark_claims, recursive = FALSE)
   expect_gt(length(claims), 0)
