@@ -19,6 +19,22 @@ n_pins <- sum(!is.na(labs$lat) & !is.na(labs$lon))
 n_exact <- sum(labs$location_precision == "facility", na.rm = TRUE)
 approx_names <- labs$name_en[!is.na(labs$location_precision) &
                                labs$location_precision != "facility"]
+# What the validator actually guarantees, in metres rather than in decimal places.
+# "No two labs share a coordinate" was true and understated: two coordinates can
+# differ in the seventh decimal place and still be one pin, which is how the Gui'an
+# pair passed an equality test. The guarantee is that the map can separate them.
+# Query: nearest_pin_pair() in R/helpers.R, over the pins this page draws
+lab_pins_frame <- data.frame(
+  layer = "labs", id = labs$id, name_en = labs$name_en, lat = labs$lat, lon = labs$lon,
+  stringsAsFactors = FALSE)
+lab_pins_frame <- lab_pins_frame[!is.na(lab_pins_frame$lat), ]
+nearest_labs <- nearest_pin_pair(lab_pins_frame, radius_px = 8)
+separation_sentence <- paste0(
+  "Every pin here can be clicked: the closest two sit ", floor(nearest_labs$gap_m),
+  " m apart, against the ", round(nearest_labs$needed_m),
+  " m two pins of this size need to be separately clickable at the map's maximum ",
+  "zoom, and the validator rejects a file in which two points fall closer than that.")
+
 point_sentence <- if (n_exact == n_pins) {
   paste0("All ", n_pins, " points are the buildings a source names, taken from named ",
          "OpenStreetMap features.")
@@ -91,7 +107,7 @@ tracker_map() %>%
   )
 ```
 
-`r n_beijing` of the pins stand in Beijing and `r n_haidian` entries name Haidian in their note. No two labs share a coordinate, and the validator rejects a file in which two do, but at the opening zoom a cluster of pins a few kilometres apart reads as one: zoom in before concluding that a pin is missing.
+`r n_beijing` of the pins stand in Beijing and `r n_haidian` entries name Haidian in their note. `r separation_sentence` At the opening zoom a cluster of pins a few kilometres apart still reads as one: zoom in before concluding that a pin is missing.
 
 ```{r grade-count, echo=FALSE, results="asis", eval=nrow(labs) > 0}
 # Counted from the data, so the sentence cannot go stale when an entry changes

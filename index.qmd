@@ -148,9 +148,37 @@ cluster_popup <- function(c) {
 }
 
 # An entry with no coordinate cannot be drawn and is counted, never dropped quietly.
-factory_pins <- factories[!is.na(factories$lat) & !is.na(factories$lon), ]
-lab_pins <- labs[!is.na(labs$lat) & !is.na(labs$lon), ]
-cluster_pins <- clusters[!is.na(clusters$lat) & !is.na(clusters$lon), ]
+factory_located <- factories[!is.na(factories$lat) & !is.na(factories$lon), ]
+lab_located <- labs[!is.na(labs$lat) & !is.na(labs$lon), ]
+cluster_located <- clusters[!is.na(clusters$lat) & !is.na(clusters$lon), ]
+
+# Every located point, before any of them is withheld. The collision check reads this
+# frame, so what it resolves is what the page would otherwise have drawn.
+located_pins <- rbind(
+  data.frame(layer = "factories", id = factory_located$id,
+             name_en = factory_located$name_en,
+             lat = factory_located$lat, lon = factory_located$lon,
+             stringsAsFactors = FALSE),
+  data.frame(layer = "labs", id = lab_located$id, name_en = lab_located$name_en,
+             lat = lab_located$lat, lon = lab_located$lon, stringsAsFactors = FALSE),
+  data.frame(layer = "energy",
+             id = paste0(cluster_located$hub_id, ":", cluster_located$name_en),
+             name_en = cluster_located$name_en,
+             lat = cluster_located$lat, lon = cluster_located$lon,
+             stringsAsFactors = FALSE)
+)
+
+# Where two layers land close enough together to render as one pin, the map draws the
+# enclosing object and withholds the one inside it, rather than carrying a pin nobody
+# can click. cross_layer_collisions() picks which, by an order over layers rather than
+# a judgement about any pair; the caption names every pin withheld and links to it.
+collisions <- cross_layer_collisions(located_pins)
+withheld <- collisions$hidden_id
+
+factory_pins <- factory_located[!factory_located$id %in% withheld, ]
+lab_pins <- lab_located[!lab_located$id %in% withheld, ]
+cluster_pins <- cluster_located[
+  !paste0(cluster_located$hub_id, ":", cluster_located$name_en) %in% withheld, ]
 
 factory_pins$popup <- vapply(seq_len(nrow(factory_pins)),
                              function(i) factory_popup(factory_pins[i, ]), character(1))
@@ -159,17 +187,13 @@ lab_pins$popup <- vapply(seq_len(nrow(lab_pins)),
 cluster_pins$popup <- vapply(seq_len(nrow(cluster_pins)),
                              function(i) cluster_popup(cluster_pins[i, ]), character(1))
 
-# The frame the caption counts and the collision check reads, so neither can disagree
-# with what was drawn.
-all_pins <- rbind(
-  data.frame(layer = "factories", id = factory_pins$id, name_en = factory_pins$name_en,
-             lat = factory_pins$lat, lon = factory_pins$lon, stringsAsFactors = FALSE),
-  data.frame(layer = "labs", id = lab_pins$id, name_en = lab_pins$name_en,
-             lat = lab_pins$lat, lon = lab_pins$lon, stringsAsFactors = FALSE),
-  data.frame(layer = "energy", id = paste0(cluster_pins$hub_id, ":", cluster_pins$name_en),
-             name_en = cluster_pins$name_en, lat = cluster_pins$lat, lon = cluster_pins$lon,
-             stringsAsFactors = FALSE)
-)
+# The frame the caption counts, which is exactly what the three calls below draw.
+all_pins <- located_pins[!located_pins$id %in% withheld, ]
+
+# The caption promises every drawn pin can be clicked. That promise is checked here
+# over every pair, within a layer as well as across, and a render fails rather than
+# publishing a map that carries a pin nobody can reach.
+stopifnot(nrow(pin_collisions(all_pins)) == 0)
 
 # Every number in the caption below is read from the data at render time. The
 # factories map's hand-written honesty caption went stale within hours of being
@@ -180,14 +204,19 @@ n_factory_pins <- nrow(factory_pins)
 n_lab_pins <- nrow(lab_pins)
 n_cluster_pins <- nrow(cluster_pins)
 n_pins <- nrow(all_pins)
+n_located <- nrow(located_pins)
+# The margin the clickability claim rests on, measured at the tightest pair
+nearest <- nearest_pin_pair(all_pins)
 
 undrawn <- c(
-  if (nrow(factories) > n_factory_pins)
-    paste0(nrow(factories) - n_factory_pins, " of ", nrow(factories), " AI factories"),
-  if (nrow(labs) > n_lab_pins)
-    paste0(nrow(labs) - n_lab_pins, " of ", nrow(labs), " model developers"),
-  if (nrow(clusters) > n_cluster_pins)
-    paste0(nrow(clusters) - n_cluster_pins, " of ", nrow(clusters), " computing clusters")
+  if (nrow(factories) > nrow(factory_located))
+    paste0(nrow(factories) - nrow(factory_located), " of ", nrow(factories),
+           " AI factories"),
+  if (nrow(labs) > nrow(lab_located))
+    paste0(nrow(labs) - nrow(lab_located), " of ", nrow(labs), " model developers"),
+  if (nrow(clusters) > nrow(cluster_located))
+    paste0(nrow(clusters) - nrow(cluster_located), " of ", nrow(clusters),
+           " computing clusters")
 )
 undrawn_sentence <- if (length(undrawn) == 0) {
   "Every entry in those three layers that carries a coordinate is drawn, and all of them do."
@@ -200,22 +229,44 @@ undrawn_sentence <- if (length(undrawn) == 0) {
 # Query: grep -c 'location:' data/energy.yml compared with the cluster count
 n_hubs <- nrow(energy)
 
-# A cross-layer collision would hide one pin under another. The validator warns on
-# one; this names it to the reader rather than letting the map lose a pin in silence.
-collisions <- cross_layer_collisions(all_pins)
-collision_sentence <- if (nrow(collisions) == 0) {
-  paste0("No two of the ", n_pins, " points coincide, so every pin can be clicked.")
-} else {
-  paste0("**", nrow(collisions), " of these points is shared by two layers** (",
-         and_list(unique(collisions$name_en)),
-         "), so one pin is drawn over another and cannot be clicked. Reach those ",
-         "entries from their layer's own map or table.")
+# What the collision resolution cost the map, in the reader's terms. Two pins are
+# separately clickable only where their centres are further apart than the sum of
+# their radii, so the test is metres against pixels and not equal decimals: the pair
+# this withholds carries two different coordinates a quarter of a metre apart.
+page_href <- function(layer, id) {
+  if (layer == "energy") paste0("energy.qmd#", sub(":.*$", "", id))
+  else paste0(layer, "/", id, ".html")
 }
+withheld_sentence <- if (nrow(collisions) == 0) {
+  ""
+} else {
+  items <- vapply(seq_len(nrow(collisions)), function(i) {
+    paste0("[", collisions$hidden_name[i], "](",
+           page_href(collisions$hidden_layer[i], collisions$hidden_id[i]), "), ",
+           "an ", HIDDEN_LAYER_NOUN[[collisions$hidden_layer[i]]], " ",
+           sprintf("%.2f", collisions$gap_m[i]), " m from the ",
+           HIDDEN_LAYER_NOUN[[collisions$kept_layer[i]]], " ",
+           collisions$kept_name[i])
+  }, character(1))
+  paste0("**", nrow(collisions),
+         if (nrow(collisions) == 1) " located point is not drawn" else
+           " located points are not drawn",
+         ", because at this map's maximum zoom it would fall under a pin in another ",
+         "layer and could not be clicked**: ", and_list(items),
+         ". Two pins need about ", round(collisions$needed_m[1]),
+         " m between them to be separately clickable here, and the map keeps the pin ",
+         "of the larger object, because a cluster contains the sites inside it. ",
+         "Each entry left out is linked above, and is drawn on its own layer's map.")
+}
+clickable_sentence <- paste0(
+  "Every one of the ", n_pins, " pins drawn can be clicked: the closest two sit ",
+  floor(nearest$gap_m), " m apart, against the ", round(nearest$needed_m),
+  " m two pins need there to be separately clickable at this map's maximum zoom.")
 ```
 
-Three of this tracker's datasets carry coordinates, and this map holds all three at once: `r n_factory_pins` AI factories, `r n_lab_pins` model developers and `r n_cluster_pins` computing clusters inside the `r n_hubs` 东数西算 hub nodes, `r n_pins` points in all. **Colour and outline show which layer a pin belongs to, and nothing else is encoded: every pin is the same size.** Click any point for what it is, the one fact its layer leads with, and a link onward; a developer's pin lists that lab's releases, each a link to the model's own page. Use the control at the top right to show one layer at a time.
+Three of this tracker's datasets carry coordinates, and this map holds all three at once: `r n_factory_pins` AI factories, `r n_lab_pins` model developers and `r n_cluster_pins` computing clusters inside the `r n_hubs` 东数西算 hub nodes, `r n_pins` pins out of `r n_located` located points. **Colour and outline show which layer a pin belongs to, and nothing else is encoded: every pin is the same size.** Click any point for what it is, the one fact its layer leads with, and a link onward; a developer's pin lists that lab's releases, each a link to the model's own page. Use the control at the top right to show one layer at a time.
 
-`r collision_sentence` `r undrawn_sentence`
+`r clickable_sentence` `r withheld_sentence` `r undrawn_sentence`
 
 **This is not the whole tracker.** Most of it has no geography to draw. A model is released rather than sited, so it reaches this map only through the developer that shipped it; an application is deployed wherever its buyer operates; a chip is sold rather than built into one place; and a policy instrument acts on a layer rather than on a spot. So `r nrow(applications)` applications, `r nrow(accelerators)` accelerators and `r nrow(policy)` policy instruments appear on no map here. Nor are the `r n_hubs` hub nodes themselves drawn, because a hub node is a designation over whole provinces and a single dot for one would put an instrument on a spot no instrument names.
 
@@ -230,8 +281,13 @@ map <- tracker_map()
 if (nrow(cluster_pins) > 0) {
   map <- map %>% addCircleMarkers(
     data = cluster_pins, lng = ~lon, lat = ~lat, radius = 7,
+    # Leaflet's default stroke opacity is 0.5, which on a dashed outline over a grey
+    # basemap is the faintest mark on the page and easy to miss on a phone. A pin
+    # that is clickable but hard to see fails the same reader a hidden pin does, so
+    # all three marks here draw a full-opacity outline and the cluster carries more
+    # fill than a hollow circle would.
     color = map_layer_color("energy"), fillColor = map_layer_color("energy"),
-    fillOpacity = 0.15, weight = 2, dashArray = "3,3",
+    fillOpacity = 0.3, weight = 2.5, opacity = 1, dashArray = "4,3",
     popup = ~popup, popupOptions = popup_opts, label = ~name_en,
     group = "Computing clusters"
   )
@@ -240,7 +296,7 @@ if (nrow(factory_pins) > 0) {
   map <- map %>% addCircleMarkers(
     data = factory_pins, lng = ~lon, lat = ~lat, radius = 7,
     color = map_layer_color("factories"), fillColor = map_layer_color("factories"),
-    fillOpacity = 0.85, weight = 1.5,
+    fillOpacity = 0.85, weight = 1.5, opacity = 1,
     popup = ~popup, popupOptions = popup_opts, label = ~name_en,
     group = "AI factories"
   )
@@ -248,7 +304,8 @@ if (nrow(factory_pins) > 0) {
 if (nrow(lab_pins) > 0) {
   map <- map %>% addCircleMarkers(
     data = lab_pins, lng = ~lon, lat = ~lat, radius = 7,
-    color = map_layer_color("labs"), fillColor = "#ffffff", fillOpacity = 0.95, weight = 3,
+    color = map_layer_color("labs"), fillColor = "#ffffff", fillOpacity = 0.95,
+    weight = 3, opacity = 1,
     popup = ~popup, popupOptions = popup_opts, label = ~name_en,
     group = "Model developers"
   )

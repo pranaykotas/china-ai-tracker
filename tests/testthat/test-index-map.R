@@ -14,16 +14,26 @@ seed_factories <- load_factories(testthat::test_path("../../data/factories.yml")
 seed_labs <- load_labs(testthat::test_path("../../data/labs.yml"))
 seed_clusters <- energy_cluster_points(load_energy(testthat::test_path("../../data/energy.yml")))
 
-# The frame the page builds, rebuilt from the same loaders
-landing_pins <- function() {
+# Every located point, rebuilt from the same loaders the page uses
+located_pins <- function() {
   f <- seed_factories[!is.na(seed_factories$lat), ]
   l <- seed_labs[!is.na(seed_labs$lat), ]
   c_ <- seed_clusters[!is.na(seed_clusters$lat), ]
   rbind(
-    data.frame(layer = "factories", name_en = f$name_en, lat = f$lat, lon = f$lon),
-    data.frame(layer = "labs", name_en = l$name_en, lat = l$lat, lon = l$lon),
-    data.frame(layer = "energy", name_en = c_$name_en, lat = c_$lat, lon = c_$lon)
+    data.frame(layer = "factories", id = f$id, name_en = f$name_en,
+               lat = f$lat, lon = f$lon, stringsAsFactors = FALSE),
+    data.frame(layer = "labs", id = l$id, name_en = l$name_en,
+               lat = l$lat, lon = l$lon, stringsAsFactors = FALSE),
+    data.frame(layer = "energy", id = paste0(c_$hub_id, ":", c_$name_en),
+               name_en = c_$name_en, lat = c_$lat, lon = c_$lon,
+               stringsAsFactors = FALSE)
   )
+}
+
+# What the page actually draws: located, minus whatever a collision withholds
+landing_pins <- function() {
+  pins <- located_pins()
+  pins[!pins$id %in% cross_layer_collisions(pins)$hidden_id, ]
 }
 
 # ---- What a mark on this map may say ----
@@ -79,30 +89,77 @@ test_that("each of the three popups says what its pin is and which layer it is o
 
 # ---- No pin may be drawn over another, whichever file it came from ----
 
-test_that("cross_layer_collisions reports a point two layers share and nothing else", {
+test_that("the pixel geometry matches scripts/validate_data.py and Leaflet", {
+  # Web Mercator at zoom 16: 40075016.686 / (256 * 65536) at the equator
+  expect_equal(metres_per_pixel(0, 16), 2.38865, tolerance = 1e-4)
+  expect_equal(metres_per_pixel(60, 16), metres_per_pixel(0, 16) / 2, tolerance = 1e-3)
+  expect_equal(metres_per_pixel(0, 15), 2 * metres_per_pixel(0, 16))
+  # Both circles are radius_px, so the centres must clear the sum of the two radii
+  expect_equal(min_pin_separation_m(0, 7), 14 * metres_per_pixel(0))
+  # The constants are duplicated in the validator, which is the only place they can
+  # drift: this reads that file rather than trusting the comment saying they match
+  py <- readLines(testthat::test_path("../../scripts/validate_data.py"))
+  expect_true(any(grepl(paste0("^MAP_MAX_ZOOM = ", MAP_MAX_ZOOM, "$"), py)))
+  expect_true(any(grepl("^TILE_SIZE_PX = 256$", py)))
+  expect_true(any(grepl("^EARTH_CIRCUMFERENCE_M = 40075016.686$", py)))
+  expect_true(any(grepl(paste0('"landing": ', LANDING_MARKER_RADIUS_PX), py,
+                        fixed = TRUE)))
+})
+
+test_that("two pins collide when the map cannot separate them, not when the numbers match", {
+  # The pair exact equality passed: different in the seventh decimal place, 0.25 m
+  # apart, and one dot at every zoom the map allows
+  gap <- great_circle_m(26.4687897, 106.4830925, 26.46879, 106.48309)
+  expect_equal(gap, 0.25, tolerance = 0.2)
+  expect_lt(gap, min_pin_separation_m(26.4687897))
+  expect_equal(min_pin_separation_m(26.4687897), 29.94, tolerance = 1e-3)
+})
+
+test_that("a collision keeps the enclosing layer's pin and withholds the one inside it", {
   pins <- data.frame(layer = c("factories", "energy", "labs"),
+                     id = c("site", "hub:cluster", "lab"),
                      name_en = c("A site", "A cluster", "A lab"),
-                     lat = c(26.3744, 26.3744, 39.98), lon = c(106.1271, 106.1271, 116.3))
+                     lat = c(26.3744, 26.37441, 39.98),
+                     lon = c(106.1271, 106.1271, 116.3), stringsAsFactors = FALSE)
   hit <- cross_layer_collisions(pins)
-  expect_equal(nrow(hit), 2)
-  expect_equal(sort(hit$layer), c("energy", "factories"))
-  # Two pins of one layer on one point is that layer's own error, which the validator
-  # refuses to let into the data; reporting it here as a softer defect would mislead
-  same <- data.frame(layer = c("factories", "factories"), name_en = c("A", "B"),
-                     lat = c(26.3744, 26.3744), lon = c(106.1271, 106.1271))
+  expect_equal(nrow(hit), 1)
+  # A cluster contains the sites inside it, so the cluster keeps the pin
+  expect_equal(hit$kept_layer, "energy")
+  expect_equal(hit$hidden_id, "site")
+  expect_lt(hit$gap_m, hit$needed_m)
+  # Two pins of one layer too close together is that layer's own error, which the
+  # validator refuses to let into the data; a softer report here would mislead
+  same <- data.frame(layer = c("factories", "factories"), id = c("a", "b"),
+                     name_en = c("A", "B"), lat = c(26.3744, 26.3744),
+                     lon = c(106.1271, 106.1271), stringsAsFactors = FALSE)
   expect_equal(nrow(cross_layer_collisions(same)), 0)
+  expect_equal(nrow(pin_collisions(same)), 1)
   expect_equal(nrow(cross_layer_collisions(pins[3, ])), 0)
   expect_equal(nrow(cross_layer_collisions(pins[0, ])), 0)
 })
 
-test_that("the shipped data puts all 35 landing-map pins on their own points", {
-  pins <- landing_pins()
+test_that("the shipped data has one known collision, and the map resolves it", {
+  located <- located_pins()
   # Query: .venv/bin/python scripts/validate_data.py --offline | grep 'map points'
-  expect_equal(nrow(pins), 35)
-  expect_equal(as.integer(table(pins$layer)[c("factories", "labs", "energy")]),
+  expect_equal(nrow(located), 35)
+  expect_equal(as.integer(table(located$layer)[c("factories", "labs", "energy")]),
                c(13L, 12L, 10L))
-  expect_equal(anyDuplicated(paste(pins$lat, pins$lon)), 0L)
-  expect_equal(nrow(cross_layer_collisions(pins)), 0)
+  hit <- cross_layer_collisions(located)
+  expect_equal(nrow(hit), 1)
+  expect_equal(hit$hidden_id, "guian-guizhou-hub-centre")
+  expect_equal(hit$kept_name, "Gui'an data centre cluster")
+  # The frame the page draws carries no pair the map cannot separate, within a layer
+  # or across one. This is the predicate the caption's promise rests on.
+  pins <- landing_pins()
+  expect_equal(nrow(pins), 34)
+  expect_equal(nrow(pin_collisions(pins)), 0)
+  expect_gt(nearest_pin_pair(pins)$gap_m, nearest_pin_pair(pins)$needed_m)
+})
+
+test_that("the page checks its own clickability promise before publishing", {
+  # A render must fail rather than publish a map carrying a pin nobody can reach
+  expect_true(any(grepl("stopifnot(nrow(pin_collisions(all_pins)) == 0)", index_qmd,
+                        fixed = TRUE)))
 })
 
 test_that("no hub node carries a point of its own", {
@@ -135,7 +192,7 @@ test_that("every pin in the rendered landing map can be clicked", {
   expect_equal(length(marks), 3)
   lat <- unlist(lapply(marks, function(m) m$args[[1]]))
   lon <- unlist(lapply(marks, function(m) m$args[[2]]))
-  expect_equal(length(lat), 35)
+  expect_equal(length(lat), 34)
   # Drawn exactly where the data records them: no pin is nudged to clear another
   expect_equal(sort(paste(lat, lon)), sort(with(landing_pins(), paste(lat, lon))))
   expect_equal(anyDuplicated(paste(lat, lon)), 0L)
@@ -144,10 +201,12 @@ test_that("every pin in the rendered landing map can be clicked", {
     Find(function(a) is.list(a) && length(a) > 0 && is.character(a[[1]]) &&
            grepl("facility-popup", a[[1]], fixed = TRUE), m$args)
   }))
-  expect_equal(length(popups), 35)
+  expect_equal(length(popups), 34)
   expect_true(all(grepl("Layer:", popups, fixed = TRUE)))
   expect_true(all(grepl("Map point:", popups, fixed = TRUE)))
   # Each layer's pins name their own layer, so a reader can match pin to legend
   layers <- sub('.*Layer:</span> ([^<]+)<.*', "\\1", popups)
-  expect_equal(sort(as.integer(table(trimws(layers)))), sort(c(10L, 12L, 13L)))
+  expect_equal(sort(as.integer(table(trimws(layers)))), sort(c(10L, 12L, 12L)))
+  # The withheld pin is genuinely absent from the payload, not merely drawn under one
+  expect_false(any(grepl("guian-guizhou-hub-centre", popups, fixed = TRUE)))
 })

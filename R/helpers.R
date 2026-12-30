@@ -610,13 +610,41 @@ location_point_text <- function(precision) {
 # would have been wrong on the other three: the base map, and the sentence that says
 # what a pin is. Both live here so that the next fix is made once.
 
+# ---- The zoom ceiling, and the geometry that follows from it.
+# Mirrored in scripts/validate_data.py (MAP_MAX_ZOOM, MARKER_RADIUS_PX, and the Web
+# Mercator constants); tests/testthat/test-index-map.R fails if the two drift apart.
+MAP_MAX_ZOOM <- 16
+LANDING_MARKER_RADIUS_PX <- 7
+EARTH_CIRCUMFERENCE_M <- 40075016.686
+TILE_SIZE_PX <- 256
+
+# Ground distance one screen pixel covers at this latitude and zoom.
+metres_per_pixel <- function(lat, zoom = MAP_MAX_ZOOM) {
+  EARTH_CIRCUMFERENCE_M * cos(lat * pi / 180) / (TILE_SIZE_PX * 2^zoom)
+}
+
+# Two circles are separately clickable only where their centres are further apart
+# than the sum of their radii. Anything closer is one pin drawn over another.
+min_pin_separation_m <- function(lat, radius_px = LANDING_MARKER_RADIUS_PX) {
+  2 * radius_px * metres_per_pixel(lat)
+}
+
+great_circle_m <- function(lat1, lon1, lat2, lon2) {
+  r <- EARTH_CIRCUMFERENCE_M / (2 * pi)
+  p1 <- lat1 * pi / 180
+  p2 <- lat2 * pi / 180
+  a <- sin((p2 - p1) / 2)^2 +
+    cos(p1) * cos(p2) * sin((lon2 - lon1) * pi / 360)^2
+  2 * r * asin(pmin(1, sqrt(a)))
+}
+
 # ---- The base map every page starts from.
 # minZoom/maxZoom are the live defect this fixes. maxZoom was 10 on the factories
 # map, about 130 m to the pixel, at which two correct coordinates 300 m apart render
 # as one dot and the pin underneath cannot be clicked. 16 is roughly 2 m to the
 # pixel. The bounds are mainland China; the boundary layer is the China polygon
 # clipped of India's officially claimed territory (see add_boundary_layers). ----
-tracker_map <- function(min_zoom = 3, max_zoom = 16) {
+tracker_map <- function(min_zoom = 3, max_zoom = MAP_MAX_ZOOM) {
   leaflet::leaflet(options = leaflet::leafletOptions(minZoom = min_zoom, maxZoom = max_zoom)) %>%
     leaflet::addProviderTiles(leaflet::providers$Esri.WorldGrayCanvas) %>%
     leaflet::fitBounds(lng1 = 73, lat1 = 18, lng2 = 135, lat2 = 53) %>%
@@ -704,24 +732,96 @@ popup_layer_row <- function(layer) {
          label, "</div>")
 }
 
-# ---- Points two layers put on the same spot.
+# ---- Points two layers put close enough together to render as one pin.
 #
-# scripts/validate_data.py warns on these; this recomputes them at render time so the
-# landing page can name a hidden pin to the reader instead of drawing a map that
-# quietly loses one. It takes the frame the page has already assembled, so it cannot
-# disagree with what was drawn. Returns a data frame of the pins that would be drawn
-# over, which is empty today.
-# Query: .venv/bin/python scripts/validate_data.py --offline | grep 'map points'
-cross_layer_collisions <- function(pins) {
-  if (nrow(pins) == 0) return(pins[0, , drop = FALSE])
-  key <- paste(pins$lat, pins$lon)
-  shared <- key %in% key[duplicated(key)]
-  if (!any(shared)) return(pins[0, , drop = FALSE])
-  # Only a key that two different layers use: two pins of one layer on one point is
-  # that layer's own error, which the validator refuses to let into the data at all.
-  layers <- tapply(pins$layer, key, function(x) length(unique(x)))
-  pins[shared & layers[key] > 1, , drop = FALSE]
+# Exact equality was the wrong test. The Gui'an data centre cluster and
+# guian-guizhou-hub-centre carry different numbers 0.25 m apart, which is one pin at
+# every zoom the map allows. Two pins collide when the map cannot separate them: a
+# question about metres and pixels, not about decimal places.
+#
+# scripts/validate_data.py warns on these; this resolves them at render time, so the
+# landing map never carries a pin nobody can click. It takes the frame the page has
+# already assembled, so it cannot disagree with what was drawn.
+#
+# Which pin stays: the larger object's. A cluster contains the sites inside it and a
+# site contains nothing else this tracker maps, so where two layers land on one point
+# the enclosing object is the one whose footprint honestly covers that spot, and the
+# object inside it is reachable from its own layer's map and table. That is an order
+# over layers, not a judgement about any pair, so the next such pair resolves the same
+# way without a hand edit.
+# Query: .venv/bin/python scripts/validate_data.py --offline | grep 'sits .* m from'
+LAYER_FOOTPRINT_ORDER <- c("energy", "factories", "labs")
+
+# Every pair of pins too close to be separately clickable, whichever layer each is
+# on. The landing page asserts this is empty over the pins it actually draws, so the
+# caption's promise that every pin can be clicked is checked rather than asserted.
+pin_collisions <- function(pins, radius_px = LANDING_MARKER_RADIUS_PX) {
+  empty <- data.frame(a_layer = character(0), a_name = character(0), a_id = character(0),
+                      b_layer = character(0), b_name = character(0), b_id = character(0),
+                      gap_m = numeric(0), needed_m = numeric(0),
+                      stringsAsFactors = FALSE)
+  if (nrow(pins) < 2) return(empty)
+  # A frame without ids is named by its entries' names; the landing page passes both
+  ids <- if (is.null(pins$id)) pins$name_en else pins$id
+  rows <- list()
+  for (j in seq(2, nrow(pins))) {
+    for (i in seq_len(j - 1)) {
+      gap <- great_circle_m(pins$lat[i], pins$lon[i], pins$lat[j], pins$lon[j])
+      needed <- min_pin_separation_m((pins$lat[i] + pins$lat[j]) / 2, radius_px)
+      if (gap >= needed) next
+      rows[[length(rows) + 1]] <- data.frame(
+        a_layer = pins$layer[i], a_name = pins$name_en[i], a_id = ids[i],
+        b_layer = pins$layer[j], b_name = pins$name_en[j], b_id = ids[j],
+        gap_m = gap, needed_m = needed, stringsAsFactors = FALSE)
+    }
+  }
+  if (length(rows) == 0) return(empty)
+  do.call(rbind, rows)
 }
+
+cross_layer_collisions <- function(pins, radius_px = LANDING_MARKER_RADIUS_PX) {
+  hits <- pin_collisions(pins, radius_px)
+  # Two pins of one layer too close together is that layer's own error, which the
+  # validator refuses to let into the data at all, so it is not resolved here.
+  hits <- hits[hits$a_layer != hits$b_layer, , drop = FALSE]
+  keep_a <- match(hits$a_layer, LAYER_FOOTPRINT_ORDER) <=
+    match(hits$b_layer, LAYER_FOOTPRINT_ORDER)
+  data.frame(
+    kept_layer   = ifelse(keep_a, hits$a_layer, hits$b_layer),
+    kept_name    = ifelse(keep_a, hits$a_name, hits$b_name),
+    hidden_layer = ifelse(keep_a, hits$b_layer, hits$a_layer),
+    hidden_name  = ifelse(keep_a, hits$b_name, hits$a_name),
+    hidden_id    = ifelse(keep_a, hits$b_id, hits$a_id),
+    gap_m = hits$gap_m, needed_m = hits$needed_m,
+    stringsAsFactors = FALSE)
+}
+
+# The closest two pins the map draws: the gap in metres, and the separation two pins
+# need at that pair's own latitude. Reported in the caption so the margin the
+# clickability claim rests on is visible rather than taken on trust, and measured
+# where it is tightest rather than at an average latitude no pair sits at.
+nearest_pin_pair <- function(pins, radius_px = LANDING_MARKER_RADIUS_PX) {
+  if (nrow(pins) < 2) return(list(gap_m = NA_real_, needed_m = NA_real_))
+  best <- Inf
+  best_lat <- NA_real_
+  for (j in seq(2, nrow(pins))) {
+    i <- seq_len(j - 1)
+    gaps <- great_circle_m(pins$lat[i], pins$lon[i], pins$lat[j], pins$lon[j])
+    k <- which.min(gaps)
+    if (gaps[k] < best) {
+      best <- gaps[k]
+      best_lat <- (pins$lat[i][k] + pins$lat[j]) / 2
+    }
+  }
+  list(gap_m = best, needed_m = min_pin_separation_m(best_lat, radius_px))
+}
+
+# ---- What the landing map calls a layer whose pin it has had to leave out ----
+HIDDEN_LAYER_NOUN <- c(
+  factories = "AI factory",
+  labs      = "model developer",
+  energy    = "computing cluster"
+)
 
 # =============================================================================
 # Accelerators: maker links, graded figures and the index table
