@@ -35,7 +35,7 @@ China Mobile's own site in the Gansu hub, and the second entry here whose publis
 | **Location** | Qingyang, Gansu |
 | **Hub node** | [Gansu national hub node](../energy.html) |
 | **Status** | 中国能源报 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
-| **Claimed compute** | Not disclosed |
+| **Claimed compute** | No figure recorded as installed compute. 中国能源报 reports that the site 可承载算力9.2万PFLOPS, that it can carry about 92,000 PFLOPS. That is a ceiling and not compute installed, so it is not recorded as this site's compute and enters no total. |
 | **Investment (as reported)** | Not disclosed |
 | **Last verified** | 30 Dec 2026 |
 

@@ -12,7 +12,14 @@
 #   `compute.qualifier` and `power.pue_qualifier` keep wording such as "at least".
 # Compute: claimed_flops_p is PFLOPS as claimed. Chinese reporting writes this as
 #   "P" (1 P = 1 PFLOPS) and "E" (1 EFLOPS = 1,000 PFLOPS). Precision is almost never
-#   stated, so it is recorded as "unspecified" rather than assumed to be FP16. The
+#   stated, so it is recorded as "unspecified" rather than assumed to be FP16.
+#   What claimed_flops_p holds is compute a source states the site has now. A figure its
+#   source states of a future state — "after the project enters operation", a design
+#   target at a site not yet built, or a 承载规模 ceiling on what the halls could hold —
+#   is not installed capacity and does not go in this field at an operational site. It is
+#   written into the narrative instead, in the wording its source used. Where a source
+#   separates intelligent compute from a site's total compute, the entry says which of the
+#   two it recorded and in which direction the other would move the figure. The
 #   headline totals still add these figures: dropping every figure with no stated
 #   precision would empty the totals rather than improve them, and a register of claims
 #   can total claims. What it cannot do is hide the seam, so every card that prints a
@@ -89,7 +96,7 @@ factories:
       state: "Reported operating"
       evidence_grade: "press"
       claimant: "人民日报"
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         An early public-service 智算中心, and a clear instance of the model: 人民日报
@@ -105,10 +112,12 @@ factories:
         that the centre had served 186 enterprises and research institutions.
         chinaopticsvalley.com, the East Lake High-tech Zone's own portal, reported on
         8 February 2022 that the second phase was completed on 7 February and took the
-        centre from 100 P to 200 P; the 200 PFLOPS recorded above is that post-phase-two
-        figure. That page attributes the completion date to local news reports rather than
-        to a record of its own, so it is a relay and the figure stays at press grade. None
-        of the three reports names the Ascend SKU; the Ascend 910 link below is inferred
+        centre from 100 P to 200 P, in a page that writes the unit as "petahash per
+        second" rather than as PFLOPS. The 200 PFLOPS in the compute field is
+        人民日报's, which states it directly; the zone's page is recorded as corroboration
+        of the step that produced it, and it attributes the completion date to local news
+        reports rather than to a record of its own, so it is a relay and not an
+        administrative record. None of the three reports names the Ascend SKU; the Ascend 910 link below is inferred
         from the Atlas 900 system name and is graded accordingly.
     sources:
       - url: "https://www.peopleapp.com/article/7153502/7000735"
@@ -144,10 +153,11 @@ factories:
       evidence_grade: "press"
       claimant: "新华社"
     compute:
-      claimed_flops_p: 16700
+      claimed_flops_p: 20000
+      qualifier: "more than"
       precision: "unspecified"
       evidence_grade: "press"
-      claimant: "内蒙古日报"
+      claimant: "人民日报"
     utilisation:
       state: "Reported operating"
       evidence_grade: "press"
@@ -161,7 +171,7 @@ factories:
         target for a site under construction and Guanggu's was cancelled. Two more Qingyang
         sites are recorded as operating with no compute figure at all, because what has been
         published for them is what their halls could carry rather than what is in them. It is a state telecom operator's site, and the operator says
-        it is built overwhelmingly on Chinese accelerators. The 16,700 PFLOPS and
+        it is built overwhelmingly on Chinese accelerators. The figure recorded and
         the domestic share are both claims as reported, not figures this tracker has
         checked, and neither carries a stated precision, so the ranking is a ranking of
         claims. It sits in the Horinger New
@@ -172,18 +182,25 @@ factories:
         which is one contractor's award for one phase. The investment field stays empty
         rather than letting a part stand in for a whole it cannot measure.
       what_it_runs: >-
+        The compute field holds 人民日报's figure of 6 December 2026, which states in the
+        present tense that the centre holds about 20,000 AI chips at a domestic share above
+        89 per cent and that its 算力规模 is more than 20,000 PFLOPS. It is recorded because
+        it is the only present-tense figure published for this site; the newer and more
+        detailed figures are not. 内蒙古日报 reported in October 2026, in a wire carried by
+        财联社, that the expansion buildings B25 and B27 had been completed by 中建三局 and
+        that 项目投运后总算力达20100P，其中智算16700P — after the project enters operation
+        its compute reaches 20,100 P in all, of which 16,700 P is intelligent compute. Both
+        of those are stated of a future state, and what the report records is 竣工,
+        construction completion, not commissioning, so neither goes in a field that asserts
+        installed capacity. The cost of that choice is stated rather than hidden: the figure
+        recorded is the centre's compute in all, not its intelligent compute alone, so on
+        内蒙古日报's own split it overstates this site's AI compute by roughly the 3,400 P of
+        general compute inside the total. Earlier figures, kept for the shape of the growth:
         第一财经 reported in April 2024 that the site ran about 20,000 AI accelerator cards
         for 6.7 EFLOPS of AI compute, and that China Mobile put the domestic share of its
-        AI chips above 85 per cent. 新华社 reported in June 2026 that the domestic share had
-        passed 89 per cent and described it as the largest single liquid-cooled AI computing
-        centre run by any telecom operator. 内蒙古日报 reported in October 2026, in a report
-        carried by 财联社, that the expansion buildings B25 and B27 had been completed by
-        中建三局 and that the site would reach 20,100 P of compute in all once in operation,
-        of which 16,700 P is intelligent compute. The figure recorded above is that
-        intelligent-compute figure and not the 20,100 P total, because the rest of the total
-        is general compute and this is a register of AI compute. 人民日报 reported in
-        December 2026 that the centre held about 20,000 AI chips at a domestic share above
-        89 per cent and that its compute was more than 20,000 PFLOPS. Every one of these
+        AI chips above 85 per cent, and 新华社 reported in June 2026 that the domestic share
+        had passed 89 per cent and described it as the largest single liquid-cooled AI
+        computing centre run by any telecom operator. Every one of these
         reports gives the domestic content as a percentage and names no part, so there is no
         SKU to link, and none of them states the precision its figure is measured at.
     sources:
@@ -191,7 +208,7 @@ factories:
         title: "呼和浩特深耕绿色算力新赛道（人民日报，新华网转载）"
         date: "2026-12-06"
       - url: "https://www.cls.cn/detail/2501869"
-        title: "全球运营商最大单体智算中心扩容项目在内蒙古竣工（财联社，转述内蒙古日报）"
+        title: "【电报解读】全球运营商最大单体智算中心扩容项目竣工……（财联社；页内“电报内容”标题为“全球运营商最大单体智算中心扩容项目在内蒙古竣工”，转述内蒙古日报）"
         date: "2026-10-12"
       - url: "https://www.news.cn/fortune/20260622/1de21d9921d242e4a551630eb8825b8a/c.html"
         title: "呼和浩特绿色算力产业发展观察"
@@ -382,7 +399,12 @@ factories:
         武汉华鑫信 to build the Guanggu intelligent computing centre, at a construction
         investment of ¥2.5 billion and a deployment of no less than 25,000 P. It told the
         exchange on 29 October 2026, in announcement 2026-054, that the board had resolved
-        on 27 October to terminate the agreement. Both figures sit in the dataset and in
+        on 27 October to terminate the agreement. What the filing terminates is the
+        cooperation agreement and the joint investment, which is exactly what this entry
+        records: the status is the status of the 湖北广电–华鑫信 build, and it is graded
+        filing because that build is what the announcement ends. The announcement says
+        nothing about what becomes of the hall, and nothing read here says another party
+        has taken the project on; were one to, that would be a new entry and not this one. Both figures sit in the dataset and in
         neither total: on the filed record the compute was never installed and the money was
         never spent. Entries like this one are what keep the headline compute figure honest,
         and this one no longer rests on a press account of a filing when the filings
@@ -395,9 +417,11 @@ factories:
         structure already complete. It names no chip and no vendor. It also records that the
         project company, 湖北广电网络数字科技有限公司, was the registered filing entity for
         the project and had obtained the Hubei provincial development and reform commission's
-        energy-conservation review approval. The 2026 announcement states the condition that
-        failed: 华鑫信 was to place no less than ¥300 million in a jointly held escrow account
-        as the precondition for the agreement taking effect; the money had not arrived by
+        energy-conservation review approval. The ¥300 million escrow precondition is set out in
+        that same 2024 announcement, under the agreement's main terms: 华鑫信 was to place no
+        less than that sum in a jointly held account before the agreement could take effect.
+        The 2026 announcement restates it as the condition that failed. The money had not
+        arrived by
         10 April 2026; a formal demand letter delivered on 21 April 2026 set a final deadline
         of 10 July 2026; and 华鑫信 did not pay. The board gave that, together with
         controlling investment risk and reallocating resources, as its reasons, and said the
@@ -436,13 +460,23 @@ factories:
     compute:
       claimed_flops_p: null
       precision: "unspecified"
+      no_figure_reason: >-
+        中国能源报 puts the park's 总算力峰值承载规模 at about 60,000 PFLOPS, the peak
+        compute its halls are built to carry. That is a ceiling and not compute installed,
+        so it is not recorded as this site's compute and enters no total.
       evidence_grade: "press"
       claimant: "中国能源报"
     power:
       capacity_mw: 60
       pue: null
-      evidence_grade: "press"
-      claimant: "科技日报"
+      evidence_grade: "inferred"
+      inference_note: >-
+        科技日报 states a 设计总IT功率超6万千瓦 for the park, a designed total IT power of
+        more than 60 MW. Recorded here as the power capacity because no grid connection
+        figure was published. Two things the field cannot hold are kept here: the 超, so
+        60 is a floor and not the stated value, and the difference between IT load and
+        total draw, since IT load excludes cooling and other non-IT demand. The same
+        conversion is made, and graded the same way, on qingyang-unicom-aidc.
     utilisation:
       state: "Reported operating"
       evidence_grade: "press"
@@ -450,8 +484,12 @@ factories:
     last_verified: "2026-12-30"
     narrative:
       significance: >-
-        The Gansu hub's largest built project, and the clearest case in this file of a
-        number that reads like installed compute and is not. 中国能源报 reported in July 2026
+        The clearest case in this file of a number that reads like installed compute and
+        is not. 科技日报 called it the Qingyang cluster's largest and best-planned project
+        under construction; this tracker makes no such ranking, and the neighbouring China
+        Mobile entry, drawn from the same 中国能源报 article, reports more halls (seven
+        planned and four built, against four here) and a larger carrying ceiling (92,000 P
+        against 60,000 P). 中国能源报 reported in July 2026
         that the park's 总算力峰值承载规模 — the peak compute it is built to carry — is about
         60,000 PFLOPS. That is a ceiling on what the halls could hold, not a count of what
         is installed in them, so no compute figure is recorded above and none of it enters
@@ -468,8 +506,8 @@ factories:
         the end of 2026, and that A3, on full liquid cooling, was expected by the end of
         June 2027. The same report puts the park at about 110 mu and about 88,000 m² across
         four data centre buildings, planned for about 7,000 racks of 12 to 140 kW and a
-        designed IT power of more than 60,000 kW; the 60 MW recorded above is that designed
-        IT load, which is a floor for the site's total electrical draw rather than the draw
+        designed IT power of more than 60,000 kW; the 60 MW in the power field is that
+        designed IT load, a floor for the site's total electrical draw rather than the draw
         itself. 中国能源报 reported in July 2026 that A1 and A2 were both in full production
         and that the park buys renewable power directly through the regional market, putting
         its green-power share at 100 per cent. Neither report names a chip, a vendor or an
@@ -504,6 +542,10 @@ factories:
     compute:
       claimed_flops_p: null
       precision: "unspecified"
+      no_figure_reason: >-
+        中国能源报 reports that the site 可承载算力9.2万PFLOPS, that it can carry about
+        92,000 PFLOPS. That is a ceiling and not compute installed, so it is not recorded
+        as this site's compute and enters no total.
       evidence_grade: "press"
       claimant: "中国能源报"
     utilisation:

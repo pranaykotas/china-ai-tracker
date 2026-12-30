@@ -1,7 +1,7 @@
 ---
 title: "China Energy Engineering Qingyang Big Data Centre Industrial Park · 中国能建庆阳大数据中心产业园"
 subtitle: "China Power Engineering Consulting Group (China Energy Engineering Corporation) | Intelligent Computing Centre"
-description: "The Gansu hub's largest built project, and the clearest case in this file of a number that reads like installed compute and is not."
+description: "The clearest case in this file of a number that reads like installed compute and is not."
 format:
   html:
     open-graph:
@@ -17,7 +17,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The Gansu hub's largest built project, and the clearest case in this file of a number that reads like installed compute and is not. 中国能源报 reported in July 2026 that the park's 总算力峰值承载规模 — the peak compute it is built to carry — is about 60,000 PFLOPS. That is a ceiling on what the halls could hold, not a count of what is installed in them, so no compute figure is recorded above and none of it enters the site totals. Recording the ceiling as capacity is the mistake this register exists to avoid. 科技日报 reported in June 2026 that 中电工程 invests in, builds and operates the park, that 中电工程广东院 is the general contractor, and that the National Data Administration picked it as an exemplary case in the national integrated computing network. No investment figure has been published for it, so the entry carries none.
+The clearest case in this file of a number that reads like installed compute and is not. 科技日报 called it the Qingyang cluster's largest and best-planned project under construction; this tracker makes no such ranking, and the neighbouring China Mobile entry, drawn from the same 中国能源报 article, reports more halls (seven planned and four built, against four here) and a larger carrying ceiling (92,000 P against 60,000 P). 中国能源报 reported in July 2026 that the park's 总算力峰值承载规模 — the peak compute it is built to carry — is about 60,000 PFLOPS. That is a ceiling on what the halls could hold, not a count of what is installed in them, so no compute figure is recorded above and none of it enters the site totals. Recording the ceiling as capacity is the mistake this register exists to avoid. 科技日报 reported in June 2026 that 中电工程 invests in, builds and operates the park, that 中电工程广东院 is the general contractor, and that the National Data Administration picked it as an exemplary case in the national integrated computing network. No investment figure has been published for it, so the entry carries none.
 :::
 
 **Chinese name:** 中国能建庆阳大数据中心产业园 (Zhōngguó Néngjiàn Qìngyáng Dà Shùjù Zhōngxīn Chǎnyèyuán)
@@ -35,7 +35,7 @@ The Gansu hub's largest built project, and the clearest case in this file of a n
 | **Location** | Qingyang, Gansu |
 | **Hub node** | [Gansu national hub node](../energy.html) |
 | **Status** | 科技日报 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
-| **Claimed compute** | Not disclosed |
+| **Claimed compute** | No figure recorded as installed compute. 中国能源报 puts the park's 总算力峰值承载规模 at about 60,000 PFLOPS, the peak compute its halls are built to carry. That is a ceiling and not compute installed, so it is not recorded as this site's compute and enters no total. |
 | **Investment (as reported)** | Not disclosed |
 | **Last verified** | 30 Dec 2026 |
 
@@ -43,7 +43,7 @@ The Gansu hub's largest built project, and the clearest case in this file of a n
 
 ## What It Runs
 
-科技日报 reported on 11 June 2026 that building A2 had been lit and put into operation, that A1 had been operating since September 2024 with rack occupancy above 99 per cent, that A4's construction was complete and it was expected to operate by the end of 2026, and that A3, on full liquid cooling, was expected by the end of June 2027. The same report puts the park at about 110 mu and about 88,000 m² across four data centre buildings, planned for about 7,000 racks of 12 to 140 kW and a designed IT power of more than 60,000 kW; the 60 MW recorded above is that designed IT load, which is a floor for the site's total electrical draw rather than the draw itself. 中国能源报 reported in July 2026 that A1 and A2 were both in full production and that the park buys renewable power directly through the regional market, putting its green-power share at 100 per cent. Neither report names a chip, a vendor or an accelerator count.
+科技日报 reported on 11 June 2026 that building A2 had been lit and put into operation, that A1 had been operating since September 2024 with rack occupancy above 99 per cent, that A4's construction was complete and it was expected to operate by the end of 2026, and that A3, on full liquid cooling, was expected by the end of June 2027. The same report puts the park at about 110 mu and about 88,000 m² across four data centre buildings, planned for about 7,000 racks of 12 to 140 kW and a designed IT power of more than 60,000 kW; the 60 MW in the power field is that designed IT load, a floor for the site's total electrical draw rather than the draw itself. 中国能源报 reported in July 2026 that A1 and A2 were both in full production and that the park buys renewable power directly through the regional market, putting its green-power share at 100 per cent. Neither report names a chip, a vendor or an accelerator count.
 
 ## Accelerators
 
@@ -51,7 +51,7 @@ No cited source ties a named chip to this site.
 
 ## Power
 
-- 科技日报 reported: 60 MW of power capacity <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
+- 60 MW of power capacity <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> <span class="inference-note">How this was inferred: 科技日报 states a 设计总IT功率超6万千瓦 for the park, a designed total IT power of more than 60 MW. Recorded here as the power capacity because no grid connection figure was published. Two things the field cannot hold are kept here: the 超, so 60 is a floor and not the stated value, and the difference between IT load and total draw, since IT load excludes cooling and other non-IT demand. The same conversion is made, and graded the same way, on qingyang-unicom-aidc.</span>
 
 ## Utilisation
 

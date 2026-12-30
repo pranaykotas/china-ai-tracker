@@ -37,13 +37,13 @@ An early public-service 智算中心, and a clear instance of the model: 人民�
 | **Status** | 人民日报 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | 人民日报 reported: 200 PFLOPS (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Investment (as reported)** | Not disclosed |
-| **Last verified** | 28 Dec 2026 |
+| **Last verified** | 30 Dec 2026 |
 
 **Entry grade:** <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> The weakest grade among status, compute, accelerators and investment. A fact that is not disclosed does not count towards it. Power and utilisation are graded separately below.
 
 ## What It Runs
 
-量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on several thousand Huawei Ascend AI processors. 人民日报 reported in July 2023 that the centre had served 186 enterprises and research institutions. chinaopticsvalley.com, the East Lake High-tech Zone's own portal, reported on 8 February 2022 that the second phase was completed on 7 February and took the centre from 100 P to 200 P; the 200 PFLOPS recorded above is that post-phase-two figure. That page attributes the completion date to local news reports rather than to a record of its own, so it is a relay and the figure stays at press grade. None of the three reports names the Ascend SKU; the Ascend 910 link below is inferred from the Atlas 900 system name and is graded accordingly.
+量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on several thousand Huawei Ascend AI processors. 人民日报 reported in July 2023 that the centre had served 186 enterprises and research institutions. chinaopticsvalley.com, the East Lake High-tech Zone's own portal, reported on 8 February 2022 that the second phase was completed on 7 February and took the centre from 100 P to 200 P, in a page that writes the unit as "petahash per second" rather than as PFLOPS. The 200 PFLOPS in the compute field is 人民日报's, which states it directly; the zone's page is recorded as corroboration of the step that produced it, and it attributes the completion date to local news reports rather than to a record of its own, so it is a relay and not an administrative record. None of the three reports names the Ascend SKU; the Ascend 910 link below is inferred from the Atlas 900 system name and is graded accordingly.
 
 ## Accelerators
 

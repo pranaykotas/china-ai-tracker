@@ -98,16 +98,21 @@ accelerators:
         From Tom's Hardware, 31 December 2025. None of the sources consulted for this entry
         states whether the Ascend 910 itself is subject to US export controls, so no status
         is given for it.
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         The part this dataset links, by inference, to one early Chinese public computing
-        centre: the Wuhan AI Computing Centre, at inferred grade rather than on any
-        statement naming the chip at that site. The link runs through the system name.
-        Huawei's own Atlas 900 material, published in October 2019, says the Atlas 900
-        cluster "integrates thousands of in-house developed Ascend 910 processors", so a
-        2021 site described only as an Atlas 900 cluster resolves to this SKU and not to a
-        later one. That is Huawei's account of its own product, in a sponsored post, and
+        centre: the Wuhan AI Computing Centre, at inferred grade, because no source states
+        how many of this part are installed at that site. The link runs through the system
+        name. Huawei's own Atlas 900 material, published in October 2019, says the Atlas
+        900 cluster "integrates thousands of in-house developed Ascend 910 processors", so
+        a 2021 site described only as an Atlas 900 cluster resolves to this SKU and not to
+        a later one. The chip is separately named at the site, which corroborates the
+        derivation without replacing it: chinaopticsvalley.com, the East Lake High-tech
+        Zone's own portal, captioned a February 2022 photograph taken at the centre "The
+        Ascend 910 and Ascend 310 processor on display at the Wuhan Artificial Intelligence
+        (AI) Computing Center". A part in a display case is not a count of parts installed,
+        so the grade does not move. That is Huawei's account of its own product, in a sponsored post, and
         it is about the product rather than about Wuhan; the factory entry records the
         chain that way. How many centres bought the system is not something the sources
         here establish. The entry also marks what export controls changed at the foundry:
