@@ -35,6 +35,13 @@
 #   the developer itself. One of the five joins on one part out of two — DeepSeek-V4.1-
 #   Flash, where DeepSeek names the Ascend 950DT and writes "NVIDIA" without a SKU, so
 #   only the domestic half resolves and the Nvidia half is recorded in the note.
+#   A block with `value: null` here — an unnamed SKU list, an unpublished parameter
+#   total — carries a grade and a note and no claimant. The grade grades the evidence
+#   that exists on the question, which the note sets out; there is no value, so there is
+#   nobody to credit with one. Eleven blocks in this file named a claimant beside an
+#   empty value until December 2026, among them `claimant: Z.ai` on eight trained_on
+#   blocks whose notes say Z.ai names no part: on a page or in a CSV row that composes
+#   as "Z.ai says" over nothing. scripts/validate_data.py now rejects it in any dataset.
 #   A release with an empty trained_on says nothing about
 #   what trained it, and must never be read as implying Nvidia by omission — which is why
 #   the cadence chart shades those points explicitly as "Not disclosed" and says how many
@@ -498,7 +505,6 @@ models:
     trained_on:
       value: null
       evidence_grade: "operator"
-      claimant: "Z.ai"
       note: >-
         Neither the model card, the launch post nor Z.AI's documentation page names any
         accelerator. The post's "Serve GLM-4.6 Locally" section names Hugging Face,
@@ -625,7 +631,6 @@ models:
     trained_on:
       value: null
       evidence_grade: "operator"
-      claimant: "Z.ai"
       note: >-
         Neither the card nor the launch post names an accelerator. The hardware-adjacent
         text either carries is a deployment section listing vLLM and SGLang, and the paper
@@ -726,7 +731,6 @@ models:
     params_total:
       value: null
       evidence_grade: "operator"
-      claimant: "Z.ai"
       note: >-
         The model card describes a 9-billion-parameter autoregressive generator and a
         7-billion-parameter diffusion decoder rather than one figure, and its metadata lists
@@ -736,7 +740,6 @@ models:
     trained_on:
       value: null
       evidence_grade: "press"
-      claimant: "Global Times"
       note: >-
         Global Times reported that Zhipu AI said the model was trained end to end on Ascend
         Atlas 800T A2 hardware with the MindSpore framework. Atlas 800T A2 is a training
@@ -816,7 +819,6 @@ models:
     trained_on:
       value: null
       evidence_grade: "operator"
-      claimant: "Z.ai"
       note: >-
         Neither the card, the launch post nor the technical report names any accelerator
         the run used. The launch post does name silicon, and names a lot of it, all on the
@@ -955,7 +957,6 @@ models:
     trained_on:
       value: null
       evidence_grade: "operator"
-      claimant: "Z.ai"
       note: >-
         Neither the card nor the launch post names an accelerator for the run; the post's
         "Serve GLM-5.1 Locally" section names Hugging Face, ModelScope, vLLM and SGLang
@@ -1095,7 +1096,6 @@ models:
     trained_on:
       value: null
       evidence_grade: "operator"
-      claimant: "Z.ai"
       note: >-
         Neither the card nor the launch post names an accelerator for the run; the post's
         "Serve GLM-5.2 Locally" section names Hugging Face, ModelScope, transformers, vLLM
@@ -1230,7 +1230,6 @@ models:
     trained_on:
       value: null
       evidence_grade: "operator"
-      claimant: "Z.ai"
       note: >-
         Z.ai says GLM-5.3 adds no pre-training to GLM-5.2's base, so the question is what
         trained that base, and nothing published names a part. The card does carry Ascend
@@ -1343,7 +1342,6 @@ models:
     trained_on:
       value: null
       evidence_grade: "operator"
-      claimant: "Z.ai"
       note: >-
         Z.ai's launch post and its documentation page both devote a section to "Serving
         at Scale on Chinese AI Chips", and every sentence of it is about serving rather
@@ -1503,7 +1501,6 @@ models:
     trained_on:
       value: null
       evidence_grade: "operator"
-      claimant: "Z.ai"
       note: >-
         Z.ai names no accelerator for the continued training that converted the GLM-5 base
         into a looped model, and names none for the 1B, 4B, 30B and 750B validation runs
@@ -1952,7 +1949,6 @@ models:
     trained_on:
       value: null
       evidence_grade: "press"
-      claimant: "Reuters"
       note: >-
         This is the largest domestic-silicon claim in the dataset by chip count and it
         still resolves to nothing, where DeepSeek's smaller one now joins.

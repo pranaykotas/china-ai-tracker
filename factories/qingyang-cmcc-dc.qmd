@@ -17,7 +17,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-China Mobile's own site in the Gansu hub, and the second entry here whose published compute figure is a carrying capacity rather than installed compute: 中国能源报 reported in July 2026 that it 可承载算力9.2万PFLOPS, that is, that it can carry about 92,000 PFLOPS. A figure of what a building could hold is not capacity anyone has switched on, so none is recorded above and none enters the site totals. What the same report does give for the site is occupancy, which the ceiling figure does not: 85 per cent of its racks were filled. No investment figure has been published, so the entry carries none.
+China Mobile's own site in the Gansu hub, and the second entry here whose published compute figure is a carrying capacity rather than installed compute: 中国能源报 reported in July 2026 that it 可承载算力9.2万PFLOPS, that is, that it can carry about 92,000 PFLOPS. A figure of what a building could hold is not capacity anyone has switched on, so it is recorded above as a carrying capacity rather than as the site's compute, and it enters neither compute total. What the same report does give for the site is occupancy, which the ceiling figure does not: 85 per cent of its racks were filled. No investment figure has been published, so the entry carries none.
 :::
 
 **Chinese name:** 中国移动（甘肃·庆阳）数据中心 (Zhōngguó Yídòng (Gānsù·Qìngyáng) Shùjù Zhōngxīn)
@@ -35,7 +35,7 @@ China Mobile's own site in the Gansu hub, and the second entry here whose publis
 | **Location** | Qingyang, Gansu |
 | **Hub node** | [Gansu national hub node](../energy.html) |
 | **Status** | 中国能源报 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
-| **Claimed compute** | No figure recorded as installed compute. 中国能源报 reports that the site 可承载算力9.2万PFLOPS, that it can carry about 92,000 PFLOPS. That is a ceiling and not compute installed, so it is not recorded as this site's compute and enters no total. |
+| **Claimed compute** | No figure recorded as installed compute. What 中国能源报 publishes for the site is 可承载算力9.2万PFLOPS, what the site can carry, alongside its hall count and rack occupancy. None of that is compute installed, so the ceiling is recorded as a carrying capacity instead. <strong>Carrying capacity, not installed compute:</strong> 中国能源报 reported: a carrying capacity of about 92,000 PFLOPS (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> This is a ceiling on what the halls could hold, not a count of what is in them, and it enters no compute total. |
 | **Investment (as reported)** | Not disclosed |
 | **Last verified** | 30 Dec 2026 |
 

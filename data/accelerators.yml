@@ -25,6 +25,21 @@
 #   {value, evidence_grade}, not a bare date. Where reporting gives only a month or a
 #   quarter, value is null and the note records what was reported: a fabricated
 #   day-precise date would read as a filing-grade fact.
+# A graded null, and what its grade means. Every one of the entries below carries
+#   `value: null` here, with a grade and a note, and no entry in this file records a
+#   mass-production date. The grade on such a block does not grade a date, because there
+#   is none: it grades the evidence that exists on the question, which is what the note
+#   sets out — `operator` where the maker's own page is the best thing published on it
+#   (MetaX's milestones page), `press` where only a trade publication or an analyst
+#   speaks (CSET on the 910B, Epoch AI on the 950DT). The note always names what the
+#   sources do say in place of a date, because an absence is a claim and needs the same
+#   evidence as a presence. Two rules follow and both are enforced, not left to care:
+#   a block whose value is null carries no claimant, because there is no value to credit
+#   anyone with — scripts/validate_data.py rejects one in any dataset, after a claimant
+#   was briefly added here crediting TMTPOST with a date it had not given; and the CSV
+#   and JSON exports blank the grade beside an empty value, so that nothing downstream
+#   can compose "<claimant> reported <value>" out of a row that states nothing. The note
+#   travels into the exports; the grade on a null value does not.
 # specs.peak_flops_p is in PFLOPS (800 TFLOPS = 0.8), to match factories.yml, and holds
 #   the figure as the source published it. Vendor performance figures are the vendor's
 #   claims, never this tracker's. Where peak_flops_p is set it is accompanied by the

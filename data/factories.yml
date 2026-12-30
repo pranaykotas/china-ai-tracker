@@ -26,9 +26,23 @@
 #   compute total itemises what the total is made of — each site, its figure and its
 #   precision, stated or not — and says in as many words how many of the figures state
 #   one. A sum of possibly incomparable numbers is never shown without its parts.
+#   The same rule, stated once, covers the other kind of PFLOPS figure the sources
+#   publish: carrying_capacity_flops_p holds a ceiling on what a site's halls are built
+#   to carry — a 总算力峰值承载规模 or a 可承载算力 — where a source publishes one. It is a
+#   claim like any other and carries the compute block's grade, claimant and precision,
+#   so a site whose ceiling and whose installed figure come from different sources needs
+#   the block split before both can be held; none does yet. A ceiling is never installed
+#   compute: it is totalled on its own card, added to neither compute total, and it sizes
+#   no map circle. carrying_capacity_qualifier keeps the source's wording for it.
 # Investment: total_rmb_100m in ¥亿 (100 million yuan); total_usd_million in $ million.
 #   `basis` is planned | committed | spent. Only committed or spent money enters the
 #   investment total; a planned figure, or one with no basis, is totalled apart.
+#   `scope` is site | phase | contract and says what the figure covers. Only a site
+#   figure is the facility's investment, so only a site figure enters either total; a
+#   phase figure or a contractor's award is shown on its entry page, labelled, and
+#   counted on the total cards as a figure in neither total. A figure with no scope is
+#   an error rather than a default: defaulting to site would promote a part to a whole,
+#   and defaulting the other way would silently drop a site figure out of the totals.
 # Coordinates: the centroid of the prefecture-level city named in the sources, not the
 #   site itself. No source consulted published site coordinates, and inventing them
 #   would put a false precision on the map. The city is sourced; the point is not.
@@ -158,6 +172,18 @@ factories:
       precision: "unspecified"
       evidence_grade: "press"
       claimant: "人民日报"
+    investment:
+      total_rmb_100m: 27
+      total_usd_million: null
+      source: "Not disclosed"
+      basis: "committed"
+      scope: "contract"
+      evidence_grade: "press"
+      claimant: "内蒙古日报"
+      note: >-
+        One contractor's award for one phase: the contract value 内蒙古日报 reported for
+        the B25 and B27 expansion buildings, built by 中建三局 and reported complete in
+        October 2026. It is not the centre's investment and enters no investment total.
     utilisation:
       state: "Reported operating"
       evidence_grade: "press"
@@ -168,9 +194,11 @@ factories:
         On the figures reported for them, the largest of the sites this dataset records as
         operating, and the one carrying the strongest domestic-silicon claim. Two entries
         here carry a bigger number and neither is comparable: Qingyang Unicom's is a design
-        target for a site under construction and Guanggu's was cancelled. Two more Qingyang
-        sites are recorded as operating with no compute figure at all, because what has been
-        published for them is what their halls could carry rather than what is in them. It is a state telecom operator's site, and the operator says
+        target for a site under construction and Guanggu's was cancelled. Two more Qingyang sites are recorded as operating with no installed-compute figure,
+        because what has been published for them is a ceiling on what their halls could
+        carry rather than a count of what is in them; those two ceilings, 60,000 P and
+        92,000 P, are recorded as carrying capacity and are not compute any site here is
+        reported to hold. It is a state telecom operator's site, and the operator says
         it is built overwhelmingly on Chinese accelerators. The figure recorded and
         the domestic share are both claims as reported, not figures this tracker has
         checked, and neither carries a stated precision, so the ranking is a ranking of
@@ -179,8 +207,10 @@ factories:
         is typed as a national hub node rather than a standalone computing centre.
         One money figure has been published and it is not the site's investment: 内蒙古日报
         reported a contract value of ¥2.7 billion for the B25 and B27 expansion buildings,
-        which is one contractor's award for one phase. The investment field stays empty
-        rather than letting a part stand in for a whole it cannot measure.
+        which is one contractor's award for one phase. It is recorded in the investment
+        field with its scope set to contract, which keeps it out of every investment total
+        and away from comparison with whole-site figures. No figure has been published for
+        what the centre as a whole cost.
       what_it_runs: >-
         The compute field holds 人民日报's figure of 6 December 2026, which states in the
         present tense that the centre holds about 20,000 AI chips at a domestic share above
@@ -325,6 +355,7 @@ factories:
       total_usd_million: null
       source: "Private"
       basis: "planned"
+      scope: "site"
       evidence_grade: "press"
       claimant: "量子位"
     utilisation:
@@ -388,6 +419,7 @@ factories:
       total_usd_million: null
       source: "Private"
       basis: "planned"
+      scope: "site"
       evidence_grade: "filing"
     last_verified: "2026-12-30"
     narrative:
@@ -459,11 +491,14 @@ factories:
       claimant: "科技日报"
     compute:
       claimed_flops_p: null
+      carrying_capacity_flops_p: 60000
+      carrying_capacity_qualifier: "about"
       precision: "unspecified"
       no_figure_reason: >-
-        中国能源报 puts the park's 总算力峰值承载规模 at about 60,000 PFLOPS, the peak
-        compute its halls are built to carry. That is a ceiling and not compute installed,
-        so it is not recorded as this site's compute and enters no total.
+        What 中国能源报 publishes for the park is its 总算力峰值承载规模, the peak compute
+        its halls are built to carry, and 科技日报's report of the buildings gives rack
+        counts and an IT power rather than a compute figure. Neither is compute installed,
+        so the ceiling is recorded as a carrying capacity instead.
       evidence_grade: "press"
       claimant: "中国能源报"
     power:
@@ -492,8 +527,8 @@ factories:
         against 60,000 P). 中国能源报 reported in July 2026
         that the park's 总算力峰值承载规模 — the peak compute it is built to carry — is about
         60,000 PFLOPS. That is a ceiling on what the halls could hold, not a count of what
-        is installed in them, so no compute figure is recorded above and none of it enters
-        the site totals. Recording the ceiling as capacity is the mistake this register
+        is installed in them, so it is recorded above as a carrying capacity rather than as
+        this site's compute, and it enters neither compute total. Recording the ceiling as capacity is the mistake this register
         exists to avoid. 科技日报 reported in June 2026 that 中电工程 invests in, builds and
         operates the park, that 中电工程广东院 is the general contractor, and that the
         National Data Administration picked it as an exemplary case in the national
@@ -541,11 +576,13 @@ factories:
       claimant: "中国能源报"
     compute:
       claimed_flops_p: null
+      carrying_capacity_flops_p: 92000
+      carrying_capacity_qualifier: "about"
       precision: "unspecified"
       no_figure_reason: >-
-        中国能源报 reports that the site 可承载算力9.2万PFLOPS, that it can carry about
-        92,000 PFLOPS. That is a ceiling and not compute installed, so it is not recorded
-        as this site's compute and enters no total.
+        What 中国能源报 publishes for the site is 可承载算力9.2万PFLOPS, what the site can
+        carry, alongside its hall count and rack occupancy. None of that is compute
+        installed, so the ceiling is recorded as a carrying capacity instead.
       evidence_grade: "press"
       claimant: "中国能源报"
     utilisation:
@@ -559,7 +596,8 @@ factories:
         compute figure is a carrying capacity rather than installed compute: 中国能源报
         reported in July 2026 that it 可承载算力9.2万PFLOPS, that is, that it can carry about
         92,000 PFLOPS. A figure of what a building could hold is not capacity anyone has
-        switched on, so none is recorded above and none enters the site totals. What the
+        switched on, so it is recorded above as a carrying capacity rather than as the
+        site's compute, and it enters neither compute total. What the
         same report does give for the site is occupancy, which the ceiling figure does not:
         85 per cent of its racks were filled. No investment figure has been published, so
         the entry carries none.
