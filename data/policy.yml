@@ -102,9 +102,11 @@ policy:
         Designates 285 cases as typical AI applications for 2025, selected from
         submissions put forward by provincial authorities and central enterprises after
         expert review and a public notice period, and asks recipients to support them and
-        to help scale up the strongest results.
+        to help scale up the strongest results. The notice states that the cases were
+        solicited under an earlier instrument of the same office, 工信厅办函〔2025〕476号,
+        the notice on organising a concentrated collection of typical cases.
       evidence_grade: "official"
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         The register this tracker's applications page is built around. It is a count of
@@ -114,3 +116,82 @@ policy:
       - url: "https://www.hunan.gov.cn/zqt/zcsd/202607/t20260717_34028350.html"
         title: "工业和信息化部办公厅关于印发2025年人工智能应用典型案例名单的通知（工信厅科函〔2026〕340号）"
         date: "2026-07-14"
+
+  # The two instruments below are not Chinese. They are here because the accelerator
+  # layer cannot be read without them: the Entity List rule names the firm behind two
+  # of its entries, and the advanced-computing rule is the reason a cut-down part like
+  # the H20 exists at all. Both are US rules acting on Chinese silicon, and leaving
+  # them out made policy.yml a record of what Beijing has decided about a stack that
+  # Washington also legislates for.
+  - id: bis-2023-23055-advanced-computing-ifr
+    name_en: "Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections"
+    name_zh: null
+    name_pinyin: null
+    instrument: "88 FR 73458 (RIN 0694-AI94; Docket No. 231013-0248)"
+    issuer_en: "Bureau of Industry and Security, US Department of Commerce"
+    issuer_zh: "美国商务部工业与安全局"
+    issued: "2023-10-25"
+    layers: ["accelerators", "models"]
+    summary:
+      value: >-
+        An interim final rule amending the Export Administration Regulations. It revises
+        ECCN 3A090 to remove paragraph a and its sub-paragraphs, putting two simplified
+        control paragraphs in their place, with a conforming change to ECCN 3A991.p; it
+        replaces the catch-all criterion of any other Commerce Control List item meeting
+        or exceeding the 3A090 or 4A090 thresholds by naming those items in new .z
+        paragraphs across nine ECCNs; it clarifies the scope of the US-person and
+        end-use controls on supercomputers and advanced computing; and it widens the
+        Regional Stability licence requirements, adopting a presumption of approval for
+        destinations other than Macau and Country Group D:5. The rule is effective
+        17 November 2023, with one amendatory instruction running to 1 January 2026.
+      evidence_grade: "filing"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The instrument that replaced the bits-times-TOPS test with Total Processing
+        Performance, and so the one that decides which accelerators may be sold into
+        China at all. Two entries in this tracker's accelerator dataset cite it directly,
+        and one of them exists only because of it: the H20 is a part designed down to a
+        threshold this rule sets. The rule tells a reader where the line is drawn. It
+        does not tell them which side of it any given part falls, and this tracker has
+        classified nothing under it.
+    sources:
+      - url: "https://www.govinfo.gov/content/pkg/FR-2023-10-25/html/2023-23055.htm"
+        title: "Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections (88 FR 73458)"
+        date: "2023-10-25"
+
+  - id: bis-2023-23048-entity-list-additions
+    name_en: "Entity List Additions"
+    name_zh: null
+    name_pinyin: null
+    instrument: "88 FR 71991 (RIN 0694-AJ41; Docket No. 231013-0245)"
+    issuer_en: "Bureau of Industry and Security, US Department of Commerce"
+    issuer_zh: "美国商务部工业与安全局"
+    issued: "2023-10-19"
+    layers: ["accelerators"]
+    summary:
+      value: >-
+        A final rule adding 13 entities under the destination of the People's Republic of
+        China to the Entity List at supplement no. 4 to part 744 of the Export
+        Administration Regulations, on a determination that they were acting contrary to
+        the national security or foreign policy interests of the United States. The
+        listed entities are six Biren companies in Beijing, Guangzhou, Hangzhou,
+        Shanghai and Zhuhai, three Moore Thread companies in Beijing, Chengdu and
+        Shanghai, and others, with a licence requirement imposed and most licence
+        exceptions withdrawn for exports, re-exports and in-country transfers to them.
+        The rule is effective 17 October 2023.
+      evidence_grade: "filing"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The rule that names the designer behind two of this tracker's accelerator
+        entries. Biren's BR100 and BR104 were announced in August 2022 and their maker's
+        companies were listed fourteen months later, which is the pairing those entries
+        are kept for: a published specification and, after it, a restriction on the
+        inputs needed to build against it. The rule restricts what may be supplied to
+        the listed firms. It says nothing about what they went on to ship, and this
+        tracker records no later production figure for either part.
+    sources:
+      - url: "https://www.govinfo.gov/content/pkg/FR-2023-10-19/html/2023-23048.htm"
+        title: "Entity List Additions (88 FR 71991)"
+        date: "2023-10-19"

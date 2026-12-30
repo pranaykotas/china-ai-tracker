@@ -19,30 +19,65 @@ miit_register:
   designated_total:
     value: 285
     evidence_grade: "official"
-  # The attached list is grouped under these five headings and no others. The
-  # notice states the total but no count under any heading, so each count is null.
+  # The attached list is grouped under these five headings and no others, in this
+  # order. The notice itself states only the total: its one substantive sentence reads
+  # 遴选2025年人工智能应用典型案例285项，现予以公布, and it gives no figure under any heading.
+  # The attachment is a three-column table — 案例名称, 申报单位, 推荐单位 — whose rows run
+  # under the five headings, so a per-heading count can be had by counting those rows.
+  # That count is this tracker's arithmetic over the ministry's list, not a figure the
+  # ministry published, and it is graded `inferred` accordingly rather than `official`.
   directions:
     - name_en: "Technology base"
       name_zh: "技术底座方向"
-      count: null
+      count: 43
+      evidence_grade: "inferred"
+      inference_note: >-
+        Counted from the rows of the attachment under 技术底座方向, which open the table on
+        page 1 and run to the 行业赋能方向 heading on page 3.
     - name_en: "Industry enablement"
       name_zh: "行业赋能方向"
-      count: null
+      count: 144
+      evidence_grade: "inferred"
+      inference_note: >-
+        Counted from the rows under 行业赋能方向, pages 3 to 11. One apparent row on page 7
+        is not a case: it holds 有限公司 alone in the 申报单位 column and no case name, the
+        tail of the preceding row's applicant wrapped across the page break. Counting it
+        gives 145 and puts the five headings one above the ministry's total.
     - name_en: "Product applications"
       name_zh: "产品应用方向"
-      count: null
+      count: 85
+      evidence_grade: "inferred"
+      inference_note: >-
+        Counted from the rows under 产品应用方向, pages 11 to 15.
     - name_en: "Support and assurance"
       name_zh: "支撑保障方向"
-      count: null
+      count: 3
+      evidence_grade: "inferred"
+      inference_note: >-
+        Counted from the rows under 支撑保障方向, which occupy three lines of page 15. The
+        smallest heading in the list by a wide margin, and worth stating plainly rather
+        than leaving to a reader to notice.
     - name_en: "Special topics"
       name_zh: "专题方向"
-      count: null
+      count: 10
+      evidence_grade: "inferred"
+      inference_note: >-
+        Counted from the rows under 专题方向, which close the list on pages 15 and 16.
   note: >-
     Designation is not deployment. The ministry selected these cases from submissions
     put forward by provincial authorities and central enterprises, and asks recipients
     to help scale the successful ones; neither the notice nor its attachment states what
-    any case achieved, how long it has run, or whether it is still running.
-  last_verified: "2026-12-28"
+    any case achieved, how long it has run, or whether it is still running. The five
+    per-heading counts below are this tracker's, made by counting the attachment's rows,
+    because the notice publishes only the total. They check against it: 43, 144, 85, 3
+    and 10 sum to the 285 the ministry states, and the 285 rows carry 285 distinct case
+    names. What the attachment gives beyond the case name is the 申报单位 that submitted
+    each case and the 推荐单位 that put it forward, the latter a provincial industry and
+    information technology department or a central enterprise in every row. It gives no
+    date, no location, no figure and no outcome for any case. The notice names the
+    instrument the cases were solicited under, 工信厅办函〔2025〕476号, which this tracker
+    has not opened and does not record.
+  last_verified: "2026-12-30"
   sources:
     - url: "https://www.hunan.gov.cn/zqt/zcsd/202607/t20260717_34028350.html"
       title: "工业和信息化部办公厅关于印发2025年人工智能应用典型案例名单的通知（工信厅科函〔2026〕340号）"
@@ -63,32 +98,58 @@ applications:
     supplier_zh: "讯飞医疗科技股份有限公司"
     claimed_effect:
       value: >-
-        Covering more than 77,000 primary healthcare institutions in 806 districts and
-        counties across 31 provinces, with over 1.1 billion AI-assisted diagnostic
-        suggestions provided and more than 1.95 million clinically valuable diagnoses
-        corrected after an alert from the system
-      as_of: "2025-12-31"
+        Covering more than 77,000 primary healthcare institutions in 828 districts and
+        counties across 31 provinces and cities, with over 1.2 billion AI-assisted
+        diagnostic suggestions provided, more than 490 million standardised electronic
+        medical records generated, over 130 million prescriptions identified as
+        unreasonable and more than 2.07 million clinically valuable diagnoses corrected
+        after an alert from the system
+      as_of: "2026-06-30"
       evidence_grade: "filing"
       note: >-
         The figures are cumulative since the product launched, and they count what the
-        system issued, not what happened to patients afterwards. The annual report gives
-        no comparison against clinics without the system.
-    last_verified: "2026-12-28"
+        system issued, not what happened to patients afterwards. Neither report gives a
+        comparison against clinics without the system. Read against the 2025 annual
+        report's figures at 31 December 2025 — 806 districts and counties, over 1.1
+        billion suggestions, more than 1.95 million corrected diagnoses — the half-year
+        adds 22 districts and counties and about 120,000 corrected diagnoses, while the
+        institution count stays at the same "more than 77,000" and so cannot be
+        differenced. The company also reports more than 1.7 million real-world diagnostic
+        interactions a day, which is a rate and not part of the cumulative totals.
+      checkable_by: >-
+        The denominators are public and the claim is not. China's health authorities
+        publish the number of primary healthcare institutions in the country, so the
+        coverage share implied by "more than 77,000" can be worked out by anyone; what
+        cannot be worked out from outside is how many of those installations are in daily
+        use, which only the company's own telemetry shows. The 2.07 million corrected
+        diagnoses would be settled by the patient records of the institutions concerned,
+        held by them and by provincial health commissions, and by nobody else.
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         A listed company reporting its own coverage in an annual report rather than a
         press release, which is as good as the paper trail gets in this layer. It is also
-        the deployment furthest from a laboratory benchmark: the system suggests diagnoses
-        to general practitioners at county level and below.
+        a deployment a long way from any laboratory benchmark: the system suggests
+        diagnoses to general practitioners at county level and below.
       what_it_does: >-
         A clinical decision support system that reads a consultation record and suggests
         diagnoses, flags prescriptions it judges unreasonable, and helps generate the
         electronic medical record. The company reports diagnostic accuracy rising from
         90.0 per cent in 2021 to 95.0 per cent and coverage of more than 2,600 diseases.
+        The 2026 interim report states the same 95 per cent differently, and the
+        difference matters: there it is a consistency rate between the model's analytical
+        result and the diagnostic conclusion of a practising physician, reached "in the
+        vast majority of scenarios". Agreement with the doctor who is already in the room
+        is not accuracy against what the patient turned out to have. The same report says
+        about 5.0 per cent of cases are complex enough that the system refers them to a
+        senior physician for review.
     sources:
       - url: "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0416/2026041601730.pdf"
         title: "iFlytek Healthcare Co., Ltd. 2025 Annual Report (讯飞医疗科技股份有限公司 2025年年报)"
         date: "2026-04-16"
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0918/2026091800703.pdf"
+        title: "iFlytek Healthcare Co., Ltd. 2026 Interim Report (讯飞医疗科技股份有限公司 二零二六年中期报告)"
+        date: "2026-09-18"
 
   - id: apollo-go-robotaxi
     name_en: "Apollo Go autonomous ride-hailing"
@@ -108,7 +169,17 @@ applications:
       note: >-
         Baidu states that the operational data in this filing comes from its internal
         management accounts, which have not been audited. The filing gives no ride count
-        for the quarter, and the Shenzhen figure is a rate of change with no base.
+        for the quarter, and the Shenzhen figure is a rate of change with no base: a
+        170 per cent rise says nothing about how many fully driverless rides Shenzhen
+        saw, and the filing does not say.
+      checkable_by: >-
+        Partly checkable, and by regulators rather than by readers. The transport
+        authorities of the cities Apollo Go operates in licence each vehicle and receive
+        its testing and operating returns, so kilometres and ride counts are held outside
+        Baidu; the Beijing and Shenzhen pilot-zone administrations publish aggregate
+        autonomous-driving figures from those returns. Nothing published by anyone
+        settles the economics, because Baidu discloses no revenue or cost per ride for
+        the service and no regulator collects them.
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -142,7 +213,18 @@ applications:
       note: >-
         Huawei also says the model built for one mine can be replicated across more than
         70 of the group's other mines. That is a stated possibility, not a count of mines
-        running it. The case page carries no date.
+        running it. The case page carries no date. Of the three figures, the inspection
+        interval has no baseline period, the above-90-per-cent recognition rate has no
+        stated test set, and the 18-to-12 person-day delivery figure is an average over
+        an unstated number of models.
+      checkable_by: >-
+        The safety claim is the one with a record behind it: Shandong Energy's mines
+        report accidents and inspection compliance to the National Mine Safety
+        Administration and its Shandong bureau, and the group's own listed subsidiaries
+        report safety performance, so a fall in underground inspection visits would show
+        in records the group does not control alone. The recognition rate and the
+        delivery time would be settled only by Huawei's own test data and project
+        records, which are not published and which no outside body receives.
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -176,7 +258,20 @@ applications:
       claimant: "深圳市龙岗区政务服务和数据管理局"
       note: >-
         The district states no baseline, no sample and no measurement method for either
-        figure, and names no share of requests handled this way.
+        figure, and names no share of requests handled this way. "Hours to minutes" and
+        "within seconds" are the whole of the claim: there is no before-and-after
+        measurement here, only an assertion about one.
+      checkable_by: >-
+        Nobody, on what has been published. The claim is about the district's own
+        internal drafting and its 12345 public-request handling, and the only records
+        that could settle it are the district's own work logs and request timestamps.
+        Shenzhen publishes 12345 hotline performance at city level, which would show a
+        district-level change only if it were large, and the district has published no
+        figure for how many requests the system answers. Among the effects here that
+        state a quantity at all it is the least checkable, and only China Telecom's,
+        which states none, is less so. The entry is kept because the deployment itself — a
+        671-billion-parameter model on domestic accelerators inside a government network
+        — is a fact worth recording independently of the effect claimed for it.
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -213,7 +308,19 @@ applications:
       claimant: "新华社"
       note: >-
         The figures are the operator's, reported rather than independently measured. They
-        describe one furnace.
+        describe one furnace. The fuel and carbon figures are stated per tonne of hot
+        metal against an unstated starting point, and the ten million yuan a year is a
+        saving computed by the operator from them, not a line in any account.
+      checkable_by: >-
+        The most checkable claim in this layer, and the reason the entry is here. Fuel
+        ratio in kilograms of coke per tonne of hot metal is a number Chinese steelmakers
+        already compile and report: Baoshan Iron and Steel discloses energy consumption
+        per tonne in its annual report and its environmental disclosures, the China Iron
+        and Steel Association publishes member fuel-ratio averages, and the plant's
+        emissions are reported to the provincial ecology and environment bureau. A fall
+        of 2 kg of fuel and about 5 kg of carbon per tonne on one furnace is small
+        against a mill's total, so it would not necessarily be visible at company level;
+        the furnace-level record that would show it is Baosteel's own.
     last_verified: "2026-12-28"
     narrative:
       significance: >-
@@ -230,3 +337,139 @@ applications:
       - url: "https://www.news.cn/20260403/ba2dbd3f3c6a4a8d98edd6473b3efee9/c.html"
         title: "市场最前沿丨宝钢股份发布智慧高炉 破解行业“黑箱”难题（新华社记者龚雯、孙青）"
         date: "2026-04-03"
+
+  - id: pingan-ai-service-representatives
+    name_en: "Ping An AI service representatives and sales agents"
+    name_zh: "平安AI坐席与AI代理人"
+    name_pinyin: "Píng'ān AI Zuòxí yǔ AI Dàilǐrén"
+    sector: "Finance"
+    deployed_by_en: "Ping An Insurance (Group) Company of China"
+    deployed_by_zh: "中国平安保险（集团）股份有限公司"
+    supplier_en: "Ping An (in-house vertical models)"
+    supplier_zh: "中国平安（自研垂类大模型）"
+    claimed_effect:
+      value: >-
+        AI service representatives handled about 939 million service instances in the
+        first half of 2026, 81 per cent of the group's total customer service volume; AI
+        agents helped realise ¥57,313 million of sales over the same half; 59 per cent of
+        Ping An Life claims were settled through its "111 Quick Claims" service; and Ping
+        An P&C ran AI-enabled automated investigation on 57 per cent of motor insurance
+        claims
+      as_of: "2026-06-30"
+      evidence_grade: "filing"
+      note: >-
+        Three of the four figures are shares of work put through a channel, not effects
+        of putting it there: 81 per cent of service volume, 59 per cent of claims and 57
+        per cent of motor investigations say how much went through the AI route and
+        nothing about what it cost, how fast it was or whether the customer was
+        satisfied. The sales figure is the weakest of the four despite being the most
+        precise. "AI agents helped realise ¥57,313 million in sales" attributes revenue
+        to a tool used somewhere in a sale that a human also worked on; the report names
+        the functions involved — demand analysis, personalised recommendation, sales
+        pitches — and no counterfactual, so the number is a sum of sales touched, not
+        sales caused. This report states no prior-period comparative for that figure
+        either, so it cannot be read as growth.
+      checkable_by: >-
+        Audited in part, and not in the part that matters. The ¥57,313 million is carved
+        out of revenue the group's auditors do sign, so the sales exist; what no audit
+        tests is the attribution of them to AI agents, which is the group's own internal
+        tagging. The claim shares are the group's own operational statistics and are not
+        audited at all. Two outside bodies hold adjacent records: the National Financial
+        Regulatory Administration receives claims-settlement and complaint returns from
+        Ping An Life and Ping An P&C, which would show whether faster settlement came
+        with more disputes, and the Insurance Association of China publishes service
+        quality ratings. Neither publishes the AI split.
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The clearest case in this layer of a strong document carrying a weak claim, and
+        the one that moves the most work through a model in a single period: 939 million
+        service instances in six months. That is not the same as the largest deployment
+        here, and the comparison is worth refusing rather than making. iFlytek Healthcare
+        reports a bigger figure, over 1.2 billion AI-assisted diagnostic suggestions, but
+        accumulated since its product launched rather than inside one half, and the two
+        totals count different things in different periods. The figures sit in an interim report
+        from a company whose accounts are audited to Hong Kong listing standards, which
+        is as good as the paper gets, and what they measure is how much work was routed
+        through a machine rather than what routing it there achieved. Finance is also the
+        sector where an AI service claim is most easily confused with an outcome: 81 per
+        cent of customer service volume handled by AI representatives is a statement
+        about Ping An's call routing, not about whether its customers were served better
+        than in the half before.
+      what_it_does: >-
+        Vertical large language models built in-house for finance, health and senior care,
+        applied to customer service, sales support, claims and policy reinstatement. Ping
+        An Life's "111 Quick Claims" takes a claim reported in one sentence, with one-click
+        document upload and a one-minute review; Ping An P&C uses automated investigation
+        on motor claims. The group also reports an AI-built model for rating how hard a
+        lapsed policy is to reinstate, with a 19 per cent rise in reinstated policies, and
+        reports an AI code penetration rate, which it defines as the share of
+        AI-generated code in incremental code.
+    sources:
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0910/2026091000011.pdf"
+        title: "Ping An Insurance (Group) Company of China, Ltd. Interim Report 2026"
+        date: "2026-09-10"
+
+  - id: chinatelecom-digital-employees
+    name_en: "China Telecom internal digital employees"
+    name_zh: "中国电信数字员工"
+    name_pinyin: "Zhōngguó Diànxìn Shùzì Yuángōng"
+    sector: "Telecoms"
+    deployed_by_en: "China Telecom"
+    deployed_by_zh: "中国电信"
+    supplier_en: "China Telecom (Xingchen large model system)"
+    supplier_zh: "中国电信（星辰大模型）"
+    claimed_effect:
+      value: >-
+        Twelve categories of digital employees deployed at scale across five internal
+        areas — intelligent operations, services, marketing, research and development,
+        and management — which the company says generated cumulative cost savings and
+        efficiency gains
+      as_of: "2026-06-30"
+      evidence_grade: "filing"
+      note: >-
+        The effect is stated with no figure at all. "Cumulative cost savings and
+        efficiency gains" names no amount, no baseline, no period over which the
+        cumulation runs and no method, in a document that states ten-figure sums to the
+        hundred million yuan everywhere else. The counts that are given — twelve
+        categories of digital employee, more than 420 industry agents, 102 industry
+        Skills — count things built and deployed, not money saved. The company's one
+        adjacent money figure runs the other way: revenue from its Intelligence Business
+        reached ¥31.1 billion in the half, up 7.1 per cent year on year and 12.8 per cent
+        of revenue from principal businesses, which is income earned from selling AI
+        services to others, not cost taken out of its own operations.
+      checkable_by: >-
+        Nobody, as stated, and the entry records it for that reason. A cost saving with
+        no figure cannot be checked against anything. Had the company put a number on it,
+        its own audited operating expenses would be where to look, and China Telecom
+        publishes those: a saving of the order implied by "at scale" across five
+        functions would have to show in employee benefit or network operating expense in
+        the same report. It does not say so, and this tracker has not performed that
+        arithmetic, because the saving it would be tested against does not exist as a
+        published figure.
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        Recorded chiefly as a limiting case of this layer's problem: an effect asserted
+        in the strongest class of document the sourcing standard recognises, with no
+        figure in it at all. It is not the only figure-free claim here — Shenzhen's
+        Longgang district states its drafting and response-time effects without a
+        quantity either — but it is the only one that reaches that state from a filing,
+        and the pair make the point between them. The grade on a claim describes the
+        paper it sits on, not how much the claim says, and an audited interim report can
+        carry less than a municipal press release does. Ping An, also in this file, runs
+        its own in-house models on its own operations too, so that is not what sets this
+        entry apart; what does is that Ping An put numbers on the result and China
+        Telecom did not.
+      what_it_does: >-
+        Digital employees built on the Xingchen large model system and run inside China
+        Telecom's own operations, across network operations, customer service, marketing,
+        research and development and management. The same report describes the layers
+        underneath them: the Xirang 2.0 scheduling platform, which the company says
+        supports compute from more than 20 types of heterogeneous chip, the Xingchen
+        TokenHub carrying 142 large models, and more than 420 industry agents and 102
+        industry Skills offered to enterprise and government customers.
+    sources:
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091100554.pdf"
+        title: "China Telecom Corporation Limited 2026 Interim Report"
+        date: "2026-09-11"

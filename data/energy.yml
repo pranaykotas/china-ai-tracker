@@ -20,8 +20,8 @@ energy:
     role:
       value: >-
         Takes on the real-time compute demand of Beijing and its neighbours, guides warm
-        and cold workloads westward, and is to become a real-time compute centre serving
-        north and northeast China
+        and cold workloads westward, and is to become a real-time compute centre whose
+        reach covers north China, northeast China and the country beyond
       evidence_grade: "official"
     clusters:
       - name_en: "Zhangjiakou data centre cluster"
@@ -34,7 +34,7 @@ energy:
       pue_qualifier: "up to"
       rack_utilisation_min_pct: 65
       evidence_grade: "official"
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         The hub that absorbs Beijing's overflow. Its one cluster sits in Zhangjiakou,
@@ -78,7 +78,7 @@ energy:
       pue_qualifier: "up to"
       rack_utilisation_min_pct: 65
       evidence_grade: "official"
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         The only hub here whose cluster straddles three provincial-level boundaries: the
@@ -102,8 +102,8 @@ energy:
     role:
       value: >-
         Takes on the real-time compute demand of Guangzhou and Shenzhen, guides warm and
-        cold workloads westward, and is to become a real-time compute centre serving
-        south China
+        cold workloads westward, and is to become a real-time compute centre whose reach
+        covers south China and the country beyond
       evidence_grade: "official"
     clusters:
       - name_en: "Shaoguan data centre cluster"
@@ -116,7 +116,7 @@ energy:
       pue_qualifier: "up to"
       rack_utilisation_min_pct: 65
       evidence_grade: "official"
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         Its approval letter names one cluster, in Shaoguan rather than in Guangzhou or
@@ -158,7 +158,7 @@ energy:
       pue_qualifier: "up to"
       rack_utilisation_min_pct: 65
       evidence_grade: "official"
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         The one hub placed inside the demand it serves rather than at a distance from it.
@@ -197,7 +197,7 @@ energy:
       pue_qualifier: "below"
       rack_utilisation_min_pct: 65
       evidence_grade: "official"
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         The western hub closest to the eastern demand, and the only one of the four whose
@@ -205,8 +205,9 @@ energy:
         west.
         Its cluster's starting area, Horinger New Area, holds the largest of the sites
         this tracker's factory dataset records as operating, and the one with the
-        strongest domestic-silicon claim — a claim made by its operator and a compute
-        figure reported by a provincial paper, neither checked here.
+        strongest domestic-silicon claim. Both are claims as reported and neither is
+        checked here: the compute figure is 人民日报's, the domestic share is China
+        Mobile's own, and the figure carries no stated precision.
     sources:
       - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310524.html"
         title: "关于同意内蒙古自治区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1843号）"
@@ -239,7 +240,7 @@ energy:
       pue_qualifier: "below"
       rack_utilisation_min_pct: 65
       evidence_grade: "official"
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         The only approval letter of the eight that asks its cluster to optimise, without
@@ -275,7 +276,7 @@ energy:
       pue_qualifier: "below"
       rack_utilisation_min_pct: 65
       evidence_grade: "official"
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         Qingyang is the test of whether a hub approved on paper turns into installed
@@ -317,13 +318,17 @@ energy:
       pue_qualifier: "below"
       rack_utilisation_min_pct: 65
       evidence_grade: "official"
-    last_verified: "2026-12-28"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
-        The hub whose approval letter leans hardest on renewable generation as the reason
-        for siting compute there. What share of the electricity actually consumed in
-        Zhongwei is renewable is not stated in the letter, and no later figure is recorded
-        here.
+        Its approval letter makes renewable generation the reason for siting compute
+        there — 充分发挥区域可再生能源富集的优势 — and then asks the cluster to follow an
+        efficient, clean, intensive and circular path. It is not the only letter of the
+        eight to invoke renewable abundance: the Zhangjiakou letter asks that cluster to
+        make full use of its own, so this is a shared argument rather than a distinguishing
+        one, and the four December 2021 letters all repeat the same 可再生能源使用率显著提升.
+        What share of the electricity actually consumed in Zhongwei is renewable is not
+        stated in the letter, and no later figure is recorded here.
     sources:
       - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310526.html"
         title: "关于同意宁夏回族自治区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1841号）"
