@@ -30,7 +30,11 @@ test_that("the hub table counts the factories this tracker places in each hub", 
   expect_equal(nrow(table_data), 8)
   rows <- setNames(table_data$`Sites tracked`, seed_energy$id)
   expect_equal(unname(rows[["inner-mongolia-hub"]]), 1)
-  expect_equal(unname(rows[["ningxia-hub"]]), 0)
+  expect_equal(unname(rows[["ningxia-hub"]]), 1)
+  # Two hubs still hold no site in this dataset: the Yangtze River Delta and
+  # Chengdu-Chongqing. A zero here is a gap in this tracker, not an empty hub.
+  expect_equal(unname(rows[["yangtze-delta-hub"]]), 0)
+  expect_equal(unname(rows[["chengdu-chongqing-hub"]]), 0)
   # The targets column carries the official badge, never a bare number
   expect_true(all(grepl("evidence-official", table_data$Targets)))
 })

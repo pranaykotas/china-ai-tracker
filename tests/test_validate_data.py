@@ -1287,4 +1287,4 @@ def test_the_shipped_factories_file_has_no_two_pins_on_one_point():
     entries = vd.load_dataset("data/factories.yml", "factories")
     vd.check_distinct_coords(entries, "factories")
     assert vd.errors == []
-    assert len(entries) == 7
+    assert len(entries) == 13

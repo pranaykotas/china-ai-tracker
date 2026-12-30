@@ -153,7 +153,7 @@ test_that("loaders stop on a duplicate id", {
 
 test_that("the factory seed data loads with the expected grades", {
   df <- load_factories(data_path("factories.yml"))
-  expect_equal(nrow(df), 7)
+  expect_equal(nrow(df), 13)
   grades <- setNames(df$entry_grade, df$id)
   expect_equal(grades[["wuhan-aicc"]], "inferred")
   expect_equal(grades[["hohhot-cmcc-aidc"]], "press")
@@ -172,15 +172,24 @@ test_that("the factory seed data loads with the expected grades", {
   expect_equal(sum(!is.na(df$carrying_capacity_flops_p)), 2)
   expect_equal(grades[["qingyang-ceec-park"]], "press")
   expect_equal(grades[["qingyang-cmcc-dc"]], "press")
-  expect_equal(sum(!is.na(df$claimed_flops_p)), 5)
+  # Six sites state a compute figure; seven state none, and each of those seven says
+  # in its own field why — a ceiling, a plan, a card count or a rack capability.
+  expect_equal(sum(!is.na(df$claimed_flops_p)), 7)
   expect_type(df$status, "character")
-  # Three money figures: two cover a site, the Hohhot one covers a contract
-  expect_equal(sum(!is.na(df$investment_rmb_100m)), 3)
+  # Four money figures: three cover a site, the Hohhot one covers a contract
+  expect_equal(sum(!is.na(df$investment_rmb_100m)), 4)
   expect_equal(df$investment_scope[df$id == "hohhot-cmcc-aidc"], "contract")
   expect_equal(sort(df$investment_scope[!is.na(df$investment_rmb_100m)]),
-               c("contract", "site", "site"))
+               c("contract", "site", "site", "site"))
   expect_equal(df$utilisation[df$id == "qingyang-unicom-aidc"], "Unknown")
   expect_equal(df$accelerators[[which(df$id == "wuhan-aicc")]][[1]]$sku_id, "ascend-910")
+  # Two entries carry an accelerator block; only Shaoguan's names a part, a count and
+  # a press claimant, so it is the one that is not derived.
+  expect_equal(sum(lengths(df$accelerators) > 0), 2)
+  shaoguan <- df$accelerators[[which(df$id == "shaoguan-ct-gba-aicc")]][[1]]
+  expect_equal(shaoguan$sku_id, "ascend-910c")
+  expect_equal(shaoguan$count, 11520L)
+  expect_equal(shaoguan$evidence_grade, "press")
 })
 
 test_that("the accelerator seed data loads and keeps the sparsity flag", {

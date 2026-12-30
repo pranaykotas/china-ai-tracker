@@ -122,17 +122,19 @@ test_that("the real compute totals carry their composition, not a silent sum", {
   f <- load_factories(testthat::test_path("../../data/factories.yml"))
   sets <- factory_subsets(f)
   totals <- factory_totals(f)
-  # 200 + 20,000 + 4,000: three of the five sites reported operating disclose a figure
-  expect_equal(totals$claimed_flops_p, 24200)
-  expect_equal(totals$n_claimed_flops_p, 3)
-  expect_equal(totals$count_operational, 5)
+  # 200 + 20,000 + 4,000 + 9,000: four of the ten sites reported operating disclose a
+  # figure. The other six each say in their own no_figure_reason what their source gave
+  # instead — a carrying ceiling, a planned pool, a card count or a rack capability.
+  expect_equal(totals$claimed_flops_p, 33200)
+  expect_equal(totals$n_claimed_flops_p, 4)
+  expect_equal(totals$count_operational, 10)
   text <- compute_composition_html(sets$claimed_flops_p)
-  expect_match(text, "any of these 3 figures", fixed = TRUE)
+  expect_match(text, "any of these 4 figures", fixed = TRUE)
   disclosed <- sets$claimed_flops_p[!is.na(sets$claimed_flops_p$claimed_flops_p), ]
   for (site in disclosed$name_en) expect_match(text, site, fixed = TRUE)
   # A site that discloses no figure is in no sum and is named in no composition
   silent <- sets$claimed_flops_p[is.na(sets$claimed_flops_p$claimed_flops_p), ]
-  expect_equal(nrow(silent), 2)
+  expect_equal(nrow(silent), 6)
   for (site in silent$name_en) expect_false(grepl(site, text, fixed = TRUE))
   # No figure in the file states a precision yet, so none may be printed as if it did
   expect_false(grepl("FP16", text, fixed = TRUE))
@@ -209,7 +211,7 @@ test_that("the Hohhot field holds a present-tense figure, not one stated of a fu
   f <- load_factories(testthat::test_path("../../data/factories.yml"))
   tot <- factory_totals(f)
   expect_true(is.na(tot$investment_rmb_100m))
-  expect_equal(tot$planned_investment_rmb_100m, 47.08)
+  expect_equal(tot$planned_investment_rmb_100m, 57.08)
   expect_equal(tot$count_partial_investment, 1)
 })
 
