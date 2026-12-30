@@ -1,7 +1,7 @@
 ---
 title: "DeepSeek-V3"
 subtitle: "DeepSeek | released December 2024"
-description: "One of three releases in this tracker whose developer named the part it was trained on and whose part resolves to an entry in accelerators.yml, and the onl…"
+description: "One of four releases in this tracker whose developer named the part it was trained on and whose part resolves to an entry in accelerators.yml, and the only…"
 format:
   html:
     open-graph:
@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-One of three releases in this tracker whose developer named the part it was trained on and whose part resolves to an entry in accelerators.yml, and the only one whose report also gives the GPU-hour cost. DeepSeek has since named the silicon behind DeepSeek-V4.1-Flash as well, in an API change log rather than a report, and named a part this tracker's accelerator register does not carry. That is a statement about the evidence, not about the model.
+One of four releases in this tracker whose developer named the part it was trained on and whose part resolves to an entry in accelerators.yml, and the only one whose report also gives the GPU-hour cost. DeepSeek has since named the silicon behind DeepSeek-V4.1-Flash as well, in an API change log rather than a report, and the later disclosure carries a domestic SKU and no Nvidia one. That is a statement about the evidence, not about the model.
 :::
 
 
@@ -66,13 +66,13 @@ These are scores as their claimant published them. This tracker has run none of 
 - API
 - Web app
 
-Hugging Face says: the platform's own download count for the repository deepseek-ai/DeepSeek-V3 alone was 1,045,835 in the 30 days to 29 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository deepseek-ai/DeepSeek-V3 alone was 1,045,835 in the 30 days to 30 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 
 Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `DeepSeek-V3`. Epoch rows are independently compiled and cited, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.
 
-> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 29 Dec 2026.
+> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 30 Dec 2026.
 
 Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.
 

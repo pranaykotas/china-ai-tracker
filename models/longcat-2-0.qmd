@@ -1,7 +1,7 @@
 ---
 title: "LongCat-2.0"
 subtitle: "Meituan LongCat | released June 2026"
-description: "The largest domestic training run any developer has claimed in this dataset, and the one this tracker can link to no accelerator at all."
+description: "The largest domestic training run any developer has claimed in this dataset, and the one this tracker can link to no accelerator at all — a gap DeepSeek's …"
 format:
   html:
     open-graph:
@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The largest domestic training run any developer has claimed in this dataset, and the one this tracker can link to no accelerator at all. Reuters reported Meituan's claim of a 50,000-chip cluster of Chinese-made processors doing both the pre-training and the serving, and reported in the same sentence that the company would not say whose chips they were. That is a finding rather than a gap: at the scale where the export-control argument is actually decided, the developer publishes the number of chips and withholds the only fact that would let anyone check the claim against a part.
+The largest domestic training run any developer has claimed in this dataset, and the one this tracker can link to no accelerator at all — a gap DeepSeek's December 2026 disclosure threw into relief rather than closed, because DeepSeek named its domestic part and Meituan still has not. Reuters reported Meituan's claim of a 50,000-chip cluster of Chinese-made processors doing both the pre-training and the serving, and reported in the same sentence that the company would not say whose chips they were. That is a finding rather than a gap: at the scale where the export-control argument is actually decided, the developer publishes the number of chips and withholds the only fact that would let anyone check the claim against a part.
 :::
 
 
@@ -53,7 +53,7 @@ A mixture-of-experts language model with 1.6 trillion total parameters, about 48
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** This is the strongest domestic-silicon claim in the dataset and it resolves to nothing. Reuters reported that Meituan said LongCat-2.0 "was trained from scratch using 50,000 domestic chips" and made the claim "without naming the chipmaker". The model card says only that "[b]oth the full training run and the large-scale deployment are built entirely on AI ASIC superpods" — ASICs rather than GPUs, and no part, no maker and no cluster count. Nothing in either document identifies a SKU, so this list is empty.
+**Tracker's note:** This is the largest domestic-silicon claim in the dataset and the only large one left that resolves to nothing, now that DeepSeek's Ascend 950DT disclosure joins. Reuters reported that Meituan said LongCat-2.0 "was trained from scratch using 50,000 domestic chips" and made the claim "without naming the chipmaker". The model card says only that "[b]oth the full training run and the large-scale deployment are built entirely on AI ASIC superpods" — ASICs rather than GPUs, and no part, no maker and no cluster count. Nothing in either document identifies a SKU, so this list is empty.
 
 ## Claimed Benchmark Scores
 
@@ -71,17 +71,17 @@ These are scores as their claimant published them. This tracker has run none of 
 - GitHub
 - ModelScope
 
-Hugging Face says: the platform's own download count for the repository meituan-longcat/LongCat-2.0 alone was 1,918 in the 30 days to 29 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository meituan-longcat/LongCat-2.0 alone was 1,918 in the 30 days to 30 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 
 Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `LongCat-2.0`. Epoch rows are independently compiled and cited, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.
 
-> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 29 Dec 2026.
+> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 30 Dec 2026.
 
 Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.
 
-Figures that differ, as of 29 Dec 2026:
+Figures that differ, as of 30 Dec 2026:
 
 - **Release date:** entered here as 30 June 2026. Epoch AI reported: 29 June 2026 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 

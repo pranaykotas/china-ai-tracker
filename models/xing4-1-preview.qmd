@@ -47,7 +47,7 @@ A 285-billion-parameter mixture-of-experts model with 17 billion parameters acti
 
 Xingchen AGI Lab says: <a href="../accelerators/ascend-910c.html">Ascend 910C</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
-**Tracker's note:** The repository README states "8,192 Ascend 910C chips + MindSpore training framework", and the technical report puts the figure at 8,192 Ascend 910C cards with pretraining infrastructure built on MindSpore HyperParallel. It is the only developer disclosure of a domestic SKU in this dataset that resolves to an entry in accelerators.yml; TeleChat3's 910B link, from the same lab, rests on press reporting instead, and DeepSeek's Ascend 950DT disclosure for V4.1-Flash names a part the accelerator register does not carry, so it resolves to nothing.
+**Tracker's note:** The repository README states "8,192 Ascend 910C chips + MindSpore training framework", and the technical report puts the figure at 8,192 Ascend 910C cards with pretraining infrastructure built on MindSpore HyperParallel. It was for a year the only developer disclosure of a domestic SKU in this dataset that resolved to an entry in accelerators.yml, and it is now one of two: DeepSeek's Ascend 950DT disclosure for V4.1-Flash joins as well, since the register grew to carry that part. This one remains the fuller of the two, naming a chip count and a framework in a technical report, where DeepSeek's is a single change-log sentence with no count. TeleChat3's 910B link, from the same lab, rests on press reporting instead.
 
 ## Claimed Benchmark Scores
 
@@ -65,7 +65,7 @@ These are scores as their claimant published them. This tracker has run none of 
 - ModelScope
 - GitHub
 
-Hugging Face says: the platform's own download count for the repository XingChen-AGI/Xing4.1-Preview alone was 10,982 in the 30 days to 29 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository XingChen-AGI/Xing4.1-Preview alone was 9,731 in the 30 days to 30 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 

@@ -15,11 +15,11 @@
 #
 # trained_on is the export-controls-relevant field and the one most often empty. It holds
 #   accelerator SKU ids only where a document names the SKU. Most name none: of the
-#   twenty-two releases here, four carry a SKU, and only three of those four were named by
-#   the developer itself. A fifth developer disclosure names a part this register cannot
-#   join — DeepSeek-V4.1-Flash, where DeepSeek names the Ascend 950DT, a SKU
-#   accelerators.yml does not carry — so the field is empty there too, with the disclosure
-#   in its note. A release with an empty trained_on says nothing about
+#   twenty-two releases here, five carry a SKU, and four of those five were named by
+#   the developer itself. One of the five joins on one part out of two — DeepSeek-V4.1-
+#   Flash, where DeepSeek names the Ascend 950DT and writes "NVIDIA" without a SKU, so
+#   only the domestic half resolves and the Nvidia half is recorded in the note.
+#   A release with an empty trained_on says nothing about
 #   what trained it, and must never be read as implying Nvidia by omission — which is why
 #   the cadence chart shades those points explicitly as "Not disclosed" and says how many
 #   they are.
@@ -112,12 +112,12 @@ models:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        One of three releases in this tracker whose developer named the part it was trained
+        One of four releases in this tracker whose developer named the part it was trained
         on and whose part resolves to an entry in accelerators.yml, and the only one whose
         report also gives the GPU-hour cost. DeepSeek has since named the silicon behind
-        DeepSeek-V4.1-Flash as well, in an API change log rather than a report, and named a
-        part this tracker's accelerator register does not carry. That is a statement about
-        the evidence, not about the model.
+        DeepSeek-V4.1-Flash as well, in an API change log rather than a report, and the
+        later disclosure carries a domestic SKU and no Nvidia one. That is a statement
+        about the evidence, not about the model.
       what_it_is: >-
         A mixture-of-experts language model pre-trained on 14.8 trillion tokens.
     sources:
@@ -884,11 +884,13 @@ models:
       note: >-
         The repository README states "8,192 Ascend 910C chips + MindSpore training
         framework", and the technical report puts the figure at 8,192 Ascend 910C cards with
-        pretraining infrastructure built on MindSpore HyperParallel. It is the only
-        developer disclosure of a domestic SKU in this dataset that resolves to an entry in
-        accelerators.yml; TeleChat3's 910B link, from the same lab, rests on press reporting
-        instead, and DeepSeek's Ascend 950DT disclosure for V4.1-Flash names a part the
-        accelerator register does not carry, so it resolves to nothing.
+        pretraining infrastructure built on MindSpore HyperParallel. It was for a year the
+        only developer disclosure of a domestic SKU in this dataset that resolved to an
+        entry in accelerators.yml, and it is now one of two: DeepSeek's Ascend 950DT
+        disclosure for V4.1-Flash joins as well, since the register grew to carry that
+        part. This one remains the fuller of the two, naming a chip count and a framework
+        in a technical report, where DeepSeek's is a single change-log sentence with no
+        count. TeleChat3's 910B link, from the same lab, rests on press reporting instead.
     benchmark_claims:
       - benchmark: "MMLU-Pro"
         score: 85.2
@@ -1085,18 +1087,22 @@ models:
     architecture: "MoE"
     modality: "Vision-Language"
     trained_on:
-      value: null
+      value:
+        - ascend-950dt
       evidence_grade: "operator"
       claimant: "DeepSeek"
       note: >-
-        DeepSeek named its training silicon here, and the list is still empty. Its change
-        log entry of 14 December 2026 opens "DeepSeek V4.1 Flash was jointly trained on
-        NVIDIA and Ascend 950DT GPUs" — one of the few times any developer in this register
-        has said a frontier run used domestic parts alongside Nvidia ones. Neither part can
-        be joined: accelerators.yml carries no Ascend 950DT entry, its newest Ascend SKU
-        being the 910C, and "NVIDIA" names no SKU at all. Filling the field would mean
-        inventing a join, so it states nothing and the disclosure is recorded in words. The
-        950DT is the entry this register is missing, not a fact this one lacks.
+        Half of a two-part disclosure, and only half resolves. DeepSeek's change log entry
+        of 14 December 2026 opens "DeepSeek V4.1 Flash was jointly trained on NVIDIA and
+        Ascend 950DT GPUs" — one of the few times any developer in this register has said a
+        frontier run used domestic parts alongside Nvidia ones, and the only time one has
+        named a domestic SKU for a run of this size. The Ascend 950DT is now in
+        accelerators.yml, so that half joins. "NVIDIA" names no SKU at all, so the Nvidia
+        half cannot be joined and no Nvidia id is listed: a guess at H800 or H20 would be
+        this tracker's inference wearing DeepSeek's grade. The list is therefore shorter
+        than the sentence it comes from, which is the honest shape of it. "Jointly trained"
+        is DeepSeek's wording and it says nothing about the split between the two
+        fleets — not the share of compute, not the stage of training, not the counts.
     benchmark_claims:
       - benchmark: "GPQA Diamond, Pass@1"
         score: 90.9
@@ -1149,10 +1155,12 @@ models:
         The hardware disclosure this register had stopped expecting. DeepSeek's V3 report
         named an Nvidia cluster and its GPU hours; everything since, V4-Pro included, named
         nothing. Here the developer states that a frontier run used Ascend 950DT parts
-        jointly with Nvidia ones — and it arrives in a one-line API change log, not a
-        technical report, and names a SKU this tracker's accelerator register does not yet
-        carry, so the field that exists to hold exactly this fact stays empty. The join
-        broke on the chip layer this time rather than on the disclosure.
+        jointly with Nvidia ones, and it arrives in a one-line API change log rather than a
+        technical report. The domestic half of that sentence now resolves to an entry in
+        accelerators.yml and the Nvidia half does not, because DeepSeek named a Huawei SKU
+        and did not name an Nvidia one. That asymmetry is the finding: the part of the
+        fleet that is politically interesting is the part the developer was willing to
+        spell out.
       what_it_is: >-
         A multimodal mixture-of-experts model with a 552-billion-parameter backbone and a
         Causal Encoder-Decoder layout: 20 encoder layers followed by 20 decoder layers, with
@@ -1229,8 +1237,9 @@ models:
       evidence_grade: "press"
       claimant: "Reuters"
       note: >-
-        This is the strongest domestic-silicon claim in the dataset and it resolves to
-        nothing. Reuters reported that Meituan said LongCat-2.0 "was trained from scratch
+        This is the largest domestic-silicon claim in the dataset and the only large one
+        left that resolves to nothing, now that DeepSeek's Ascend 950DT disclosure joins.
+        Reuters reported that Meituan said LongCat-2.0 "was trained from scratch
         using 50,000 domestic chips" and made the claim "without naming the chipmaker".
         The model card says only that "[b]oth the full training run and the large-scale
         deployment are built entirely on AI ASIC superpods" — ASICs rather than GPUs, and
@@ -1269,7 +1278,9 @@ models:
     narrative:
       significance: >-
         The largest domestic training run any developer has claimed in this dataset, and
-        the one this tracker can link to no accelerator at all. Reuters reported Meituan's
+        the one this tracker can link to no accelerator at all — a gap DeepSeek's December
+        2026 disclosure threw into relief rather than closed, because DeepSeek named its
+        domestic part and Meituan still has not. Reuters reported Meituan's
         claim of a 50,000-chip cluster of Chinese-made processors doing both the
         pre-training and the serving, and reported in the same sentence that the company
         would not say whose chips they were. That is a finding rather than a gap: at the

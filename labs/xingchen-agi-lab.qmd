@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-A carrier's in-house lab rather than a start-up, and the one developer here whose own technical report names by SKU a domestic part this tracker can join to its accelerator register. DeepSeek named the Ascend 950DT for V4.1-Flash in December 2026, but in an API change log rather than a report, and for a part not on file. The Xing4.1-Preview weights are published under Apache 2.0 by China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd.; the TeleChat3 repository names no licence at all.
+A carrier's in-house lab rather than a start-up, and the one developer here whose own technical report names by SKU a domestic part this tracker can join to its accelerator register. DeepSeek named the Ascend 950DT for V4.1-Flash in December 2026 and that part is now on file, so it joins too, but it was named in an API change log rather than a report and carries no chip count. The Xing4.1-Preview weights are published under Apache 2.0 by China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd.; the TeleChat3 repository names no licence at all.
 :::
 
 **Chinese name:** 星辰 (Xīngchén)
@@ -50,7 +50,7 @@ Xingchen AGI Lab says: Training for the 285B-parameter Xing 4 model used 8,192 A
 
 - **Accelerators named:** [Ascend 910C](../accelerators/ascend-910c.html)
 
-**Tracker's note:** This is the only disclosure in the file in which a lab itself names a domestic accelerator SKU that accelerators.yml carries, which is what lets models.yml join a release to ascend-910c. DeepSeek has since named the Ascend 950DT for DeepSeek-V4.1-Flash; that SKU is not in the register, so the disclosure joins to nothing. Every other lab here names a server or a chip family instead.
+**Tracker's note:** One of two disclosures in the file in which a lab itself names a domestic accelerator SKU that accelerators.yml carries, which is what lets models.yml join a release to ascend-910c. The other is DeepSeek's Ascend 950DT statement for DeepSeek-V4.1-Flash, which joined once the register grew to carry that part. This one is the fuller disclosure of the two: a chip count and a framework in a technical report, against a single sentence in an API change log. Every other lab here names a server or a chip family instead.
 
 ## Releases Tracked Here
 

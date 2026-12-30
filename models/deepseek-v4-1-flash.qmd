@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The hardware disclosure this register had stopped expecting. DeepSeek's V3 report named an Nvidia cluster and its GPU hours; everything since, V4-Pro included, named nothing. Here the developer states that a frontier run used Ascend 950DT parts jointly with Nvidia ones — and it arrives in a one-line API change log, not a technical report, and names a SKU this tracker's accelerator register does not yet carry, so the field that exists to hold exactly this fact stays empty. The join broke on the chip layer this time rather than on the disclosure.
+The hardware disclosure this register had stopped expecting. DeepSeek's V3 report named an Nvidia cluster and its GPU hours; everything since, V4-Pro included, named nothing. Here the developer states that a frontier run used Ascend 950DT parts jointly with Nvidia ones, and it arrives in a one-line API change log rather than a technical report. The domestic half of that sentence now resolves to an entry in accelerators.yml and the Nvidia half does not, because DeepSeek named a Huawei SKU and did not name an Nvidia one. That asymmetry is the finding: the part of the fleet that is politically interesting is the part the developer was willing to spell out.
 :::
 
 
@@ -32,7 +32,7 @@ The hardware disclosure this register had stopped expecting. DeepSeek's V3 repor
 | **Parameters** | DeepSeek says: 552B parameters in total, 16B activated per token <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Architecture** | MoE |
 | **Modality** | Vision-Language |
-| **Trained on** | Not disclosed |
+| **Trained on** | DeepSeek says: <a href="../accelerators/ascend-950dt.html">Ascend 950DT</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Last verified** | 29 Dec 2026 |
 
 **Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
@@ -51,9 +51,9 @@ A multimodal mixture-of-experts model with a 552-billion-parameter backbone and 
 
 ## Training Hardware
 
-No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
+DeepSeek says: <a href="../accelerators/ascend-950dt.html">Ascend 950DT</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
-**Tracker's note:** DeepSeek named its training silicon here, and the list is still empty. Its change log entry of 14 December 2026 opens "DeepSeek V4.1 Flash was jointly trained on NVIDIA and Ascend 950DT GPUs" — one of the few times any developer in this register has said a frontier run used domestic parts alongside Nvidia ones. Neither part can be joined: accelerators.yml carries no Ascend 950DT entry, its newest Ascend SKU being the 910C, and "NVIDIA" names no SKU at all. Filling the field would mean inventing a join, so it states nothing and the disclosure is recorded in words. The 950DT is the entry this register is missing, not a fact this one lacks.
+**Tracker's note:** Half of a two-part disclosure, and only half resolves. DeepSeek's change log entry of 14 December 2026 opens "DeepSeek V4.1 Flash was jointly trained on NVIDIA and Ascend 950DT GPUs" — one of the few times any developer in this register has said a frontier run used domestic parts alongside Nvidia ones, and the only time one has named a domestic SKU for a run of this size. The Ascend 950DT is now in accelerators.yml, so that half joins. "NVIDIA" names no SKU at all, so the Nvidia half cannot be joined and no Nvidia id is listed: a guess at H800 or H20 would be this tracker's inference wearing DeepSeek's grade. The list is therefore shorter than the sentence it comes from, which is the honest shape of it. "Jointly trained" is DeepSeek's wording and it says nothing about the split between the two fleets — not the share of compute, not the stage of training, not the counts.
 
 ## Claimed Benchmark Scores
 
@@ -77,17 +77,17 @@ These are scores as their claimant published them. This tracker has run none of 
 - API
 - Web app
 
-Hugging Face says: the platform's own download count for the repository deepseek-ai/DeepSeek-V4.1-Flash alone was 813,637 in the 30 days to 29 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository deepseek-ai/DeepSeek-V4.1-Flash alone was 813,637 in the 30 days to 30 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 
 Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `DeepSeek V4.1 Flash`. Epoch rows are independently compiled and cited, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.
 
-> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 29 Dec 2026.
+> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 30 Dec 2026.
 
 Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.
 
-Figures that differ, as of 29 Dec 2026:
+Figures that differ, as of 30 Dec 2026:
 
 - **Release date:** entered here as 10 September 2026. Epoch AI reported: 09 September 2026 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 

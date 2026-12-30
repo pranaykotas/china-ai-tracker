@@ -41,14 +41,17 @@ labs:
         Flash "was jointly trained on NVIDIA and Ascend 950DT GPUs".
       accelerators:
         - nvidia-h800
+        - ascend-950dt
       evidence_grade: "operator"
       claimant: "DeepSeek"
       note: >-
         Neither disclosure is about the firm's installed base, which DeepSeek has never
-        published; each is about the silicon behind one model. Only the H800 is linked: the
-        2026 statement names the Ascend 950DT, which accelerators.yml does not carry, and
-        otherwise says "NVIDIA" without a SKU. Nothing here says what DeepSeek trains on
-        now, and nothing says what trained V4-Pro, which falls between the two.
+        published; each is about the silicon behind one model. Two parts are linked and a
+        third is not: the H800 from the V3 report, the Ascend 950DT from the 2026
+        statement, and nothing for the Nvidia half of that statement, which says "NVIDIA"
+        without a SKU. Reading the two links as one fleet would be wrong — they are two
+        years and two models apart. Nothing here says what DeepSeek trains on now, and
+        nothing says what trained V4-Pro, which falls between the two.
     last_verified: "2026-12-29"
     narrative:
       significance: >-
@@ -56,8 +59,9 @@ labs:
         two disclosures are not alike. The V3 technical report gives the cluster, the
         interconnect and the GPU-hour cost; the 2026 statement that V4.1-Flash was trained
         jointly on Nvidia and Ascend 950DT parts arrives as one sentence in an API change
-        log, with no count, no hours and a SKU this tracker's accelerator register has yet
-        to carry. The report remains the fullest hardware disclosure in this file: the three
+        log, with no count and no hours. The register now carries the Ascend 950DT, so the
+        domestic part of that sentence joins while its Nvidia part, named only as "NVIDIA",
+        does not. The report remains the fullest hardware disclosure in this file: the three
         other labs that name a part — Moonshot, the Xingchen AGI Lab and Baidu — give the
         part without the hours.
       what_it_builds: >-
@@ -225,18 +229,21 @@ labs:
       evidence_grade: "operator"
       claimant: "Xingchen AGI Lab"
       note: >-
-        This is the only disclosure in the file in which a lab itself names a domestic
+        One of two disclosures in the file in which a lab itself names a domestic
         accelerator SKU that accelerators.yml carries, which is what lets models.yml join a
-        release to ascend-910c. DeepSeek has since named the Ascend 950DT for
-        DeepSeek-V4.1-Flash; that SKU is not in the register, so the disclosure joins to
-        nothing. Every other lab here names a server or a chip family instead.
+        release to ascend-910c. The other is DeepSeek's Ascend 950DT statement for
+        DeepSeek-V4.1-Flash, which joined once the register grew to carry that part. This
+        one is the fuller disclosure of the two: a chip count and a framework in a
+        technical report, against a single sentence in an API change log. Every other lab
+        here names a server or a chip family instead.
     last_verified: "2026-12-29"
     narrative:
       significance: >-
         A carrier's in-house lab rather than a start-up, and the one developer here whose
         own technical report names by SKU a domestic part this tracker can join to its
         accelerator register. DeepSeek named the Ascend 950DT for V4.1-Flash in December
-        2026, but in an API change log rather than a report, and for a part not on file. The
+        2026 and that part is now on file, so it joins too, but it was named in an API
+        change log rather than a report and carries no chip count. The
         Xing4.1-Preview weights are published under Apache 2.0 by China Telecom Artificial
         Intelligence Technology (Beijing) Co., Ltd.; the TeleChat3 repository names no
         licence at all.
@@ -267,10 +274,11 @@ labs:
         Reuters wrote that Meituan made the claim "without naming the chipmaker". This is
         the largest domestic training cluster any developer in this file has claimed, and
         nothing in it can be linked: a part has to be named before it can be joined to
-        accelerators.yml, and an ASIC is not a SKU. It is no longer the only such case.
-        DeepSeek's Ascend 950DT disclosure names a part and still links to nothing, because
-        the accelerator register does not carry it — a different failure with the same
-        result.
+        accelerators.yml, and an ASIC is not a SKU. It is now the only lab in this file
+        making a large domestic-silicon claim that links to nothing: DeepSeek's Ascend
+        950DT disclosure named a part, the register grew to carry it, and that one joins.
+        The difference between the two is not the register. It is that DeepSeek said which
+        chip and Meituan has not.
     last_verified: "2026-12-29"
     narrative:
       significance: >-
