@@ -6,13 +6,92 @@ description: "A directory of Chinese model developers, with category, parent org
 
 ```{r setup, include=FALSE}
 source("R/helpers.R")
+library(leaflet)
 library(DT)
 
 labs <- load_labs("data/labs.yml")
 models <- load_models("data/models.yml")
+
+# What the pins are, counted from the data rather than asserted, because the number
+# of points that are not the office changes whenever an entry gains a better source.
+# Query: table(load_labs("data/labs.yml")$location_precision)
+n_pins <- sum(!is.na(labs$lat) & !is.na(labs$lon))
+n_exact <- sum(labs$location_precision == "facility", na.rm = TRUE)
+approx_names <- labs$name_en[!is.na(labs$location_precision) &
+                               labs$location_precision != "facility"]
+point_sentence <- if (n_exact == n_pins) {
+  paste0("All ", n_pins, " points are the buildings a source names, taken from named ",
+         "OpenStreetMap features.")
+} else {
+  paste0("Of the ", n_pins, " points, ", n_exact, " are the buildings a source names, ",
+         "taken from named OpenStreetMap features. The other ", n_pins - n_exact,
+         " are not the office: ", and_list(approx_names),
+         if (n_pins - n_exact == 1) " sits" else " sit",
+         " on a district, a road or a city centroid instead, because no source read ",
+         "places them more closely. Each pin says which kind of point it is, and each ",
+         "lab's page says where the coordinate came from.")
+}
+
+# How many of the pins are a parent firm's location rather than an address the team
+# itself publishes. Counted from the note's opening clause, which is the sentence
+# every such entry starts with ("This is Alibaba's location, not the Qwen
+# programme's"), rather than from the word "headquarters", which only one of them
+# uses in that sentence.
+# Query: sum(grepl("location, not the", load_labs("data/labs.yml")$location_precision_note))
+n_parent_hq <- sum(grepl("location, not the", labs$location_precision_note, fixed = TRUE),
+                   na.rm = TRUE)
+
+# How crowded Beijing is at the opening zoom. Counted, because the answer changes
+# with every lab added and a stale number here would be a claim about the map.
+# Query: table(load_labs("data/labs.yml")$city)
+n_beijing <- sum(labs$city == "Beijing" & !is.na(labs$lat), na.rm = TRUE)
+# Query: sum(grepl("海淀|Haidian", load_labs("data/labs.yml")$location_precision_note))
+n_haidian <- sum(grepl("海淀|Haidian", labs$location_precision_note), na.rm = TRUE)
 ```
 
 One entry per model developer. The chip designers and fabs belong to the [China Semiconductor Tracker](https://fabs-china.pranaykotas.com); a firm appears here because it ships models, which is why Alibaba is listed as the developer of Qwen and not as a chip designer.
+
+## Map
+
+A model is not a place. It is released, not sited, so the only geography this dataset honestly has is the developer's — and the way to reach a model from a map is through the lab that shipped it. **Click a pin for that lab's releases, each a link to the model's own page.** Colour shows the category; every pin is the same size, because nothing this tracker holds for all `r nrow(labs)` labs is a quantity worth putting in a radius.
+
+`r point_sentence` `r if (n_parent_hq > 0) paste0("A further caveat the pins carry: ", n_parent_hq, " of them are a parent firm's headquarters rather than an address the team itself publishes, and each of those entries says so in its first line.")`
+
+```{r map, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(labs) > 0}
+popup <- function(l) {
+  paste0(
+    '<div class="facility-popup"><h4>', l$name_en, "</h4>",
+    zh_name_line(l$name_zh, l$name_pinyin),
+    '<div class="popup-row"><span class="popup-label">Category:</span> ',
+    category_badge_html(l$category), "</div>",
+    '<div class="popup-row"><span class="popup-label">Based:</span> ',
+    l$city, ", ", l$province, "</div>",
+    lab_models_html(models, l$id),
+    popup_point_row(l$location_precision),
+    popup_profile_row(paste0("labs/", l$id, ".html"), "Lab profile →"), "</div>"
+  )
+}
+# A lab with no coordinate stays in the table but cannot be drawn
+pins <- labs[!is.na(labs$lat) & !is.na(labs$lon), ]
+pins$popup <- vapply(seq_len(nrow(pins)), function(i) popup(pins[i, ]), character(1))
+pins$color <- unname(vapply(pins$category, lab_category_color, character(1),
+                            USE.NAMES = FALSE))
+
+categories <- sort(unique(pins$category))
+tracker_map() %>%
+  addCircleMarkers(
+    data = pins, lng = ~lon, lat = ~lat, radius = 8,
+    color = ~color, fillColor = ~color, fillOpacity = 0.8, weight = 1.5,
+    popup = ~popup, popupOptions = tracker_popup_options(), label = ~name_en
+  ) %>%
+  addLegend(
+    position = "bottomright", title = "Category",
+    colors = unname(vapply(categories, lab_category_color, character(1))),
+    labels = categories
+  )
+```
+
+`r n_beijing` of the pins stand in Beijing and `r n_haidian` entries name Haidian in their note. No two labs share a coordinate, and the validator rejects a file in which two do, but at the opening zoom a cluster of pins a few kilometres apart reads as one: zoom in before concluding that a pin is missing.
 
 ```{r grade-count, echo=FALSE, results="asis", eval=nrow(labs) > 0}
 # Counted from the data, so the sentence cannot go stale when an entry changes

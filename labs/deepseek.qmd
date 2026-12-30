@@ -29,7 +29,7 @@ The only lab here that has named training silicon twice, two years apart, and th
 | **Category** | Independent Lab |
 | **Parent organisation** | None recorded |
 | **Listing status** | Not recorded |
-| **Based in** | Hangzhou, Zhejiang |
+| **Based in** | Hangzhou, Zhejiang<br/><span class="map-point-note">Map point: the site's own footprint. 每日商报, republished by 杭州网, writes that DeepSeek released the Harness preview and the V4-Pro build "at Hangzhou's Huijin International Building" (在杭州汇金国际大厦), in a piece whose subject is Gongshu District; it gives no street number. The coordinate is OpenStreetMap way 519348652, the building named 汇金国际大厦 in Gongshu District. Reading that building as DeepSeek's office is this tracker's reading of that sentence rather than a statement the paper makes, and the firm's own privacy policy, which names 杭州深度求索人工智能基础技术研究有限公司, says only that it has "its registered address in China".</span> |
 | **Headcount** | Not recorded |
 | **Last verified** | 30 Dec 2026 |
 

@@ -29,7 +29,7 @@ StepFun publishes the headline comparison for its flagship as a chart image rath
 | **Category** | Independent Lab |
 | **Parent organisation** | None recorded |
 | **Listing status** | Not recorded |
-| **Based in** | Shanghai |
+| **Based in** | Shanghai<br/><span class="map-point-note">Map point: the centroid of the city, not the site. 21世纪经济报道 writes of "StepFun, headquartered in Shanghai" (总部位于上海的阶跃星辰) and names no district. Its App Store listing gives the unified social credit code 91310104MACE0YX639 for 上海阶跃星辰智能科技股份有限公司, whose 310104 segment is the registering authority in Xuhui District, but a registering authority is not an address and nothing read here places the office. The coordinate is therefore OpenStreetMap relation 913067, the Shanghai municipal centroid. MiniMax, the other Shanghai lab here, carries a district point because 人民日报 states its district; no source read for StepFun does.</span> |
 | **Headcount** | Not recorded |
 | **Last verified** | 30 Dec 2026 |
 

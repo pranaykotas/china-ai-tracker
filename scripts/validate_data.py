@@ -45,10 +45,23 @@ FACTORY_TYPE = {"Intelligent Computing Centre", "Hyperscale Cloud AI", "National
 FACTORY_CATEGORY = {"State-Backed", "Private", "JV", "Foreign-Invested"}
 UTILISATION_STATE = {"Reported operating", "Reported idle", "Unknown"}
 PRECISION = {"FP64", "FP32", "FP16", "BF16", "FP8", "INT8", "INT4", "unspecified"}
-# What a factory's map point is. A reader takes a dot over a city for the building,
-# so the entry has to say which of these it is, and `precision_note` has to say what
-# the sources gave and where the coordinate came from.
-LOCATION_PRECISION = {"city", "district", "street", "facility"}
+# What a map point is. A reader takes a dot over a city for the building, so the
+# entry has to say which of these it is, and `precision_note` has to say what the
+# sources gave and where the coordinate came from. One enum serves factories.yml,
+# labs.yml and the clusters in energy.yml, because a shared vocabulary three layers
+# read differently would be worse than three separate ones.
+#
+# The first four run coarse to fine and answer "how closely does this point locate
+# the thing?". `partial` answers a different question, and was added for energy.yml:
+# an NDRC approval letter defines a data centre cluster's starting area as several
+# separate named places — 怀来县、张北县、宣化区 for Zhangjiakou, eighty kilometres
+# apart — and no single dot is the cluster. For such a point the headline caveat is
+# not how precise it is but how much of the object it leaves out, which none of the
+# four says. The note then records what the located feature is and which places the
+# letter names beside it. Nothing stops another layer using `partial`; today only
+# energy.yml does.
+# Query: grep -c 'precision: "partial"' data/*.yml
+LOCATION_PRECISION = {"city", "district", "street", "facility", "partial"}
 HF_REPO = re.compile(r"[\w.-]+/[\w.-]+")
 # A claim in these grades is printed in the claimant's voice, so it must name one
 CLAIMANT_GRADES = {"operator", "press"}
@@ -230,8 +243,8 @@ def check_location_precision(label: str, loc: dict | None) -> None:
         return
     precision = loc.get("precision")
     if precision is None:
-        err(label, "location.precision is missing — say whether the point is the "
-                   f"city, a district, a street or the facility ({sorted(LOCATION_PRECISION)})")
+        err(label, "location.precision is missing — say what the point is "
+                   f"({sorted(LOCATION_PRECISION)})")
     else:
         check_enum(label, "location.precision", precision, LOCATION_PRECISION)
     note = loc.get("precision_note")
@@ -249,21 +262,31 @@ def check_distinct_coords(entries: list, path: str) -> None:
     says in its precision_note why it cannot have one — never a nudge, which would
     put a figure in the data that no source supports.
     """
+    check_distinct_points([(e.get("id"), e.get("location")) for e in entries], path)
+
+
+def check_distinct_points(points: list, path: str) -> None:
+    """The same rule over any list of (name, location) pairs.
+
+    energy.yml draws its map from the clusters nested inside its hub entries rather
+    than from the entries themselves, so the pins it stacks are not entries and the
+    entry-level check above cannot see them.
+    """
     seen: dict[tuple, str] = {}
-    for e in entries:
-        loc = e.get("location") or {}
+    for name, loc in points:
+        loc = loc or {}
         lat, lon = loc.get("lat"), loc.get("lon")
         if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
             continue
         key = (lat, lon)
         first = seen.get(key)
         if first is not None:
-            err(f"{path}/{e.get('id')}",
+            err(f"{path}/{name}",
                 f"coordinates ({lat}, {lon}) are already used by '{first}' — one pin "
                 "would hide the other, and the one underneath is unclickable at every "
                 "zoom. Source a closer coordinate for one of them.")
         else:
-            seen[key] = str(e.get("id"))
+            seen[key] = str(name)
 
 
 def check_offshore_exclusions(label: str, loc: dict | None) -> None:
@@ -442,8 +465,11 @@ GRADED_BLOCK_KEYS = {
 PLAIN_BLOCK_KEYS = {
     "distribution": {"channels", "downloads", "as_of"},
     "location": {"city", "province", "lat", "lon", "precision", "precision_note"},
-    # energy.yml: a hub's data centre clusters, as the approval letter sets them
-    "clusters": {"name_en", "name_zh", "starting_area_en", "starting_area_zh", "province"},
+    # energy.yml: a hub's data centre clusters, as the approval letter sets them.
+    # The cluster, not the hub, carries the coordinate: a hub node is a designation
+    # over whole provinces and one dot for it would be a worse lie than no map.
+    "clusters": {"name_en", "name_zh", "starting_area_en", "starting_area_zh",
+                 "province", "location"},
     # applications.yml: one heading of the MIIT register. A count under a heading is
     # not always the ministry's own: where the notice states only a total, the count
     # can be had by counting the rows the attachment carries under that heading, and
@@ -1037,8 +1063,24 @@ def validate_energy_entry(e: dict) -> None:
         warn(label, "no clusters[] — the approval letter for a hub names at least one")
     for i, cluster in enumerate(clusters):
         check_plain_keys(label, f"clusters[{i}]", cluster)
-        if isinstance(cluster, dict) and not cluster.get("name_en"):
+        if not isinstance(cluster, dict):
+            continue
+        if not cluster.get("name_en"):
             err(label, f"clusters[{i}] has no name_en")
+        # The cluster is the mapped object, so it is held to the same rules as a
+        # factory and a lab: numeric and inside mainland China, not in an offshore
+        # box or inside India's official boundary, and saying what the point is and
+        # where the coordinate came from. A cluster with no location at all is
+        # allowed and goes unmapped — the approval letter names starting areas that
+        # no opened source locates, and an unmapped cluster is better than a dot
+        # nobody can stand behind. What is rejected is a half-filled one.
+        cluster_label = f"{label}/clusters[{i}]"
+        location = cluster.get("location")
+        if location is not None:
+            check_plain_keys(cluster_label, "location", location)
+            check_coords(cluster_label, location)
+            check_offshore_exclusions(cluster_label, location)
+            check_location_precision(cluster_label, location)
 
     targets = e.get("targets") or {}
     pue = targets.get("pue_max")
@@ -1062,6 +1104,12 @@ def validate_energy(path: str = "data/energy.yml") -> int:
     """Validate every energy entry; returns the entry count, as validate_factories does."""
     entries = load_dataset(path, "energy")
     check_ids(entries, path)
+    # Across hubs, not within one: two clusters of different hubs stack as readily
+    # as two of the same, and the pin underneath is unclickable either way.
+    check_distinct_points(
+        [(f"{e.get('id')}:{c.get('name_en')}", c.get("location"))
+         for e in entries for c in (e.get("clusters") or []) if isinstance(c, dict)],
+        "energy")
     for e in entries:
         validate_energy_entry(e)
     return len(entries)

@@ -295,3 +295,46 @@ test_that("an ungraded badge is styled apart from a press one", {
   scss <- readLines(testthat::test_path("../../styles.scss"))
   expect_true(any(grepl(".evidence-none", scss, fixed = TRUE)))
 })
+
+# ---- What three maps share, and what they deliberately do not ----
+
+test_that("the shared base map opens at a zoom that can separate two close pins", {
+  # maxZoom 10 is about 130 m to the pixel: two correct coordinates 300 m apart
+  # render as one dot and the pin underneath cannot be clicked. This was one of the
+  # two causes of the factories map's defect, and it would have been a cause on the
+  # labs and energy maps too, so the ceiling lives in one place.
+  skip_if_not_installed("leaflet")
+  map <- tracker_map()
+  expect_equal(map$x$options$maxZoom, 16)
+  expect_equal(map$x$options$minZoom, 3)
+  # The China polygon clipped of India's claimed territory is attached by every map
+  expect_true(!is.null(map$x$options$mapFactory))
+})
+
+test_that("a popup row says what its own pin is, for each term in the enum", {
+  for (precision in names(LOCATION_POINT_TEXT)) {
+    row <- popup_point_row(precision)
+    expect_match(row, "Map point:")
+    expect_match(row, location_point_text(precision), fixed = TRUE)
+  }
+  # An entry with no precision says so rather than printing NA at the reader
+  expect_match(popup_point_row(NA_character_), "not recorded")
+})
+
+test_that("the popup profile row carries the href it was given", {
+  expect_match(popup_profile_row("labs/deepseek.html", "Lab profile →"),
+               'href="labs/deepseek.html"', fixed = TRUE)
+  expect_match(popup_profile_row("factories/x.html"), "Full Profile", fixed = TRUE)
+})
+
+test_that("and_list joins one, two and three names as prose", {
+  expect_equal(and_list(character(0)), "")
+  expect_equal(and_list("A"), "A")
+  expect_equal(and_list(c("A", "B")), "A and B")
+  expect_equal(and_list(c("A", "B", "C")), "A, B and C")
+})
+
+test_that("partial is in the enum and is not described as a precision", {
+  expect_true("partial" %in% names(LOCATION_POINT_TEXT))
+  expect_match(location_point_text("partial"), "one of several places")
+})

@@ -29,7 +29,7 @@ A carrier's in-house lab rather than a start-up, and the one developer here whos
 | **Category** | Industry Incumbent |
 | **Parent organisation** | China Telecom |
 | **Listing status** | Not recorded |
-| **Based in** | Beijing |
+| **Based in** | Beijing<br/><span class="map-point-note">Map point: the centroid of the city, not the site. The Xing4.1-Preview repository names the developer as China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd., and the bracketed city in a Chinese company name is its registration locality. Neither that repository nor the TeleChat-to-Xing4 report gives a street, a building or a district. The coordinate is therefore OpenStreetMap relation 912940, the Beijing municipal centroid: it is the city, not the lab, and it is the only entry in this file at city precision in Beijing.</span> |
 | **Headcount** | Not recorded |
 | **Last verified** | 30 Dec 2026 |
 

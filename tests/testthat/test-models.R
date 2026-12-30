@@ -521,3 +521,62 @@ test_that("the trained-on link is root-relative in the models index table", {
   expect_false(grepl("../accelerators/", cell, fixed = TRUE))
   expect_false(grepl("](", cell, fixed = TRUE))
 })
+
+# ---- The labs map: a developer is the only geography a model honestly has ----
+
+test_that("every lab loads a coordinate that says what it is", {
+  expect_equal(sum(!is.na(seed_labs$lat) & !is.na(seed_labs$lon)), nrow(seed_labs))
+  expect_true(all(seed_labs$location_precision %in% names(LOCATION_POINT_TEXT)))
+  expect_true(all(nzchar(trimws(seed_labs$location_precision_note))))
+  # A stacked pin is unreachable: the one underneath cannot be clicked at any zoom
+  expect_equal(anyDuplicated(paste(seed_labs$lat, seed_labs$lon)), 0L)
+})
+
+test_that("a lab popup links every model that lab has released", {
+  for (id in unique(seed_models$developer_id)) {
+    html <- lab_models_html(seed_models, id)
+    mine <- seed_models[seed_models$developer_id == id, ]
+    for (model_id in mine$id) {
+      expect_true(grepl(paste0('href="models/', model_id, '.html"'), html, fixed = TRUE),
+                  info = paste(id, model_id))
+    }
+    expect_match(html, paste0("\\(", nrow(mine), "\\)"))
+  }
+})
+
+test_that("the popup list reads deliberately at one model and at ten", {
+  # Query: sort(table(load_models("data/models.yml")$developer_id), decreasing = TRUE)
+  counts <- table(seed_models$developer_id)
+  expect_equal(max(counts), 10L)
+  expect_equal(min(counts), 1L)
+  one <- names(counts)[counts == 1][1]
+  expect_match(lab_models_html(seed_models, one), "Model tracked (1)", fixed = TRUE)
+  most <- names(counts)[which.max(counts)]
+  ten <- lab_models_html(seed_models, most)
+  expect_match(ten, "Models tracked (10)", fixed = TRUE)
+  # Ten fits the popup, so all ten are listed rather than trimmed
+  expect_equal(length(gregexpr('href="models/', ten, fixed = TRUE)[[1]]), 10L)
+  expect_false(grepl("more on the lab", ten, fixed = TRUE))
+})
+
+test_that("past max_shown the popup leads with the newest and says what it hides", {
+  trimmed <- lab_models_html(seed_models, "zai", max_shown = 3)
+  expect_equal(length(gregexpr('href="models/', trimmed, fixed = TRUE)[[1]]), 3L)
+  expect_match(trimmed, "and 7 more on the lab's page", fixed = TRUE)
+  # Newest first, so the three shown are the three most recent
+  mine <- seed_models[seed_models$developer_id == "zai", ]
+  newest <- mine$id[order(mine$release_date, decreasing = TRUE)][1:3]
+  for (model_id in newest) {
+    expect_true(grepl(paste0('href="models/', model_id, '.html"'), trimmed, fixed = TRUE))
+  }
+})
+
+test_that("a lab with no releases says so rather than printing an empty list", {
+  expect_match(lab_models_html(seed_models, "no-such-lab"), "none yet")
+})
+
+test_that("each lab category gets its own marker colour, and an unknown one a grey", {
+  colours <- vapply(unique(seed_labs$category), lab_category_color, character(1))
+  expect_equal(length(unique(colours)), length(colours))
+  expect_equal(lab_category_color("Something Else"), "#757575")
+})

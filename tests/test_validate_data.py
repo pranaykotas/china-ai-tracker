@@ -1288,3 +1288,97 @@ def test_the_shipped_factories_file_has_no_two_pins_on_one_point():
     vd.check_distinct_coords(entries, "factories")
     assert vd.errors == []
     assert len(entries) == 13
+
+
+# ---- energy.yml: the cluster, not the hub, is the point on the map ----
+#
+# The four location guards were wired into factories.yml and labs.yml only. They are
+# wired into energy.yml's clusters now, and each test below is the CLI behaviour
+# proved by hand on a tampered copy of the shipped file before it was written here.
+
+def _cluster(**location) -> dict:
+    """One hub carrying one cluster with the given location keys."""
+    return {"id": "h", "name_en": "Hub", "provinces": ["Gansu"],
+            "clusters": [{"name_en": "C", "location": location or None}],
+            "sources": [{"url": "https://e.x/a", "title": "t"}]}
+
+
+def test_a_cluster_coordinate_must_be_numeric_and_inside_the_mainland():
+    errs = validate_energy_data([_cluster(lon=115.64, precision="partial",
+                                          precision_note="n")])
+    assert any("lat/lon missing or not numeric" in e for e in errs), errs
+    errs = validate_energy_data([_cluster(lat=2.48, lon=113.81, precision="city",
+                                          precision_note="n")])
+    assert any("outside mainland China" in e for e in errs), errs
+
+
+def test_a_cluster_coordinate_inside_india_is_rejected():
+    errs = validate_energy_data([_cluster(lat=27.5, lon=92.0, precision="district",
+                                          precision_note="n")])
+    assert any("India's official boundary" in e for e in errs), errs
+
+
+def test_a_cluster_point_must_say_what_it_is_and_where_it_came_from():
+    errs = validate_energy_data([_cluster(lat=35.66, lon=107.67)])
+    assert any("location.precision is missing" in e for e in errs), errs
+    assert any("location.precision_note is missing" in e for e in errs), errs
+    errs = validate_energy_data([_cluster(lat=35.66, lon=107.67, precision="county",
+                                          precision_note="n")])
+    assert any("'county' not one of" in e for e in errs), errs
+
+
+def test_partial_is_in_the_shared_precision_enum():
+    # A starting area spanning three counties is none of city, district, street or
+    # facility: the dot is one of several places the letter names, and the enum has
+    # to be able to say so rather than have an entry pick the nearest wrong term.
+    assert "partial" in vd.LOCATION_PRECISION
+    errs = validate_energy_data([_cluster(lat=40.3446260, lon=115.6400780,
+                                          precision="partial", precision_note="n")])
+    assert errs == []
+
+
+def test_a_cluster_with_no_location_is_allowed_and_goes_unmapped():
+    hub = {"id": "h", "name_en": "Hub", "provinces": ["Gansu"],
+           "clusters": [{"name_en": "C", "starting_area_en": "somewhere"}],
+           "sources": [{"url": "https://e.x/a", "title": "t"}]}
+    errs = validate_energy_data([hub])
+    assert errs == []
+
+
+def test_an_undeclared_key_in_a_cluster_location_is_rejected():
+    errs = validate_energy_data([_cluster(lat=35.66, lon=107.67, precision="city",
+                                          precision_note="n", nudge=0.01)])
+    assert any("unknown key 'nudge'" in e for e in errs), errs
+
+
+def test_two_clusters_of_different_hubs_may_not_share_a_point():
+    _reset()
+    vd.check_distinct_points(
+        [("a-hub:North", {"lat": 31.3718147, "lon": 118.3860456}),
+         ("b-hub:South", {"lat": 31.3718147, "lon": 118.3860456})],
+        "energy",
+    )
+    assert len(vd.errors) == 1
+    assert "already used by 'a-hub:North'" in vd.errors[0]
+    assert "unclickable" in vd.errors[0]
+
+
+def test_the_shipped_energy_file_puts_every_cluster_on_its_own_point():
+    _reset()
+    entries = vd.load_dataset("data/energy.yml", "energy")
+    clusters = [c for e in entries for c in e["clusters"]]
+    vd.check_distinct_points(
+        [(f"{e['id']}:{c['name_en']}", c.get("location"))
+         for e in entries for c in e["clusters"]], "energy")
+    assert vd.errors == []
+    assert len(entries) == 8
+    assert len(clusters) == 10
+    assert all(c.get("location") for c in clusters)
+
+
+def test_no_hub_entry_carries_a_coordinate_of_its_own():
+    # A hub node is a designation over whole provinces. One dot for it would place
+    # an instrument on a point no instrument names, so the hub has no location and
+    # the map is drawn from its clusters.
+    entries = vd.load_dataset("data/energy.yml", "energy")
+    assert all(e.get("location") is None for e in entries)

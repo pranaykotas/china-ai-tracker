@@ -22,14 +22,7 @@ n_idle <- sum(factories$status == "Idle")
 n_exact <- sum(factories$location_precision == "facility")
 n_pins <- sum(!is.na(factories$lat) & !is.na(factories$lon))
 approx_names <- factories$name_en[factories$location_precision != "facility"]
-# Join names as prose: "A", "A and B", "A, B and C". Defined here rather than in
-# R/helpers.R because the block of that file kept in step with china-semicon must not
-# drift, and no other page needs this.
-and_list <- function(x) {
-  if (length(x) <= 1) return(paste(x, collapse = ""))
-  if (length(x) == 2) return(paste(x, collapse = " and "))
-  paste0(paste(x[-length(x)], collapse = ", "), " and ", x[length(x)])
-}
+# and_list() is in R/helpers.R: labs.qmd prints the same shape of sentence.
 point_sentence <- if (n_exact == n_pins) {
   paste0("All ", n_pins, " points are the sites' own footprints, taken from named OpenStreetMap features.")
 } else {
@@ -77,9 +70,8 @@ popup <- function(f) {
     '<div class="popup-row"><span class="popup-label">Status:</span> ', factory_status_html(f), "</div>",
     '<div class="popup-row"><span class="popup-label">Compute:</span> ', factory_compute_html(f), "</div>",
     '<div class="popup-row"><span class="popup-label">Investment:</span> ', factory_investment_html(f), "</div>",
-    '<div class="popup-row popup-point"><span class="popup-label">Map point:</span> ',
-    location_point_text(f$location_precision), "</div>",
-    '<div class="popup-row" style="margin-top:6px;"><a href="factories/', f$id, '.html" class="btn-detail">Full Profile →</a></div></div>'
+    popup_point_row(f$location_precision),
+    popup_profile_row(paste0("factories/", f$id, ".html")), "</div>"
   )
 }
 # A site with no coordinates stays in the table but cannot be drawn
@@ -92,15 +84,14 @@ pins <- pins[order(-pins$radius), ]
 
 cancelled <- pins[pins$status == "Cancelled", ]
 live <- pins[pins$status != "Cancelled", ]
-popup_opts <- popupOptions(maxWidth = 320, minWidth = 220, maxHeight = 400)
+popup_opts <- tracker_popup_options()
 
-# maxZoom was 10, about 130 m to the pixel, at which two sites 300 m apart are one
-# dot whatever their coordinates say. The Qingyang sites are that close, so the map
-# has to zoom far enough to separate them rather than move them apart.
-map <- leaflet(options = leafletOptions(minZoom = 3, maxZoom = 16)) %>%
-  addProviderTiles(providers$Esri.WorldGrayCanvas) %>%
-  fitBounds(lng1 = 73, lat1 = 18, lng2 = 135, lat2 = 53) %>%
-  add_boundary_layers()
+# The base map, the popup options and the "Map point" row are shared with labs.qmd
+# and energy.qmd (see R/helpers.R): the zoom ceiling that made two correct
+# coordinates render as one dot was wrong on this map and would have been wrong on
+# the other two. What stays here is what only this map means — a radius that encodes
+# claimed compute and a colour that encodes reported status.
+map <- tracker_map()
 
 # Cancelled sites go underneath, so they never hide a working site in the same city
 if (nrow(cancelled) > 0) {

@@ -29,7 +29,7 @@ Z.ai is the one developer in this file whose money can be read off a market pric
 | **Category** | Independent Lab |
 | **Parent organisation** | None recorded |
 | **Listing status** | Listed |
-| **Based in** | Beijing |
+| **Based in** | Beijing<br/><span class="map-point-note">Map point: a district or park named in a source, not the site. Z.ai's own site gives the address of 北京智谱华章科技股份有限公司 as 北京市海淀区中关村东路1号院9号楼10层 — floor 10 of building 9, yard 1, Zhongguancun East Road, Haidian District. OpenStreetMap carries no feature for that yard or that building, so the coordinate is way 33460500, the Tsinghua Science Park polygon the yard forms part of; reading the yard as part of that polygon is this tracker's, not the company's.</span> |
 | **Headcount** | Not recorded |
 | **Last verified** | 30 Dec 2026 |
 

@@ -29,7 +29,7 @@ MiniMax attributes the benchmark figures on its model card to outside leaderboar
 | **Category** | Independent Lab |
 | **Parent organisation** | None recorded |
 | **Listing status** | Listed |
-| **Based in** | Shanghai |
+| **Based in** | Shanghai<br/><span class="map-point-note">Map point: a district or park named in a source, not the site. 人民日报, republished by 环球网, calls MiniMax "the large-model company registered in Xuhui, Shanghai" (这家注册于上海徐汇的大模型企业) and gives no street. MiniMax's own site carries the public-security filing 沪公网安备31010402337149号 for 上海稀宇科技有限公司, whose 310104 segment is the same district. The coordinate is OpenStreetMap relation 1278188, the Xuhui District centroid.</span> |
 | **Headcount** | Not recorded |
 | **Last verified** | 30 Dec 2026 |
 

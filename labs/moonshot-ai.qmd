@@ -29,7 +29,7 @@ Moonshot publishes a technical report with each Kimi release, and those reports 
 | **Category** | Independent Lab |
 | **Parent organisation** | None recorded |
 | **Listing status** | Not recorded |
-| **Based in** | Beijing |
+| **Based in** | Beijing<br/><span class="map-point-note">Map point: a street named in a source, not the building. 经济日报, republished by 新华网, places Moonshot in "a building on Zhichun Road in Beijing's Haidian District" (走进北京海淀区知春路的一座大厦) and names neither the building nor a number. The coordinate is OpenStreetMap way 144929509, the segment of 知春路 in Haidian's 花园路街道; the road runs some two kilometres, so the point is the road the paper names, not the office.</span> |
 | **Headcount** | Not recorded |
 | **Last verified** | 30 Dec 2026 |
 

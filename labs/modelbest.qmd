@@ -29,7 +29,7 @@ ModelBest builds for the device rather than the data centre, which puts it at th
 | **Category** | Independent Lab |
 | **Parent organisation** | None recorded |
 | **Listing status** | Not recorded |
-| **Based in** | Beijing |
+| **Based in** | Beijing<br/><span class="map-point-note">Map point: the site's own footprint. ModelBest's own site gives its address as 北京市海淀区清华科技园科建大厦3F, floor 3 of the Kejian Building in the Tsinghua Science Park, Haidian District, under the name 北京面壁智能科技股份有限公司. The coordinate is OpenStreetMap way 84733862, the building named 科建大厦 in Haidian; identifying that building with the one the company names is this tracker's, not the company's.</span> |
 | **Headcount** | Not recorded |
 | **Last verified** | 30 Dec 2026 |
 

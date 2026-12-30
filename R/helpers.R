@@ -562,17 +562,25 @@ marker_radius <- function(flops, status) {
 }
 
 # ---- What a map point is. A dot drawn over a city reads as the building, so every
-# pin and every profile page says which of the four kinds of point it is. The phrase
-# is deliberately short; the entry's precision_note carries the evidence. ----
+# pin and every profile page says which kind of point it is. The phrase is
+# deliberately short; the entry's precision_note carries the evidence. ----
 # `city` says "the city" rather than "the prefecture-level city" because the labs layer
 # uses this phrase for Beijing and Shanghai, which are municipalities under the central
-# government and not prefecture-level cities. Both layers read the four terms the same
+# government and not prefecture-level cities. All three layers read the terms the same
 # way; the phrase has to be true of either kind of city for that to hold.
+#
+# `partial` is not a precision. The first four run coarse to fine and answer how
+# closely the point locates the thing; `partial` answers how much of the thing the
+# point leaves out, which is the first caveat a reader of a 东数西算 cluster needs:
+# an approval letter defines a starting area as several separate named places, and
+# the dot sits on one of them. Only data/energy.yml uses it today.
+# Query: grep -c 'precision: "partial"' data/*.yml
 LOCATION_POINT_TEXT <- c(
   city     = "the centroid of the city, not the site",
   district = "a district or park named in a source, not the site",
   street   = "a street named in a source, not the building",
-  facility = "the site's own footprint"
+  facility = "the site's own footprint",
+  partial  = "one of several places a source names, not the whole area"
 )
 
 location_point_text <- function(precision) {
@@ -580,6 +588,66 @@ location_point_text <- function(precision) {
     return(NA_character_)
   }
   unname(LOCATION_POINT_TEXT[[precision]])
+}
+
+# =============================================================================
+# Maps: what three maps genuinely share
+# =============================================================================
+#
+# factories.qmd, labs.qmd and energy.qmd each draw a map, and their marks mean
+# different things: a factory circle encodes claimed compute in its radius and
+# reported status in its colour; a lab pin encodes neither, because nothing about a
+# developer is a quantity this tracker has for all twelve; a cluster pin encodes its
+# hub in its colour and nothing in its radius. Forcing one function over all three
+# would have to take the union of those arguments and would be read three ways.
+#
+# What is shared is the part that was wrong on the factories map until today and
+# would have been wrong on the other two: the base map, and the sentence that says
+# what a pin is. Both live here so that the next fix is made once.
+
+# ---- The base map every page starts from.
+# minZoom/maxZoom are the live defect this fixes. maxZoom was 10 on the factories
+# map, about 130 m to the pixel, at which two correct coordinates 300 m apart render
+# as one dot and the pin underneath cannot be clicked. 16 is roughly 2 m to the
+# pixel. The bounds are mainland China; the boundary layer is the China polygon
+# clipped of India's officially claimed territory (see add_boundary_layers). ----
+tracker_map <- function(min_zoom = 3, max_zoom = 16) {
+  leaflet::leaflet(options = leaflet::leafletOptions(minZoom = min_zoom, maxZoom = max_zoom)) %>%
+    leaflet::addProviderTiles(leaflet::providers$Esri.WorldGrayCanvas) %>%
+    leaflet::fitBounds(lng1 = 73, lat1 = 18, lng2 = 135, lat2 = 53) %>%
+    add_boundary_layers()
+}
+
+# ---- The popup options every map uses. maxHeight makes a long popup scroll inside
+# itself rather than run off the viewport. ----
+tracker_popup_options <- function() {
+  leaflet::popupOptions(maxWidth = 340, minWidth = 220, maxHeight = 400)
+}
+
+# ---- The row that says what this pin is, inside the popup rather than in a caption
+# above the map. A caption is above a map the reader has already scrolled past; the
+# caveat has to travel with the pin that needs it. ----
+popup_point_row <- function(precision) {
+  text <- location_point_text(precision)
+  if (is.na(text)) text <- "not recorded"
+  paste0('<div class="popup-row popup-point"><span class="popup-label">Map point:</span> ',
+         text, "</div>")
+}
+
+# ---- Join names as prose: "A", "A and B", "A, B and C". Used by the sentence each
+# map page prints above its map, saying which of its points are not the thing. It
+# sits here rather than in one page's setup chunk because two pages now need it; it
+# is outside the block kept in step with china-semicon, which has no such sentence. ----
+and_list <- function(x) {
+  if (length(x) <= 1) return(paste(x, collapse = ""))
+  if (length(x) == 2) return(paste(x, collapse = " and "))
+  paste0(paste(x[-length(x)], collapse = ", "), " and ", x[length(x)])
+}
+
+# ---- The link out of the popup to the entry's own page ----
+popup_profile_row <- function(href, label = "Full Profile →") {
+  paste0('<div class="popup-row" style="margin-top:6px;"><a href="', href,
+         '" class="btn-detail">', label, "</a></div>")
 }
 
 # =============================================================================
@@ -903,6 +971,55 @@ model_index_table <- function(df, accelerators_df, labs_df) {
   table
 }
 
+# ---- Marker colour for a lab's category. A lab's category is not a factory's
+# ownership category, so category_color() is the wrong palette and is left alone. ----
+lab_category_color <- function(category) {
+  switch(category,
+    "Independent Lab"      = "#620d3c",
+    "Tech-Giant Programme" = "#1565C0",
+    "Industry Incumbent"   = "#2f6b4a",
+    "Academic/Institute"   = "#f1a222",
+    "#757575"
+  )
+}
+
+# ---- The models one lab has released, newest first, each a link to its page.
+#
+# This is the map's answer to "make the model points clickable". A model is not a
+# place — it is released, not sited — so the only geography the data honestly has is
+# the developer's, and the way to reach a model from a map is through the lab that
+# shipped it.
+#
+# Counts are lopsided: one lab has ten releases and seven have one.
+# Query: table(load_models("data/models.yml")$developer_id)
+# Ten lines of about 20 px sit inside the 400 px popup the tracker uses, so ten are
+# listed in full rather than trimmed to the newest few: a popup that lists three of
+# ten and sends the reader elsewhere for the rest answers the request half way, and
+# the lab page is one click away either side of that choice. `max_shown` is the guard
+# for the lab that eventually ships forty: past it the popup leads with the newest
+# and says how many it is not showing, so the profile link can never be pushed out of
+# reach. No lab reaches it today.
+lab_models_html <- function(models_df, lab_id, prefix = "", max_shown = 12) {
+  rows <- models_df[!is.na(models_df$developer_id) & models_df$developer_id == lab_id, ]
+  if (nrow(rows) == 0) {
+    return('<div class="popup-row"><span class="popup-label">Models tracked:</span> none yet</div>')
+  }
+  # Newest first; a release with no dated row sorts last rather than first
+  rows <- rows[order(rows$release_date, decreasing = TRUE, na.last = TRUE), ]
+  shown <- head(rows, max_shown)
+  dates <- ifelse(is.na(shown$release_date), "", paste0(" <span class=\"popup-muted\">",
+                                                        format(shown$release_date, "%b %Y"), "</span>"))
+  items <- paste0('<li><a href="', prefix, "models/", shown$id, '.html">',
+                  htmltools::htmlEscape(shown$name_en), "</a>", dates, "</li>")
+  label <- if (nrow(rows) == 1) "Model tracked (1)" else paste0("Models tracked (", nrow(rows), ")")
+  more <- if (nrow(rows) > max_shown) {
+    paste0('<div class="popup-row popup-muted">and ', nrow(rows) - max_shown,
+           " more on the lab's page</div>")
+  } else ""
+  paste0('<div class="popup-row"><span class="popup-label">', label, "</span></div>",
+         '<ul class="popup-models">', paste(items, collapse = ""), "</ul>", more)
+}
+
 lab_index_table <- function(df, models_df) {
   releases <- if (nrow(models_df) == 0) character(0) else models_df$developer_id
   rows <- lapply(seq_len(nrow(df)), function(i) {
@@ -1093,6 +1210,11 @@ load_labs <- function(path = "data/labs.yml") {
       listing_status        = l$listing_status %||% NA_character_,
       city                  = l$location$city %||% NA_character_,
       province              = l$location$province %||% NA_character_,
+      # A lab is a pin on labs.qmd's map, on the same columns a factory carries
+      lat                   = l$location$lat %||% NA_real_,
+      lon                   = l$location$lon %||% NA_real_,
+      location_precision    = l$location$precision %||% NA_character_,
+      location_precision_note = l$location$precision_note %||% NA_character_,
       founded               = as.Date(l$founded %||% NA),
       funding               = field_value(l$funding) %||% NA_character_,
       funding_usd_million   = as.numeric(l$funding$usd_million %||% NA),
@@ -1242,9 +1364,76 @@ energy_clusters_html <- function(e) {
       paste0("starting area: ", c$starting_area_en,
              if (is.null(c$starting_area_zh)) "" else paste0(" (", c$starting_area_zh, ")"))
     }
-    paste0("- <strong>", c$name_en, "</strong>", zh, " — ", area)
+    # What the cluster's pin on the map is. The popup says this too; a reader who
+    # arrives at the hub section from the table has not seen the popup.
+    point <- location_point_text((c$location %||% list())$precision)
+    point <- if (is.na(point)) {
+      " <span class=\"map-point-note\">Not on the map: no opened source locates the starting area.</span>"
+    } else {
+      paste0(" <span class=\"map-point-note\">Map point: ", point, ".</span>")
+    }
+    paste0("- <strong>", c$name_en, "</strong>", zh, " — ", area, point)
   }, character(1))
   paste(lines, collapse = "\n")
+}
+
+# ---- One row per data centre cluster, with its hub beside it.
+#
+# The map's unit is the cluster, not the hub. A hub node is a designation over whole
+# provinces — the Yangtze Delta node covers Shanghai, Jiangsu, Zhejiang and Anhui —
+# and a single dot for it would place a designation on a point no instrument puts it
+# on. The clusters are what the approval letters site: each has a named starting
+# area, and that is a place. The hub becomes the pin's colour and its layer.
+#
+# A cluster with no location is kept in the frame with NA coordinates, so a caller
+# can count what is unmapped instead of inferring it from a row that is not there.
+energy_cluster_points <- function(df) {
+  empty <- tibble(hub_id = character(0), hub_name_en = character(0),
+                  name_en = character(0), name_zh = character(0),
+                  starting_area_en = character(0), starting_area_zh = character(0),
+                  province = character(0), lat = numeric(0), lon = numeric(0),
+                  location_precision = character(0), location_precision_note = character(0))
+  if (nrow(df) == 0) return(empty)
+  rows <- list()
+  for (i in seq_len(nrow(df))) {
+    e <- df[i, ]
+    for (cluster in e$clusters[[1]]) {
+      location <- cluster$location %||% list()
+      rows[[length(rows) + 1]] <- tibble(
+        hub_id           = e$id,
+        hub_name_en      = e$name_en,
+        name_en          = cluster$name_en %||% NA_character_,
+        name_zh          = cluster$name_zh %||% NA_character_,
+        starting_area_en = cluster$starting_area_en %||% NA_character_,
+        starting_area_zh = cluster$starting_area_zh %||% NA_character_,
+        province         = cluster$province %||% NA_character_,
+        lat              = location$lat %||% NA_real_,
+        lon              = location$lon %||% NA_real_,
+        location_precision = location$precision %||% NA_character_,
+        location_precision_note = location$precision_note %||% NA_character_
+      )
+    }
+  }
+  if (length(rows) == 0) return(empty)
+  bind_rows(rows)
+}
+
+# ---- Marker colour for a cluster's hub. Eight hubs, eight colours, fixed by id so
+# that adding a hub cannot silently recolour the other seven. ----
+HUB_COLORS <- c(
+  "jingjinji-hub"         = "#620d3c",
+  "yangtze-delta-hub"     = "#1565C0",
+  "greater-bay-area-hub"  = "#2f6b4a",
+  "chengdu-chongqing-hub" = "#f1a222",
+  "inner-mongolia-hub"    = "#6A1B9A",
+  "guizhou-hub"           = "#2f6b6b",
+  "gansu-hub"             = "#a3282d",
+  "ningxia-hub"           = "#8C6D1F"
+)
+
+hub_color <- function(hub_id) {
+  if (is.null(hub_id) || is.na(hub_id) || !hub_id %in% names(HUB_COLORS)) return("#757575")
+  unname(HUB_COLORS[[hub_id]])
 }
 
 # ---- The start-up targets the approval letter set, badged with its grade ----

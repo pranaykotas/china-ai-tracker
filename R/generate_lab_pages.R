@@ -43,7 +43,7 @@ format:
 | **Category** | {category} |
 | **Parent organisation** | {parent} |
 | **Listing status** | {listing} |
-| **Based in** | {based} |
+| **Based in** | {based}{map_point} |
 | **Headcount** | {headcount} |
 | **Last verified** | {last_verified} |
 
@@ -142,6 +142,17 @@ release_list <- function(lab_id) {
   paste(lines, collapse = "\n")
 }
 
+# ---- What this entry's pin on labs.qmd is, and why. A reader who sees a dot takes
+# it for the office, so the page says which kind of point it is and prints the
+# evidence note the data carries. The factory pages do the same; the two generators
+# are per-dataset by design and are not held in step. ----
+map_point_line <- function(l) {
+  phrase <- location_point_text(l$location_precision)
+  if (is.na(phrase)) return("")
+  note <- if (is.na(l$location_precision_note)) "" else paste0(" ", trimws(l$location_precision_note))
+  paste0('<br/><span class="map-point-note">Map point: ', phrase, ".", note, "</span>")
+}
+
 for (i in seq_len(nrow(labs))) {
   l <- labs[i, ]
   has_zh <- !is.na(l$name_zh) && l$name_zh != l$name_en
@@ -176,6 +187,7 @@ for (i in seq_len(nrow(labs))) {
     money = money_section(l),
     compute = compute_section(l),
     release_list = release_list(l$id),
+    map_point = map_point_line(l),
     source_links = source_lines(l$sources[[1]])
   )
 

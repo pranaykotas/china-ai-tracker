@@ -16,6 +16,8 @@ accelerators <- load_accelerators("data/accelerators.yml")
 
 One entry per release. `developer_id` joins each release to a lab, and `trained_on` joins it to an accelerator SKU where the developer named one. Most do not.
 
+There is no map on this page, and there will not be one. A model is released, not sited: the only place a release has is its developer's, and putting a model on a map would invent a geography the data does not hold. The [labs map](labs.qmd#map) is where releases meet geography — each pin lists that developer's releases, every one a link back to this layer.
+
 **Read the grey points as missing evidence, not as a finding.** A release with no disclosed training hardware tells you nothing about what trained it. The chart shades those points explicitly rather than leaving them out, because a timeline that showed only the disclosed runs would imply the rest were Nvidia.
 
 ```{r shade-counts, echo=FALSE, results="asis", eval=nrow(models) > 0}

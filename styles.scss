@@ -395,3 +395,16 @@ a:hover {
 }
 
 .facility-popup .popup-point { font-size: 0.85em; color: $ink-50; }
+
+/* A lab popup lists that lab's releases, one line each, every one a link to the
+   model's page. Ten lines is the most any lab needs today; the list stays inside
+   the popup's maxHeight rather than pushing the profile link out of reach. */
+.facility-popup .popup-models {
+  margin: 2px 0 6px 0;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.facility-popup .popup-models li { margin-bottom: 1px; }
+
+.facility-popup .popup-muted { font-size: 0.85em; color: $ink-50; }

@@ -6,16 +6,79 @@ description: "The 东数西算 national hub nodes and their data centre clusters
 
 ```{r setup, include=FALSE}
 source("R/helpers.R")
+library(leaflet)
 library(DT)
 
 energy <- load_energy("data/energy.yml")
 factories <- load_factories("data/factories.yml")
 policy <- load_policy("data/policy.yml")
+
+clusters <- energy_cluster_points(energy)
+# Counted, never asserted: every one of these numbers changes the moment a cluster
+# gains or loses a coordinate.
+# Query: nrow(energy_cluster_points(load_energy("data/energy.yml")))
+n_clusters <- nrow(clusters)
+mapped <- clusters[!is.na(clusters$lat) & !is.na(clusters$lon), ]
+n_mapped <- nrow(mapped)
+# Query: table(energy_cluster_points(load_energy("data/energy.yml"))$location_precision)
+n_partial <- sum(mapped$location_precision == "partial", na.rm = TRUE)
+unmapped_names <- clusters$name_en[is.na(clusters$lat) | is.na(clusters$lon)]
+
+unmapped_sentence <- if (n_mapped == n_clusters) {
+  paste0("All ", n_clusters, " clusters carry a point.")
+} else {
+  paste0(n_clusters - n_mapped, " of the ", n_clusters,
+         " clusters carry no point and are not drawn: ", and_list(unmapped_names),
+         ". No source opened for this file locates the starting area, and a dot ",
+         "nobody can stand behind is worse than a gap.")
+}
 ```
 
 Layer one of the frame. An entry here is a national hub node of the 全国一体化算力网络 (the national integrated computing network) or a data centre cluster inside one, never an individual power plant. The megawatts drawn by a particular site live on that site's own page in the [AI factories](factories.qmd) layer, and are usually inferred.
 
 Each hub was approved by a reply letter from the NDRC, the Cyberspace Administration of China, MIIT and the National Energy Administration. Those letters are the source for everything on this page. They set the clusters, draw the starting-area boundary, and fix two targets: a cap on power usage effectiveness and a floor on how full the racks must be. **They state no installed capacity and no generation mix, so none is recorded here.** The four hubs approved in December 2021 carry a PUE target below 1.2; the four approved in February 2022 carry one of up to 1.25.
+
+## Map
+
+**The points are the clusters, not the hubs.** A national hub node is a designation over whole provinces — the Yangtze River Delta node covers Shanghai, Jiangsu, Zhejiang and Anhui — so a single dot for one would put an instrument on a spot no instrument names. What the approval letters actually site is the data centre cluster, each with a named starting area. Colour shows which hub a cluster belongs to. Click a point for its starting area and its hub's targets.
+
+`r unmapped_sentence` A point is still an approximation of a cluster, and often a coarse one: `r n_partial` of the `r n_mapped` drawn sit on **one of the several places** their approval letter names, because a letter typically sets a starting area at three separate counties or districts. Those pins say so, and each cluster's `precision_note` in `data/energy.yml` names the places left undrawn and how far off they are.
+
+```{r map, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(mapped) > 0}
+popup <- function(c) {
+  area <- if (is.na(c$starting_area_en)) "not recorded" else {
+    paste0(c$starting_area_en,
+           if (is.na(c$starting_area_zh)) "" else paste0(" · ", c$starting_area_zh))
+  }
+  paste0(
+    '<div class="facility-popup"><h4>', c$name_en, "</h4>",
+    if (is.na(c$name_zh)) "" else paste0('<span class="zh-name">', c$name_zh, "</span><br/>"),
+    '<div class="popup-row"><span class="popup-label">Hub:</span> ', c$hub_name_en, "</div>",
+    '<div class="popup-row"><span class="popup-label">Starting area:</span> ', area, "</div>",
+    popup_point_row(c$location_precision),
+    # The hub sections below carry an explicit id, so this anchor cannot drift with
+    # a heading that holds a Chinese name
+    popup_profile_row(paste0("#", c$hub_id), "What this hub was asked to do →"), "</div>"
+  )
+}
+mapped$popup <- vapply(seq_len(nrow(mapped)), function(i) popup(mapped[i, ]), character(1))
+mapped$color <- unname(vapply(mapped$hub_id, hub_color, character(1), USE.NAMES = FALSE))
+
+hubs_drawn <- energy[energy$id %in% mapped$hub_id, ]
+tracker_map() %>%
+  addCircleMarkers(
+    data = mapped, lng = ~lon, lat = ~lat, radius = 8,
+    color = ~color, fillColor = ~color, fillOpacity = 0.8, weight = 1.5,
+    popup = ~popup, popupOptions = tracker_popup_options(), label = ~name_en
+  ) %>%
+  addLegend(
+    position = "bottomright", title = "Hub node",
+    colors = unname(vapply(hubs_drawn$id, hub_color, character(1))),
+    labels = hubs_drawn$name_en
+  )
+```
+
+Nothing on this map is sized: a cluster has no installed compute of its own, and the approval letters state none. The sites that have been built inside these clusters, with the compute each discloses, are on the [AI factories](factories.qmd) map.
 
 ```{r table, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(energy) > 0}
 table_data <- energy_index_table(energy, factories)
@@ -36,7 +99,9 @@ datatable(
 ```{r roles, echo=FALSE, results="asis", eval=nrow(energy) > 0}
 for (i in seq_len(nrow(energy))) {
   e <- energy[i, ]
-  cat("### ", e$name_en, " · ", e$name_zh, "\n\n", sep = "")
+  # The explicit id is what the map popups anchor to; a heading holding a Chinese
+  # name would otherwise get an id nobody can predict from the data.
+  cat("### ", e$name_en, " · ", e$name_zh, " {#", e$id, "}\n\n", sep = "")
   cat(graded_claim_html(e$role, e$role_grade, e$role_claimant, e$role_inference_note),
       "\n\n", sep = "")
   cat("**Designated:** ",

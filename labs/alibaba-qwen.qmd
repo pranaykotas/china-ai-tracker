@@ -29,7 +29,7 @@ In the copy of Epoch AI's notable-models dataset read on 28 December 2026, Aliba
 | **Category** | Tech-Giant Programme |
 | **Parent organisation** | Alibaba |
 | **Listing status** | Not recorded |
-| **Based in** | Hangzhou, Zhejiang |
+| **Based in** | Hangzhou, Zhejiang<br/><span class="map-point-note">Map point: the site's own footprint. This is Alibaba's location, not the Qwen programme's: Alibaba publishes no address for Qwen. Alibaba's fiscal 2022 annual report states that "the principal executive offices of our main operations are located at 969 West Wen Yi Road, Yu Hang District, Hangzhou 311121". Its fiscal 2025 Form 20-F does not repeat that: the cover gives 26/F Tower One, Times Square, Causeway Bay, Hong Kong as the address of principal executive offices, and in the text of that filing the word Hangzhou appears only in the names of VIE agreements and in references to Ant Group. The coordinate is OpenStreetMap node 12691357678, 阿里巴巴西溪园区 on 文一西路 in Yuhang District, which is the campus the 2022 sentence addresses.</span> |
 | **Headcount** | Not recorded |
 | **Last verified** | 30 Dec 2026 |
 

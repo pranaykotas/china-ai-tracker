@@ -29,7 +29,7 @@ The food-delivery company became a frontier model developer, and then made the l
 | **Category** | Tech-Giant Programme |
 | **Parent organisation** | Meituan |
 | **Listing status** | Not recorded |
-| **Based in** | Beijing |
+| **Based in** | Beijing<br/><span class="map-point-note">Map point: a street named in a source, not the building. This is Meituan's location, not the LongCat team's: Meituan publishes no separate address for it. Meituan's 2025 annual report gives the head office and principal place of business in China as "Block B&C, Hengjiweiye Building, No. 4 Wang Jing East Road, Chaoyang District, Beijing 100102". OpenStreetMap carries no feature for that building, so the coordinate is way 435480702, the segment of 望京东路 in Chaoyang that carries the same postcode, 100102.</span> |
 | **Headcount** | Not recorded |
 | **Last verified** | 30 Dec 2026 |
 

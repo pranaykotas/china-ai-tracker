@@ -198,3 +198,55 @@ test_that("the register note counts the recommending units it describes", {
   expect_match(seed_register$note, "separately-planned city")
   expect_false(grepl("in every row", seed_register$note))
 })
+
+# ---- The energy map: the cluster is the unit, never the hub ----
+
+test_that("no hub carries a coordinate and every cluster does", {
+  # A hub node is a designation over whole provinces. A single dot for one would be
+  # a worse lie than no map, so load_energy has no lat/lon column at all.
+  expect_false(any(c("lat", "lon") %in% names(seed_energy)))
+
+  points <- energy_cluster_points(seed_energy)
+  expect_equal(nrow(points), 10)
+  expect_equal(sum(!is.na(points$lat) & !is.na(points$lon)), 10)
+  expect_setequal(unique(points$hub_id), seed_energy$id)
+})
+
+test_that("every cluster point says what it is and no two share a coordinate", {
+  points <- energy_cluster_points(seed_energy)
+  expect_true(all(points$location_precision %in% names(LOCATION_POINT_TEXT)))
+  expect_true(all(nzchar(trimws(points$location_precision_note))))
+  expect_equal(anyDuplicated(paste(points$lat, points$lon)), 0L)
+})
+
+test_that("a starting area of several places is marked partial, not district", {
+  # Query: table(energy_cluster_points(load_energy("data/energy.yml"))$location_precision)
+  points <- energy_cluster_points(seed_energy)
+  multi <- grepl("、", points$starting_area_zh)
+  expect_equal(points$location_precision[multi],
+               rep("partial", sum(multi)))
+  expect_match(location_point_text("partial"), "not the whole area")
+})
+
+test_that("a cluster with no location keeps its row with NA coordinates", {
+  bare <- seed_energy[1, ]
+  bare$clusters <- list(list(list(name_en = "Unlocatable cluster")))
+  points <- energy_cluster_points(bare)
+  expect_equal(nrow(points), 1)
+  expect_true(is.na(points$lat))
+  expect_true(is.na(points$location_precision))
+})
+
+test_that("each hub gets its own marker colour and an unknown id a grey", {
+  colours <- vapply(seed_energy$id, hub_color, character(1))
+  expect_equal(length(unique(colours)), nrow(seed_energy))
+  expect_equal(hub_color("mars-hub"), "#757575")
+  expect_equal(hub_color(NA_character_), "#757575")
+})
+
+test_that("energy_cluster_points returns the same columns for an empty dataset", {
+  full <- energy_cluster_points(seed_energy)
+  empty <- energy_cluster_points(seed_energy[0, ])
+  expect_equal(nrow(empty), 0)
+  expect_equal(names(empty), names(full))
+})
