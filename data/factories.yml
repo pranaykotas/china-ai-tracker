@@ -58,13 +58,17 @@
 #   investment totals: announced compute that was never installed is not capacity.
 #
 # Accelerators: a block is filled only where a cited source ties a named SKU to the site.
-#   Six of the seven entries below carry none, because their sources name no chip: the
-#   Hohhot entry's sources give a domestic percentage and no part, the Yangquan entry's
-#   hedges that an "XPU" share "should mainly refer to" Kunlun, and the three Qingyang
-#   entries and the Guanggu one describe buildings, racks and megawatts only. Wuhan carries
-#   one at inferred grade, with the derivation in its inference_note: the source names the
-#   system, and the system has one published chip. A guessed sku_id would be worse than an
-#   honest gap.
+#   Eleven of the thirteen entries below carry none, because their sources name no chip:
+#   the Hohhot entry's sources give a domestic percentage and no part, the Yangquan entry's
+#   hedges that an "XPU" share "should mainly refer to" Kunlun, the three Qingyang entries
+#   and the Guanggu one describe buildings, racks and megawatts only, and the Huailai,
+#   Zhongwei, Gui'an, Zhengzhou and Shenzhen entries say 国产 or 全国产 — a statement about
+#   where a chip was made, not a part number, which this file will not turn into one. Two
+#   carry a block. Shaoguan's is the stronger: 科技日报 names 昇腾910C, counts 11,520 cards
+#   and states the compute they add to, so the block is graded press with that paper as
+#   claimant. Wuhan's is at inferred grade, with the derivation in its inference_note: the
+#   source names the system, and the system has one published chip. A guessed sku_id would
+#   be worse than an honest gap.
 
 factories:
 
@@ -225,7 +229,11 @@ factories:
     narrative:
       significance: >-
         On the figures reported for them, the largest of the sites this dataset records as
-        operating, and the one carrying the strongest domestic-silicon claim. Two entries
+        operating. It no longer carries the file's strongest domestic-silicon claim, and
+        the two kinds of claim are worth keeping apart: China Mobile's is the broadest, a
+        share of this site's chips, but it names no part, while the Shaoguan entry's
+        source names 昇腾910C and counts 11,520 of them, which is the only press-graded
+        accelerator block in the file. Two entries
         here carry a bigger number and neither is comparable: Qingyang Unicom's is a design
         target for a site under construction and Guanggu's was cancelled. Two more Qingyang sites are recorded as operating with no installed-compute figure,
         because what has been published for them is a ceiling on what their halls could
@@ -687,3 +695,508 @@ factories:
       - url: "https://www.news.cn/20261215/fddb39dce8db492a86f9738a79cd4ea0/c.html"
         title: "智算如何再造西部城市产业版图——“算力西行”走访调研（经济参考报，新华网转载）"
         date: "2026-12-15"
+
+  - id: shaoguan-ct-gba-aicc
+    name_en: "China Telecom Guangdong-Hong Kong-Macau Greater Bay Area Intelligent Computing Centre"
+    name_zh: "中国电信粤港澳大湾区智能算力中心"
+    name_pinyin: "Zhōngguó Diànxìn Yuègǎng'ào Dàwānqū Zhìnéng Suànlì Zhōngxīn"
+    operator_en: "China Telecom"
+    operator_zh: "中国电信"
+    partners:
+      - "Huawei (华为技术有限公司)"
+      - "Alibaba Cloud Intelligence Group (阿里云智能集团), on the 真武 cluster only"
+    location:
+      city: "Shaoguan"
+      province: "Guangdong"
+      lat: 24.90122
+      lon: 113.57534
+      precision: "district"
+      precision_note: >-
+        韶关市融媒体中心, in a 3 April 2026 report carried by 澎湃新闻, places the centre in
+        韶关数据中心集群浈江产业园 — the Zhenjiang industrial park of the Shaoguan data
+        centre cluster — and gives no street or number; 科技日报 names only 广东韶关. The
+        point is the centroid of OpenStreetMap's boundary for 浈江区 (relation 3203993),
+        so it is the district and not the park, and certainly not the building. An
+        Overpass query of OpenStreetMap on 30 December 2026 across 韶关市 for features
+        named 数据中心, 算力 or 智算 returned 华南数谷智算中心 (way 1474786000) and
+        粤北云数据中心 (way 1470175353) and no feature carrying this centre's name, so
+        neither of those was adopted: reading either as this entry's site would be a
+        guess, and the district centroid is the honest point.
+    type: "Intelligent Computing Centre"
+    category: "State-Backed"
+    hub: greater-bay-area-hub
+    status:
+      value: "Operational"
+      evidence_grade: "press"
+      claimant: "科技日报"
+    compute:
+      claimed_flops_p: 9000
+      precision: "unspecified"
+      evidence_grade: "press"
+      claimant: "科技日报"
+    accelerators:
+      - sku_id: "ascend-910c"
+        count: 11520
+        evidence_grade: "press"
+        claimant: "科技日报"
+    utilisation:
+      state: "Reported operating"
+      evidence_grade: "press"
+      claimant: "科技日报"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The first entry in this file to sit in the Greater Bay Area hub, and the only one
+        whose accelerator block names a part, a count and a press source rather than being
+        derived: 科技日报 reported on 14 July 2026 that the cluster launched there runs
+        华为昇腾910C全国产加速卡 throughout, in 30 超节点 totalling 11,520 cards for
+        9,000 P. That is a statement about one cluster inside the centre and not about the
+        centre as a whole, which matters here more than at most sites, because a second
+        cluster was launched in the same building three months earlier on different
+        silicon. The figure in the compute field is therefore a floor for this site: the
+        centre's installed compute is the 9,000 P plus whatever the 真武 cluster holds,
+        and no source read publishes the latter. The figure is a component of the city's,
+        not a restatement of it — 科技日报 put Shaoguan's installed intelligent compute at
+        40,000 P in the same report, across five 万卡 clusters in production. No investment
+        figure has been published for this centre, so the entry carries none, and no
+        precision is stated for the 9,000 P.
+      what_it_runs: >-
+        科技日报 reported on 14 July 2026 that the 粤港澳大湾区首个"国芯训国模"昇腾万卡智算集群
+        had gone live in Shaoguan, positioned as a 全国产自主可控大模型专属科研算力底座 — a
+        fully domestic research compute base reserved for large-model work — and that it is
+        meant to close Guangdong's gap in training compute for very large parameter counts.
+        China Telecom's general manager 刘桂清 described it at the launch as the group's
+        strategic research infrastructure; Huawei's executive director 杨超斌 spoke to the
+        hardware. Separately, 韶关市融媒体中心 reported on 3 April 2026, in a piece carried
+        by 澎湃新闻, that China Telecom's Guangdong company and Alibaba Cloud Intelligence
+        Group had brought online at this same centre the Greater Bay Area's first
+        全栈自研 "真武" 万卡智算集群, built on Alibaba's own chip, cloud platform and model
+        stack; that report gives no compute figure and names no chip model, so nothing from
+        it enters a numeric field here.
+    sources:
+      - url: "https://www.news.cn/liangzi/20260714/0ff87269b209498d897b943fab15558f/c.html"
+        title: "粤港澳大湾区首个“国芯训国模”昇腾万卡智算集群上线（科技日报，新华网转载）"
+        date: "2026-07-14"
+      - url: "https://m.thepaper.cn/newsDetail_forward_32897180"
+        title: "粤港澳大湾区首个“真武”万卡智算集群发布活动举行（韶关市融媒体中心，澎湃新闻转载）"
+        date: "2026-04-03"
+      - url: "https://www.stdaily.com/web/gdxw/2026-01/27/content_466723.html"
+        title: "广东韶关：举全市之力打造“智算之城”（科技日报）"
+        date: "2026-01-27"
+
+  - id: huailai-heyin-park
+    name_en: "Heyin Data (Huailai) Technology Industrial Park"
+    name_zh: "合盈数据（怀来）科技产业园"
+    name_pinyin: "Héyíng Shùjù (Huáilái) Kējì Chǎnyèyuán"
+    operator_en: "Heyin Data"
+    operator_zh: "合盈数据"
+    partners: []
+    location:
+      city: "Zhangjiakou"
+      province: "Hebei"
+      lat: 40.33428
+      lon: 115.85782
+      precision: "facility"
+      precision_note: >-
+        新华社 places the park in 张家口市 and in 怀来县 and gives no street or number. The
+        point is the centroid of OpenStreetMap's industrial area named
+        合盈数据(怀来)科技产业园 (way 1598723328), which carries the park's name exactly as
+        this entry does. OpenStreetMap carries 腾讯怀来瑞北云计算数据中心 (way 1549881539)
+        and 河北秦淮数据存瑞基地 (way 1572473350) as separate features in the same county,
+        so the three Huailai campuses are three points in that database and not one.
+    type: "Intelligent Computing Centre"
+    category: "Private"
+    hub: jingjinji-hub
+    status:
+      value: "Operational"
+      evidence_grade: "press"
+      claimant: "新华社"
+    compute:
+      claimed_flops_p: null
+      precision: "unspecified"
+      no_figure_reason: >-
+        新华社 publishes no compute figure for the park. What it does give is an installed
+        IT capacity of 700 MW, more than 200,000 servers and more than 250,000 standard
+        racks, and the phrase 华北地区较大的单体AI算力集群. A server count is not a FLOPS
+        figure and this tracker will not convert one into the other, so the field is left
+        empty rather than filled by arithmetic.
+      evidence_grade: "press"
+    power:
+      capacity_mw: 700
+      pue: null
+      evidence_grade: "press"
+      claimant: "新华社"
+      note: >-
+        新华社's 已投运IT容量达700兆瓦 — IT capacity in operation, not grid connection and
+        not total draw. IT load excludes cooling and other non-IT demand, so this is a
+        floor for the site's electrical demand. It is the largest power figure in this
+        file and the only one a source states of capacity already in operation rather than
+        of a design: the Qingyang figures are designed IT loads and are graded inferred
+        for that reason.
+    utilisation:
+      state: "Reported operating"
+      evidence_grade: "press"
+      claimant: "新华社"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The first entry in this file to sit in the Beijing-Tianjin-Hebei hub, whose single
+        cluster is Zhangjiakou, and the clearest case here of a site that is large in
+        megawatts and silent in FLOPS. 新华社 reported on 9 April 2026 that phase one was
+        completed and entered production in December 2025 after five years of
+        construction, calling the park 华北地区较大的单体AI算力集群 — a relatively large
+        single AI compute cluster for north China — and saying it can absorb Beijing's
+        overflow of real-time internet, financial and AI training work, which is the
+        function the hub's approval letter assigns the Zhangjiakou cluster. The park is
+        privately operated, which makes it the second private entry here after Baidu's
+        Yangquan site. No investment figure has been published for it, so the entry
+        carries none, and no accelerator is named.
+      what_it_runs: >-
+        新华社 reported that the park works with local power companies on a
+        新型算力基础设施+绿色能源 model: it is tied at scale to local wind and solar
+        stations, its electricity draw is adjusted dynamically, and when generation is
+        unsteady the site shifts real-time compute tasks using storage. The same report
+        puts Zhangjiakou as a whole at 49 data centres built and 810,000 standard racks in
+        operation, and names 秦淮数据集团总部基地, also in 怀来县, at more than 200 MW of IT
+        capacity in operation and under construction — a separate campus, not recorded
+        here, because the report attaches no AI compute claim to it. No chip, vendor or
+        accelerator count is named for this park.
+    sources:
+      - url: "https://www.news.cn/local/20260409/cc83e167d55f4b199f3254decd54d504/c.html"
+        title: "河北张家口：算力和电力协同发展（新华社）"
+        date: "2026-04-09"
+
+  - id: zhongwei-cmcc-dc
+    name_en: "China Mobile (Ningxia Zhongwei) Data Centre"
+    name_zh: "中国移动（宁夏中卫）数据中心"
+    name_pinyin: "Zhōngguó Yídòng (Níngxià Zhōngwèi) Shùjù Zhōngxīn"
+    operator_en: "China Mobile"
+    operator_zh: "中国移动"
+    partners: []
+    location:
+      city: "Zhongwei"
+      province: "Ningxia Hui Autonomous Region"
+      lat: 37.18981
+      lon: 104.98544
+      precision: "district"
+      precision_note: >-
+        科技日报 places the centre in 中卫 and no closer, with no district, township,
+        street or number. An Overpass query of OpenStreetMap on 30 December 2026 across
+        中卫市 for features tagged telecom=data_center or named 数据中心, 智算, 云计算 or
+        云基地 returned one node, 云计算大数据发展局, which is a government office and not
+        this site, so no OpenStreetMap feature could be adopted. The point is the centroid
+        of OpenStreetMap's boundary for 沙坡头区 (relation 2793620), the urban district of
+        Zhongwei in which the city's data centre parks sit; the prefecture boundary
+        (relation 2793622) centroid was rejected because it falls far south of the city,
+        in 海原 territory. The point is a district centroid in open desert terrain and is
+        not the building.
+    type: "National Hub Node"
+    category: "State-Backed"
+    hub: ningxia-hub
+    status:
+      value: "Operational"
+      evidence_grade: "press"
+      claimant: "科技日报"
+    compute:
+      claimed_flops_p: null
+      precision: "unspecified"
+      no_figure_reason: >-
+        科技日报 publishes no installed compute figure for the site. What it gives instead
+        is a capability: 可提供98.5万标准机架能力，支撑2.5GW算力规模 — 985,000 standard
+        racks' worth of capability supporting a 2.5 GW compute scale. That is a statement
+        about what the campus can provide, not a count of what is installed, and the
+        2.5 GW is a power figure rather than a FLOPS one, so neither the compute field nor
+        the power field takes it. The one FLOPS figure in the report is 完成全国首次
+        10PFLOPS以上算力跨省调度 — the size of a scheduling transfer, not of this site.
+      evidence_grade: "press"
+    utilisation:
+      state: "Reported operating"
+      evidence_grade: "press"
+      claimant: "科技日报"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The first entry in this file to sit in the Ningxia hub, whose single cluster is
+        Zhongwei, and a site recorded here for what it is used for rather than for a
+        number: 科技日报 reported on 24 December 2026 that it has served 37 leading firms
+        including 美团, 腾讯, 阿里 and 字节跳动, and that China Mobile built on it Ningxia's
+        first market-facing intelligent computing platform, on an all-InfiniBand fabric.
+        Its scale is published as a capability and not as installed capacity, which is why
+        the compute field is empty and the reason is written into it. No investment figure
+        has been published and no accelerator is named.
+      what_it_runs: >-
+        科技日报 reported that the campus 可提供98.5万标准机架能力，支撑2.5GW算力规模, that
+        several machine halls were under construction simultaneously when the reporter
+        visited, and that a single hall building is delivered in five to eight months. It
+        also reported that in September 2026 China Mobile's 算网大脑 connected the virtual
+        power plant platforms of the Fujian and Ningxia grids and completed what it called
+        the country's first cross-provincial scheduling of more than 10 PFLOPS, moving
+        work from Fuzhou and Xiamen data centres to Zhongwei under the 闽数宁算 arrangement.
+        That figure is the size of a transfer and not of this site, and is recorded here
+        rather than in a field for that reason.
+    sources:
+      - url: "https://www.stdaily.com/web/gdxw/2026-12/24/content_635461.html"
+        title: "沙海十年，算力奔涌（科技日报）"
+        date: "2026-12-24"
+
+  - id: guian-guizhou-hub-centre
+    name_en: "National Integrated Computing Network (Guizhou) Main Hub Centre"
+    name_zh: "全国一体化算力网络国家（贵州）主枢纽中心"
+    name_pinyin: "Quánguó Yītǐhuà Suànlì Wǎngluò Guójiā (Guìzhōu) Zhǔ Shūniǔ Zhōngxīn"
+    operator_en: "Gui'an New Area Data Service Technology Co., Ltd"
+    operator_zh: "贵安新区数据服务科技有限公司"
+    partners: []
+    location:
+      city: "Gui'an New Area, Guiyang"
+      province: "Guizhou"
+      lat: 26.46879
+      lon: 106.48309
+      precision: "district"
+      precision_note: >-
+        贵阳网·甲秀新闻 places the centre 位于贵安新区 and gives no park, street or number.
+        An Overpass query of OpenStreetMap on 30 December 2026 across the Gui'an area for
+        features named 数据中心, 智算, 超算 or 算力 returned 腾讯贵安七星数据中心
+        (way 958847154), which is a different operator's site, and no feature carrying
+        this centre's name. The point is the place node OpenStreetMap publishes for
+        贵安新区 (node 8078950256), so it is the new area's own marker and not the
+        building; Gui'an New Area runs to roughly 1,795 km², so the point locates the
+        district and nothing finer.
+    type: "Intelligent Computing Centre"
+    category: "State-Backed"
+    hub: guizhou-hub
+    status:
+      value: "Operational"
+      evidence_grade: "press"
+      claimant: "贵阳网·甲秀新闻"
+    compute:
+      claimed_flops_p: null
+      precision: "unspecified"
+      no_figure_reason: >-
+        贵阳网·甲秀新闻 publishes 规划建设374P算力和50PB存力资源池 — a planned compute and
+        storage pool of 374 P and 50 PB. A planned pool is not installed compute, and the
+        report's only figures for what exists are racks: 1,649 standard racks built, 595
+        energised and in operation, an overall online rate of about 36 per cent. The field
+        is left empty rather than filled with the plan.
+      evidence_grade: "press"
+    investment:
+      total_rmb_100m: 10
+      total_usd_million: null
+      source: "Not disclosed"
+      basis: "planned"
+      scope: "site"
+      evidence_grade: "press"
+      claimant: "贵阳网·甲秀新闻"
+      note: >-
+        该项目总投资10亿元 — the project's total investment, which covers the site and so
+        enters the planned investment total. The basis is planned rather than spent
+        because the same report puts investment progress at 已完成超57%投资进度, more than
+        57 per cent complete, which is a statement that most but not all of the money has
+        gone out. Promoting it to spent on that sentence would overstate it by the
+        remainder.
+    utilisation:
+      state: "Reported operating"
+      evidence_grade: "press"
+      claimant: "贵阳网·甲秀新闻"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The first entry in this file to sit in the Guizhou hub, whose single cluster is
+        Gui'an, and the only entry here whose operator has published a rack-level
+        occupancy figure alongside its build figures rather than instead of them. 贵阳网·甲秀新闻
+        reported on 21 August 2025, in a piece carried by 中国日报中文网, that the centre
+        runs on a 前店后厂 model — a shop front over a works behind — that it had served
+        more than 60 universities and firms in education, finance, medicine and the
+        internet, and that signed orders had passed ¥155 million. Its published compute is
+        a planned pool and not installed capacity, which is why the compute field is empty
+        and says so. The entry's date is its weak point and is stated rather than hidden:
+        the strongest account found of this named centre is from August 2025, and nothing
+        read since reports it again by name.
+      what_it_runs: >-
+        贵阳网·甲秀新闻 reported that the project plans a 374 P compute and 50 PB storage
+        pool, that 1,649 standard racks had been built of which 595 were energised and in
+        operation, an online rate of about 36 per cent, and that the operator's division
+        head 李升阳 said the company would build a further 400 P 国产算力中心 that year.
+        He also described two projects then under construction: the first phase of a
+        national hub secure-compute data industry demonstration project, completed in
+        July 2025 with a second phase to start in September at a total investment of about
+        ¥80 million, and a contracted build of a national large-model broadcasting data
+        centre for 贵州广电集团, entered in July and expected to finish in October. The
+        services named are large-model training, inference deployment, computer vision and
+        medical image analysis. No chip, vendor or accelerator count is named.
+    sources:
+      - url: "https://cn.chinadaily.com.cn/a/202508/21/WS68a72077a3104ba1353fe1e5.html"
+        title: "全国一体化算力网络国家（贵州）主枢纽中心签约订单总额突破1.55亿元（贵阳网·甲秀新闻，中国日报中文网转载）"
+        date: "2025-08-21"
+      - url: "https://paper.people.com.cn/rmrb/pc/content/202603/24/content_30147006.html"
+        title: "贵州算力市场化率已超90%（人民日报）"
+        date: "2026-03-24"
+
+  - id: zhengzhou-sugon-8000
+    name_en: "Sugon 8000 AI supercluster, National Supercomputing Internet Zhengzhou core node"
+    name_zh: "曙光8000（国家超算互联网郑州核心节点）"
+    name_pinyin: "Shǔguāng 8000 (Guójiā Chāosuàn Hùliánwǎng Zhèngzhōu Héxīn Jiédiǎn)"
+    operator_en: "Sugon (Dawning Information Industry Co., Ltd)"
+    operator_zh: "中科曙光"
+    partners: []
+    location:
+      city: "Zhengzhou"
+      province: "Henan"
+      lat: 34.80598
+      lon: 113.75939
+      precision: "facility"
+      precision_note: >-
+        人民日报 places the supercluster in 郑州 and no closer, saying it was commissioned
+        and 同步接入国家超算互联网郑州核心节点 — connected at the same time to the Zhengzhou
+        core node of the national supercomputing internet. The point is the centroid of
+        OpenStreetMap's feature named 国家超算互联网核心节点 (way 1243684282), tagged
+        telecom=data_center. Reading that node's building as this system's site is this
+        tracker's identification and not a statement in the report: 接入 is a connection,
+        not an address, and the system could be housed elsewhere and linked in. An
+        Overpass query of OpenStreetMap across 郑州市 on 30 December 2026 for features
+        named 曙光 returned only roads.
+    type: "Research"
+    category: "State-Backed"
+    hub: null
+    status:
+      value: "Operational"
+      evidence_grade: "press"
+      claimant: "人民日报"
+    compute:
+      claimed_flops_p: null
+      precision: "unspecified"
+      no_figure_reason: >-
+        人民日报 publishes no FLOPS figure for 曙光8000. What it gives is a card scale —
+        我国首个全国产10万卡人工智能超集群, the country's first all-domestic 100,000-card AI
+        supercluster — and a throughput: more than 150,000 jobs a day on average in its
+        first week at full load, with a single-day peak above 500,000. Converting a card
+        count into FLOPS would require a per-card figure the report does not give and a
+        precision it does not state, so the field is left empty.
+      evidence_grade: "press"
+    utilisation:
+      state: "Reported operating"
+      evidence_grade: "press"
+      claimant: "人民日报"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        On the card count reported for it, the largest AI system in this file, and a
+        deliberate counterweight to the assumption that China's AI build-out happens
+        inside the eight 东数西算 hubs: Zhengzhou sits in none of them. 人民日报 reported
+        on 27 July 2026 that 曙光8000 had been commissioned as the country's first
+        all-domestic 100,000-card AI supercluster and connected to the national
+        supercomputing internet's Zhengzhou core node, which it described as taking
+        China's compute infrastructure into the 100,000-card deployment stage. It is
+        recorded with no compute figure because the report publishes none, and with no
+        accelerator because it names no chip: 全国产 is a statement about provenance, not
+        a part number, and this file does not turn one into the other. No investment
+        figure has been published, and 人民日报 names 中科曙光 as the system's maker
+        without naming an operator, so the operator field carries the maker and this
+        sentence says so.
+      what_it_runs: >-
+        人民日报 reported that the system ran at full load in its first week, averaging
+        more than 150,000 jobs a day with a single-day peak above 500,000, across
+        large-model training, high-throughput inference and scientific computing, and that
+        it had completed deep adaptation for more than 300 priority applications across
+        over 20 industries. 中科曙光 senior vice-president 李斌 described its technical
+        route as 超智融合, unifying high-precision scientific computing and low-precision
+        intelligent computing in one system covering FP64 down to FP32, FP16, FP8 and
+        lower with mixed-precision calls — which is the clearest statement of precision
+        anywhere in this file and is also the reason no single precision is recorded
+        against it. 曙光数创 senior vice-president 张鹏 said the whole of the compute
+        equipment is immersed in fluorinated liquid for cooling. The report gives the
+        engineering scale as 3 billion electronic components, more than 1,600 km of
+        interconnect cabling and a 1,500-tonne system weight. It also reports that the
+        national supercomputing internet, online since April 2024, had aggregated more
+        than 3.5 million CPU cores and 250,000 accelerator cards and passed 1.4 million
+        users; those are the platform's figures and not this site's.
+    sources:
+      - url: "https://www.news.cn/liangzi/20260727/3d82d981673c47cf8101d92399810bb3/c.html"
+        title: "首个全国产10万卡人工智能超集群正式投用 “超级大脑”运转起来（人民日报，新华网转载）"
+        date: "2026-07-27"
+
+  - id: shenzhen-pengcheng-cloudbrain-3
+    name_en: "Peng Cheng Cloud Brain III"
+    name_zh: "鹏城云脑Ⅲ"
+    name_pinyin: "Péngchéng Yúnnǎo Sān"
+    operator_en: "Peng Cheng Laboratory"
+    operator_zh: "鹏城实验室"
+    partners: []
+    location:
+      city: "Shenzhen"
+      province: "Guangdong"
+      lat: 22.76207
+      lon: 113.92901
+      precision: "district"
+      precision_note: >-
+        读特APP, in a November 2024 piece carried by 澎湃新闻, places the facility in
+        深圳光明科学城; 深圳特区报 reported in August 2025 that it stands within a kilometre
+        of the 深圳超算二期 site in the same science city. Neither gives a street or a
+        number, and the two 2026 reports of its commissioning — 科技日报 and 深圳发布 —
+        give no location at all. The point is the centroid of OpenStreetMap's boundary for
+        光明区 (relation 5664192), the district that contains Guangming Science City. An
+        Overpass query of OpenStreetMap on 30 December 2026 for features named 鹏城云脑
+        returned none; it returned 鹏城实验室石壁龙园区 (way 1365530726), which was not
+        adopted because no source read places this device on that campus.
+    type: "Research"
+    category: "State-Backed"
+    hub: null
+    status:
+      value: "Under Construction"
+      evidence_grade: "press"
+      claimant: "科技日报"
+    compute:
+      claimed_flops_p: 10000
+      precision: "unspecified"
+      evidence_grade: "press"
+      claimant: "科技日报"
+    utilisation:
+      state: "Reported operating"
+      evidence_grade: "press"
+      claimant: "科技日报"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The only entry in this file recorded as under construction and holding installed
+        compute at the same time, and the reason the two are not in conflict is the
+        phrase its own source uses. 科技日报 reported on 16 October 2026 that
+        鹏城云脑Ⅲ's 10000P国产算力正式上线试运行 — 10,000 P of domestic compute formally
+        online in trial operation — and that this marked the device entering a
+        边建设、边运营 phase, building and operating at once. The 10,000 P is therefore
+        compute a source states the site has now, which is what the compute field holds,
+        while the device as a whole is unfinished, which is what the status field holds.
+        Its design figure is not recorded as compute: 读特APP reported in November 2024
+        that 项目建成后，算力规模将达16000P, after completion, and 深圳特区报 put the same
+        target as 16 EFLOPS in August 2025. Both are figures for a future state and stay
+        in this sentence. Like the Zhengzhou entry, it sits in none of the eight hubs:
+        Shenzhen is inside the Greater Bay Area hub's territory but outside its one
+        designated cluster, which the approval letter places in Shaoguan.
+      what_it_runs: >-
+        科技日报 reported that the device uses a 首创的国产智算超节点架构, a domestic
+        intelligent-computing supernode architecture it calls the first of its kind, and
+        that it supports domestic large-model training and research on a science-intelligence
+        network. It names no chip, so no accelerator is linked. 深圳特区报 reported in
+        August 2025 that it is the only large scientific device in Shenzhen on the national
+        list of major science and technology infrastructure for the 14th Five-Year Plan, and
+        that it was then still procuring equipment. 科技日报 reported separately on 8 July
+        2026 that the 鹏城云脑 超大规模国产智能算力系统及产业化工程 won a first prize in the
+        2025 national science and technology progress awards, with 鹏城实验室 as first
+        completing unit alongside Huawei, Peking University and Tsinghua University; that
+        award is for the programme that produced 鹏城云脑Ⅱ, and it is the only source read
+        here that attaches 鹏城实验室 to the 鹏城云脑 devices by name. The operator field
+        rests on that attribution: no source read names an operator for Ⅲ specifically.
+    sources:
+      - url: "https://www.stdaily.com/web/gdxw/2026-10/16/content_597583.html"
+        title: "2026世界算力网大会在深圳举办（科技日报）"
+        date: "2026-10-16"
+      - url: "https://m.thepaper.cn/newsDetail_forward_34271476"
+        title: "“鹏城云脑Ⅲ”10000P国产算力上线试运行（深圳发布，澎湃新闻）"
+        date: "2026-10-17"
+      - url: "https://www.stdaily.com/web/gdxw/2026-07/08/content_544307.html"
+        title: "“鹏城云脑”超大规模国产智能算力系统及产业化工程获国家科学技术进步奖一等奖（科技日报）"
+        date: "2026-07-08"
+      - url: "https://www.sznews.com/news/content/2025-08/10/content_31657798.htm"
+        title: "23个重大科创载体落户光明科学城（深圳特区报，深圳新闻网转载）"
+        date: "2025-08-10"
+      - url: "https://m.thepaper.cn/newsDetail_forward_29459916"
+        title: "抢占人工智能新赛道，光明何以争锋？（读特APP，澎湃新闻转载）"
+        date: "2024-11-26"

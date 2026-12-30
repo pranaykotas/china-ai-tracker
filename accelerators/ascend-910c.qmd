@@ -75,7 +75,8 @@ AI News reported in April 2025 that sources said the chip "performs comparably t
 
 ## AI Factories Linked to This Part
 
-No cited source ties this part to a site in this tracker.
+- 科技日报 reported: [China Telecom Guangdong-Hong Kong-Macau Greater Bay Area Intelligent Computing Centre](../factories/shaoguan-ct-gba-aicc.html), 11,520 units <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
+    - Site status: 科技日报 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
 ## Models Trained on This Part
 

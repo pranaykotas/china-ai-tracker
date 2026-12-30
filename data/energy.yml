@@ -209,10 +209,12 @@ energy:
         approval letter asks it to support real-time work as well as the batch jobs sent
         west.
         Its cluster's starting area, Horinger New Area, holds the largest of the sites
-        this tracker's factory dataset records as operating, and the one with the
-        strongest domestic-silicon claim. Both are claims as reported and neither is
-        checked here: the compute figure is 人民日报's, the domestic share is China
-        Mobile's own, and the figure carries no stated precision.
+        this tracker's factory dataset records as operating, and the broadest
+        domestic-silicon claim among them, though not the most specific: the Shaoguan
+        site in the Greater Bay Area hub is the one whose source names a part and counts
+        it. Both Hohhot figures are claims as reported and neither is checked here: the
+        compute figure is 人民日报's, the domestic share is China Mobile's own, and the
+        figure carries no stated precision.
     sources:
       - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310524.html"
         title: "关于同意内蒙古自治区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1843号）"
