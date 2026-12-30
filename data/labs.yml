@@ -26,8 +26,12 @@
 #
 # usd_million and rmb_100m hold money; rmb_100m is ¥亿, matching factories.yml.
 #
-# Coordinates follow factories.yml, on the same enum and the same renderer, and the four
-#   terms mean the same in both files. `location.precision` says what the point is — city
+# Coordinates follow factories.yml, on the same enum and the same renderer, and every
+#   term means the same in all three files that map: this one, factories.yml and the
+#   clusters of energy.yml. This file uses four of the five. The fifth, `partial`, says
+#   the point is one of several places a source names and no single dot is the object;
+#   only energy.yml needs it, because only its sources define a thing as several places
+#   at once. `location.precision` says what the point is — city
 #   (the centroid of the prefecture-level city or municipality; Beijing and Shanghai are
 #   municipalities, which is why the phrase the pages print is not "prefecture-level"),
 #   district (a zone, park or named area a source gives), street (a road a source names)
@@ -38,10 +42,15 @@
 #   node, way or relation id; OpenStreetMap data is under the ODbL. Where the
 #   identification of an OSM feature with the address a source gives is this tracker's
 #   rather than the source's, the note says so.
-# Four entries — alibaba-qwen, meituan, baidu and tencent-hunyuan — are teams inside much
-#   larger firms that publish no address of their own. Each records the parent's
-#   headquarters and says so in the first line of its precision_note, because recording
-#   the parent openly is honest and promoting it silently to the unit's own is not.
+# Five entries — alibaba-qwen, meituan, baidu, tencent-hunyuan and bytedance-seed — are
+#   teams inside much larger firms that publish no address of their own. Each records the
+#   parent's headquarters and says so in the first line of its precision_note, because
+#   recording the parent openly is honest and promoting it silently to the unit's own is
+#   not. The count read four until 30 December 2026, when the labs map began printing it:
+#   bytedance-seed carries the same first line and the same kind of point, and was missed
+#   because its note reaches the parent's headquarters park by way of a press report
+#   rather than a filing.
+#   Query: sum(grepl("location, not the", load_labs("data/labs.yml")$location_precision_note))
 # Two labs may not share a coordinate: a pin underneath another cannot be clicked at any
 #   zoom. Where two sit in one district the separation comes from a better-sourced point,
 #   never from nudging a figure no source supports.

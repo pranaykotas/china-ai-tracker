@@ -46,9 +46,12 @@
 # Coordinates: `location.precision` says what the point on the map is — city (the
 #   centroid of the prefecture-level city or municipality), district (a zone, park or
 #   named area a source gives), street (a road a source names) or facility (the site's
-#   own footprint, which for a lab is the building a source names). The four terms mean
-#   the same in data/labs.yml, which maps on the same enum and the same renderer: a
-#   shared vocabulary two layers read differently would be worse than two separate ones.
+#   own footprint, which for a lab is the building a source names). The terms mean the
+#   same in data/labs.yml and in the clusters of data/energy.yml, which map on the same
+#   enum and the same renderer: a shared vocabulary three layers read differently would
+#   be worse than three separate ones. The enum has a fifth term, `partial`, for a point
+#   that is one of several places a source names; no entry in this file uses it, and the
+#   validator would accept one that did.
 #   `location.precision_note` is
 #   required on every entry and states two things: the closest a cited source places the
 #   site, and where the coordinate itself came from. No source read for this file
