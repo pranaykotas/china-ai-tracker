@@ -11,10 +11,10 @@ Sourcing strength on China's AI sector varies widely. An audited exchange filing
 | Grade | Meaning | Example |
 |---|---|---|
 | `filing` | Exchange filing, prospectus, audited report, Federal Register | Cambricon revenue from annual report |
-| `official` | Government body stating a fact it administers | NDRC on cluster commissioning; MIIT scenario counts |
+| `official` | Government body stating a fact it administers | NDRC on cluster commissioning; the MIIT register's 285-case total |
 | `operator` | The operator or developer stating a fact about itself | Moore Threads on the MTT S4000's memory and power draw; a lab's model card |
 | `press` | Credible journalism, not traceable to a primary document | Reuters on Tencent budget reallocation |
-| `inferred` | Derived by this tracker from other figures | MW estimated from rack count |
+| `inferred` | Derived by this tracker from other figures | MW estimated from rack count; the MIIT register's per-heading counts, counted off the attachment's rows |
 
 ## Rules
 
@@ -23,6 +23,16 @@ Sourcing strength on China's AI sector varies widely. An audited exchange filing
 - An `inferred` figure must carry a note stating how it was derived. An entry without one is rejected.
 - A block that records nothing names no claimant, whether it holds an empty `value` or a set of figures that are all empty. The grade on such a block grades the evidence that exists on the question, not a figure, and the note beside it says what the sources give instead. Nobody is credited with a value they did not state, on the page or in the downloads.
 - A page full of `operator` claims is a page about what a company says, not about what is true.
+- **"Tracker's reading — who could check it" on an application is the tracker's reading,
+  not a grade and not a source.** A grade says who made a claim; it says nothing about who could settle it, which
+  on the applications layer is the more useful question, because nearly every effect there
+  is claimed by whoever built or bought the thing. That field names the records or bodies
+  that would settle the figure. Where a record is named without a link, the tracker has
+  reasoned that it exists and holds the quantity and has **not** opened it to confirm
+  either — which is why the label carries the tracker's name. "Nobody, on what has been
+  published" is a frequent and legitimate answer, and an effect whose only check is the
+  claimant's own unpublished data is worth as little as one with no check at all, whatever
+  grade sits on the document it came from.
 - A fetch that returns no prose is not a source that contains none. Several cited pages are
   rendered in the browser: Z.ai's launch posts at `z.ai/blog/<slug>` serve a shell, and the
   post's full text — including the figures and hardware sentences quoted on model pages —

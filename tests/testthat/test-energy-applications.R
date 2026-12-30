@@ -151,7 +151,7 @@ test_that("a claimed effect says who could check it, outside the claimant's voic
   expect_true(all(!is.na(seed_applications$claimed_effect_checkable_by)))
   steel <- seed_applications[seed_applications$id == "baosteel-blast-furnace-model", ]
   html <- application_effect_html(steel)
-  expect_match(html, "\\*\\*Who could check it:\\*\\*")
+  expect_match(html, "\\*\\*Tracker's reading — who could check it:\\*\\*")
   # The claimant's voice opens the claim and does not extend over the tracker's reading
   expect_match(html, "^新华社 reported:")
   # An entry with nothing recorded prints the claim without an empty heading
@@ -167,7 +167,29 @@ test_that("the two deployments added for sector coverage load with filings behin
   expect_equal(nrow(added), 2)
   expect_true(all(added$entry_grade == "filing"))
   expect_setequal(added$sector, c("Finance", "Telecoms"))
-  # China Telecom states an effect with no figure in it, which is why it is recorded
+  # China Telecom's effect carries the figure the filing states. The value once stopped
+  # one clause short of it and four sentences were built on the absence, so the figure is
+  # pinned here: an entry asserting a source says nothing is the costliest error this
+  # dataset can make, and the only cheap guard is a test that reads the value.
   telecom <- added[added$id == "chinatelecom-digital-employees", ]
-  expect_match(telecom$claimed_effect_note, "no figure at all")
+  expect_match(telecom$claimed_effect, "over ¥1.4 billion")
+  expect_false(grepl("no figure", telecom$claimed_effect_note))
+  expect_match(telecom$claimed_effect_checkable_by, "employee benefit")
+})
+
+test_that("Ping An's field does not claim an audit the report disclaims", {
+  pa <- seed_applications[seed_applications$id == "pingan-ai-service-representatives", ]
+  # The interim report states that the company's interim financial reports are
+  # unaudited, and every figure recorded sits in the management discussion.
+  expect_match(pa$claimed_effect_checkable_by, "[Nn]othing here has been audited")
+  expect_false(grepl("auditors do sign", pa$claimed_effect_checkable_by))
+  expect_false(grepl("audited to Hong Kong listing standards", pa$significance))
+})
+
+test_that("the register note counts the recommending units it describes", {
+  # The note once said a provincial department or central enterprise recommended every
+  # row. Shenzhen, Qingdao and Ningbo are separately-planned city bureaus, not
+  # provincial bodies, and they recommend 18 rows between them.
+  expect_match(seed_register$note, "separately-planned city")
+  expect_false(grepl("in every row", seed_register$note))
 })

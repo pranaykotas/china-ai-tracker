@@ -1264,11 +1264,15 @@ application_effect_html <- function(a) {
   if (!is.na(a$claimed_effect_as_of)) {
     claim <- paste0(claim, " As of ", format(a$claimed_effect_as_of, "%d %B %Y"), ".")
   }
-  # Who could settle the claim sits outside the claimant's voice, as the tracker's
-  # note does: it is this tracker's reading of what would check the figure, not
-  # something the claimant said about its own number.
+  # Who could settle the claim sits outside the claimant's voice, and the label says
+  # whose reasoning it is. The content is this tracker's reading of which records
+  # would settle the figure, not something the claimant said about its own number and
+  # not a statement any named body has made about what it holds. The tracker's note
+  # carries its author in its label; so must this, or a reader takes "the regulator
+  # receives X" for a fact checked against the regulator.
   checkable <- if (is.na(a$claimed_effect_checkable_by)) "" else
-    paste0("**Who could check it:** ", trimws(a$claimed_effect_checkable_by))
+    paste0("**Tracker's reading — who could check it:** ",
+           trimws(a$claimed_effect_checkable_by))
   paragraphs(claim, tracker_note(a$claimed_effect_note), checkable)
 }
 
