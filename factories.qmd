@@ -15,6 +15,23 @@ sets <- factory_subsets(factories)
 n_cancelled <- sum(factories$status == "Cancelled")
 n_idle <- sum(factories$status == "Idle")
 
+# What the pins are. Counted from the data rather than asserted, because a point
+# that is a prefecture centroid reads as a building and the number of those changes
+# every time an entry gains a better-sourced coordinate.
+# Query: table(load_factories("data/factories.yml")$location_precision)
+n_exact <- sum(factories$location_precision == "facility")
+n_pins <- sum(!is.na(factories$lat) & !is.na(factories$lon))
+approx_names <- factories$name_en[factories$location_precision != "facility"]
+point_sentence <- if (n_exact == n_pins) {
+  paste0("All ", n_pins, " points are the sites' own footprints, taken from named OpenStreetMap features.")
+} else {
+  paste0("Of the ", n_pins, " points, ", n_exact, " are the sites' own footprints, taken from named ",
+         "OpenStreetMap features. The other ", n_pins - n_exact, " are not the building: ",
+         paste(approx_names, collapse = " and "),
+         " sit at a zone or a road a source names, because no source read gives either an address. ",
+         "Each entry's page says which kind of point it carries and where the coordinate came from.")
+}
+
 usd_sentence <- if (totals$n_investment_usd_million + totals$n_planned_investment_usd_million == 0) {
   "No entry in scope discloses investment in US dollars."
 } else {
@@ -38,7 +55,9 @@ factory_summary_cards(totals, sets)
 
 ## Map
 
-Colour shows reported status and circle size shows claimed compute, planned figures included. Cancelled projects are hollow dashed circles of fixed size. **Each point is the centre of the city named in the sources, not the site itself.**
+Colour shows reported status and circle size shows claimed compute, planned figures included. Cancelled projects are hollow dashed circles of fixed size. Click a point for its figures and a link to its page; zoom in where two sites sit close together.
+
+`r point_sentence`
 
 ```{r map, echo=FALSE, warning=FALSE, message=FALSE}
 popup <- function(f) {
@@ -48,6 +67,8 @@ popup <- function(f) {
     '<div class="popup-row"><span class="popup-label">Status:</span> ', factory_status_html(f), "</div>",
     '<div class="popup-row"><span class="popup-label">Compute:</span> ', factory_compute_html(f), "</div>",
     '<div class="popup-row"><span class="popup-label">Investment:</span> ', factory_investment_html(f), "</div>",
+    '<div class="popup-row popup-point"><span class="popup-label">Map point:</span> ',
+    location_point_text(f$location_precision), "</div>",
     '<div class="popup-row" style="margin-top:6px;"><a href="factories/', f$id, '.html" class="btn-detail">Full Profile →</a></div></div>'
   )
 }
@@ -63,7 +84,10 @@ cancelled <- pins[pins$status == "Cancelled", ]
 live <- pins[pins$status != "Cancelled", ]
 popup_opts <- popupOptions(maxWidth = 320, minWidth = 220, maxHeight = 400)
 
-map <- leaflet(options = leafletOptions(minZoom = 3, maxZoom = 10)) %>%
+# maxZoom was 10, about 130 m to the pixel, at which two sites 300 m apart are one
+# dot whatever their coordinates say. The Qingyang sites are that close, so the map
+# has to zoom far enough to separate them rather than move them apart.
+map <- leaflet(options = leafletOptions(minZoom = 3, maxZoom = 16)) %>%
   addProviderTiles(providers$Esri.WorldGrayCanvas) %>%
   fitBounds(lng1 = 73, lat1 = 18, lng2 = 135, lat2 = 53) %>%
   add_boundary_layers()

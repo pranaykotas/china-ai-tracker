@@ -1221,3 +1221,70 @@ def test_hf_repo_must_be_owner_slash_name_or_null(repo, ok):
     _reset()
     vd.validate_model_entry({"id": "m", "hf_repo": repo})
     assert any("hf_repo" in e for e in vd.errors) is not ok
+
+
+# ---- Map points: what a pin is, and that no two pins stack ----
+
+def test_location_precision_must_be_declared_and_explained():
+    _reset()
+    vd.check_location_precision("factories/x", {"lat": 35.0, "lon": 107.0})
+    assert any("location.precision is missing" in e for e in vd.errors)
+    assert any("location.precision_note is missing" in e for e in vd.errors)
+
+
+def test_location_precision_rejects_a_value_outside_the_enum():
+    _reset()
+    vd.check_location_precision(
+        "factories/x", {"precision": "approximate", "precision_note": "from the source"}
+    )
+    assert any("location.precision" in e for e in vd.errors)
+
+
+def test_location_precision_accepts_a_declared_point_with_a_note():
+    _reset()
+    vd.check_location_precision(
+        "factories/x", {"precision": "city", "precision_note": "No source gives an address."}
+    )
+    assert vd.errors == []
+
+
+def test_a_blank_precision_note_is_not_a_note():
+    _reset()
+    vd.check_location_precision("factories/x", {"precision": "city", "precision_note": "   "})
+    assert any("location.precision_note is missing" in e for e in vd.errors)
+
+
+def test_two_entries_may_not_share_a_coordinate():
+    _reset()
+    vd.check_distinct_coords(
+        [
+            {"id": "a", "location": {"lat": 35.7092, "lon": 107.6383}},
+            {"id": "b", "location": {"lat": 35.7092, "lon": 107.6383}},
+        ],
+        "factories",
+    )
+    assert len(vd.errors) == 1
+    assert "already used by 'a'" in vd.errors[0]
+    assert "unclickable" in vd.errors[0]
+
+
+def test_distinct_coordinates_pass_and_missing_ones_are_left_to_check_coords():
+    _reset()
+    vd.check_distinct_coords(
+        [
+            {"id": "a", "location": {"lat": 35.7092, "lon": 107.6383}},
+            {"id": "b", "location": {"lat": 35.7228, "lon": 107.6954}},
+            {"id": "c", "location": {}},
+            {"id": "d", "location": {}},
+        ],
+        "factories",
+    )
+    assert vd.errors == []
+
+
+def test_the_shipped_factories_file_has_no_two_pins_on_one_point():
+    _reset()
+    entries = vd.load_dataset("data/factories.yml", "factories")
+    vd.check_distinct_coords(entries, "factories")
+    assert vd.errors == []
+    assert len(entries) == 7

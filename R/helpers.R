@@ -561,6 +561,23 @@ marker_radius <- function(flops, status) {
   radius
 }
 
+# ---- What a map point is. A dot drawn over a city reads as the building, so every
+# pin and every profile page says which of the four kinds of point it is. The phrase
+# is deliberately short; the entry's precision_note carries the evidence. ----
+LOCATION_POINT_TEXT <- c(
+  city     = "the centroid of the prefecture-level city, not the site",
+  district = "a district or park named in a source, not the site",
+  street   = "a street named in a source, not the building",
+  facility = "the site's own footprint"
+)
+
+location_point_text <- function(precision) {
+  if (is.null(precision) || is.na(precision) || !precision %in% names(LOCATION_POINT_TEXT)) {
+    return(NA_character_)
+  }
+  unname(LOCATION_POINT_TEXT[[precision]])
+}
+
 # =============================================================================
 # Accelerators: maker links, graded figures and the index table
 # =============================================================================
@@ -970,6 +987,8 @@ load_factories <- function(path = "data/factories.yml") {
       province               = f$location$province %||% NA_character_,
       lat                    = f$location$lat %||% NA_real_,
       lon                    = f$location$lon %||% NA_real_,
+      location_precision     = f$location$precision %||% NA_character_,
+      location_precision_note = f$location$precision_note %||% NA_character_,
       type                   = f$type %||% NA_character_,
       category               = f$category %||% NA_character_,
       hub                    = f$hub %||% NA_character_,

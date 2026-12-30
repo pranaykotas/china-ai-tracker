@@ -281,3 +281,20 @@ test_that("the nested blanker walks into sequences", {
   expect_null(out$benchmark_claims[[1]]$evidence_grade)
   expect_equal(out$benchmark_claims[[2]]$claimant, "Lab")
 })
+
+test_that("an exported coordinate is the coordinate in the YAML, never a display value", {
+  # china-semicon jitters its display coordinates and drops the jittered columns
+  # from its exporter. This repo does not jitter: the map is separated by sourcing
+  # better coordinates and by zooming, so the one coordinate in the file is both
+  # what is drawn and what is published. This test is what keeps that true — if a
+  # display offset is ever introduced, the exported figure must stay the record.
+  raw <- yaml::read_yaml(testthat::test_path("../../data/factories.yml"))$factories
+  records <- export_records(testthat::test_path("../../data/factories.yml"), "factories",
+                            load_factories)
+  table <- export_table(records)
+  for (f in raw) {
+    row <- table[table$id == f$id, ]
+    expect_equal(as.numeric(row$location_lat), f$location$lat)
+    expect_equal(as.numeric(row$location_lon), f$location$lon)
+  }
+})

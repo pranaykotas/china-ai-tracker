@@ -384,3 +384,14 @@ a:hover {
   margin: 0 1.5em 0.6em;
   p { margin-bottom: 0; }
 }
+
+// What a map pin is: a prefecture centroid is not a building, and the Key Facts
+// table says so under the location without competing with it
+.map-point-note {
+  display: block;
+  margin-top: 0.25em;
+  font-size: 0.85em;
+  color: $ink-50;
+}
+
+.facility-popup .popup-point { font-size: 0.85em; color: $ink-50; }

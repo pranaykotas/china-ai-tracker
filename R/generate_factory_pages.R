@@ -53,7 +53,7 @@ format:
 | **Partners** | {partners} |
 | **Type** | {type} |
 | **Category** | {category} |
-| **Location** | {city}, {province} |
+| **Location** | {city}, {province}<br/><span class="map-point-note">Map point: {map_point}</span> |
 | **Hub node** | {hub} |
 | **Status** | {status} |
 | **Claimed compute** | {compute} |
@@ -114,6 +114,16 @@ power_lines <- function(f) {
   paste(lines, collapse = "\n")
 }
 
+# ---- What this entry's pin is, and why. A reader who sees a dot takes it for the
+# building, so the page says which kind of point it is and prints the evidence note
+# the data carries. ----
+map_point_line <- function(f) {
+  phrase <- location_point_text(f$location_precision)
+  if (is.na(phrase)) return("Not recorded.")
+  note <- if (is.na(f$location_precision_note)) "" else paste0(" ", trimws(f$location_precision_note))
+  paste0(phrase, ".", note)
+}
+
 for (i in seq_len(nrow(factories))) {
   f <- factories[i, ]
   partners <- f$partners[[1]]
@@ -143,6 +153,7 @@ for (i in seq_len(nrow(factories))) {
     operator_line = paste0(f$operator_en, " (", f$operator_zh, ")"),
     partners = if (length(partners) > 0) paste(partners, collapse = "; ") else "None recorded",
     category = f$category, city = f$city, province = f$province,
+    map_point = map_point_line(f),
     status = factory_status_html(f),
     compute = factory_compute_html(f),
     investment = factory_investment_html(f),

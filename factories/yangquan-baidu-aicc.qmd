@@ -32,7 +32,7 @@ The counterweight to the state-backed sites: a hyperscaler's own site, which 量
 | **Partners** | None recorded |
 | **Type** | Hyperscale Cloud AI |
 | **Category** | Private |
-| **Location** | Yangquan, Shanxi |
+| **Location** | Yangquan, Shanxi<br/><span class="map-point-note">Map point: the site's own footprint. Neither source places the centre closer than 阳泉市: 量子位 ties it to 阳泉 as Robin Li's home city, and 科技日报 names 百度 and 云峰 as the city's two intelligent computing centres without an address for either. The point is the centroid of OpenStreetMap's 百度云计算（阳泉）中心 (way 1413300448), tagged telecom=data_center. OpenStreetMap carries 山西云峰智能算力中心 as a separate feature about 3 km away, so the pair 科技日报 names are two points there and not one.</span> |
 | **Hub node** | Not recorded |
 | **Status** | 量子位 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | 量子位 reported: 4,000 PFLOPS (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |

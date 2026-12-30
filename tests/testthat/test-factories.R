@@ -414,3 +414,23 @@ test_that("a carrying ceiling never sizes a map circle", {
                         fixed = TRUE)))
   expect_false(any(grepl("marker_radius(pins$carrying", page, fixed = TRUE)))
 })
+
+# ---- Map points ----
+
+test_that("every factory declares what its map point is, and no two share a point", {
+  f <- load_factories(testthat::test_path("../../data/factories.yml"))
+  expect_true(all(!is.na(f$location_precision)))
+  expect_true(all(f$location_precision %in% names(LOCATION_POINT_TEXT)))
+  expect_true(all(nzchar(trimws(f$location_precision_note))))
+  # A stacked pin is unreachable: the one underneath cannot be clicked at any zoom
+  expect_equal(anyDuplicated(paste(f$lat, f$lon)), 0L)
+})
+
+test_that("location_point_text names each kind of point and refuses an unknown one", {
+  expect_match(location_point_text("city"), "centroid of the prefecture-level city")
+  expect_match(location_point_text("district"), "district or park")
+  expect_match(location_point_text("street"), "street")
+  expect_match(location_point_text("facility"), "own footprint")
+  expect_true(is.na(location_point_text("approximate")))
+  expect_true(is.na(location_point_text(NA_character_)))
+})

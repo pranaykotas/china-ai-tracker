@@ -34,7 +34,7 @@ On record precisely because, on the filed record, it was never built — and the
 | **Partners** | Wuhan Huaxinxin Equity Investment Group (武汉华鑫信股权投资集团有限公司) |
 | **Type** | Intelligent Computing Centre |
 | **Category** | JV |
-| **Location** | Wuhan, Hubei |
+| **Location** | Wuhan, Hubei<br/><span class="map-point-note">Map point: a street named in a source, not the building. 湖北广电's announcement 2024-029 puts the hall on 光谷四路 on 42 mu and gives no number. The point is the midpoint of the sixteen ways OpenStreetMap names 光谷四路 in 东湖新技术开发区; that road runs about 7 km, so the point is the road and not the building. The same Overpass query that found the road found no feature named 光谷智算中心 in 武汉市 on 30 December 2026, which says what that database held that day and nothing about the hall.</span> |
 | **Hub node** | Not recorded |
 | **Status** | Cancelled <span class="status-badge badge-operational evidence-filing" title="Exchange filing, prospectus, audited report or Federal Register">filing</span> |
 | **Claimed compute** | at least 25,000 PFLOPS planned (precision unstated) <span class="status-badge badge-operational evidence-filing" title="Exchange filing, prospectus, audited report or Federal Register">filing</span> |

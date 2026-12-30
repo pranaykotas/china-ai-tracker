@@ -32,7 +32,7 @@ On the figures reported for them, the largest of the sites this dataset records 
 | **Partners** | None recorded |
 | **Type** | National Hub Node |
 | **Category** | State-Backed |
-| **Location** | Hohhot, Inner Mongolia Autonomous Region |
+| **Location** | Hohhot, Inner Mongolia Autonomous Region<br/><span class="map-point-note">Map point: the site's own footprint. 新华社 reported on 22 June 2026 that the centre is in 和林格尔新区, over a photograph captioned 在呼和浩特市和林格尔新区; no source read gives a street or a number. The point is the centroid of OpenStreetMap's industrial area named 中国移动呼和浩特数据中心 (way 699967332), which Nominatim places in 盛乐镇, 和林格尔县, inside that new area. Reading that area as this entry's site follows from the operator's name and the district and is this tracker's identification, not a statement in any source.</span> |
 | **Hub node** | [Inner Mongolia national hub node](../energy.html) |
 | **Status** | 新华社 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | 人民日报 reported: more than 20,000 PFLOPS (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |

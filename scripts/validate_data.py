@@ -45,6 +45,10 @@ FACTORY_TYPE = {"Intelligent Computing Centre", "Hyperscale Cloud AI", "National
 FACTORY_CATEGORY = {"State-Backed", "Private", "JV", "Foreign-Invested"}
 UTILISATION_STATE = {"Reported operating", "Reported idle", "Unknown"}
 PRECISION = {"FP64", "FP32", "FP16", "BF16", "FP8", "INT8", "INT4", "unspecified"}
+# What a factory's map point is. A reader takes a dot over a city for the building,
+# so the entry has to say which of these it is, and `precision_note` has to say what
+# the sources gave and where the coordinate came from.
+LOCATION_PRECISION = {"city", "district", "street", "facility"}
 HF_REPO = re.compile(r"[\w.-]+/[\w.-]+")
 # A claim in these grades is printed in the claimant's voice, so it must name one
 CLAIMANT_GRADES = {"operator", "press"}
@@ -212,6 +216,54 @@ def check_coords(label: str, loc: dict | None) -> None:
         return
     if not (LAT_RANGE[0] <= lat <= LAT_RANGE[1] and LON_RANGE[0] <= lon <= LON_RANGE[1]):
         err(label, f"coordinates ({lat}, {lon}) fall outside mainland China — swapped lat/lon?")
+
+
+def check_location_precision(label: str, loc: dict | None) -> None:
+    """A map point has to say what it is, and where it came from.
+
+    A dot drawn over a prefecture centroid reads as the building. The enum says
+    which the point is; the note is required on every entry, including a centroid,
+    because "no source gives an address" is a claim about the sources and has to be
+    written down rather than inferred from a missing field.
+    """
+    if not loc:
+        return
+    precision = loc.get("precision")
+    if precision is None:
+        err(label, "location.precision is missing — say whether the point is the "
+                   f"city, a district, a street or the facility ({sorted(LOCATION_PRECISION)})")
+    else:
+        check_enum(label, "location.precision", precision, LOCATION_PRECISION)
+    note = loc.get("precision_note")
+    if not isinstance(note, str) or not note.strip():
+        err(label, "location.precision_note is missing — state the closest a cited "
+                   "source places the site and where the coordinate came from")
+
+
+def check_distinct_coords(entries: list, path: str) -> None:
+    """Two entries may not sit on the same point.
+
+    Stacked pins are unreachable: the one underneath cannot be clicked at any zoom,
+    so its popup and its profile link are gone from the map however correct the
+    markup is. The fix is a better-sourced coordinate or, failing that, an entry that
+    says in its precision_note why it cannot have one — never a nudge, which would
+    put a figure in the data that no source supports.
+    """
+    seen: dict[tuple, str] = {}
+    for e in entries:
+        loc = e.get("location") or {}
+        lat, lon = loc.get("lat"), loc.get("lon")
+        if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
+            continue
+        key = (lat, lon)
+        first = seen.get(key)
+        if first is not None:
+            err(f"{path}/{e.get('id')}",
+                f"coordinates ({lat}, {lon}) are already used by '{first}' — one pin "
+                "would hide the other, and the one underneath is unclickable at every "
+                "zoom. Source a closer coordinate for one of them.")
+        else:
+            seen[key] = str(e.get("id"))
 
 
 def check_offshore_exclusions(label: str, loc: dict | None) -> None:
@@ -389,7 +441,7 @@ GRADED_BLOCK_KEYS = {
 # close, in the one place the check cannot see.
 PLAIN_BLOCK_KEYS = {
     "distribution": {"channels", "downloads", "as_of"},
-    "location": {"city", "province", "lat", "lon"},
+    "location": {"city", "province", "lat", "lon", "precision", "precision_note"},
     # energy.yml: a hub's data centre clusters, as the approval letter sets them
     "clusters": {"name_en", "name_zh", "starting_area_en", "starting_area_zh", "province"},
     # applications.yml: one heading of the MIIT register. A count under a heading is
@@ -488,6 +540,7 @@ def validate_factory_entry(f: dict) -> None:
 
     check_coords(label, f.get("location"))
     check_offshore_exclusions(label, f.get("location"))
+    check_location_precision(label, f.get("location"))
     check_sources(label, f.get("sources"))
     check_enum(label, "type", f.get("type"), FACTORY_TYPE)
     check_enum(label, "category", f.get("category"), FACTORY_CATEGORY)
@@ -595,6 +648,7 @@ def validate_factories(path: str = "data/factories.yml") -> int:
     """
     entries = load_dataset(path, "factories")
     check_ids(entries, path)
+    check_distinct_coords(entries, "factories")
     for f in entries:
         validate_factory_entry(f)
     return len(entries)

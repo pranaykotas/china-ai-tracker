@@ -32,7 +32,7 @@ An early public-service 智算中心, and a clear instance of the model: 人民�
 | **Partners** | Hubei Science and Technology Investment Group (湖北省科技投资集团有限公司); Huawei; Wuhan East Lake High-tech Development Zone (武汉东湖高新区) |
 | **Type** | Intelligent Computing Centre |
 | **Category** | State-Backed |
-| **Location** | Wuhan, Hubei |
+| **Location** | Wuhan, Hubei<br/><span class="map-point-note">Map point: a district or park named in a source, not the site. chinaopticsvalley.com, the East Lake High-tech Zone's own portal, places the centre in the Optics Valley Chinese Sci-tech City inside the East Lake High-tech Development Zone, and gives no street or number; 人民日报 and 量子位 name only 武汉. The point is the centroid OpenStreetMap publishes for the boundary of 东湖新技术开发区 (relation 3080443), so it is the zone and not the building. An Overpass query of OpenStreetMap on 30 December 2026 for a feature named 人工智能计算中心 or 智算中心 anywhere in 武汉市 returned no rows, which is a fact about that database on that day and not evidence about where the centre stands.</span> |
 | **Hub node** | Not recorded |
 | **Status** | 人民日报 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | 人民日报 reported: 200 PFLOPS (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
