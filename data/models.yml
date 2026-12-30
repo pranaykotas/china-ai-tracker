@@ -15,7 +15,7 @@
 #
 # trained_on is the export-controls-relevant field and the one most often empty. It holds
 #   accelerator SKU ids only where a document names the SKU. Most name none: of the
-#   twenty-two releases here, five carry a SKU, and four of those five were named by
+#   twenty-seven releases here, five carry a SKU, and four of those five were named by
 #   the developer itself. One of the five joins on one part out of two — DeepSeek-V4.1-
 #   Flash, where DeepSeek names the Ascend 950DT and writes "NVIDIA" without a SKU, so
 #   only the domestic half resolves and the Nvidia half is recorded in the note.
@@ -434,6 +434,247 @@ models:
         title: "Notable AI Models dataset (CSV), Epoch AI"
         date: "2026-12-28"
 
+  - id: glm-4-6
+    name_en: "GLM-4.6"
+    developer_id: zai
+    release_date:
+      value: "2025-09-30"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Z.ai's own API release-notes page dates GLM-4.6 to 30 September 2025 and that is
+        what is recorded. The Hugging Face repository holding the weights was created the
+        day before, on 29 September 2025, which is the usual order: the weights are staged,
+        then announced. The model card states no date. Epoch AI's dataset gives 30
+        September and agrees with the release-notes page.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The card's metadata declares MIT and the repository carries no LICENSE file, so the
+        metadata field is the whole of the grant on offer. The repository's file list, read
+        through Hugging Face's model API, holds a README, a config, a tokenizer and the
+        weight shards and nothing resembling a licence text.
+    params_total:
+      value: 357
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Z.ai publishes no parameter figure for GLM-4.6: neither the card nor the Z.AI
+        documentation page states one, and both describe the release by its 200K context
+        window and its benchmark gains instead. Epoch AI's row carries 357 billion, with
+        the note "Similarly to GLM 4.5: 355 billion total parameters (reported) with 32
+        billion active parameters (assumed)" — a note whose own figure is 355, not the 357
+        its value column holds. Hugging Face counts 356,785,898,816 parameters in the BF16
+        weight files, which rounds to 357. Epoch's figure is recorded because this register
+        prefers a third party's published number to a sum it would perform itself, and the
+        inconsistency inside Epoch's row is recorded with it rather than tidied away.
+    params_active:
+      value: 32
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI's row marks this figure as assumed from GLM-4.5 rather than reported.
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Neither the model card nor Z.AI's documentation page names any accelerator. What
+        the card does name is the inference side — Claude Code, Cline, Roo Code and Kilo
+        Code as the agent harnesses GLM-4.6 was tested in — and the GLM-4.5 technical
+        report it points at is a report on a different model. Epoch AI's row leaves its
+        training-hardware column empty, which is a different thing from the Ascend 910C it
+        asserts for GLM-5.
+    benchmark_claims:
+      - benchmark: "MMLU-Pro"
+        score: 83.2
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          GLM-4.6's own card publishes its results only as an image, so no figure can be
+          read off it as text. These five are Z.ai's GLM-4.6 figures as published three
+          months later in the GLM-4.7 card's comparison table, which is still Z.ai
+          reporting on its own model, and they are dated by that card and not by this one.
+      - benchmark: "GPQA-Diamond"
+        score: 81.0
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "Humanity's Last Exam"
+        score: 17.2
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "SWE-bench Verified"
+        score: 68.0
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "Terminal Bench 2.0"
+        score: 24.5
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+        - "API"
+        - "Web app"
+    epoch_model_name: "GLM-4.6"
+    hf_repo: "zai-org/GLM-4.6"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The first of the two bridges between GLM-4.5 and the GLM-5 generation, and the
+        release where Z.ai stopped publishing a parameter count. GLM-4.5 carries Z.ai's
+        own 355 billion; from here on every total in this line comes from Epoch AI or from
+        arithmetic over the weight files, except GLM-5's and GLM-5.3-Flash's. GLM-4.5 is
+        graded press too, but on its date rather than its parameters: Epoch AI supplies
+        the one and Z.ai the other, and this entry has Z.ai's date and Epoch's figure, so
+        the two reach the same grade by opposite routes.
+      what_it_is: >-
+        A mixture-of-experts language model that Z.ai presents as GLM-4.5 with a context
+        window widened from 128K to 200K tokens and better coding and agentic behaviour.
+        Its configuration is GLM-4.5's: 92 layers, 160 routed experts and one shared
+        expert, with eight routed experts per token.
+    sources:
+      - url: "https://huggingface.co/zai-org/GLM-4.6"
+        title: "zai-org/GLM-4.6 · Hugging Face"
+      - url: "https://huggingface.co/api/models/zai-org/GLM-4.6"
+        title: "zai-org/GLM-4.6 repository metadata, Hugging Face model API"
+        date: "2026-12-30"
+      - url: "https://docs.z.ai/guides/llm/glm-4.6"
+        title: "GLM-4.6 - Overview - Z.AI DEVELOPER DOCUMENT"
+        date: "2026-12-30"
+      - url: "https://docs.z.ai/release-notes/new-released.md"
+        title: "New Released - Overview - Z.AI DEVELOPER DOCUMENT"
+        date: "2026-12-30"
+      - url: "https://huggingface.co/zai-org/GLM-4.7"
+        title: "zai-org/GLM-4.7 · Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-30"
+
+  - id: glm-4-7
+    name_en: "GLM-4.7"
+    developer_id: zai
+    release_date:
+      value: "2025-12-22"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Three sources and no disagreement, which is unusual on this line. Z.ai's API
+        release-notes page dates GLM-4.7 to 22 December 2025, the Hugging Face repository
+        was created on the same day, and Epoch AI's dataset gives the same date. The model
+        card itself states none.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        As with GLM-4.6, the card's metadata declares MIT and the repository carries no
+        LICENSE file, so the metadata field is the whole grant. Z.ai began shipping an
+        actual MIT text with GLM-5.1.
+    params_total:
+      value: 358
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Z.ai states no total. The card describes the release by its benchmark gains and
+        its thinking modes, and the Z.AI documentation page gives a 200K context and 128K
+        maximum output and no parameter count. Epoch AI's row reads "mixture of experts
+        (MoE) with 358B total, 32B active"; Hugging Face counts 358,337,791,296 parameters
+        in the BF16 weight files, which rounds to the same figure. That count is the one
+        Hugging Face reports for GLM-4.5's files too, to the parameter, while GLM-4.6's
+        differ from both — which is consistent with Epoch AI reading GLM-4.7 as a
+        post-training update of GLM-4.5, though an equal total is not an identical model
+        and nothing Z.ai has published says which it is.
+    params_active:
+      value: 32
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The card names no accelerator. The hardware-adjacent text it does carry is a
+        deployment section listing vLLM and SGLang, and the paper it cites is the GLM-4.5
+        technical report. Epoch AI leaves the training-hardware column of this row empty
+        and estimates the training compute instead, from GLM-4.5's token count on the
+        stated assumption that GLM-4.7 is a post-training update of that base.
+    benchmark_claims:
+      - benchmark: "MMLU-Pro"
+        score: 84.3
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          The card publishes a 17-benchmark table as text, which is why this entry carries
+          figures a reader can check against the page rather than against an image. Z.ai
+          also mirrors three of them as machine-readable files under .eval_results in the
+          same repository.
+      - benchmark: "GPQA-Diamond"
+        score: 85.7
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "Humanity's Last Exam"
+        score: 24.8
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          The no-tools figure. The card gives 42.8 for the same benchmark with tools, and
+          the two are not comparable.
+      - benchmark: "SWE-bench Verified"
+        score: 73.8
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "Terminal Bench 2.0"
+        score: 41.0
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+        - "API"
+        - "Web app"
+    epoch_model_name: "GLM-4.7"
+    hf_repo: "zai-org/GLM-4.7"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The last GLM-4 release before GLM-5, and the only entry in Z.ai's line whose three
+        candidate dates agree. Epoch AI reads it as a post-training update of GLM-4.5
+        rather than a new pre-training run, and nothing Z.ai published contradicts that.
+        Its configuration file is identical to GLM-4.6's in every field, 92 layers and 160
+        routed experts included, and Hugging Face counts the same 358,337,791,296
+        parameters in its files as in GLM-4.5's.
+      what_it_is: >-
+        A mixture-of-experts language model aimed at coding agents, adding interleaved,
+        preserved and turn-level thinking to GLM-4.6's architecture, with a 200K context
+        and 128K maximum output. A compact companion, GLM-4.7-Flash, followed on 19
+        January 2026 in a repository of its own.
+    sources:
+      - url: "https://huggingface.co/zai-org/GLM-4.7"
+        title: "zai-org/GLM-4.7 · Hugging Face"
+      - url: "https://huggingface.co/api/models/zai-org/GLM-4.7"
+        title: "zai-org/GLM-4.7 repository metadata, Hugging Face model API"
+        date: "2026-12-30"
+      - url: "https://docs.z.ai/guides/llm/glm-4.7"
+        title: "GLM-4.7 - Overview - Z.AI DEVELOPER DOCUMENT"
+        date: "2026-12-30"
+      - url: "https://docs.z.ai/release-notes/new-released.md"
+        title: "New Released - Overview - Z.AI DEVELOPER DOCUMENT"
+        date: "2026-12-30"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-30"
+
   - id: glm-image
     name_en: "GLM-Image"
     developer_id: zai
@@ -515,8 +756,12 @@ models:
       claimant: "Z.ai"
       note: >-
         The card's metadata declares MIT and the repository carries no LICENSE file of its
-        own, so the metadata field is the whole of the grant on offer. That is looser than
-        the bespoke licences Z.ai attached to GLM-5.3 and GLM-5.4, which followed.
+        own, so the metadata field is the whole of the grant on offer. Z.ai began shipping
+        an MIT text as a file with GLM-5.1 and kept doing so for GLM-5.2 and
+        GLM-5.3-Flash. The bespoke licences are the exception, not the direction of
+        travel: GLM-5.3 and GLM-5.4 carry an MIT-style text with a revenue-triggered Z.AI
+        security review bolted on, and GLM-5.3-Flash, whose weights went up within a
+        minute of GLM-5.3's, does not.
     params_total:
       value: 744
       evidence_grade: "operator"
@@ -627,6 +872,262 @@ models:
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
         date: "2026-12-29"
+
+  - id: glm-5-1
+    name_en: "GLM-5.1"
+    developer_id: zai
+    release_date:
+      value: "2026-04-07"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Z.ai's API release-notes page dates GLM-5.1 to 7 April 2026 and that is what is
+        recorded. The Hugging Face repository was created four days earlier, on 3 April
+        2026: the weights were staged, then announced, as with GLM-4.6 and GLM-5. The
+        model card states no
+        date. Epoch AI's dataset gives 7 April and agrees with the release-notes page.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The first GLM release to carry an actual licence file rather than a metadata
+        field: the repository's LICENSE is the unmodified MIT text, copyright 2026 Zhipu
+        AI, with no revenue trigger, no security review and no Chinese-language variant
+        alongside it. GLM-5's repository has no such file at all, and GLM-5.3's carries an
+        MIT-style text with a condition bolted on. Read in full on 30 December 2026.
+    params_total:
+      value: 754
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Z.ai states no total: the card describes long-horizon capability and publishes a
+        17-row benchmark table, and the Z.AI documentation page gives a 200K context and
+        128K maximum output and no parameter figure. Epoch AI's row carries 754 billion
+        annotated "Based on HF page", which is Epoch summing the same weight files this
+        tracker can see — Hugging Face counts 753,864,139,008 in them, identical to
+        GLM-5's count. Epoch's figure is recorded because this register prefers a
+        published third-party number, graded press, to one it would sum itself.
+    params_active:
+      value: 40
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The card names no accelerator for the run. The hardware it does touch is on the
+        serving side: its deployment list points at an Ascend example file in Z.ai's own
+        GitHub repository alongside SGLang, vLLM, xLLM, Transformers and KTransformers,
+        and a deployment example says nothing about what trained the model and names no
+        SKU. Epoch AI's row for GLM-5.1 leaves the training-hardware column empty, unlike
+        its row for GLM-5.
+    benchmark_claims:
+      - benchmark: "Humanity's Last Exam"
+        score: 31.0
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          The card gives 52.3 for the same benchmark with tools. Unlike GLM-5's card, this
+          one carries no footnote saying which subset was scored or which model judged it,
+          so the two cannot be assumed comparable with GLM-5's 30.5.
+      - benchmark: "GPQA-Diamond"
+        score: 86.2
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "SWE-Bench Pro"
+        score: 58.4
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "Terminal-Bench 2.0, Terminus-2 harness"
+        score: 63.5
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          The card gives 69.0 for the same benchmark under Claude Code, which it labels the
+          best self-reported harness. Only the Terminus-2 figure is comparable with GLM-5's
+          56.2, recorded on the same harness.
+      - benchmark: "CyberGym"
+        score: 68.7
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+        - "API"
+        - "Web app"
+    epoch_model_name: "GLM-5.1"
+    hf_repo: "zai-org/GLM-5.1"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The release that fills the first half of the gap between GLM-5 and GLM-5.3, and
+        the point where Z.ai started shipping a licence file. Its weight files hold
+        753,864,139,008 parameters, the same count as GLM-5's; GLM-5.2's and GLM-5.3's
+        hold 753,329,940,480, so whatever changed in the weights changed after this
+        release and not at it. Epoch AI reached its 754-billion figure by summing those
+        same files and said so, which is why a number that looks like a measurement is
+        graded press here and drags the entry to press with it.
+      what_it_is: >-
+        A mixture-of-experts language model aimed at long-horizon agentic work, which
+        Z.ai says can run unattended on a single task for up to eight hours. Its
+        configuration is GLM-5's: 78 layers, 256 routed experts and one shared expert,
+        eight routed experts per token, a 200K context and 128K maximum output.
+    sources:
+      - url: "https://huggingface.co/zai-org/GLM-5.1"
+        title: "zai-org/GLM-5.1 · Hugging Face"
+      - url: "https://huggingface.co/zai-org/GLM-5.1/raw/main/LICENSE"
+        title: "zai-org/GLM-5.1 LICENSE (MIT)"
+        date: "2026-12-30"
+      - url: "https://huggingface.co/api/models/zai-org/GLM-5.1"
+        title: "zai-org/GLM-5.1 repository metadata, Hugging Face model API"
+        date: "2026-12-30"
+      - url: "https://docs.z.ai/guides/llm/glm-5.1"
+        title: "GLM-5.1 - Overview - Z.AI DEVELOPER DOCUMENT"
+        date: "2026-12-30"
+      - url: "https://docs.z.ai/release-notes/new-released.md"
+        title: "New Released - Overview - Z.AI DEVELOPER DOCUMENT"
+        date: "2026-12-30"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-30"
+
+  - id: glm-5-2
+    name_en: "GLM-5.2"
+    developer_id: zai
+    release_date:
+      value: "2026-06-16"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Z.ai's API release-notes page dates GLM-5.2 to 16 June 2026 and the Hugging Face
+        repository was created the same day, as it was for GLM-4.7. The model card states
+        no date. Epoch AI carries no row for GLM-5.2 at all, so it contributes no third
+        date: in the copy of its notable-models dataset read on 30 December 2026 the Z.ai
+        rows from GLM-4.5 onwards are GLM-4.5, GLM-4.6, GLM-4.7, GLM-5, GLM-5.1, GLM-5.3,
+        GLM-5.3-Flash and GLM-5.4, and GLM-5.2 appears only inside the GLM-5.3 row's
+        parameters note.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The repository's LICENSE file is the unmodified MIT text, copyright 2026 Zhipu AI,
+        with no revenue trigger and no Chinese-language variant; read in full on 30
+        December 2026. The card makes a point of it, listing "Pure Open: An MIT
+        open-source license — no regional limits, technical access without borders" among
+        the release's features. Two months later GLM-5.3 shipped under a text that is MIT
+        plus a Z.AI security review above US$10 billion of model-as-a-service revenue.
+    params_total:
+      value: 744
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Z.ai states no total for GLM-5.2 either. Epoch AI has no GLM-5.2 row, but it does
+        state a GLM-5.2 figure: the parameters note on its GLM-5.3 row reads "Same base
+        model as GLM-5.2, which had 744B total and 40B active". That is a published
+        third-party figure and is preferred here to a sum this tracker would perform
+        itself. The sum is worth recording beside it, because Epoch's two methods on this
+        line do not agree: Hugging Face counts 753,329,940,480 parameters in GLM-5.2's
+        weight files, and for GLM-5.1 Epoch published exactly that kind of file sum, 754
+        billion, "Based on HF page". The same register therefore carries 754 for GLM-5.1
+        and 744 for GLM-5.2 although their weight files are within 0.1 per cent of each
+        other, because those are the two figures Epoch published and neither is this
+        tracker's to reconcile.
+    params_active:
+      value: 40
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The card names no accelerator for the run. It names Ascend NPUs once, in its
+        deployment section, pointing at vLLM-Ascend, xLLM and SGLang through an example
+        file in Z.ai's GitHub repository, and that is what GLM-5.2 can be served on rather
+        than what trained it. No SKU appears there either. Epoch AI carries no row for
+        this release and so asserts nothing about its hardware.
+    benchmark_claims:
+      - benchmark: "Humanity's Last Exam"
+        score: 40.5
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          The text-only subset, judged by GPT-5.5 (medium), per the card's footnote. The
+          card gives 54.7 for the same benchmark with tools at a 300,000-token context.
+      - benchmark: "GPQA-Diamond"
+        score: 91.2
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "SWE-bench Pro"
+        score: 62.1
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          Run with OpenHands and a tailored instruction prompt at a 400K context, per the
+          card's footnote.
+      - benchmark: "Terminal Bench 2.1, Terminus-2 harness"
+        score: 81.0
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+      - benchmark: "FrontierSWE, dominance score"
+        score: 74.4
+        evidence_grade: "press"
+        claimant: "Proximal"
+        note: >-
+          The card's footnote says Proximal ran this one, at a 1M context and maximum
+          effort, and reports the dominance score as of 16 June 2026, which is why it is
+          graded press. It is a dominance score, not a pass rate.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+        - "API"
+        - "Web app"
+    epoch_model_name: null
+    hf_repo: "zai-org/GLM-5.2"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The release Epoch AI skipped, and the base every later GLM-5 total is reasoned
+        from. Z.ai says GLM-5.3 adds no pre-training to this model, so GLM-5.3's recorded
+        parameter count is really a statement about GLM-5.2; and the figure Epoch
+        published for GLM-5.2 lives inside the GLM-5.3 row rather than in a row of its
+        own. It is also where this line's weight files changed: GLM-5 and GLM-5.1 hold
+        753,864,139,008 parameters, GLM-5.2 and GLM-5.3 hold 753,329,940,480, and Z.ai has
+        not described the change.
+      what_it_is: >-
+        A mixture-of-experts language model that widens the context window to 1,048,576
+        tokens, with selectable thinking effort and IndexShare, which Z.ai describes as
+        reusing one indexer across every four sparse-attention layers to cut per-token
+        attention cost at full context. Its layer and expert counts are GLM-5's.
+    sources:
+      - url: "https://huggingface.co/zai-org/GLM-5.2"
+        title: "zai-org/GLM-5.2 · Hugging Face"
+      - url: "https://huggingface.co/zai-org/GLM-5.2/raw/main/LICENSE"
+        title: "zai-org/GLM-5.2 LICENSE (MIT)"
+        date: "2026-12-30"
+      - url: "https://huggingface.co/api/models/zai-org/GLM-5.2"
+        title: "zai-org/GLM-5.2 repository metadata, Hugging Face model API"
+        date: "2026-12-30"
+      - url: "https://docs.z.ai/guides/llm/glm-5.2"
+        title: "GLM-5.2 - Overview - Z.AI DEVELOPER DOCUMENT"
+        date: "2026-12-30"
+      - url: "https://docs.z.ai/release-notes/new-released.md"
+        title: "New Released - Overview - Z.AI DEVELOPER DOCUMENT"
+        date: "2026-12-30"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-30"
 
   - id: glm-5-3
     name_en: "GLM-5.3"
@@ -740,6 +1241,158 @@ models:
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
         date: "2026-12-29"
+
+  - id: glm-5-3-flash
+    name_en: "GLM-5.3-Flash"
+    developer_id: zai
+    release_date:
+      value: "2026-08-26"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Three dates, deliberately not averaged. Z.ai's API release-notes page dates
+        GLM-5.3-Flash to 26 August 2026 and that is what is recorded; the benchmark files
+        Z.ai publishes under .eval_results in its own repository carry the same date. The
+        repository itself was created a day earlier, on 25 August 2026, within a minute of
+        the GLM-5.3 repository. Epoch AI's row gives 20 August, six days before the
+        release-notes entry and five before the weights appeared, and cites the blog post
+        rather than a dated page.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        The repository's LICENSE file is the unmodified MIT text, with no revenue trigger,
+        no security review and no Chinese-language variant; read in full on 30 December
+        2026. Its copyright line reads "Z.AI Co., Ltd" where GLM-5.1's and GLM-5.2's read
+        "Zhipu AI". This matters for reading the line: GLM-5.3, whose repository was
+        created in the same minute, carries an MIT-style text with a Z.AI security review
+        above US$10 billion of model-as-a-service revenue, so Z.ai put the weights of two
+        releases on Hugging Face within a minute of each other under materially different
+        terms.
+    params_total:
+      value: 320
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Z.ai states this one itself, in three places: the model card ("320B total
+        parameters and just 18B active parameters"), the Z.AI documentation page ("320B
+        total parameters with 18B activated") and the API release-notes entry. It is a
+        round number rather than an exact count, and Hugging Face counts 321,323,031,390
+        parameters in the mixed FP8 and BF16 weight files, about 1.3 billion more. The
+        developer's figure is recorded because the developer published it.
+    params_active:
+      value: 18
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+    architecture: "MoE"
+    modality: "Vision-Language"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      claimant: "Z.ai"
+      note: >-
+        Z.ai writes more about silicon here than in any other GLM release note, and all
+        of it is about serving rather than training. Its documentation devotes a section
+        to "Serving
+        at Scale on Chinese AI Chips", saying it ran GLM-5.3-Flash on a large cluster of
+        Chinese chips with a dedicated SGLang-based inference engine, W8A8 quantisation
+        and a disaggregated encode-prefill-decode architecture across "tens of thousands
+        of domestically developed accelerators", reaching per-token cost comparable to
+        mainstream Nvidia GPUs. It names no vendor and no SKU, and every sentence of it is
+        about inference. What trained the model is not stated anywhere, and Epoch AI's row
+        leaves its training-hardware column empty.
+    benchmark_claims:
+      - benchmark: "Terminal-Bench 2.1"
+        score: 84.3
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          The card's own benchmark chart is an image, so these four figures are read from
+          the machine-readable files Z.ai publishes under .eval_results in the same
+          repository, each dated 26 August 2026 and each citing the card. Run in Claude
+          Code 2.1.207 per the card's footnote.
+      - benchmark: "DeepSWE v1.1"
+        score: 63.4
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          Run via the mini-swe-agent harness at a 400K context. Z.ai's documentation gives
+          GLM-5.2's figure on the same benchmark as 46.2.
+      - benchmark: "Humanity's Last Exam, with tools"
+        score: 55.3
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          The full set with tools and a 300,000-token context-management strategy, judged
+          by GPT-5.6-luna (medium). Not comparable with the no-tools text-only figures
+          recorded for GLM-5, GLM-5.1 and GLM-5.2.
+      - benchmark: "Agent's Last Exam, CLI pass rate"
+        score: 26.3
+        evidence_grade: "operator"
+        claimant: "Z.ai"
+        note: >-
+          Claude Code harness. Z.ai's own file says the value was read from the card's
+          benchmark chart rather than from a table.
+      - benchmark: "Artificial Analysis Intelligence Index v4.1.1"
+        score: 57
+        evidence_grade: "press"
+        claimant: "Artificial Analysis"
+        note: >-
+          Z.ai's documentation reports this index score, and the index is Artificial
+          Analysis's, which is why it is graded press. Z.ai pairs it with a cost of
+          US$0.045 per task at a discounted rate; that price is Z.ai's own and is not
+          recorded as a benchmark figure.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "API"
+    epoch_model_name: "GLM-5.3-Flash"
+    hf_repo: "zai-org/GLM-5.3-Flash"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        Not a faster GLM-5.3. Of the five Z.ai releases this register holds after GLM-5,
+        it is the only one whose parameter count Z.ai states itself, which is why it is
+        graded operator while GLM-5.1, GLM-5.2 and GLM-5.3 fall to press on Epoch AI's
+        figures and GLM-5.4 to inferred on a sum. It shares nothing with GLM-5.3 but a
+        name and a release week: a different architecture class in the configuration
+        file, 45 layers against 78, 288 routed experts against 256, a vision tower, under
+        half the parameters, and a plain MIT licence where GLM-5.3 carries a
+        revenue-triggered security review. Z.ai says it starts from a newly trained base model. Recording it
+        inside GLM-5.3 would have merged two models that agree on nothing but the number
+        in front of the word Flash.
+      what_it_is: >-
+        A natively multimodal mixture-of-experts model, which Z.ai calls the first in the
+        GLM-5 series, taking video, image, text and file input and emitting text. Its
+        configuration holds 45 layers mixing linear attention with DeepSeek sparse
+        attention, 288 routed experts and one shared expert with eight routed per token,
+        and a 1,048,576-token context with 128K maximum output. Z.ai says it was
+        pre-trained on a 30-trillion-token multimodal corpus and that the hybrid attention
+        cuts attention compute and KV cache against GLM-5.3 by factors of about 3.0 and
+        4.4.
+    sources:
+      - url: "https://huggingface.co/zai-org/GLM-5.3-Flash"
+        title: "zai-org/GLM-5.3-Flash · Hugging Face"
+      - url: "https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/LICENSE"
+        title: "zai-org/GLM-5.3-Flash LICENSE (MIT)"
+        date: "2026-12-30"
+      - url: "https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/config.json"
+        title: "zai-org/GLM-5.3-Flash config.json"
+        date: "2026-12-30"
+      - url: "https://huggingface.co/api/models/zai-org/GLM-5.3-Flash"
+        title: "zai-org/GLM-5.3-Flash repository metadata, Hugging Face model API"
+        date: "2026-12-30"
+      - url: "https://docs.z.ai/guides/vlm/glm-5.3-flash"
+        title: "GLM-5.3-Flash/FlashX - Overview - Z.AI DEVELOPER DOCUMENT"
+        date: "2026-12-30"
+      - url: "https://docs.z.ai/release-notes/new-released.md"
+        title: "New Released - Overview - Z.AI DEVELOPER DOCUMENT"
+        date: "2026-12-30"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2026-12-30"
 
   - id: glm-5-4
     name_en: "GLM-5.4"

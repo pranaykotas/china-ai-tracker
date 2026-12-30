@@ -135,20 +135,27 @@ labs:
         Atlas 800T A2 is a Huawei training server, not an accelerator SKU. This file joins
         on SKUs, and neither the report nor Z.ai's model card names the part inside those
         servers, so no accelerator id is linked.
-    last_verified: "2026-12-29"
+    last_verified: "2026-12-30"
     narrative:
       significance: >-
         Z.ai is the one developer in this file whose money can be read off a market price
         rather than a briefing, because it listed in Hong Kong in January 2026. It has also
         said in public that a flagship release was trained on Huawei hardware, without
-        naming the part, which is where this tracker's silicon join runs out. Its licensing
-        moved the other way over 2026: GLM-5 shipped under plain MIT in February, GLM-5.3 in
-        August under a bespoke licence requiring a Z.AI security review above US$10 billion
-        of model-as-a-service revenue, and GLM-5.4 in November under the same text with that
-        threshold cut to US$1 billion.
+        naming the part, which is where this tracker's silicon join runs out. With ten
+        releases recorded here it is also the most heavily represented developer in the
+        register, ahead of DeepSeek's four, which makes its licensing easy to read and
+        easy to read wrongly. The terms did not tighten steadily: GLM-4.5, GLM-4.6 and
+        GLM-4.7 declared MIT in repository metadata with no licence file, GLM-5.1,
+        GLM-5.2 and GLM-5.3-Flash shipped the unmodified MIT text as a file, and only
+        GLM-5.3 in August 2026 and GLM-5.4 in November carry a bespoke text requiring a
+        Z.AI security review above model-as-a-service revenue of US$10 billion and US$1
+        billion respectively. GLM-5.3-Flash, whose weights went up within a minute of
+        GLM-5.3's, is plain MIT.
       what_it_builds: >-
-        The GLM series: the GLM-4.5, GLM-5 and GLM-5.3 language models, the GLM-Image
-        generator, and GLM-5.4, which Z.ai calls its first Loop Transformer.
+        The GLM series: the GLM-4.5, GLM-4.6 and GLM-4.7 language models, the GLM-Image
+        generator, the GLM-5 line from GLM-5 through GLM-5.1, GLM-5.2 and GLM-5.3 to
+        GLM-5.4, which Z.ai calls its first Loop Transformer, and GLM-5.3-Flash, which it
+        calls the first natively multimodal model of that line.
     sources:
       - url: "https://arxiv.org/abs/2508.06471"
         title: "GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models"
@@ -165,6 +172,15 @@ labs:
         title: "GLM-5.3 License"
       - url: "https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE"
         title: "GLM-5.4 License"
+      - url: "https://huggingface.co/zai-org/GLM-5.2/raw/main/LICENSE"
+        title: "zai-org/GLM-5.2 LICENSE (MIT)"
+        date: "2026-12-30"
+      - url: "https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/LICENSE"
+        title: "zai-org/GLM-5.3-Flash LICENSE (MIT)"
+        date: "2026-12-30"
+      - url: "https://docs.z.ai/release-notes/new-released.md"
+        title: "New Released - Overview - Z.AI DEVELOPER DOCUMENT"
+        date: "2026-12-30"
 
   - id: alibaba-qwen
     name_en: "Alibaba Qwen"

@@ -1,6 +1,6 @@
 ---
 title: "Z.ai (Zhipu AI) · 智谱"
-subtitle: "Independent Lab | 5 releases tracked"
+subtitle: "Independent Lab | 10 releases tracked"
 description: "Z.ai is the one developer in this file whose money can be read off a market price rather than a briefing, because it listed in Hong Kong in January 2026."
 format:
   html:
@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-Z.ai is the one developer in this file whose money can be read off a market price rather than a briefing, because it listed in Hong Kong in January 2026. It has also said in public that a flagship release was trained on Huawei hardware, without naming the part, which is where this tracker's silicon join runs out. Its licensing moved the other way over 2026: GLM-5 shipped under plain MIT in February, GLM-5.3 in August under a bespoke licence requiring a Z.AI security review above US$10 billion of model-as-a-service revenue, and GLM-5.4 in November under the same text with that threshold cut to US$1 billion.
+Z.ai is the one developer in this file whose money can be read off a market price rather than a briefing, because it listed in Hong Kong in January 2026. It has also said in public that a flagship release was trained on Huawei hardware, without naming the part, which is where this tracker's silicon join runs out. With ten releases recorded here it is also the most heavily represented developer in the register, ahead of DeepSeek's four, which makes its licensing easy to read and easy to read wrongly. The terms did not tighten steadily: GLM-4.5, GLM-4.6 and GLM-4.7 declared MIT in repository metadata with no licence file, GLM-5.1, GLM-5.2 and GLM-5.3-Flash shipped the unmodified MIT text as a file, and only GLM-5.3 in August 2026 and GLM-5.4 in November carry a bespoke text requiring a Z.AI security review above model-as-a-service revenue of US$10 billion and US$1 billion respectively. GLM-5.3-Flash, whose weights went up within a minute of GLM-5.3's, is plain MIT.
 :::
 
 **Chinese name:** 智谱 (Zhìpǔ)
@@ -31,13 +31,13 @@ Z.ai is the one developer in this file whose money can be read off a market pric
 | **Listing status** | Listed |
 | **Based in** | Not recorded |
 | **Headcount** | Not recorded |
-| **Last verified** | 29 Dec 2026 |
+| **Last verified** | 30 Dec 2026 |
 
 **Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among funding, valuation and disclosed compute. A fact that is not recorded does not count towards it.
 
 ## What It Builds
 
-The GLM series: the GLM-4.5, GLM-5 and GLM-5.3 language models, the GLM-Image generator, and GLM-5.4, which Z.ai calls its first Loop Transformer.
+The GLM series: the GLM-4.5, GLM-4.6 and GLM-4.7 language models, the GLM-Image generator, the GLM-5 line from GLM-5 through GLM-5.1, GLM-5.2 and GLM-5.3 to GLM-5.4, which Z.ai calls its first Loop Transformer, and GLM-5.3-Flash, which it calls the first natively multimodal model of that line.
 
 ## Money
 
@@ -58,11 +58,21 @@ Global Times reported: GLM-Image was trained end to end on Ascend Atlas 800T A2 
 
 - [GLM-4.5](../models/glm-4-5.html), 28 Jul 2025
     - Trained on: Not disclosed
+- [GLM-4.6](../models/glm-4-6.html), 30 Sep 2025
+    - Trained on: Not disclosed
+- [GLM-4.7](../models/glm-4-7.html), 22 Dec 2025
+    - Trained on: Not disclosed
 - [GLM-Image](../models/glm-image.html), 14 Jan 2026
     - Trained on: Not disclosed
 - [GLM-5](../models/glm-5.html), 12 Feb 2026
     - Trained on: Not disclosed
+- [GLM-5.1](../models/glm-5-1.html), 07 Apr 2026
+    - Trained on: Not disclosed
+- [GLM-5.2](../models/glm-5-2.html), 16 Jun 2026
+    - Trained on: Not disclosed
 - [GLM-5.3](../models/glm-5-3.html), 14 Aug 2026
+    - Trained on: Not disclosed
+- [GLM-5.3-Flash](../models/glm-5-3-flash.html), 26 Aug 2026
     - Trained on: Not disclosed
 - [GLM-5.4](../models/glm-5-4.html), 23 Nov 2026
     - Trained on: Not disclosed
@@ -75,6 +85,9 @@ Global Times reported: GLM-Image was trained end to end on Ascend Atlas 800T A2 
 - [Zhipu AI open-sources advanced multimodal model trained on Huawei Ascend chips](https://www.globaltimes.cn/page/202601/1353199.shtml) (14 Jan 2026)
 - [GLM-5.3 License](https://huggingface.co/zai-org/GLM-5.3/raw/main/LICENSE)
 - [GLM-5.4 License](https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE)
+- [zai-org/GLM-5.2 LICENSE (MIT)](https://huggingface.co/zai-org/GLM-5.2/raw/main/LICENSE) (30 Dec 2026)
+- [zai-org/GLM-5.3-Flash LICENSE (MIT)](https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/LICENSE) (30 Dec 2026)
+- [New Released - Overview - Z.AI DEVELOPER DOCUMENT](https://docs.z.ai/release-notes/new-released.md) (30 Dec 2026)
 
 ---
 

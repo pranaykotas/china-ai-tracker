@@ -58,7 +58,7 @@ No benchmark score is recorded for this release.
 - Hugging Face
 - GitHub
 
-Hugging Face says: the platform's own download count for the repository openbmb/MiniCPM4-8B alone was 6,713 in the 30 days to 30 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository openbmb/MiniCPM4-8B alone was 6,499 in the 30 days to 30 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 
