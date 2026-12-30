@@ -24,6 +24,7 @@ Exit code 0 = clean (warnings may still print), 1 = errors found.
 
 import functools
 import json
+import math
 import os
 import re
 import sys
@@ -253,8 +254,86 @@ def check_location_precision(label: str, loc: dict | None) -> None:
                    "source places the site and where the coordinate came from")
 
 
-def check_distinct_coords(entries: list, path: str) -> None:
-    """Two entries may not sit on the same point.
+# ---- When two pins collide ----
+#
+# Exact equality was the wrong test and passed a real defect. The Gui'an data centre
+# cluster sits at (26.4687897, 106.4830925) and guian-guizhou-hub-centre at
+# (26.46879, 106.48309): different numbers, 0.25 m apart, and perfectly superimposed
+# at every zoom the maps allow. Two pins collide when the map cannot separate them,
+# which is a question about metres and pixels, not about decimal places. Exact
+# equality is the zero-distance special case of that, not the rule.
+#
+# Web Mercator resolution, which is what Leaflet draws in: the equatorial
+# circumference over one tile's pixels, narrowed by latitude.
+EARTH_CIRCUMFERENCE_M = 40075016.686
+TILE_SIZE_PX = 256
+# Must match tracker_map()'s ceiling in R/helpers.R; tests/testthat/test-index-map.R
+# fails if the two drift apart.
+MAP_MAX_ZOOM = 16
+# The radius each map draws, in pixels. Two circles are separately clickable only
+# where their centres are further apart than the sum of their radii, so a map that
+# draws bigger circles needs more metres between two correct coordinates. The
+# factories map sizes its circles by claimed compute and tops out at 6 + 16 = 22 px
+# (marker_radius in R/helpers.R), which is the figure its pairs are held to, because
+# either entry in a pair may be the largest site on the map. The labs and energy maps
+# draw a fixed 8, the landing map a fixed 7.
+# Query: grep -n 'radius = ' *.qmd and marker_radius() in R/helpers.R
+MARKER_RADIUS_PX = {"factories": 22, "labs": 8, "energy": 8, "landing": 7}
+# A caller that names no map gets the largest radius any map draws, so forgetting the
+# argument is conservative rather than permissive.
+DEFAULT_RADIUS_PX = max(MARKER_RADIUS_PX.values())
+
+
+def metres_per_pixel(lat: float, zoom: int = MAP_MAX_ZOOM) -> float:
+    """Ground distance one screen pixel covers at this latitude and zoom."""
+    return (EARTH_CIRCUMFERENCE_M * math.cos(math.radians(lat))
+            / (TILE_SIZE_PX * 2 ** zoom))
+
+
+def min_separation_m(lat: float, radius_px: int = DEFAULT_RADIUS_PX) -> float:
+    """How far apart two pins of this radius must be to be separately clickable."""
+    return 2 * radius_px * metres_per_pixel(lat)
+
+
+def great_circle_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Distance between two points on the sphere, in metres."""
+    radius = EARTH_CIRCUMFERENCE_M / (2 * math.pi)
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = p2 - p1
+    dl = math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * radius * math.asin(min(1.0, math.sqrt(a)))
+
+
+def colliding_pairs(points: list, radius_px: int = DEFAULT_RADIUS_PX) -> list:
+    """Every pair of (name, lat, lon) too close to be separately clickable.
+
+    Returns (name_a, name_b, distance_m, needed_m), the later point named second, so
+    a caller can report the pin that was drawn over an existing one.
+    """
+    out = []
+    for i, (name_b, lat_b, lon_b) in enumerate(points):
+        for name_a, lat_a, lon_a in points[:i]:
+            gap = great_circle_m(lat_a, lon_a, lat_b, lon_b)
+            needed = min_separation_m((lat_a + lat_b) / 2, radius_px)
+            if gap < needed:
+                out.append((name_a, name_b, gap, needed))
+    return out
+
+
+def numeric_points(points: list) -> list:
+    """(name, location) pairs reduced to (name, lat, lon), dropping what cannot be drawn."""
+    out = []
+    for name, loc in points:
+        loc = loc or {}
+        lat, lon = loc.get("lat"), loc.get("lon")
+        if isinstance(lat, (int, float)) and isinstance(lon, (int, float)):
+            out.append((str(name), lat, lon))
+    return out
+
+
+def check_distinct_coords(entries: list, path: str, radius_px: int | None = None) -> None:
+    """Two entries may not sit close enough together to render as one pin.
 
     Stacked pins are unreachable: the one underneath cannot be clicked at any zoom,
     so its popup and its profile link are gone from the map however correct the
@@ -262,31 +341,27 @@ def check_distinct_coords(entries: list, path: str) -> None:
     says in its precision_note why it cannot have one — never a nudge, which would
     put a figure in the data that no source supports.
     """
-    check_distinct_points([(e.get("id"), e.get("location")) for e in entries], path)
+    check_distinct_points([(e.get("id"), e.get("location")) for e in entries], path,
+                          radius_px)
 
 
-def check_distinct_points(points: list, path: str) -> None:
+def check_distinct_points(points: list, path: str,
+                          radius_px: int | None = None) -> None:
     """The same rule over any list of (name, location) pairs.
 
     energy.yml draws its map from the clusters nested inside its hub entries rather
     than from the entries themselves, so the pins it stacks are not entries and the
     entry-level check above cannot see them.
     """
-    seen: dict[tuple, str] = {}
-    for name, loc in points:
-        loc = loc or {}
-        lat, lon = loc.get("lat"), loc.get("lon")
-        if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
-            continue
-        key = (lat, lon)
-        first = seen.get(key)
-        if first is not None:
-            err(f"{path}/{name}",
-                f"coordinates ({lat}, {lon}) are already used by '{first}' — one pin "
-                "would hide the other, and the one underneath is unclickable at every "
-                "zoom. Source a closer coordinate for one of them.")
-        else:
-            seen[key] = str(name)
+    if radius_px is None:
+        radius_px = MARKER_RADIUS_PX.get(path, DEFAULT_RADIUS_PX)
+    for first, name, gap, needed in colliding_pairs(numeric_points(points), radius_px):
+        err(f"{path}/{name}",
+            f"sits {gap:.2f} m from '{first}', which is closer than the {needed:.0f} m "
+            f"two {radius_px} px pins need at zoom {MAP_MAX_ZOOM} to be separately "
+            "clickable — one pin is drawn over the other and the one underneath is "
+            "unclickable at every zoom the map allows. Source a closer coordinate for "
+            "one of them; never nudge a point to separate them.")
 
 
 def check_offshore_exclusions(label: str, loc: dict | None) -> None:
@@ -674,7 +749,7 @@ def validate_factories(path: str = "data/factories.yml") -> int:
     """
     entries = load_dataset(path, "factories")
     check_ids(entries, path)
-    check_distinct_coords(entries, "factories")
+    check_distinct_coords(entries, "factories", MARKER_RADIUS_PX["factories"])
     for f in entries:
         validate_factory_entry(f)
     return len(entries)
@@ -877,7 +952,7 @@ def validate_labs(path: str = "data/labs.yml") -> int:
     """Validate every lab entry; returns the entry count, as validate_factories does."""
     entries = load_dataset(path, "labs")
     check_ids(entries, path)
-    check_distinct_coords(entries, "labs")
+    check_distinct_coords(entries, "labs", MARKER_RADIUS_PX["labs"])
     for lab in entries:
         validate_lab_entry(lab)
     return len(entries)
@@ -1109,7 +1184,7 @@ def validate_energy(path: str = "data/energy.yml") -> int:
     check_distinct_points(
         [(f"{e.get('id')}:{c.get('name_en')}", c.get("location"))
          for e in entries for c in (e.get("clusters") or []) if isinstance(c, dict)],
-        "energy")
+        "energy", MARKER_RADIUS_PX["energy"])
     for e in entries:
         validate_energy_entry(e)
     return len(entries)
@@ -1343,24 +1418,24 @@ def check_cross_layer_points(data: dict) -> int:
 
     It is still a defect on the combined map, where the pin drawn first is
     unclickable at every zoom, which is why it is not silent either. The landing page
-    recomputes the same collision at render time and names the hidden pin to the
-    reader, so a warning nobody reads does not become a map that lies.
+    resolves the same collision at render time: it omits the smaller object's pin and
+    names it to the reader, so the map never carries a pin nobody can click under a
+    caption saying every pin is clickable.
     """
     points = cross_layer_points(data)
-    seen: dict[tuple, tuple] = {}
-    for layer, name, lat, lon in points:
-        key = (lat, lon)
-        first = seen.get(key)
-        if first is None:
-            seen[key] = (layer, name)
-        elif first[0] != layer:
-            warn(f"{layer}/{name}",
-                 f"coordinates ({lat}, {lon}) are already used by "
-                 f"'{first[0]}/{first[1]}' in another layer — on the landing map one "
-                 "of the two pins is drawn over the other and cannot be clicked at "
-                 "any zoom. If a closer coordinate is sourceable for either, source "
-                 "it; never nudge a point to separate them.")
+    named = [(f"{layer}/{name}", lat, lon) for layer, name, lat, lon in points]
+    layer_of = {label: label.split("/", 1)[0] for label, _, _ in named}
+    for first, second, gap, needed in colliding_pairs(named, MARKER_RADIUS_PX["landing"]):
         # A collision inside one layer is that layer's own error, already reported
+        if layer_of[first] == layer_of[second]:
+            continue
+        warn(second,
+             f"sits {gap:.2f} m from '{first}' in another layer, which is closer than "
+             f"the {needed:.0f} m two landing-map pins need at zoom {MAP_MAX_ZOOM} to "
+             "be separately clickable. The landing map draws the pin of whichever "
+             "of the two is the larger object and names the other beneath it, rather "
+             "than carrying a pin nobody can click. If a closer coordinate is "
+             "sourceable for either, source it; never nudge a point to separate them.")
     return len(points)
 
 

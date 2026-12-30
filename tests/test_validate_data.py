@@ -1264,7 +1264,7 @@ def test_two_entries_may_not_share_a_coordinate():
         "factories",
     )
     assert len(vd.errors) == 1
-    assert "already used by 'a'" in vd.errors[0]
+    assert "sits 0.00 m from 'a'" in vd.errors[0]
     assert "unclickable" in vd.errors[0]
 
 
@@ -1359,7 +1359,7 @@ def test_two_clusters_of_different_hubs_may_not_share_a_point():
         "energy",
     )
     assert len(vd.errors) == 1
-    assert "already used by 'a-hub:North'" in vd.errors[0]
+    assert "sits 0.00 m from 'a-hub:North'" in vd.errors[0]
     assert "unclickable" in vd.errors[0]
 
 
@@ -1422,8 +1422,8 @@ def test_a_cross_layer_collision_warns():
     assert n == 3
     assert vd.errors == []
     assert len(vd.warnings) == 1
-    assert "already used by 'factories/f'" in vd.warnings[0]
-    assert "cannot be clicked" in vd.warnings[0]
+    assert "sits 0.00 m from 'factories/f' in another layer" in vd.warnings[0]
+    assert "separately clickable" in vd.warnings[0]
     assert "never nudge" in vd.warnings[0]
 
 
@@ -1438,11 +1438,85 @@ def test_a_collision_inside_one_layer_is_left_to_that_layer_as_an_error():
     assert vd.errors == []
 
 
-def test_the_shipped_data_puts_every_layer_pin_on_its_own_point():
+def test_the_shipped_data_has_exactly_one_known_cross_layer_collision():
+    """The Gui'an pair, which exact equality passed and the geometric test catches.
+
+    It warns rather than erroring, and the landing page resolves it by drawing the
+    cluster and naming the site beneath it. If a closer coordinate is ever sourced
+    for either, this test is the one that says so.
+    """
     _reset()
     loaded = {name: vd.load_dataset(f"data/{name}.yml", name) for name in vd.MAPPED_LAYERS}
     n = vd.check_cross_layer_points(loaded)
-    assert vd.warnings == []
     assert vd.errors == []
-    # 13 factories + 12 labs + 10 clusters, the count the landing map draws
-    assert n == 35
+    assert n == 35   # 13 factories + 12 labs + 10 clusters
+    assert len(vd.warnings) == 1
+    assert "guian-guizhou-hub-centre" in vd.warnings[0]
+    assert "Gui'an data centre cluster" in vd.warnings[0]
+    assert "sits 0.25 m from" in vd.warnings[0]
+
+
+# ---- Two pins collide when the map cannot separate them, not when the numbers match ----
+#
+# Exact equality passed a real defect: the Gui'an pair carries two different
+# coordinates a quarter of a metre apart, which is one pin at every zoom the maps
+# allow. The test is metres against pixels.
+
+def test_metres_per_pixel_narrows_with_latitude_and_halves_with_zoom():
+    # Web Mercator at zoom 16: 40075016.686 / (256 * 65536) at the equator
+    assert vd.metres_per_pixel(0, 16) == pytest.approx(2.38865, rel=1e-4)
+    assert vd.metres_per_pixel(60, 16) == pytest.approx(vd.metres_per_pixel(0, 16) / 2,
+                                                        rel=1e-3)
+    assert vd.metres_per_pixel(0, 15) == pytest.approx(2 * vd.metres_per_pixel(0, 16))
+
+
+def test_two_pins_need_the_sum_of_their_radii_in_pixels():
+    # Both circles are radius_px, so the centres must clear 2 * radius_px
+    assert vd.min_separation_m(0, 7) == pytest.approx(14 * vd.metres_per_pixel(0))
+    # A map that draws bigger circles needs more ground between two correct points
+    assert vd.min_separation_m(26.47, 22) > vd.min_separation_m(26.47, 7)
+
+
+def test_the_guian_pair_is_a_quarter_of_a_metre_apart_and_collides():
+    gap = vd.great_circle_m(26.4687897, 106.4830925, 26.46879, 106.48309)
+    assert gap == pytest.approx(0.25, abs=0.05)
+    assert gap < vd.min_separation_m(26.4687897, vd.MARKER_RADIUS_PX["landing"])
+    assert vd.min_separation_m(26.4687897, 7) == pytest.approx(29.94, abs=0.1)
+
+
+def test_a_near_miss_inside_one_layer_is_an_error_not_a_pass():
+    # The same 0.25 m gap, with both entries in one file: the hole the geometric
+    # test closes in check_distinct_coords as well as in the cross-layer sweep
+    _reset()
+    vd.check_distinct_coords(
+        [{"id": "a", "location": {"lat": 26.4687897, "lon": 106.4830925}},
+         {"id": "b", "location": {"lat": 26.46879, "lon": 106.48309}}],
+        "factories", vd.MARKER_RADIUS_PX["factories"])
+    assert len(vd.errors) == 1
+    assert "sits 0.25 m from 'a'" in vd.errors[0]
+    assert "22 px pins" in vd.errors[0]
+
+
+def test_a_pair_the_map_can_separate_is_left_alone():
+    # The Beijing lab pair: 174.73 m, well clear of what two 8 px pins need
+    _reset()
+    vd.check_distinct_coords(
+        [{"id": "zai", "location": {"lat": 39.993621, "lon": 116.3246435}},
+         {"id": "modelbest", "location": {"lat": 39.9925954, "lon": 116.3230926}}],
+        "labs", vd.MARKER_RADIUS_PX["labs"])
+    assert vd.errors == []
+
+
+def test_a_caller_that_names_no_map_gets_the_largest_radius_any_map_draws():
+    # Forgetting the argument must be conservative, never permissive
+    assert vd.DEFAULT_RADIUS_PX == max(vd.MARKER_RADIUS_PX.values())
+    assert vd.MARKER_RADIUS_PX["landing"] < vd.DEFAULT_RADIUS_PX
+
+
+def test_colliding_pairs_reports_the_gap_and_what_was_needed():
+    pairs = vd.colliding_pairs(
+        [("a", 26.4687897, 106.4830925), ("b", 26.46879, 106.48309)], 7)
+    assert len(pairs) == 1
+    name_a, name_b, gap, needed = pairs[0]
+    assert (name_a, name_b) == ("a", "b")
+    assert gap < needed
