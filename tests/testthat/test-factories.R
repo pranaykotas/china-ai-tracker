@@ -429,7 +429,10 @@ test_that("every factory declares what its map point is, and no two share a poin
 })
 
 test_that("location_point_text names each kind of point and refuses an unknown one", {
-  expect_match(location_point_text("city"), "centroid of the prefecture-level city")
+  # Not "prefecture-level city": the labs layer uses this phrase for Beijing and
+  # Shanghai, which are municipalities under the central government.
+  expect_match(location_point_text("city"), "centroid of the city")
+  expect_false(grepl("prefecture", location_point_text("city")))
   expect_match(location_point_text("district"), "district or park")
   expect_match(location_point_text("street"), "street")
   expect_match(location_point_text("facility"), "own footprint")

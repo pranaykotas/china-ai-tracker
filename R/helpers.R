@@ -564,8 +564,12 @@ marker_radius <- function(flops, status) {
 # ---- What a map point is. A dot drawn over a city reads as the building, so every
 # pin and every profile page says which of the four kinds of point it is. The phrase
 # is deliberately short; the entry's precision_note carries the evidence. ----
+# `city` says "the city" rather than "the prefecture-level city" because the labs layer
+# uses this phrase for Beijing and Shanghai, which are municipalities under the central
+# government and not prefecture-level cities. Both layers read the four terms the same
+# way; the phrase has to be true of either kind of city for that to hold.
 LOCATION_POINT_TEXT <- c(
-  city     = "the centroid of the prefecture-level city, not the site",
+  city     = "the centroid of the city, not the site",
   district = "a district or park named in a source, not the site",
   street   = "a street named in a source, not the building",
   facility = "the site's own footprint"

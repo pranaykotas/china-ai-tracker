@@ -94,7 +94,7 @@ Changes made: the rows are filtered to Chinese organisations and selected column
 
 The download counts are Hugging Face's own figures, taken from its public model API. This tracker does not license them.
 
-Most of the coordinates in `data/factories.yml` are taken from named [OpenStreetMap](https://www.openstreetmap.org/copyright) features, cited by way or relation id in each entry's `location.precision_note`. OpenStreetMap data is © OpenStreetMap contributors, under the [ODbL](https://opendatacommons.org/licenses/odbl/). No source read for that file publishes coordinates of its own, so an entry whose note names no OpenStreetMap feature sits on a zone, a road or a prefecture centroid instead, and says so.
+Most of the coordinates in `data/factories.yml`, and every coordinate in `data/labs.yml`, are taken from named [OpenStreetMap](https://www.openstreetmap.org/copyright) features, cited by node, way or relation id in each entry's `location.precision_note`. OpenStreetMap data is © OpenStreetMap contributors, under the [ODbL](https://opendatacommons.org/licenses/odbl/). No source read for either file publishes coordinates of its own, so an entry whose note names no OpenStreetMap feature sits on a zone, a road or a city centroid instead, and says so.
 
 ## Have an update?
 

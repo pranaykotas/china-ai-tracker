@@ -147,7 +147,12 @@ for (i in seq_len(nrow(labs))) {
   has_zh <- !is.na(l$name_zh) && l$name_zh != l$name_en
   pinyin <- if (is.na(l$name_pinyin)) "" else paste0(" (", l$name_pinyin, ")")
   n_releases <- if (nrow(models) == 0) 0 else sum(models$developer_id == l$id)
-  based <- paste(na.omit(c(l$city, l$province)), collapse = ", ")
+  # Beijing and Shanghai are municipalities under the central government, so the city
+  # and the province-level unit are the same name. Printing both gives "Beijing,
+  # Beijing", which reads as a bug rather than as a fact about Chinese administration;
+  # nine of the twelve labs are in one of those two.
+  based_parts <- na.omit(c(l$city, l$province))
+  based <- paste(unique(based_parts), collapse = ", ")
 
   page <- glue(template,
     title = yaml_safe(if (has_zh) paste0(l$name_en, " · ", l$name_zh) else l$name_en),

@@ -814,7 +814,15 @@ def validate_lab_entry(lab: dict) -> None:
     check_sources(label, lab.get("sources"))
     check_date(label, "last_verified", lab.get("last_verified"))
     check_date(label, "founded", lab.get("founded"))
+    # A lab is a point on the same map as a factory, so it is held to the same three
+    # rules: the coordinate has to be numeric and inside mainland China, it has to say
+    # what it is and where it came from, and no two labs may share it. The last is the
+    # live risk in this layer rather than a theoretical one — seven of the twelve labs
+    # sit in Beijing and five of those in Haidian, so the next hand edit that reaches
+    # for a district centroid stacks two pins without the check.
     check_plain_keys(label, "location", lab.get("location"))
+    check_coords(label, lab.get("location"))
+    check_location_precision(label, lab.get("location"))
 
     for field in ("funding", "valuation", "compute_disclosed", "headcount"):
         block = lab.get(field)
@@ -843,6 +851,7 @@ def validate_labs(path: str = "data/labs.yml") -> int:
     """Validate every lab entry; returns the entry count, as validate_factories does."""
     entries = load_dataset(path, "labs")
     check_ids(entries, path)
+    check_distinct_coords(entries, "labs")
     for lab in entries:
         validate_lab_entry(lab)
     return len(entries)

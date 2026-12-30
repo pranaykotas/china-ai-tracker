@@ -84,7 +84,14 @@ test_that("a disclosure naming both origins shades as both when only one resolve
 test_that("the lab seed data loads with the expected grades", {
   expect_equal(nrow(seed_labs), 12)
   grades <- setNames(seed_labs$entry_grade, seed_labs$id)
-  expect_equal(grades[["deepseek"]], "operator")
+  # An entry grade is the weakest of the entry's key facts, never the strongest and never
+  # hard-coded. DeepSeek is the case that proves it: its compute_disclosed is `operator`,
+  # straight from the V3 technical report and the API change log, and the entry still
+  # grades `press`, because the funding and valuation blocks Caixin supports are weaker
+  # and a weaker key fact pulls the whole entry down. Before those two blocks were
+  # sourced the entry graded `operator` off the same compute disclosure, so this line
+  # moving from "operator" to "press" on new evidence is the rule working.
+  expect_equal(grades[["deepseek"]], "press")
   expect_equal(grades[["zai"]], "press")
   # Nothing is sourced for these two, so neither is graded — never defaulted upward
   expect_true(is.na(grades[["alibaba-qwen"]]))
