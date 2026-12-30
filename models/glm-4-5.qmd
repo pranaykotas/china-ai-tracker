@@ -52,7 +52,7 @@ No accelerator is recorded for this release. That is an absence of evidence abou
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Z.ai says: Z.ai's score across 12 benchmarks: 63.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** Z.ai publishes this one score and not the 12 underlying results, so nothing here can be checked against any single leaderboard. The companion GLM-4.5-Air is given as 59.8 on the same measure.
+    - <strong>Tracker's note:</strong> Z.ai publishes this one score and not the 12 underlying results, so nothing here can be checked against any single leaderboard. The companion GLM-4.5-Air is given as 59.8 on the same measure.
 
 ## Distribution
 

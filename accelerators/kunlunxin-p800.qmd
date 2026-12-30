@@ -48,19 +48,19 @@ A part documented through the size of its cluster rather than its specification.
 | **Interconnect** | Not recorded |
 | **Maximum power** | Not recorded |
 
-**Tracker's note:** TechInsights' floorplan analysis of 7 May 2026 describes the P800 as "a third-generation AI accelerator with computing power of 345 FP16 TFLOPS", against 128 FP16 TFLOPS for the second-generation Kunlun part, and says its computing power "is comparable to that of the NVIDIA A100 and Huawei Ascend 910B". Only the published abstract could be read for this entry; the analysis itself is behind a subscription, and it states no memory, power or packaging figure there. Kunlunxin publishes no product page for the P800 — its own site carries the K100, K200, R100, R200 and RG800 cards, the R480-X8 accelerator group and the first- and second-generation chips — so the 96 GB memory figure that circulates has no vendor document behind it and no memory figure is given here. TechInsights does not say whether 345 TFLOPS is a dense or a sparse figure. It is recorded as dense here because TechInsights sets it beside the A100, whose comparable published FP16 tensor figure is the dense 312 TFLOPS; that is this tracker's reading of the comparison, not a statement by TechInsights.
+<strong>Tracker's note:</strong> TechInsights' floorplan analysis of 7 May 2026 describes the P800 as "a third-generation AI accelerator with computing power of 345 FP16 TFLOPS", against 128 FP16 TFLOPS for the second-generation Kunlun part, and says its computing power "is comparable to that of the NVIDIA A100 and Huawei Ascend 910B". Only the published abstract could be read for this entry; the analysis itself is behind a subscription, and it states no memory, power or packaging figure there. Kunlunxin publishes no product page for the P800 — its own site carries the K100, K200, R100, R200 and RG800 cards, the R480-X8 accelerator group and the first- and second-generation chips — so the 96 GB memory figure that circulates has no vendor document behind it and no memory figure is given here. TechInsights does not say whether 345 TFLOPS is a dense or a sparse figure. It is recorded as dense here because TechInsights sets it beside the A100, whose comparable published FP16 tensor figure is the dense 312 TFLOPS; that is this tracker's reading of the comparison, not a statement by TechInsights.
 
 ## Fabrication
 
 No foundry or process node is recorded for this part.
 
-**Tracker's note:** No foundry or process node is recorded: the TechInsights abstract states neither, Kunlunxin publishes no datasheet, and the 7nm figure that circulates comes from blog posts rather than from a teardown or a filing.
+<strong>Tracker's note:</strong> No foundry or process node is recorded: the TechInsights abstract states neither, Kunlunxin publishes no datasheet, and the 7nm figure that circulates comes from blog posts rather than from a teardown or a filing.
 
 ## Mass Production
 
 No date recorded.
 
-**Tracker's note:** No production date is published. TMTPOST reported on 25 April 2025 that Baidu had activated a cluster "powered by 30,000 of its self-developed third-generation Kunlun P800 chips", which puts the part in volume use by that date but is not a production date.
+<strong>Tracker's note:</strong> No production date is published. TMTPOST reported on 25 April 2025 that Baidu had activated a cluster "powered by 30,000 of its self-developed third-generation Kunlun P800 chips", which puts the part in volume use by that date but is not a production date.
 
 ## Export Control
 

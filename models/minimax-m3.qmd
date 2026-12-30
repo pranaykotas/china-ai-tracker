@@ -75,7 +75,7 @@ Changes made: the rows are filtered to Chinese organisations and selected column
 
 Figures that differ, as of 30 Dec 2026:
 
-- **Activated parameters:** entered here as 23B. Epoch AI reported: 22B <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
+- <strong>Activated parameters:</strong> entered here as 23B. Epoch AI reported: 22B <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
 ## Sources
 

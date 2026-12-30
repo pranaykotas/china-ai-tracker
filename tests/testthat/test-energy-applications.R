@@ -151,7 +151,8 @@ test_that("a claimed effect says who could check it, outside the claimant's voic
   expect_true(all(!is.na(seed_applications$claimed_effect_checkable_by)))
   steel <- seed_applications[seed_applications$id == "baosteel-blast-furnace-model", ]
   html <- application_effect_html(steel)
-  expect_match(html, "\\*\\*Tracker's reading — who could check it:\\*\\*")
+  expect_match(html, "<strong>Tracker's reading — who could check it:</strong>",
+               fixed = TRUE)
   # The claimant's voice opens the claim and does not extend over the tracker's reading
   expect_match(html, "^新华社 reported:")
   # An entry with nothing recorded prints the claim without an empty heading

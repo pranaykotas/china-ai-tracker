@@ -51,7 +51,7 @@ A post-training revision of the GLM-5.2 base, with a thinking budget selectable 
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** Z.ai says GLM-5.3 adds no pre-training to GLM-5.2's base, so the question is what trained that base, and nothing published names a part. The card does carry Ascend NPU deployment instructions pointing at vLLM-Ascend, xLLM and SGLang, but those say what GLM-5.3 can be served on, not what trained it, and they name no SKU either.
+<strong>Tracker's note:</strong> Z.ai says GLM-5.3 adds no pre-training to GLM-5.2's base, so the question is what trained that base, and nothing published names a part. The card does carry Ascend NPU deployment instructions pointing at vLLM-Ascend, xLLM and SGLang, but those say what GLM-5.3 can be served on, not what trained it, and they name no SKU either.
 
 ## Claimed Benchmark Scores
 
@@ -60,9 +60,9 @@ These are scores as their claimant published them. This tracker has run none of 
 - Z.ai says: Terminal Bench 3.0: 28.3 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Z.ai says: DeepSWE v1.1: 66.9 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Z.ai says: CyberGym: 84.5 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** Z.ai's release note claims 2,436 vulnerabilities found on real targets with partner security teams, 1,097 of them medium or high severity. Nothing published lets a reader check either count, so neither is recorded as a figure here.
+    - <strong>Tracker's note:</strong> Z.ai's release note claims 2,436 vulnerabilities found on real targets with partner security teams, 1,097 of them medium or high severity. Nothing published lets a reader check either count, so neither is recorded as a figure here.
 - Artificial Analysis reported: GDPval-AA v2: 1769 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
-    - **Tracker's note:** The card's footnote says Artificial Analysis ran this one, which is why it is graded press. It is an index score, not a percentage.
+    - <strong>Tracker's note:</strong> The card's footnote says Artificial Analysis ran this one, which is why it is graded press. It is an index score, not a percentage.
 
 ## Distribution
 

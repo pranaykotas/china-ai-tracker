@@ -48,20 +48,20 @@ The generation this register was missing. With only the 910 and the 910C on file
 | **Interconnect** | Not recorded |
 | **Maximum power** | Not recorded |
 
-**Tracker's note:** From the CSET data snapshot of 17 June 2024 by Jacob Feldgoise and Hanna Dohmen, which reads Huawei's own technical documentation. CSET writes that the top 910B model "appears to be capable of 400 FP16 TFLOPS" and that all four models have "fewer active AI cores, ranging from 20-25"; the hedge and the "up to" above are both there because the figure is the ceiling of a four-model series and because CSET presents it as an appearance rather than a measurement. CSET also warns that the generations are not counted the same way: "For the second generation, however, Huawei counted operations from both the matrix and vector units", so on a like-for-like count the first-generation part would reach about 340 TFLOPS and "the real improvement in maximum theoretical performance is only 60 TFLOPS rather than 80 TFLOPS". The memory figure is for the 910B1, 910B2 and 910B3, which CSET says "each appear to reach this 1600 GB/s maximum with four stacks of 16 GB HBM (64 GB in total per chip)"; the 910B4 carries 32 GB at 800 GB/s. Huawei publishes no datasheet for the part, so no power figure is recorded.
+<strong>Tracker's note:</strong> From the CSET data snapshot of 17 June 2024 by Jacob Feldgoise and Hanna Dohmen, which reads Huawei's own technical documentation. CSET writes that the top 910B model "appears to be capable of 400 FP16 TFLOPS" and that all four models have "fewer active AI cores, ranging from 20-25"; the hedge and the "up to" above are both there because the figure is the ceiling of a four-model series and because CSET presents it as an appearance rather than a measurement. CSET also warns that the generations are not counted the same way: "For the second generation, however, Huawei counted operations from both the matrix and vector units", so on a like-for-like count the first-generation part would reach about 340 TFLOPS and "the real improvement in maximum theoretical performance is only 60 TFLOPS rather than 80 TFLOPS". The memory figure is for the 910B1, 910B2 and 910B3, which CSET says "each appear to reach this 1600 GB/s maximum with four stacks of 16 GB HBM (64 GB in total per chip)"; the 910B4 carries 32 GB at 800 GB/s. Huawei publishes no datasheet for the part, so no power figure is recorded.
 
 ## Fabrication
 
 - **Foundry:** Not recorded
 - **Process node:** CSET reported: 7nm-class <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
-**Tracker's note:** No foundry is named here, because the sources consulted do not settle one. CSET writes that the 910B series "is believed to be fabricated on SMIC's 7nm (N+2) process", which is a belief reported as such. SemiAnalysis wrote on 8 September 2025 that "Huawei got Ascend die fabricated at TSMC while SMIC ramped", that Huawei "ended up receiving more than 2.9M Ascend die, which can be used for both 910B and 910C", and that "all high volume chip production is outsourced to SMIC". Both accounts are press grade, so the block is too. The node is the part both support; which fab made any given package is not.
+<strong>Tracker's note:</strong> No foundry is named here, because the sources consulted do not settle one. CSET writes that the 910B series "is believed to be fabricated on SMIC's 7nm (N+2) process", which is a belief reported as such. SemiAnalysis wrote on 8 September 2025 that "Huawei got Ascend die fabricated at TSMC while SMIC ramped", that Huawei "ended up receiving more than 2.9M Ascend die, which can be used for both 910B and 910C", and that "all high volume chip production is outsourced to SMIC". Both accounts are press grade, so the block is too. The node is the part both support; which fab made any given package is not.
 
 ## Mass Production
 
 No date recorded.
 
-**Tracker's note:** CSET wrote in June 2024 that "the 910B series first appeared in documentation in October 2022" and that "it is unlikely that the chips were marketed to an external audience before early 2023". Neither statement is a production date, and Huawei has published none for the part, so no date is given here.
+<strong>Tracker's note:</strong> CSET wrote in June 2024 that "the 910B series first appeared in documentation in October 2022" and that "it is unlikely that the chips were marketed to an external audience before early 2023". Neither statement is a production date, and Huawei has published none for the part, so no date is given here.
 
 ## Export Control
 

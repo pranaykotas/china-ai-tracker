@@ -49,7 +49,7 @@ A mixture-of-experts language model pre-trained on 14.8 trillion tokens.
 
 DeepSeek says: <a href="../accelerators/nvidia-h800.html">H800</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
-**Tracker's note:** The technical report states the training cluster held 2,048 NVIDIA H800 GPUs and that full training took 2.788 million H800 GPU hours. It is the only pre-training run in this tracker for which a developer published both the part and the hours.
+<strong>Tracker's note:</strong> The technical report states the training cluster held 2,048 NVIDIA H800 GPUs and that full training took 2.788 million H800 GPU hours. It is the only pre-training run in this tracker for which a developer published both the part and the hours.
 
 ## Claimed Benchmark Scores
 

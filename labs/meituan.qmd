@@ -50,7 +50,7 @@ Reuters reported: Meituan says LongCat-2.0 was trained from scratch and is serve
 
 - **Accelerators named:** none this tracker can resolve to a SKU.
 
-**Tracker's note:** Reuters wrote that Meituan made the claim "without naming the chipmaker". This is the largest domestic training cluster any developer in this file has claimed, and nothing in it can be linked: a part has to be named before it can be joined to accelerators.yml, and an ASIC is not a SKU. Two labs here make a domestic-silicon claim that links to nothing, this one and Z.ai's, whose Atlas 800T A2 is a server rather than a part. DeepSeek's Ascend 950DT disclosure is no longer a third: it named a part, the register grew to carry it, and it joins. The difference between them is not the register. It is that DeepSeek said which chip and Meituan has not.
+<strong>Tracker's note:</strong> Reuters wrote that Meituan made the claim "without naming the chipmaker". This is the largest domestic training cluster any developer in this file has claimed, and nothing in it can be linked: a part has to be named before it can be joined to accelerators.yml, and an ASIC is not a SKU. Two labs here make a domestic-silicon claim that links to nothing, this one and Z.ai's, whose Atlas 800T A2 is a server rather than a part. DeepSeek's Ascend 950DT disclosure is no longer a third: it named a part, the register grew to carry it, and it joins. The difference between them is not the register. It is that DeepSeek said which chip and Meituan has not.
 
 ## Releases Tracked Here
 

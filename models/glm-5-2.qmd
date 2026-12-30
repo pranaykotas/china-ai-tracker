@@ -51,20 +51,20 @@ A mixture-of-experts language model that widens the context window to 1,048,576 
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** Neither the card nor the launch post names an accelerator for the run; the post's "Serve GLM-5.2 Locally" section names Hugging Face, ModelScope, transformers, vLLM and SGLang and no hardware. The card names Ascend NPUs once, in its deployment section, pointing at vLLM-Ascend, xLLM and SGLang through an example file in Z.ai's GitHub repository, and that is what GLM-5.2 can be served on rather than what trained it. No SKU appears there either. Epoch AI carries no row for this release and so asserts nothing about its hardware.
+<strong>Tracker's note:</strong> Neither the card nor the launch post names an accelerator for the run; the post's "Serve GLM-5.2 Locally" section names Hugging Face, ModelScope, transformers, vLLM and SGLang and no hardware. The card names Ascend NPUs once, in its deployment section, pointing at vLLM-Ascend, xLLM and SGLang through an example file in Z.ai's GitHub repository, and that is what GLM-5.2 can be served on rather than what trained it. No SKU appears there either. Epoch AI carries no row for this release and so asserts nothing about its hardware.
 
 ## Claimed Benchmark Scores
 
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Z.ai says: Humanity's Last Exam: 40.5 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The text-only subset, judged by GPT-5.5 (medium), per the card's footnote. The card gives 54.7 for the same benchmark with tools at a 300,000-token context.
+    - <strong>Tracker's note:</strong> The text-only subset, judged by GPT-5.5 (medium), per the card's footnote. The card gives 54.7 for the same benchmark with tools at a 300,000-token context.
 - Z.ai says: GPQA-Diamond: 91.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Z.ai says: SWE-bench Pro: 62.1 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** Run with OpenHands and a tailored instruction prompt at a 400K context, per the card's footnote.
+    - <strong>Tracker's note:</strong> Run with OpenHands and a tailored instruction prompt at a 400K context, per the card's footnote.
 - Z.ai says: Terminal Bench 2.1, Terminus-2 harness: 81 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Proximal reported: FrontierSWE, dominance score: 74.4 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
-    - **Tracker's note:** The card's footnote says Proximal ran this one, at a 1M context and maximum effort, and reports the dominance score as of 16 June 2026, which is why it is graded press. It is a dominance score, not a pass rate.
+    - <strong>Tracker's note:</strong> The card's footnote says Proximal ran this one, at a 1M context and maximum effort, and reports the dominance score as of 16 June 2026, which is why it is graded press. It is a dominance score, not a pass rate.
 
 ## Distribution
 

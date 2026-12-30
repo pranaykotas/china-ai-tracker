@@ -51,22 +51,22 @@ A natively multimodal mixture-of-experts model, which Z.ai calls the first in th
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** Z.ai's launch post and its documentation page both devote a section to "Serving at Scale on Chinese AI Chips", and every sentence of it is about serving rather than training. They say Z.ai ran GLM-5.3-Flash on a large cluster of Chinese chips with a dedicated SGLang-based inference engine, W8A8 quantisation and a disaggregated encode-prefill-decode architecture across "tens of thousands of domestically developed accelerators", reaching per-token cost comparable to mainstream Nvidia GPUs. That section names no vendor and no SKU, where GLM-5's post named seven vendors for the same purpose. What trained the model is not stated anywhere, and Epoch AI's row leaves its training-hardware column empty.
+<strong>Tracker's note:</strong> Z.ai's launch post and its documentation page both devote a section to "Serving at Scale on Chinese AI Chips", and every sentence of it is about serving rather than training. They say Z.ai ran GLM-5.3-Flash on a large cluster of Chinese chips with a dedicated SGLang-based inference engine, W8A8 quantisation and a disaggregated encode-prefill-decode architecture across "tens of thousands of domestically developed accelerators", reaching per-token cost comparable to mainstream Nvidia GPUs. That section names no vendor and no SKU, where GLM-5's post named seven vendors for the same purpose. What trained the model is not stated anywhere, and Epoch AI's row leaves its training-hardware column empty.
 
 ## Claimed Benchmark Scores
 
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Z.ai says: Terminal-Bench 2.1: 84.3 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The card's own benchmark chart is an image, so these four figures are read from the machine-readable files Z.ai publishes under .eval_results in the same repository, each dated 26 August 2026 and each citing the card. Run in Claude Code 2.1.207 per the card's footnote.
+    - <strong>Tracker's note:</strong> The card's own benchmark chart is an image, so these four figures are read from the machine-readable files Z.ai publishes under .eval_results in the same repository, each dated 26 August 2026 and each citing the card. Run in Claude Code 2.1.207 per the card's footnote.
 - Z.ai says: DeepSWE v1.1: 63.4 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** Run via the mini-swe-agent harness at a 400K context. Z.ai's documentation gives GLM-5.2's figure on the same benchmark as 46.2.
+    - <strong>Tracker's note:</strong> Run via the mini-swe-agent harness at a 400K context. Z.ai's documentation gives GLM-5.2's figure on the same benchmark as 46.2.
 - Z.ai says: Humanity's Last Exam, with tools: 55.3 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The full set with tools and a 300,000-token context-management strategy, judged by GPT-5.6-luna (medium). Not comparable with the no-tools text-only figures recorded for GLM-5, GLM-5.1 and GLM-5.2.
+    - <strong>Tracker's note:</strong> The full set with tools and a 300,000-token context-management strategy, judged by GPT-5.6-luna (medium). Not comparable with the no-tools text-only figures recorded for GLM-5, GLM-5.1 and GLM-5.2.
 - Z.ai says: Agent's Last Exam, CLI pass rate: 26.3 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** Claude Code harness. Z.ai's own file says the value was read from the card's benchmark chart rather than from a table.
+    - <strong>Tracker's note:</strong> Claude Code harness. Z.ai's own file says the value was read from the card's benchmark chart rather than from a table.
 - Artificial Analysis reported: Artificial Analysis Intelligence Index v4.1.1: 57 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
-    - **Tracker's note:** Z.ai's documentation reports this index score, and the index is Artificial Analysis's, which is why it is graded press. Z.ai pairs it with a cost of US$0.045 per task at a discounted rate; that price is Z.ai's own and is not recorded as a benchmark figure.
+    - <strong>Tracker's note:</strong> Z.ai's documentation reports this index score, and the index is Artificial Analysis's, which is why it is graded press. Z.ai pairs it with a cost of US$0.045 per task at a discounted rate; that price is Z.ai's own and is not recorded as a benchmark figure.
 
 ## Distribution
 
@@ -85,7 +85,7 @@ Changes made: the rows are filtered to Chinese organisations and selected column
 
 Figures that differ, as of 30 Dec 2026:
 
-- **Release date:** entered here as 26 August 2026. Epoch AI reported: 20 August 2026 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
+- <strong>Release date:</strong> entered here as 26 August 2026. Epoch AI reported: 20 August 2026 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
 ## Sources
 

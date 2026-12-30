@@ -73,7 +73,7 @@ Changes made: the rows are filtered to Chinese organisations and selected column
 
 Figures that differ, as of 30 Dec 2026:
 
-- **Weights:** entered here as Open-with-restrictions. Epoch AI reported: open weights: No <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
+- <strong>Weights:</strong> entered here as Open-with-restrictions. Epoch AI reported: open weights: No <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
 ## Sources
 

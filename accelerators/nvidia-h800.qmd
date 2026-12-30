@@ -51,7 +51,7 @@ DeepSeek says in its DeepSeek-V3 Technical Report of December 2024 that the mode
 | **Interconnect** | Lenovo says: NVLink 400 GB/s; PCIe Gen5 x16 at 128 GB/s <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Maximum power** | Lenovo says: 350 W <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 
-**Tracker's note:** Figures for the PCIe Gen5 80GB card, from Lenovo's ThinkSystem product guide: 80 GB HBM2e, 2 TB/s of memory bandwidth, 528 fourth-generation Tensor Cores, 51 TFLOPS FP32, 1,513 TFLOPS FP16 and BF16, 3,026 TFLOPS FP8, 3,026 TOPS INT8, 0.8 TFLOPS FP64, NVLink at 400 GB/s and 350 W maximum draw. The guide footnotes every tensor figure as "with structural sparsity enabled", which is why this is the one part here whose peak compute figure counts sparsity: dense throughput is roughly half of each figure, so comparing this figure with another part's without halving it first overstates the H800 against a dense-figure part by about two to one. Lenovo does not publish the dense numbers, so none is recorded: halving its figures here would present a derivation of this tracker's as Lenovo's figure. Lenovo states that "the differences between the H100 and H800 are the NVLink interface speed and the FP64 performance"; Nvidia's own H100 page lists 900 GB/s of NVLink for the SXM form factor. SXM H800 modules are not covered by this guide.
+<strong>Tracker's note:</strong> Figures for the PCIe Gen5 80GB card, from Lenovo's ThinkSystem product guide: 80 GB HBM2e, 2 TB/s of memory bandwidth, 528 fourth-generation Tensor Cores, 51 TFLOPS FP32, 1,513 TFLOPS FP16 and BF16, 3,026 TFLOPS FP8, 3,026 TOPS INT8, 0.8 TFLOPS FP64, NVLink at 400 GB/s and 350 W maximum draw. The guide footnotes every tensor figure as "with structural sparsity enabled", which is why this is the one part here whose peak compute figure counts sparsity: dense throughput is roughly half of each figure, so comparing this figure with another part's without halving it first overstates the H800 against a dense-figure part by about two to one. Lenovo does not publish the dense numbers, so none is recorded: halving its figures here would present a derivation of this tracker's as Lenovo's figure. Lenovo states that "the differences between the H100 and H800 are the NVLink interface speed and the FP64 performance"; Nvidia's own H100 page lists 900 GB/s of NVLink for the SXM form factor. SXM H800 modules are not covered by this guide.
 
 ## Fabrication
 
@@ -61,13 +61,13 @@ No foundry or process node is recorded for this part.
 
 No date recorded.
 
-**Tracker's note:** Lenovo's product guide for the ThinkSystem H800 80GB PCIe card was first published on 12 September 2023 and last updated on 31 October 2023, when the cards were withdrawn from marketing. That brackets the card's sale period; Nvidia published no production date for the SKU.
+<strong>Tracker's note:</strong> Lenovo's product guide for the ThinkSystem H800 80GB PCIe card was first published on 12 September 2023 and last updated on 31 October 2023, when the cards were withdrawn from marketing. That brackets the card's sale period; Nvidia published no production date for the SKU.
 
 ## Export Control
 
 Lenovo says: The H800 PCIe cards, offered in China, Hong Kong and Macau, were withdrawn from marketing as of 31 October 2023. <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
-**Tracker's note:** From Lenovo's product guide, which does not mention export rules. Separately, the Bureau of Industry and Security rule in the Federal Register (published 25 October 2023, effective 17 November 2023; filing grade, listed in sources) removed paragraph a of ECCN 3A090 and replaced bits x TOPS with Total Processing Performance. The rule text is not the source for the withdrawal, and this tracker has not derived the card's classification under it. The entry is kept because DeepSeek says it trained DeepSeek-V3 on the H800.
+<strong>Tracker's note:</strong> From Lenovo's product guide, which does not mention export rules. Separately, the Bureau of Industry and Security rule in the Federal Register (published 25 October 2023, effective 17 November 2023; filing grade, listed in sources) removed paragraph a of ECCN 3A090 and replaced bits x TOPS with Total Processing Performance. The rule text is not the source for the withdrawal, and this tracker has not derived the card's classification under it. The entry is kept because DeepSeek says it trained DeepSeek-V3 on the H800.
 
 ## Performance Claims
 

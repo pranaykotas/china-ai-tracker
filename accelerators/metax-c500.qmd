@@ -48,19 +48,19 @@ The part behind MetaX's listing. The company's own milestones page dates the C50
 | **Interconnect** | MetaX says: MetaXLink, 2-way or 4-way card-to-card <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Maximum power** | MetaX says: 350 W <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 
-**Tracker's note:** MetaX's own product page lists a "Single card equipped with 64GB GPU Memory, featuring end-to-end ECC protection", "MetaXLink interconnect technology supports high-speed 2-way or 4-way card-to-card interconnection", virtualisation "with software-defined partitioning at a granularity as fine as 1%", and a "Full-height, full-length, dual-slot PCIe card with a Maximum Board Power of 350W". It describes the card as delivering "powerful multi-precision computing power" and publishes no FLOPS figure at any precision, and it does not state the memory type, so neither is entered. A 128 TFLOPS FP16 figure and an HBM2e label circulate in third-party specification databases; neither could be traced to a MetaX document for this entry, so neither is used.
+<strong>Tracker's note:</strong> MetaX's own product page lists a "Single card equipped with 64GB GPU Memory, featuring end-to-end ECC protection", "MetaXLink interconnect technology supports high-speed 2-way or 4-way card-to-card interconnection", virtualisation "with software-defined partitioning at a granularity as fine as 1%", and a "Full-height, full-length, dual-slot PCIe card with a Maximum Board Power of 350W". It describes the card as delivering "powerful multi-precision computing power" and publishes no FLOPS figure at any precision, and it does not state the memory type, so neither is entered. A 128 TFLOPS FP16 figure and an HBM2e label circulate in third-party specification databases; neither could be traced to a MetaX document for this entry, so neither is used.
 
 ## Fabrication
 
 No foundry or process node is recorded for this part.
 
-**Tracker's note:** No foundry or process node is recorded: MetaX's page for the C500 names neither, and unlike its page for the newer C600 it makes no claim about where the part is made.
+<strong>Tracker's note:</strong> No foundry or process node is recorded: MetaX's page for the C500 names neither, and unlike its page for the newer C600 it makes no claim about where the part is made.
 
 ## Mass Production
 
 No date recorded.
 
-**Tracker's note:** MetaX's own milestones page records "MetaX C500 entered mass production and shipment" in December 2023, after a tape out in December 2022 and testing completed within five hours of bring up in June 2023. The page gives months, not days, so no date is entered.
+<strong>Tracker's note:</strong> MetaX's own milestones page records "MetaX C500 entered mass production and shipment" in December 2023, after a tape out in December 2022 and testing completed within five hours of bring up in June 2023. The page gives months, not days, so no date is entered.
 
 ## Export Control
 

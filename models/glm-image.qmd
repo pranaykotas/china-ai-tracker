@@ -51,7 +51,7 @@ An image generation model pairing an autoregressive generator with a diffusion d
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** Global Times reported that Zhipu AI said the model was trained end to end on Ascend Atlas 800T A2 hardware with the MindSpore framework. Atlas 800T A2 is a training server, not an accelerator SKU, and neither the report nor the model card names the part inside it, so this list is empty rather than resolved by inference.
+<strong>Tracker's note:</strong> Global Times reported that Zhipu AI said the model was trained end to end on Ascend Atlas 800T A2 hardware with the MindSpore framework. Atlas 800T A2 is a training server, not an accelerator SKU, and neither the report nor the model card names the part inside it, so this list is empty rather than resolved by inference.
 
 ## Claimed Benchmark Scores
 

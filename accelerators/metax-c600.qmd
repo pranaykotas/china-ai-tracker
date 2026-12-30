@@ -48,19 +48,19 @@ MetaX's OAM generation, and so far a part described rather than specified. Its p
 | **Interconnect** | MetaX says: MetaXLink and MetaXLink-E, supporting supernodes of up to 128 GPUs <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Maximum power** | MetaX says: 1,000 W <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 
-**Tracker's note:** MetaX's own product page lists an "OAM 2.0 compliant form factor module with a Maximum Board Power of 1000W" and an "Ultra-low-latency MetaXLink interconnect and flexible, scalable MetaXLink-E interface, supporting supernodes of up to 128 GPUs". On memory it says only that the module is "equipped with of ultra-high-capacity GPU memory, featuring end-to-end ECC protection" — the English sentence is incomplete on the page and states no capacity, and the Chinese page likewise says only 超大容量高带宽显存, ultra-high-capacity high-bandwidth memory. No FLOPS figure is published at any precision either, so neither a capacity, a memory type nor a compute figure is entered.
+<strong>Tracker's note:</strong> MetaX's own product page lists an "OAM 2.0 compliant form factor module with a Maximum Board Power of 1000W" and an "Ultra-low-latency MetaXLink interconnect and flexible, scalable MetaXLink-E interface, supporting supernodes of up to 128 GPUs". On memory it says only that the module is "equipped with of ultra-high-capacity GPU memory, featuring end-to-end ECC protection" — the English sentence is incomplete on the page and states no capacity, and the Chinese page likewise says only 超大容量高带宽显存, ultra-high-capacity high-bandwidth memory. No FLOPS figure is published at any precision either, so neither a capacity, a memory type nor a compute figure is entered.
 
 ## Fabrication
 
 No foundry or process node is recorded for this part.
 
-**Tracker's note:** No foundry or process node is recorded. MetaX names neither, but it does say the C600 is "engineered on its proprietary GPGPU architecture and domestic advanced process technology" and is "A new generation of general-purpose GPU product based on a domestic supply chain, ensuring stability and controllability". A claim to be made domestically is not a foundry, so no foundry is entered; MetaX makes no such claim on its C500 page.
+<strong>Tracker's note:</strong> No foundry or process node is recorded. MetaX names neither, but it does say the C600 is "engineered on its proprietary GPGPU architecture and domestic advanced process technology" and is "A new generation of general-purpose GPU product based on a domestic supply chain, ensuring stability and controllability". A claim to be made domestically is not a foundry, so no foundry is entered; MetaX makes no such claim on its C500 page.
 
 ## Mass Production
 
 No date recorded.
 
-**Tracker's note:** MetaX's own milestones page records the C600 tape out in October 2024 and its bring up in July 2025, and records no mass-production milestone for it, where it records one for the C500. No production date is therefore given.
+<strong>Tracker's note:</strong> MetaX's own milestones page records the C600 tape out in October 2024 and its bring up in July 2025, and records no mass-production milestone for it, where it records one for the C500. No production date is therefore given.
 
 ## Export Control
 

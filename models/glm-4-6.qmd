@@ -53,14 +53,14 @@ A mixture-of-experts language model that Z.ai presents as GLM-4.5 with a context
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** Neither the model card, the launch post nor Z.AI's documentation page names any accelerator. The post's "Serve GLM-4.6 Locally" section names Hugging Face, ModelScope, vLLM and SGLang and no hardware at all, where GLM-5's equivalent section went on to list seven chip vendors. What the card does name is the inference side — Claude Code, Cline, Roo Code and Kilo Code as the agent harnesses GLM-4.6 was tested in — and the GLM-4.5 technical report it points at is a report on a different model. Epoch AI's row leaves its training-hardware column empty, which is a different thing from the Ascend 910C it asserts for GLM-5.
+<strong>Tracker's note:</strong> Neither the model card, the launch post nor Z.AI's documentation page names any accelerator. The post's "Serve GLM-4.6 Locally" section names Hugging Face, ModelScope, vLLM and SGLang and no hardware at all, where GLM-5's equivalent section went on to list seven chip vendors. What the card does name is the inference side — Claude Code, Cline, Roo Code and Kilo Code as the agent harnesses GLM-4.6 was tested in — and the GLM-4.5 technical report it points at is a report on a different model. Epoch AI's row leaves its training-hardware column empty, which is a different thing from the Ascend 910C it asserts for GLM-5.
 
 ## Claimed Benchmark Scores
 
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Z.ai says: MMLU-Pro: 83.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** GLM-4.6's own card and launch post publish its results only as an image, so no figure can be read off either as text. This score and the four below it are Z.ai's GLM-4.6 figures as published three months later in the GLM-4.7 card's comparison table, which is still Z.ai reporting on its own model, and all five are dated by that later card and not by this release.
+    - <strong>Tracker's note:</strong> GLM-4.6's own card and launch post publish its results only as an image, so no figure can be read off either as text. This score and the four below it are Z.ai's GLM-4.6 figures as published three months later in the GLM-4.7 card's comparison table, which is still Z.ai reporting on its own model, and all five are dated by that later card and not by this release.
 - Z.ai says: GPQA-Diamond: 81 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Z.ai says: Humanity's Last Exam: 17.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Z.ai says: SWE-bench Verified: 68 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>

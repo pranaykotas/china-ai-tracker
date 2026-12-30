@@ -58,10 +58,10 @@ No accelerator is recorded for this release. That is an absence of evidence abou
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Tencent says: MMLU, 5-shot: 88.7 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** Tencent's own few-shot results for the base model. The card warns that the base model sometimes fails to follow the expected answer format under few-shot evaluation, which may depress these scores, and its own table shows the earlier Hy4 Base ahead on all 27 rows of it, with no tie.
+    - <strong>Tracker's note:</strong> Tencent's own few-shot results for the base model. The card warns that the base model sometimes fails to follow the expected answer format under few-shot evaluation, which may depress these scores, and its own table shows the earlier Hy4 Base ahead on all 27 rows of it, with no tie.
 - Tencent says: C-Eval, 5-shot: 92 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Tencent says: OSWorld 2.1, task success: 74.9 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** A post-training figure, which Tencent gives as 6.8 points above Hy4 flash.
+    - <strong>Tracker's note:</strong> A post-training figure, which Tencent gives as 6.8 points above Hy4 flash.
 
 ## Distribution
 

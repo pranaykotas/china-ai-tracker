@@ -53,7 +53,7 @@ A multimodal mixture-of-experts model with a 552-billion-parameter backbone and 
 
 DeepSeek says: <a href="../accelerators/ascend-950dt.html">Ascend 950DT</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
-**Tracker's note:** Half of a two-part disclosure, and only half resolves. DeepSeek's change log entry of 14 December 2026 opens "DeepSeek V4.1 Flash was jointly trained on NVIDIA and Ascend 950DT GPUs" — one of the few times any developer in this register has said a frontier run used domestic parts alongside Nvidia ones. Only one other release here has a developer-named domestic part at all — Xing4.1-Preview, at 285 billion parameters against this one's 552 billion backbone — so this is the largest such run on file. TeleChat3's Ascend 910B is not a third: two reporters named that part and its developer never did. The Ascend 950DT is now in accelerators.yml, so that half joins. "NVIDIA" names no SKU at all, so the Nvidia half cannot be joined and no Nvidia id is listed: a guess at H800 or H20 would be this tracker's inference wearing DeepSeek's grade. The list is therefore shorter than the sentence it comes from, which is the honest shape of it. The entry records separately that the missing half is a foreign one, so that a shorter list does not become a different claim: the cadence chart shades a release by the origins its disclosure names, and reading the one joinable part as the whole disclosure would paint this release domestic and contradict DeepSeek. "Jointly trained" is DeepSeek's wording and it says nothing about the split between the two fleets — not the share of compute, not the stage of training, not the counts.
+<strong>Tracker's note:</strong> Half of a two-part disclosure, and only half resolves. DeepSeek's change log entry of 14 December 2026 opens "DeepSeek V4.1 Flash was jointly trained on NVIDIA and Ascend 950DT GPUs" — one of the few times any developer in this register has said a frontier run used domestic parts alongside Nvidia ones. Only one other release here has a developer-named domestic part at all — Xing4.1-Preview, at 285 billion parameters against this one's 552 billion backbone — so this is the largest such run on file. TeleChat3's Ascend 910B is not a third: two reporters named that part and its developer never did. The Ascend 950DT is now in accelerators.yml, so that half joins. "NVIDIA" names no SKU at all, so the Nvidia half cannot be joined and no Nvidia id is listed: a guess at H800 or H20 would be this tracker's inference wearing DeepSeek's grade. The list is therefore shorter than the sentence it comes from, which is the honest shape of it. The entry records separately that the missing half is a foreign one, so that a shorter list does not become a different claim: the cadence chart shades a release by the origins its disclosure names, and reading the one joinable part as the whole disclosure would paint this release domestic and contradict DeepSeek. "Jointly trained" is DeepSeek's wording and it says nothing about the split between the two fleets — not the share of compute, not the stage of training, not the counts.
 
 ## Claimed Benchmark Scores
 
@@ -61,15 +61,15 @@ These are scores as their claimant published them. This tracker has run none of 
 
 - DeepSeek says: GPQA Diamond, Pass@1: 90.9 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - DeepSeek says: Codeforces, rating: 3471 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** A rating, not a percentage.
+    - <strong>Tracker's note:</strong> A rating, not a percentage.
 - DeepSeek says: DeepSWE v1.1, resolved: 74.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The card shows this score swinging from 65.5 to 74.2 for the same weights across eight agent harnesses, which is a caution about every agentic figure in this register: 74.2 is the best of them, run under mini-SWE.
+    - <strong>Tracker's note:</strong> The card shows this score swinging from 65.5 to 74.2 for the same weights across eight agent harnesses, which is a caution about every agentic figure in this register: 74.2 is the best of them, run under mini-SWE.
 - DeepSeek says: Terminal-Bench 4.1, Pass@1: 61.1 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** A December build figure, from the 1214 card and DeepSeek's change log of 14 December 2026, against 39.2 for the October build on the same card. The comparison is DeepSeek's own and was run in the Claude Code harness.
+    - <strong>Tracker's note:</strong> A December build figure, from the 1214 card and DeepSeek's change log of 14 December 2026, against 39.2 for the October build on the same card. The comparison is DeepSeek's own and was run in the Claude Code harness.
 - DeepSeek says: SWE-sweep: 13.1 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** A December build figure, against 4.9 for the October build.
+    - <strong>Tracker's note:</strong> A December build figure, against 4.9 for the October build.
 - DeepSeek says: THU-ResearchMath: 65.7 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** A December build figure on a 65-problem research-mathematics set the card calls private to Tsinghua University. A private benchmark cannot be reproduced by any reader, which is a stronger caveat than the grade alone carries.
+    - <strong>Tracker's note:</strong> A December build figure on a 65-problem research-mathematics set the card calls private to Tsinghua University. A private benchmark cannot be reproduced by any reader, which is a stronger caveat than the grade alone carries.
 
 ## Distribution
 
@@ -89,7 +89,7 @@ Changes made: the rows are filtered to Chinese organisations and selected column
 
 Figures that differ, as of 30 Dec 2026:
 
-- **Release date:** entered here as 10 September 2026. Epoch AI reported: 09 September 2026 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
+- <strong>Release date:</strong> entered here as 10 September 2026. Epoch AI reported: 09 September 2026 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
 ## Sources
 

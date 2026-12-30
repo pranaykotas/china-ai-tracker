@@ -56,13 +56,13 @@ No accelerator is recorded for this release. That is an absence of evidence abou
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Moonshot AI says: GPQA Diamond: 93.5 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** Moonshot runs every Kimi K3 row itself, mostly through its own Kimi Code harness, at reasoning effort "max" and temperature 1.0, and cites other developers' and leaderboards' figures for the comparison columns.
+    - <strong>Tracker's note:</strong> Moonshot runs every Kimi K3 row itself, mostly through its own Kimi Code harness, at reasoning effort "max" and temperature 1.0, and cites other developers' and leaderboards' figures for the comparison columns.
 - Moonshot AI says: Terminal-Bench 2.1: 88.3 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Moonshot AI says: BrowseComp: 91.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Artificial Analysis reported: Artificial Analysis Intelligence Index: 57 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
-    - **Tracker's note:** Artificial Analysis wrote on 21 July 2026 that Kimi K3 "scores 57 on the Artificial Analysis Intelligence Index, comparable to models such as Opus 4.8 and GPT-5.5". Index versions are rebased over time, so this score belongs to the version current on that date and is not comparable with a later one.
+    - <strong>Tracker's note:</strong> Artificial Analysis wrote on 21 July 2026 that Kimi K3 "scores 57 on the Artificial Analysis Intelligence Index, comparable to models such as Opus 4.8 and GPT-5.5". Index versions are rebased over time, so this score belongs to the version current on that date and is not comparable with a later one.
 - Artificial Analysis reported: AA-Briefcase, Elo: 1543 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
-    - **Tracker's note:** Artificial Analysis called this "the second highest score recorded, behind only Claude Fable 5 (1574)". Moonshot's own card gives 1548 on the same benchmark; the evaluator's figure is the one recorded here, with the developer's noted.
+    - <strong>Tracker's note:</strong> Artificial Analysis called this "the second highest score recorded, behind only Claude Fable 5 (1574)". Moonshot's own card gives 1548 on the same benchmark; the evaluator's figure is the one recorded here, with the developer's noted.
 
 ## Distribution
 

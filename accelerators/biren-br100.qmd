@@ -48,26 +48,26 @@ The one part in this dataset whose maker published peak figures at four separate
 | **Interconnect** | Biren Technology says: 8 BLink; 2.3 TB/s external I/O bandwidth; PCIe Gen 5 x16 with CXL <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Maximum power** | Biren Technology says: 550 W <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 
-**Tracker's note:** Figures from Biren's own Hot Chips 34 presentation of August 2022, whose specification slide gives peak performance as "2048 TOPS @ INT8", "1024 TFLOPS @ BF16", "512 TFLOPS @ TF32+" and "256 TFLOPS @ FP32" for an area of "1074mm2 @7nm" with a transistor count of "77Billion", memory of "64GB HBM2E", "8 BLink" links carrying "2.3TB/s external I/O bandwidth", a host interface of "PCIe Gen 5 x16 w/ CXL" and a form factor of "OAM with 550W Max TDP". The BF16 figure is recorded above because it is the lower-precision floating-point figure the deck states. No figure in the deck is marked as counting structural sparsity, and Tom's Hardware's comparison table of 10 August 2022 marks the Nvidia tensor figures "With sparsity" and the Biren figures not at all, so the figure above is read as dense. Biren's own disclaimer on the deck is that the material is provided "as is" without warranty.
+<strong>Tracker's note:</strong> Figures from Biren's own Hot Chips 34 presentation of August 2022, whose specification slide gives peak performance as "2048 TOPS @ INT8", "1024 TFLOPS @ BF16", "512 TFLOPS @ TF32+" and "256 TFLOPS @ FP32" for an area of "1074mm2 @7nm" with a transistor count of "77Billion", memory of "64GB HBM2E", "8 BLink" links carrying "2.3TB/s external I/O bandwidth", a host interface of "PCIe Gen 5 x16 w/ CXL" and a form factor of "OAM with 550W Max TDP". The BF16 figure is recorded above because it is the lower-precision floating-point figure the deck states. No figure in the deck is marked as counting structural sparsity, and Tom's Hardware's comparison table of 10 August 2022 marks the Nvidia tensor figures "With sparsity" and the Biren figures not at all, so the figure above is read as dense. Biren's own disclaimer on the deck is that the material is provided "as is" without warranty.
 
 ## Fabrication
 
 - **Foundry:** Tom's Hardware reported: TSMC <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 - **Process node:** Tom's Hardware reported: 7nm <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
-**Tracker's note:** Biren's own deck gives "1074mm2 @7nm" and says the part is a "7nm chiplet design with CoWoS packaging", but names no foundry. Tom's Hardware reported on 10 August 2022 that "Biren says that both of its chips are made using TSMC's 7nm-class fabrication process (without elaborating whether it uses N7, N7+, or N7P)". The foundry therefore rests on a trade publication's account of what Biren said rather than on the deck, which is why the whole block is graded press although its node comes from the maker.
+<strong>Tracker's note:</strong> Biren's own deck gives "1074mm2 @7nm" and says the part is a "7nm chiplet design with CoWoS packaging", but names no foundry. Tom's Hardware reported on 10 August 2022 that "Biren says that both of its chips are made using TSMC's 7nm-class fabrication process (without elaborating whether it uses N7, N7+, or N7P)". The foundry therefore rests on a trade publication's account of what Biren said rather than on the deck, which is why the whole block is graded press although its node comes from the maker.
 
 ## Mass Production
 
 No date recorded.
 
-**Tracker's note:** No production date is published. Tom's Hardware reported in August 2022 that Biren worked with Inspur on an eight-way BR100 OAM server "that will be sampling starting Q4 2022", which is a sampling schedule and not a production date. Seven Biren entities were added to the US Entity List the following year; see below.
+<strong>Tracker's note:</strong> No production date is published. Tom's Hardware reported in August 2022 that Biren worked with Inspur on an eight-way BR100 OAM server "that will be sampling starting Q4 2022", which is a sampling schedule and not a production date. Seven Biren entities were added to the US Entity List the following year; see below.
 
 ## Export Control
 
 Seven Biren entities, among them Shanghai Biren Intelligent Technology Co., Ltd. (listed with the aliases Biren and Biren Technology), were added to the Entity List effective 17 October 2023, with a licence requirement for all items subject to the EAR and a licence review policy of presumption of denial. <span class="status-badge badge-operational evidence-filing" title="Exchange filing, prospectus, audited report or Federal Register">filing</span>
 
-**Tracker's note:** From the Bureau of Industry and Security rule "Entity List Additions", published in the Federal Register of 19 October 2023 and effective 17 October 2023. The rule gives the reason as "This activity is contrary to U.S. national security and foreign policy interests under Sec. 744.11 of the EAR". It names companies, not products, and this tracker has not established what the listing changed for any particular part.
+<strong>Tracker's note:</strong> From the Bureau of Industry and Security rule "Entity List Additions", published in the Federal Register of 19 October 2023 and effective 17 October 2023. The rule gives the reason as "This activity is contrary to U.S. national security and foreign policy interests under Sec. 744.11 of the EAR". It names companies, not products, and this tracker has not established what the listing changed for any particular part.
 
 ## Performance Claims
 

@@ -70,9 +70,9 @@ test_that("generated accelerator pages voice claims and keep notes outside them"
   expect_match(c910, "Tom's Hardware reported: up to 0.8 PFLOPS (FP16)", fixed = TRUE)
   expect_match(c910, "AI News reported: SMIC", fixed = TRUE)
   expect_match(c910, "Notebookcheck reported: TSMC has said", fixed = TRUE)
-  expect_match(c910, "**Tracker's note:** From Notebookcheck, 3 October 2025", fixed = TRUE)
+  expect_match(c910, "<strong>Tracker's note:</strong> From Notebookcheck, 3 October 2025", fixed = TRUE)
   expect_match(c910, "fabs-china.pranaykotas.com/design-firms/hisilicon.html", fixed = TRUE)
-  expect_match(c910, "## Mass Production\n\nNo date recorded.\n\n**Tracker's note:**", fixed = TRUE)
+  expect_match(c910, "## Mass Production\n\nNo date recorded.\n\n<strong>Tracker's note:</strong>", fixed = TRUE)
   expect_false(grepl("sparsity", c910, fixed = TRUE))
 
   # A section that holds only foundry history is not headed as an export control

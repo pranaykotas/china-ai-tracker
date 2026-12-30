@@ -51,18 +51,18 @@ A mixture-of-experts language model aimed at long-horizon agentic work, which Z.
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** Neither the card nor the launch post names an accelerator for the run; the post's "Serve GLM-5.1 Locally" section names Hugging Face, ModelScope, vLLM and SGLang and no hardware. The hardware the card does touch is on the serving side: its deployment list points at an Ascend example file in Z.ai's own GitHub repository alongside SGLang, vLLM, xLLM, Transformers and KTransformers, and a deployment example says nothing about what trained the model and names no SKU. Epoch AI's row for GLM-5.1 leaves the training-hardware column empty, unlike its row for GLM-5.
+<strong>Tracker's note:</strong> Neither the card nor the launch post names an accelerator for the run; the post's "Serve GLM-5.1 Locally" section names Hugging Face, ModelScope, vLLM and SGLang and no hardware. The hardware the card does touch is on the serving side: its deployment list points at an Ascend example file in Z.ai's own GitHub repository alongside SGLang, vLLM, xLLM, Transformers and KTransformers, and a deployment example says nothing about what trained the model and names no SKU. Epoch AI's row for GLM-5.1 leaves the training-hardware column empty, unlike its row for GLM-5.
 
 ## Claimed Benchmark Scores
 
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Z.ai says: Humanity's Last Exam: 31 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The card gives 52.3 for the same benchmark with tools. Unlike GLM-5's card, this one carries no footnote saying which subset was scored or which model judged it, so the two cannot be assumed comparable with GLM-5's 30.5.
+    - <strong>Tracker's note:</strong> The card gives 52.3 for the same benchmark with tools. Unlike GLM-5's card, this one carries no footnote saying which subset was scored or which model judged it, so the two cannot be assumed comparable with GLM-5's 30.5.
 - Z.ai says: GPQA-Diamond: 86.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Z.ai says: SWE-Bench Pro: 58.4 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Z.ai says: Terminal-Bench 2.0, Terminus-2 harness: 63.5 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The card gives 69.0 for the same benchmark under Claude Code, which it labels the best self-reported harness. Only the Terminus-2 figure is comparable with GLM-5's 56.2, recorded on the same harness.
+    - <strong>Tracker's note:</strong> The card gives 69.0 for the same benchmark under Claude Code, which it labels the best self-reported harness. Only the Terminus-2 figure is comparable with GLM-5's 56.2, recorded on the same harness.
 - Z.ai says: CyberGym: 68.7 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Distribution

@@ -47,14 +47,14 @@ A 285-billion-parameter mixture-of-experts model with 17 billion parameters acti
 
 Xingchen AGI Lab says: <a href="../accelerators/ascend-910c.html">Ascend 910C</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
-**Tracker's note:** The repository README states "8,192 Ascend 910C chips + MindSpore training framework", and the technical report puts the figure at 8,192 Ascend 910C cards with pretraining infrastructure built on MindSpore HyperParallel. From its release on 23 November 2026 until DeepSeek's change log named the Ascend 950DT on 14 December 2026, three weeks later, it was the only developer disclosure of a domestic SKU in this dataset; it is now one of two, DeepSeek's having joined once the register grew to carry that part. This one remains the fuller of the two, naming a chip count and a framework in a technical report, where DeepSeek's is a single change-log sentence with no count. TeleChat3's 910B link, from the same lab, is not a third: that part was named by two reporters and never by TeleAI.
+<strong>Tracker's note:</strong> The repository README states "8,192 Ascend 910C chips + MindSpore training framework", and the technical report puts the figure at 8,192 Ascend 910C cards with pretraining infrastructure built on MindSpore HyperParallel. From its release on 23 November 2026 until DeepSeek's change log named the Ascend 950DT on 14 December 2026, three weeks later, it was the only developer disclosure of a domestic SKU in this dataset; it is now one of two, DeepSeek's having joined once the register grew to carry that part. This one remains the fuller of the two, naming a chip count and a framework in a technical report, where DeepSeek's is a single change-log sentence with no count. TeleChat3's 910B link, from the same lab, is not a third: that part was named by two reporters and never by TeleAI.
 
 ## Claimed Benchmark Scores
 
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Xingchen AGI Lab says: MMLU-Pro: 85.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The README marks unlabelled scores as self-evaluated.
+    - <strong>Tracker's note:</strong> The README marks unlabelled scores as self-evaluated.
 - Xingchen AGI Lab says: GPQA Diamond: 89.34 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Xingchen AGI Lab says: AIME 2026: 92 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Xingchen AGI Lab says: SWE-Bench Pro V2 (Hard51): 74.5 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>

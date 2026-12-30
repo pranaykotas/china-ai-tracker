@@ -54,7 +54,7 @@ No accelerator is recorded for this release. That is an absence of evidence abou
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Alibaba says: Terminal Bench 2.1: 86.6 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The card's benchmark column is headed Qwen3.8-Max, and the card says the API version of Qwen3.8-Max carries features this open-weight release does not, including vision input. The scores are therefore not necessarily measurements of the weights published here.
+    - <strong>Tracker's note:</strong> The card's benchmark column is headed Qwen3.8-Max, and the card says the API version of Qwen3.8-Max carries features this open-weight release does not, including vision input. The scores are therefore not necessarily measurements of the weights published here.
 - Alibaba says: SWE-bench Pro: 67.7 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Alibaba says: GPQA Diamond: 92.6 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 

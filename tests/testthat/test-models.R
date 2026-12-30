@@ -312,7 +312,7 @@ test_that("generated model pages voice every claim and keep notes outside them",
   expect_match(v3, 'DeepSeek says: <a href="../accelerators/nvidia-h800.html">H800</a>', fixed = TRUE)
   expect_match(v3, "DeepSeek says: MMLU (EM): 88.5", fixed = TRUE)
   expect_match(v3, "Epoch AI reported: 24 December 2024", fixed = TRUE)
-  expect_match(v3, "**Tracker's note:** The technical report states", fixed = TRUE)
+  expect_match(v3, "<strong>Tracker's note:</strong> The technical report states", fixed = TRUE)
   expect_match(v3, "`DeepSeek-V3`", fixed = TRUE)
 
   # An undisclosed training run says so, and is never filled in from what is likely
@@ -328,7 +328,7 @@ test_that("generated model pages voice every claim and keep notes outside them",
                paste0("Xingchen AGI Lab says: ",
                       '<a href="../accelerators/ascend-910c.html">Ascend 910C</a>'),
                fixed = TRUE)
-  expect_match(pages[["glm-4-5"]], "**Tracker's note:** Z.ai publishes this one score",
+  expect_match(pages[["glm-4-5"]], "<strong>Tracker's note:</strong> Z.ai publishes this one score",
                fixed = TRUE)
   expect_false(grepl("\\bNA\\b", paste(unlist(pages), collapse = "\n")))
 })

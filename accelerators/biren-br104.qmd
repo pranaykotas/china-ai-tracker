@@ -48,26 +48,26 @@ The PCIe sibling of the BR100, and the entry that shows where a maker's own disc
 | **Interconnect** | Tom's Hardware reported: PCIe 5.0 x16 with CXL; up to 3-way multi-GPU <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Maximum power** | Tom's Hardware reported: 300 W <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 
-**Tracker's note:** Figures from Tom's Hardware of 10 August 2022, whose comparison table gives the BR104 128 FP32 TFLOPS, 256 TF32+ TFLOPS, 512 BF16 TFLOPS and 1024 INT8 in an "FHFL Card" form factor at 300 W, and whose text says the card has "32GB of HBM2E memory with a 2048-bit interface (819 GB/s)" and "will ship in a FHFL dual-wide PCIe card form-factor and support up to 3-way multi-GPU configuration". The table marks the Nvidia tensor figures "With sparsity" and the Biren figures not at all, so the BF16 figure above is read as dense; the table leaves the BR104's transistor count as a question mark, so none is recorded. The publication adds that "we can speculate that BR100 basically uses two BR104s, though the developer has not formally confirmed that", which is its speculation and is not recorded as a fact here. Biren's own Hot Chips 34 deck shows the BR104 on its product-line slide and publishes no figure for it, which is why this entry is graded press where the BR100's specifications are graded operator.
+<strong>Tracker's note:</strong> Figures from Tom's Hardware of 10 August 2022, whose comparison table gives the BR104 128 FP32 TFLOPS, 256 TF32+ TFLOPS, 512 BF16 TFLOPS and 1024 INT8 in an "FHFL Card" form factor at 300 W, and whose text says the card has "32GB of HBM2E memory with a 2048-bit interface (819 GB/s)" and "will ship in a FHFL dual-wide PCIe card form-factor and support up to 3-way multi-GPU configuration". The table marks the Nvidia tensor figures "With sparsity" and the Biren figures not at all, so the BF16 figure above is read as dense; the table leaves the BR104's transistor count as a question mark, so none is recorded. The publication adds that "we can speculate that BR100 basically uses two BR104s, though the developer has not formally confirmed that", which is its speculation and is not recorded as a fact here. Biren's own Hot Chips 34 deck shows the BR104 on its product-line slide and publishes no figure for it, which is why this entry is graded press where the BR100's specifications are graded operator.
 
 ## Fabrication
 
 - **Foundry:** Tom's Hardware reported: TSMC <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 - **Process node:** Tom's Hardware reported: 7nm <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
-**Tracker's note:** Tom's Hardware reported on 10 August 2022 that "Biren says that both of its chips are made using TSMC's 7nm-class fabrication process (without elaborating whether it uses N7, N7+, or N7P)". Biren's own deck names no foundry for either part.
+<strong>Tracker's note:</strong> Tom's Hardware reported on 10 August 2022 that "Biren says that both of its chips are made using TSMC's 7nm-class fabrication process (without elaborating whether it uses N7, N7+, or N7P)". Biren's own deck names no foundry for either part.
 
 ## Mass Production
 
 No date recorded.
 
-**Tracker's note:** No production date is published for this card, and the launch coverage consulted gives a sampling schedule only for the BR100 OAM server. Seven Biren entities were added to the US Entity List in October 2023; see below.
+<strong>Tracker's note:</strong> No production date is published for this card, and the launch coverage consulted gives a sampling schedule only for the BR100 OAM server. Seven Biren entities were added to the US Entity List in October 2023; see below.
 
 ## Export Control
 
 Seven Biren entities, among them Shanghai Biren Intelligent Technology Co., Ltd. (listed with the aliases Biren and Biren Technology), were added to the Entity List effective 17 October 2023, with a licence requirement for all items subject to the EAR and a licence review policy of presumption of denial. <span class="status-badge badge-operational evidence-filing" title="Exchange filing, prospectus, audited report or Federal Register">filing</span>
 
-**Tracker's note:** From the Bureau of Industry and Security rule "Entity List Additions", published in the Federal Register of 19 October 2023 and effective 17 October 2023. The rule names companies, not products.
+<strong>Tracker's note:</strong> From the Bureau of Industry and Security rule "Entity List Additions", published in the Federal Register of 19 October 2023 and effective 17 October 2023. The rule names companies, not products.
 
 ## Performance Claims
 

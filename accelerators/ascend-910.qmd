@@ -48,26 +48,26 @@ The part this dataset links, by inference, to one early Chinese public computing
 | **Interconnect** | Not recorded |
 | **Maximum power** | VentureBeat reported: 310 W <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 
-**Tracker's note:** Huawei's launch claims as reported by VentureBeat on 23 August 2019: 256 TFLOPS FP16, 512 TOPS INT8, about 310 W. Eric Xu said at the launch that the chip "performs much better than we expected". Huawei published no memory capacity or bandwidth figure in that coverage, so neither is given here.
+<strong>Tracker's note:</strong> Huawei's launch claims as reported by VentureBeat on 23 August 2019: 256 TFLOPS FP16, 512 TOPS INT8, about 310 W. Eric Xu said at the launch that the chip "performs much better than we expected". Huawei published no memory capacity or bandwidth figure in that coverage, so neither is given here.
 
 ## Fabrication
 
 - **Foundry:** Tom's Hardware reported: TSMC <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 - **Process node:** Tom's Hardware reported: 7nm <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
-**Tracker's note:** Tom's Hardware reported on 31 December 2025 that "the original Ascend 910, introduced in 2019, was manufactured on TSMC's 7nm process", and that sanctions later forced subsequent Ascend generations onto SMIC's N+1 and N+2 processes.
+<strong>Tracker's note:</strong> Tom's Hardware reported on 31 December 2025 that "the original Ascend 910, introduced in 2019, was manufactured on TSMC's 7nm process", and that sanctions later forced subsequent Ascend generations onto SMIC's N+1 and N+2 processes.
 
 ## Mass Production
 
 No date recorded.
 
-**Tracker's note:** VentureBeat reported on 23 August 2019 that the chip had first been detailed in October 2018 and that August 2019 marked its commercial debut. No month-precise volume-production date has been published, so no date is given here.
+<strong>Tracker's note:</strong> VentureBeat reported on 23 August 2019 that the chip had first been detailed in October 2018 and that August 2019 marked its commercial debut. No month-precise volume-production date has been published, so no date is given here.
 
 ## Foundry History
 
 Tom's Hardware reported: The original Ascend 910 was made on TSMC's 7nm process; sanctions imposed after its launch forced later Ascend generations onto SMIC's N+1 and N+2 processes. <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
-**Tracker's note:** From Tom's Hardware, 31 December 2025. None of the sources consulted for this entry states whether the Ascend 910 itself is subject to US export controls, so no status is given for it.
+<strong>Tracker's note:</strong> From Tom's Hardware, 31 December 2025. None of the sources consulted for this entry states whether the Ascend 910 itself is subject to US export controls, so no status is given for it.
 
 ## Performance Claims
 

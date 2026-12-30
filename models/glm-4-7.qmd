@@ -51,17 +51,17 @@ A mixture-of-experts language model aimed at coding agents, adding interleaved, 
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** Neither the card nor the launch post names an accelerator. The hardware-adjacent text either carries is a deployment section listing vLLM and SGLang, and the paper both cite is the GLM-4.5 technical report. Epoch AI leaves the training-hardware column of this row empty and estimates the training compute instead, from GLM-4.5's token count on the stated assumption that GLM-4.7 is a post-training update of that base.
+<strong>Tracker's note:</strong> Neither the card nor the launch post names an accelerator. The hardware-adjacent text either carries is a deployment section listing vLLM and SGLang, and the paper both cite is the GLM-4.5 technical report. Epoch AI leaves the training-hardware column of this row empty and estimates the training compute instead, from GLM-4.5's token count on the stated assumption that GLM-4.7 is a post-training update of that base.
 
 ## Claimed Benchmark Scores
 
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Z.ai says: MMLU-Pro: 84.3 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The card publishes a 17-benchmark table as text, which is why this entry carries figures a reader can check against the page rather than against an image. Z.ai also mirrors three of them as machine-readable files under .eval_results in the same repository.
+    - <strong>Tracker's note:</strong> The card publishes a 17-benchmark table as text, which is why this entry carries figures a reader can check against the page rather than against an image. Z.ai also mirrors three of them as machine-readable files under .eval_results in the same repository.
 - Z.ai says: GPQA-Diamond: 85.7 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Z.ai says: Humanity's Last Exam: 24.8 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The no-tools figure. The card gives 42.8 for the same benchmark with tools, and the two are not comparable.
+    - <strong>Tracker's note:</strong> The no-tools figure. The card gives 42.8 for the same benchmark with tools, and the two are not comparable.
 - Z.ai says: SWE-bench Verified: 73.8 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Z.ai says: Terminal Bench 2.0: 41 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 

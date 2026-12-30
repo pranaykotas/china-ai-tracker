@@ -218,8 +218,25 @@ yaml_safe <- function(s) gsub('"', "", s)
 
 # ---- The explanation attached to a block is this tracker's, so it sits
 # outside the claimant's voice ----
+#
+# The label is HTML and not markdown, and that is load-bearing. This output is
+# composed into strings that reach two renderers: the generated profile pages and the
+# `results="asis"` blocks, where pandoc would convert markdown, and DataTable cells
+# rendered with escape = FALSE, where nothing converts it and `**Tracker's note:**`
+# reaches the reader with its asterisks. Inline HTML passes through pandoc unchanged,
+# so one representation serves both paths. Anything composed into a table cell must
+# follow this rule; see the markdown scan in tests/testthat/test-helpers.R.
 tracker_note <- function(note) {
-  if (is.na(note) || !nzchar(note)) "" else paste0("**Tracker's note:** ", trimws(note))
+  if (is.na(note) || !nzchar(note)) "" else
+    paste0("<strong>Tracker's note:</strong> ", trimws(note))
+}
+
+# ---- Paragraph joining for a string that may land in a DataTable cell, where a
+# markdown blank line is not a paragraph break and shows up as whitespace or as a
+# literal \n. <br> works in both renderers. ----
+html_paragraphs <- function(...) {
+  parts <- c(...)
+  paste(parts[nzchar(parts)], collapse = "<br><br>")
 }
 
 # ---- Paragraphs, dropping the empty ones ----
@@ -728,7 +745,7 @@ hardware_differs <- function(names, hardware) {
 epoch_differences <- function(m, stat, accelerators_df) {
   lines <- character(0)
   add <- function(label, entered, theirs) {
-    lines <<- c(lines, paste0("- **", label, ":** entered here as ", entered, ". ",
+    lines <<- c(lines, paste0("- <strong>", label, ":</strong> entered here as ", entered, ". ",
                               graded_claim_html(theirs, "press", "Epoch AI")))
   }
   # models.yml counts in billions, Epoch in single parameters
@@ -831,7 +848,7 @@ benchmark_claims_html <- function(claims) {
                                          claim$inference_note %||% NA))
     # The caveat on a score is this tracker's, so it sits outside the claimant's voice
     if (!is.null(claim$note) && nzchar(trimws(claim$note))) {
-      line <- paste0(line, "\n    - **Tracker's note:** ", trimws(claim$note))
+      line <- paste0(line, "\n    - <strong>Tracker's note:</strong> ", trimws(claim$note))
     }
     line
   }, character(1))
@@ -1202,7 +1219,7 @@ energy_clusters_html <- function(e) {
       paste0("starting area: ", c$starting_area_en,
              if (is.null(c$starting_area_zh)) "" else paste0(" (", c$starting_area_zh, ")"))
     }
-    paste0("- **", c$name_en, "**", zh, " — ", area)
+    paste0("- <strong>", c$name_en, "</strong>", zh, " — ", area)
   }, character(1))
   paste(lines, collapse = "\n")
 }
@@ -1271,9 +1288,12 @@ application_effect_html <- function(a) {
   # carries its author in its label; so must this, or a reader takes "the regulator
   # receives X" for a fact checked against the regulator.
   checkable <- if (is.na(a$claimed_effect_checkable_by)) "" else
-    paste0("**Tracker's reading — who could check it:** ",
+    paste0("<strong>Tracker's reading — who could check it:</strong> ",
            trimws(a$claimed_effect_checkable_by))
-  paragraphs(claim, tracker_note(a$claimed_effect_note), checkable)
+  # html_paragraphs, not paragraphs: this value is rendered both by pandoc on the
+  # profile page and by DataTables in the index table, and only one of those two
+  # converts markdown.
+  html_paragraphs(claim, tracker_note(a$claimed_effect_note), checkable)
 }
 
 application_index_table <- function(df) {

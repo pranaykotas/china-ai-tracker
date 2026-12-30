@@ -53,14 +53,14 @@ A mixture-of-experts language model with 1.6 trillion total parameters, about 48
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** This is the largest domestic-silicon claim in the dataset by chip count and it still resolves to nothing, where DeepSeek's smaller one now joins. Reuters reported that Meituan said LongCat-2.0 "was trained from scratch using 50,000 domestic chips" and made the claim "without naming the chipmaker". The model card says only that "[b]oth the full training run and the large-scale deployment are built entirely on AI ASIC superpods" — ASICs rather than GPUs, and no part, no maker and no cluster count. Nothing in either document identifies a SKU, so this list is empty.
+<strong>Tracker's note:</strong> This is the largest domestic-silicon claim in the dataset by chip count and it still resolves to nothing, where DeepSeek's smaller one now joins. Reuters reported that Meituan said LongCat-2.0 "was trained from scratch using 50,000 domestic chips" and made the claim "without naming the chipmaker". The model card says only that "[b]oth the full training run and the large-scale deployment are built entirely on AI ASIC superpods" — ASICs rather than GPUs, and no part, no maker and no cluster count. Nothing in either document identifies a SKU, so this list is empty.
 
 ## Claimed Benchmark Scores
 
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Meituan says: SWE-bench Pro: 59.5 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The card states that every figure in its table other than those marked with an asterisk, which are quoted from other developers' own reports, was "measured in-house under a unified harness". Every LongCat-2.0 score here is therefore Meituan's own measurement of its own model.
+    - <strong>Tracker's note:</strong> The card states that every figure in its table other than those marked with an asterisk, which are quoted from other developers' own reports, was "measured in-house under a unified harness". Every LongCat-2.0 score here is therefore Meituan's own measurement of its own model.
 - Meituan says: Terminal-Bench 2.1: 70.8 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Meituan says: GPQA-Diamond: 88.9 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Meituan says: BrowseComp: 79.9 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
@@ -83,7 +83,7 @@ Changes made: the rows are filtered to Chinese organisations and selected column
 
 Figures that differ, as of 30 Dec 2026:
 
-- **Release date:** entered here as 30 June 2026. Epoch AI reported: 29 June 2026 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
+- <strong>Release date:</strong> entered here as 30 June 2026. Epoch AI reported: 29 June 2026 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
 ## Sources
 

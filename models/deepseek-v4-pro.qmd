@@ -54,11 +54,11 @@ No accelerator is recorded for this release. That is an absence of evidence abou
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - DeepSeek says: MMLU-Pro: 87.5 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The instruct figures on the card are given for V4-Pro Max.
+    - <strong>Tracker's note:</strong> The instruct figures on the card are given for V4-Pro Max.
 - DeepSeek says: GPQA Diamond: 90.1 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - DeepSeek says: SWE Verified, resolved: 80.6 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Agents' Last Exam leaderboard reported: Agents' Last Exam, overall pass rate: 12.39 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
-    - **Tracker's note:** The card marks this row as an export from the benchmark's own leaderboard rather than a figure DeepSeek measured, which is why it is graded press and not operator. It is the only score on the card not run by the developer.
+    - <strong>Tracker's note:</strong> The card marks this row as an export from the benchmark's own leaderboard rather than a figure DeepSeek measured, which is why it is graded press and not operator. It is the only score on the card not run by the developer.
 
 ## Distribution
 

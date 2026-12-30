@@ -48,20 +48,20 @@ The first part from Alibaba's T-Head in this register, and a 2019 design, contem
 | **Interconnect** | Alibaba Group says: PCIe gen4 x16 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Maximum power** | Alibaba Group says: 280 W <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 
-**Tracker's note:** Figures from the Hot Chips 32 presentation of August 2020 by Yang Jiao, Liang Han, Xin Long and team of Alibaba Group. Its implementation table gives the Hanguang 800 a peak performance of 825 INT8 TOPS at 700 MHz, a TDP of 280 W and a die area of 709 mm²; the architecture slide gives four cores on a ring bus, a "PCIE gen4 X16" host interface and "192MB Local Memory (LM)" of distributed on-chip SRAM with "No DDR", which is why no memory capacity is recorded. Alibaba publishes no floating-point figure for the part, so peak compute is left empty rather than filled with an integer-operations figure in a field this tracker prints as PFLOPS.
+<strong>Tracker's note:</strong> Figures from the Hot Chips 32 presentation of August 2020 by Yang Jiao, Liang Han, Xin Long and team of Alibaba Group. Its implementation table gives the Hanguang 800 a peak performance of 825 INT8 TOPS at 700 MHz, a TDP of 280 W and a die area of 709 mm²; the architecture slide gives four cores on a ring bus, a "PCIE gen4 X16" host interface and "192MB Local Memory (LM)" of distributed on-chip SRAM with "No DDR", which is why no memory capacity is recorded. Alibaba publishes no floating-point figure for the part, so peak compute is left empty rather than filled with an integer-operations figure in a field this tracker prints as PFLOPS.
 
 ## Fabrication
 
 - **Foundry:** Alibaba Group says: TSMC <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - **Process node:** Alibaba Group says: 12nm <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
-**Tracker's note:** The same Hot Chips 32 implementation table gives the process as TSMC 12nm alongside the 709 mm² die area. This is Alibaba's own statement about its own part, made in a conference presentation rather than in a datasheet.
+<strong>Tracker's note:</strong> The same Hot Chips 32 implementation table gives the process as TSMC 12nm alongside the 709 mm² die area. This is Alibaba's own statement about its own part, made in a conference presentation rather than in a datasheet.
 
 ## Mass Production
 
 No date recorded.
 
-**Tracker's note:** No production date is published. Alibaba Cloud's launch post of 28 October 2019 says the chip "has already been applied and tested in some of the core business units of Alibaba Group" and that "An AI cloud service developed based on Hanguang 800 was also launched" at the 2019 Apsara Conference. Alibaba offers the part as a cloud service rather than publishing a card datasheet, so there is no commercial production date to record.
+<strong>Tracker's note:</strong> No production date is published. Alibaba Cloud's launch post of 28 October 2019 says the chip "has already been applied and tested in some of the core business units of Alibaba Group" and that "An AI cloud service developed based on Hanguang 800 was also launched" at the 2019 Apsara Conference. Alibaba offers the part as a cloud service rather than publishing a card datasheet, so there is no commercial production date to record.
 
 ## Export Control
 

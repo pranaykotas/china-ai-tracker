@@ -56,7 +56,7 @@ No accelerator is recorded for this release. That is an absence of evidence abou
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - Baidu says: Terminal-Bench 4.0: 46.5 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** The card states that "All ERNIE 5.5 Flash Preview scores are from our own evaluations", which is an unusually plain statement of the thing most cards here leave to a footnote.
+    - <strong>Tracker's note:</strong> The card states that "All ERNIE 5.5 Flash Preview scores are from our own evaluations", which is an unusually plain statement of the thing most cards here leave to a footnote.
 - Baidu says: DeepSWE v1.1: 71.2 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - Baidu says: BrowseComp: 87.4 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 

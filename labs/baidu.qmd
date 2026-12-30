@@ -50,7 +50,7 @@ TMTPOST reported: Robin Li announced at Baidu's 2025 developer conference a clus
 
 - **Accelerators named:** [Kunlunxin P800](../accelerators/kunlunxin-p800.html)
 
-**Tracker's note:** This is a statement about a cluster Baidu owns, made in April 2025, not about what trained any ERNIE release. Baidu publishes no training hardware on its model cards, so the link here runs from the firm to a part it designs itself, and not from any model in this tracker to that part.
+<strong>Tracker's note:</strong> This is a statement about a cluster Baidu owns, made in April 2025, not about what trained any ERNIE release. Baidu publishes no training hardware on its model cards, so the link here runs from the firm to a part it designs itself, and not from any model in this tracker to that part.
 
 ## Releases Tracked Here
 

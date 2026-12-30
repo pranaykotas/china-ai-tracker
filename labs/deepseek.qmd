@@ -50,7 +50,7 @@ DeepSeek says: DeepSeek-V3 was trained on a cluster equipped with 2,048 NVIDIA H
 
 - **Accelerators named:** [H800](../accelerators/nvidia-h800.html), [Ascend 950DT](../accelerators/ascend-950dt.html)
 
-**Tracker's note:** Neither disclosure is about the firm's installed base, which DeepSeek has never published; each is about the silicon behind one model. Two parts are linked and a third is not: the H800 from the V3 report, the Ascend 950DT from the 2026 statement, and nothing for the Nvidia half of that statement, which says "NVIDIA" without a SKU. Reading the two links as one fleet would be wrong — they are two years and two models apart. Nothing here says what DeepSeek trains on now, and nothing says what trained V4-Pro, which falls between the two.
+<strong>Tracker's note:</strong> Neither disclosure is about the firm's installed base, which DeepSeek has never published; each is about the silicon behind one model. Two parts are linked and a third is not: the H800 from the V3 report, the Ascend 950DT from the 2026 statement, and nothing for the Nvidia half of that statement, which says "NVIDIA" without a SKU. Reading the two links as one fleet would be wrong — they are two years and two models apart. Nothing here says what DeepSeek trains on now, and nothing says what trained V4-Pro, which falls between the two.
 
 ## Releases Tracked Here
 

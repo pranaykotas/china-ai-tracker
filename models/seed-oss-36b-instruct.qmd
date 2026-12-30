@@ -52,7 +52,7 @@ No accelerator is recorded for this release. That is an absence of evidence abou
 These are scores as their claimant published them. This tracker has run none of them and verifies none of them. A score a developer publishes about its own model is that developer's claim.
 
 - ByteDance Seed says: MMLU-Pro: 82.7 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
-    - **Tracker's note:** All figures on the card are the Seed team's own, run at temperature 1.1 and top_p 0.95.
+    - <strong>Tracker's note:</strong> All figures on the card are the Seed team's own, run at temperature 1.1 and top_p 0.95.
 - ByteDance Seed says: AIME 2025: 84.7 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - ByteDance Seed says: SWE-Bench Verified, OpenHands: 56 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - ByteDance Seed says: RULER, 128K: 94.6 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>

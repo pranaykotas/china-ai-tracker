@@ -50,7 +50,7 @@ Moonshot AI says: Kimi K2 was trained on a cluster equipped with NVIDIA H800 GPU
 
 - **Accelerators named:** [H800](../accelerators/nvidia-h800.html)
 
-**Tracker's note:** Moonshot's Kimi K2 report names the GPU model but no total GPU count, so the size of the cluster is not recorded here. It says training can run on any number of nodes that is a multiple of 32, which bounds nothing.
+<strong>Tracker's note:</strong> Moonshot's Kimi K2 report names the GPU model but no total GPU count, so the size of the cluster is not recorded here. It says training can run on any number of nodes that is a multiple of 32, which bounds nothing.
 
 ## Releases Tracked Here
 
