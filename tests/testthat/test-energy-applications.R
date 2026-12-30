@@ -42,7 +42,7 @@ test_that("every factory hub resolves to an energy entry", {
 })
 
 test_that("applications load with the claimed effect and its grade columns", {
-  expect_equal(nrow(seed_applications), 5)
+  expect_equal(nrow(seed_applications), 7)
   expect_true(all(c("claimed_effect_grade", "claimed_effect_claimant",
                     "claimed_effect_inference_note", "claimed_effect_note")
                   %in% names(seed_applications)))
@@ -74,20 +74,54 @@ test_that("the MIIT register is a count of designations, not of deployments", {
   table_data <- miit_scenario_table(seed_register)
   expect_equal(nrow(table_data), 5)
   expect_true(all(c("Heading", "Cases designated") %in% names(table_data)))
-  # The notice states no count under any heading, so none is invented
-  expect_true(all(table_data$`Cases designated` == "Not stated"))
   expect_true(grepl("Designation is not deployment", seed_register$note))
 })
 
+test_that("the register's per-heading counts are the tracker's, and add up", {
+  counts <- vapply(seed_register$directions, function(d) d$count, numeric(1))
+  expect_equal(counts, c(43, 144, 85, 3, 10))
+  # The ministry publishes only the total, so every heading count is derived here
+  expect_true(all(vapply(seed_register$directions,
+                         function(d) d$evidence_grade, character(1)) == "inferred"))
+  expect_true(all(nzchar(vapply(seed_register$directions,
+                                function(d) d$inference_note, character(1)))))
+  # The five headings must account for the 285 the notice states
+  expect_equal(sum(counts), seed_register$designated_total)
+})
+
+test_that("a heading count is shown with the grade on it, never as a bare number", {
+  table_data <- miit_scenario_table(seed_register)
+  expect_true(all(grepl("evidence-inferred", table_data$`Cases designated`)))
+  expect_match(table_data$`Cases designated`[2], "^144 ")
+  # A heading with no established count still reads "Not stated" and carries no badge
+  none <- seed_register
+  none$directions <- list(list(name_en = "Untallied", count = NULL))
+  expect_equal(miit_scenario_table(none)$`Cases designated`, "Not stated")
+})
+
 test_that("policy instruments load with the layers each one touches", {
-  expect_equal(nrow(seed_policy), 4)
+  expect_equal(nrow(seed_policy), 6)
   expect_true(all(lengths(seed_policy$layers) >= 1))
   expect_true(all(unlist(seed_policy$layers) %in%
                     c("energy", "accelerators", "factories", "models", "applications")))
-  expect_true(all(seed_policy$summary_grade == "official"))
+  expect_true(all(seed_policy$summary_grade %in% c("official", "filing")))
   table_data <- policy_index_table(seed_policy)
-  expect_equal(nrow(table_data), 4)
+  expect_equal(nrow(table_data), 6)
   expect_true(any(grepl("Applications", table_data$Layers)))
+})
+
+test_that("the instruments the accelerator layer leans on are carried here", {
+  # Both are US rules. The accelerator dataset cites them and policy.yml records them,
+  # so a reader of either page reaches the same two documents.
+  on_accelerators <- seed_policy[vapply(seed_policy$layers,
+                                        function(l) "accelerators" %in% l,
+                                        logical(1)), ]
+  expect_true(nrow(on_accelerators) >= 2)
+  expect_true(all(c("bis-2023-23055-advanced-computing-ifr",
+                    "bis-2023-23048-entity-list-additions") %in% on_accelerators$id))
+  # A Federal Register rule is a filing, not a government body stating its own fact
+  expect_true(all(on_accelerators$summary_grade[
+    grepl("^bis-", on_accelerators$id)] == "filing"))
 })
 
 test_that("the policy table survives a filter that matches nothing", {
@@ -110,4 +144,30 @@ test_that("a PUE target renders with the decimals its letter carries", {
   expect_match(energy_targets_html(mongolia), "PUE below 1.2[^0-9]")
   delta <- seed_energy[seed_energy$id == "yangtze-delta-hub", ]
   expect_match(energy_targets_html(delta), "PUE up to 1.25")
+})
+
+test_that("a claimed effect says who could check it, outside the claimant's voice", {
+  expect_true("claimed_effect_checkable_by" %in% names(seed_applications))
+  expect_true(all(!is.na(seed_applications$claimed_effect_checkable_by)))
+  steel <- seed_applications[seed_applications$id == "baosteel-blast-furnace-model", ]
+  html <- application_effect_html(steel)
+  expect_match(html, "\\*\\*Who could check it:\\*\\*")
+  # The claimant's voice opens the claim and does not extend over the tracker's reading
+  expect_match(html, "^新华社 reported:")
+  # An entry with nothing recorded prints the claim without an empty heading
+  bare <- steel
+  bare$claimed_effect_checkable_by <- NA_character_
+  expect_false(grepl("Who could check it", application_effect_html(bare)))
+})
+
+test_that("the two deployments added for sector coverage load with filings behind them", {
+  added <- seed_applications[seed_applications$id %in%
+                               c("pingan-ai-service-representatives",
+                                 "chinatelecom-digital-employees"), ]
+  expect_equal(nrow(added), 2)
+  expect_true(all(added$entry_grade == "filing"))
+  expect_setequal(added$sector, c("Finance", "Telecoms"))
+  # China Telecom states an effect with no figure in it, which is why it is recorded
+  telecom <- added[added$id == "chinatelecom-digital-employees", ]
+  expect_match(telecom$claimed_effect_note, "no figure at all")
 })

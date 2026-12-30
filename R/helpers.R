@@ -1142,6 +1142,7 @@ load_applications <- function(path = "data/applications.yml") {
       supplier_zh         = x$supplier_zh %||% NA_character_,
       claimed_effect      = field_value(x$claimed_effect) %||% NA_character_,
       claimed_effect_as_of = as.Date(x$claimed_effect$as_of %||% NA),
+      claimed_effect_checkable_by = x$claimed_effect$checkable_by %||% NA_character_,
       what_it_does        = x$narrative$what_it_does %||% ""
     ), graded_columns(x, "claimed_effect"),
     tibble(claimed_effect_note = block_part(x$claimed_effect, "note")))
@@ -1263,7 +1264,12 @@ application_effect_html <- function(a) {
   if (!is.na(a$claimed_effect_as_of)) {
     claim <- paste0(claim, " As of ", format(a$claimed_effect_as_of, "%d %B %Y"), ".")
   }
-  paragraphs(claim, tracker_note(a$claimed_effect_note))
+  # Who could settle the claim sits outside the claimant's voice, as the tracker's
+  # note does: it is this tracker's reading of what would check the figure, not
+  # something the claimant said about its own number.
+  checkable <- if (is.na(a$claimed_effect_checkable_by)) "" else
+    paste0("**Who could check it:** ", trimws(a$claimed_effect_checkable_by))
+  paragraphs(claim, tracker_note(a$claimed_effect_note), checkable)
 }
 
 application_index_table <- function(df) {
@@ -1287,9 +1293,11 @@ application_index_table <- function(df) {
   table
 }
 
-# ---- The MIIT register, one row per heading of the published list. A heading the
-# notice gives no count for reads "Not stated"; nothing here is counted by this
-# tracker, and a designation is not a deployment. ----
+# ---- The MIIT register, one row per heading of the published list. A heading with
+# no established count reads "Not stated"; a heading that carries one shows it with
+# the grade on it, because a count read off the notice and a count this tracker made
+# by counting the attachment's rows are not the same kind of fact. A designation is
+# not a deployment either way. ----
 miit_scenario_table <- function(register) {
   if (is.null(register) || length(register$directions) == 0) {
     return(data.frame(Heading = character(0), `Cases designated` = character(0),
@@ -1298,9 +1306,11 @@ miit_scenario_table <- function(register) {
   rows <- lapply(register$directions, function(d) {
     zh <- if (is.null(d$name_zh)) "" else paste0("<br/>", d$name_zh)
     count <- d$count
+    cell <- if (is.null(count)) "Not stated" else
+      paste0(format_number(count), " ", evidence_grade_badge_html(d$evidence_grade))
     data.frame(
       Heading = paste0(d$name_en, zh),
-      `Cases designated` = if (is.null(count)) "Not stated" else format_number(count),
+      `Cases designated` = cell,
       check.names = FALSE
     )
   })

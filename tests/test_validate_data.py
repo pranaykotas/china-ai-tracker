@@ -1117,6 +1117,91 @@ def test_register_direction_keys_are_checked():
     assert any("unknown key 'cuont'" in e for e in vd.errors), vd.errors
 
 
+def test_a_direction_that_states_no_count_attributes_nothing():
+    """The no-claimant-without-a-value rule, applied to the register's headings.
+
+    A heading with a null count had nothing established under it, so grading that
+    absence would say the tracker derived a figure it did not derive.
+    """
+    _reset()
+    vd.validate_miit_register({"id": "r", "directions": [
+        {"name_en": "Technology base", "count": None, "evidence_grade": "inferred",
+         "inference_note": "counted the rows"}]})
+    assert any("states no count but carries an evidence_grade" in e
+               for e in vd.errors), vd.errors
+
+
+def test_a_counted_direction_must_carry_a_grade_and_its_derivation():
+    """A count under a heading is a claim. Where the notice publishes only a total, the
+    per-heading count is the tracker's arithmetic and has to say so."""
+    _reset()
+    vd.validate_miit_register({"id": "r", "directions": [
+        {"name_en": "Technology base", "count": 43}]})
+    assert any("directions[0].evidence_grade" in e for e in vd.errors), vd.errors
+
+    _reset()
+    vd.validate_miit_register({"id": "r", "directions": [
+        {"name_en": "Technology base", "count": 43, "evidence_grade": "inferred"}]})
+    assert any("inference_note" in e for e in vd.errors), vd.errors
+
+
+def test_direction_counts_must_account_for_the_published_total():
+    """The guard that caught a real miscount: counting a page-break continuation row in
+    the attachment as a case gives 145 under 行业赋能方向 and 286 cases in all, one above
+    the 285 the ministry states."""
+    def directions(industry_enablement):
+        return [{"name_en": n, "count": c, "evidence_grade": "inferred",
+                 "inference_note": "counted from the attachment's rows"}
+                for n, c in (("Technology base", 43),
+                             ("Industry enablement", industry_enablement),
+                             ("Product applications", 85),
+                             ("Support and assurance", 3),
+                             ("Special topics", 10))]
+
+    _reset()
+    vd.validate_miit_register({"id": "r", "designated_total":
+                               {"value": 285, "evidence_grade": "official"},
+                               "directions": directions(145)})
+    assert any("sum to 286 but designated_total states 285" in e
+               for e in vd.errors), vd.errors
+
+    _reset()
+    vd.validate_miit_register({"id": "r", "designated_total":
+                               {"value": 285, "evidence_grade": "official"},
+                               "directions": directions(144)})
+    assert not any("must account for the total" in e for e in vd.errors), vd.errors
+
+
+def test_a_partly_counted_register_is_not_checked_against_the_total():
+    """With one heading still uncounted the remainder is unknown, so the sum says
+    nothing and the guard must not fire on it."""
+    _reset()
+    vd.validate_miit_register({"id": "r", "designated_total":
+                               {"value": 285, "evidence_grade": "official"},
+                               "directions": [
+        {"name_en": "Technology base", "count": 43, "evidence_grade": "inferred",
+         "inference_note": "counted"},
+        {"name_en": "Special topics", "count": None}]})
+    assert not any("must account for the total" in e for e in vd.errors), vd.errors
+
+
+def test_an_effect_with_a_blank_checkable_by_is_an_error():
+    errs = validate_applications_data([{"id": "a", "name_en": "A",
+                                        "deployed_by_en": "X", "claimed_effect": {
+        "value": "Saved money", "evidence_grade": "filing", "checkable_by": "   "}}])
+    assert any("checkable_by" in e for e in errs), errs
+
+
+def test_an_effect_with_no_checkable_by_warns():
+    """An effect with no stated way to check it reads as a measurement, which on this
+    layer it almost never is."""
+    _reset()
+    validate_applications_data([{"id": "a", "name_en": "A", "deployed_by_en": "X",
+                                 "claimed_effect": {"value": "Cut costs by 30 per cent",
+                                                    "evidence_grade": "filing"}}])
+    assert any("checkable_by" in w for w in vd.warnings), vd.warnings
+
+
 def test_an_applications_file_with_no_register_is_not_an_error(tmp_path):
     """The page generator treats the register as optional, so the validator must too."""
     path = tmp_path / "applications.yml"

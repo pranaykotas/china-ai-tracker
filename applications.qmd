@@ -40,7 +40,9 @@ datatable(
 ```{r register-sources, echo=FALSE, results="asis", eval=!is.null(register)}
 cat("The attached list is grouped under these five headings and no others, and it is ",
     "organised by heading rather than by industry. The notice gives the total and no ",
-    "count under any heading, so none is shown and none is counted here.\n\n", sep = "")
+    "count under any heading; the counts shown are this tracker's, made by counting the ",
+    "rows the attachment carries under each heading, and they are graded `inferred` for ",
+    "that reason. They sum to the total the ministry states.\n\n", sep = "")
 cat(source_lines(register$sources), "\n\n", sep = "")
 ```
 

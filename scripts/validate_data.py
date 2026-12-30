@@ -372,7 +372,7 @@ GRADED_BLOCK_KEYS = {
     "compute_disclosed": {"value", "accelerators", "factories"},
     "headcount": {"value", "as_of"},
     # applications.yml
-    "claimed_effect": {"value", "as_of"},
+    "claimed_effect": {"value", "as_of", "checkable_by"},
     "designated_total": {"value"},
     # energy.yml
     "designation": {"value"},
@@ -392,8 +392,11 @@ PLAIN_BLOCK_KEYS = {
     "location": {"city", "province", "lat", "lon"},
     # energy.yml: a hub's data centre clusters, as the approval letter sets them
     "clusters": {"name_en", "name_zh", "starting_area_en", "starting_area_zh", "province"},
-    # applications.yml: one heading of the MIIT register
-    "directions": {"name_en", "name_zh", "count"},
+    # applications.yml: one heading of the MIIT register. A count under a heading is
+    # not always the ministry's own: where the notice states only a total, the count
+    # can be had by counting the rows the attachment carries under that heading, and
+    # that is this tracker's arithmetic. So a direction carries its own grade.
+    "directions": {"name_en", "name_zh", "count", "evidence_grade", "inference_note"},
 }
 
 
@@ -1027,6 +1030,20 @@ def validate_application_entry(a: dict) -> None:
         check_evidence_grade(label, "claimed_effect", effect)
         check_date(label, "claimed_effect.as_of", effect.get("as_of"))
         check_not_future(label, "claimed_effect.as_of", effect.get("as_of"))
+        # Almost every effect on this layer is claimed by the party that built or bought
+        # the thing, so the grade says who said it and nothing says who could settle it.
+        # checkable_by names the record or the body that would: a plant's own fuel
+        # accounts, a regulator's return, a ride count. Where nothing could settle the
+        # claim, that is itself worth writing down, which is why the field takes prose
+        # and not a party name.
+        checkable = effect.get("checkable_by")
+        if checkable is None:
+            if not states_nothing(effect):
+                warn(label, "claimed_effect.checkable_by is missing — an effect with no "
+                            "stated way to check it reads as a measurement")
+        elif not isinstance(checkable, str) or not checkable.strip():
+            err(label, f"claimed_effect.checkable_by '{checkable}' must be prose naming "
+                       "the record or body that could settle the claim")
     elif effect is not None:
         err(label, f"claimed_effect '{effect}' must be a graded block "
                    "{value, evidence_grade}")
@@ -1067,6 +1084,7 @@ def validate_miit_register(register: dict | None) -> None:
         err(label, f"designated_total '{total}' must be a graded block "
                    "{value, evidence_grade}")
 
+    counted = []
     for i, direction in enumerate(register.get("directions") or []):
         field = f"directions[{i}]"
         check_plain_keys(label, field, direction)
@@ -1075,9 +1093,40 @@ def validate_miit_register(register: dict | None) -> None:
         if not direction.get("name_en"):
             err(label, f"{field} has no name_en")
         count = direction.get("count")
-        if count is not None and (not isinstance(count, int) or count < 0):
+        grade = direction.get("evidence_grade")
+        note = str(direction.get("inference_note") or "").strip()
+        if count is None:
+            # The same rule as every graded block: a direction that states no count
+            # attributes nothing, so it carries no grade and no derivation either.
+            if grade is not None or note:
+                err(label, f"{field} states no count but carries an evidence_grade or an "
+                           "inference_note — there is nothing to grade or to derive; put "
+                           "what the notice and its attachment do give in the register note")
+            continue
+        if not isinstance(count, int) or count < 0:
             err(label, f"{field}.count '{count}' must be a non-negative count or null, "
-                       "which says the notice states no count under this heading")
+                       "which says no count under this heading has been established")
+            continue
+        counted.append(count)
+        if grade not in EVIDENCE_GRADES:
+            err(label, f"{field}.evidence_grade '{grade}' not one of: "
+                       f"{', '.join(GRADE_ORDER)} — a count under a heading is a claim "
+                       "and is graded like any other")
+        elif grade == "inferred" and not note:
+            err(label, f"{field}.evidence_grade is 'inferred' but there is no "
+                       "inference_note stating how the count was arrived at")
+
+    # Where every heading carries a count, the headings must account for the total the
+    # notice states. A per-direction breakdown that does not add up to the published
+    # total is either a miscount or a reading of a different list, and either way the
+    # page would print five numbers that contradict the one above them.
+    directions = register.get("directions") or []
+    total = register.get("designated_total")
+    stated = total.get("value") if isinstance(total, dict) else None
+    if directions and len(counted) == len(directions) and isinstance(stated, int):
+        if sum(counted) != stated:
+            err(label, f"the direction counts sum to {sum(counted)} but designated_total "
+                       f"states {stated} — the headings must account for the total")
 
 
 def validate_applications(path: str = "data/applications.yml") -> int:
