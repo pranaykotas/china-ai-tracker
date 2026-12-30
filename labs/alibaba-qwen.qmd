@@ -29,9 +29,9 @@ In the copy of Epoch AI's notable-models dataset read on 28 December 2026, Aliba
 | **Category** | Tech-Giant Programme |
 | **Parent organisation** | Alibaba |
 | **Listing status** | Not recorded |
-| **Based in** | Not recorded |
+| **Based in** | Hangzhou, Zhejiang |
 | **Headcount** | Not recorded |
-| **Last verified** | 28 Dec 2026 |
+| **Last verified** | 30 Dec 2026 |
 
 **Entry grade:** <span class="status-badge evidence-none" title="No key fact carries an evidence grade">Not graded</span> The weakest grade among funding, valuation and disclosed compute. A fact that is not recorded does not count towards it.
 
@@ -59,6 +59,8 @@ This lab has disclosed nothing about the silicon it trains on that this tracker 
 
 - [Qwen/Qwen3-235B-A22B model card, Hugging Face](https://huggingface.co/Qwen/Qwen3-235B-A22B)
 - [Notable AI Models dataset (CSV), Epoch AI](https://epoch.ai/data/notable_ai_models.csv) (28 Dec 2026)
+- [Alibaba Group Fiscal Year 2022 Annual Report, Corporate Information](https://static.alibabagroup.com/reports/fy2022/ar/ebook/en/106/index.html)
+- [Alibaba Group Holding Limited, Form 20-F for the fiscal year ended 31 March 2025](https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0626/2025062601784.pdf) (26 Jun 2025)
 
 ---
 

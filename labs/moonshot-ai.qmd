@@ -29,9 +29,9 @@ Moonshot publishes a technical report with each Kimi release, and those reports 
 | **Category** | Independent Lab |
 | **Parent organisation** | None recorded |
 | **Listing status** | Not recorded |
-| **Based in** | Not recorded |
+| **Based in** | Beijing |
 | **Headcount** | Not recorded |
-| **Last verified** | 28 Dec 2026 |
+| **Last verified** | 30 Dec 2026 |
 
 **Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among funding, valuation and disclosed compute. A fact that is not recorded does not count towards it.
 
@@ -63,6 +63,7 @@ Moonshot AI says: Kimi K2 was trained on a cluster equipped with NVIDIA H800 GPU
 
 - [Kimi K2: Open Agentic Intelligence](https://arxiv.org/abs/2507.20534)
 - [moonshotai/Kimi-K2-Instruct model card, Hugging Face](https://huggingface.co/moonshotai/Kimi-K2-Instruct)
+- [用时间积累换突破——月之暗面专注通用人工智能领域 (经济日报, via 新华网)](https://www.news.cn/tech/20250812/b7cd492c960a48cd80f360c938af0908/c.html) (12 Aug 2025)
 
 ---
 

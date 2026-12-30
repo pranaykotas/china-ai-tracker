@@ -29,9 +29,9 @@ The clearest gap in this file between what a developer ships and what it publish
 | **Category** | Tech-Giant Programme |
 | **Parent organisation** | ByteDance |
 | **Listing status** | Not recorded |
-| **Based in** | Not recorded |
+| **Based in** | Beijing |
 | **Headcount** | Not recorded |
-| **Last verified** | 29 Dec 2026 |
+| **Last verified** | 30 Dec 2026 |
 
 **Entry grade:** <span class="status-badge evidence-none" title="No key fact carries an evidence grade">Not graded</span> The weakest grade among funding, valuation and disclosed compute. A fact that is not recorded does not count towards it.
 
@@ -57,6 +57,8 @@ This lab has disclosed nothing about the silicon it trains on that this tracker 
 
 - [ByteDance-Seed/Seed-OSS-36B-Instruct · Hugging Face](https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct)
 - [Notable AI Models dataset (CSV), Epoch AI](https://epoch.ai/data/notable_ai_models.csv) (29 Dec 2026)
+- [40万方北三环，字节跳动总部园竟然在这儿 (界面新闻)](https://m.jiemian.com/article/5775155.html)
+- [字节跳动 About page, office locations map](https://www.bytedance.com/zh/about) (30 Dec 2026)
 
 ---
 

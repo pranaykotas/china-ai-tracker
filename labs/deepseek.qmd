@@ -29,11 +29,11 @@ The only lab here that has named training silicon twice, two years apart, and th
 | **Category** | Independent Lab |
 | **Parent organisation** | None recorded |
 | **Listing status** | Not recorded |
-| **Based in** | Not recorded |
+| **Based in** | Hangzhou, Zhejiang |
 | **Headcount** | Not recorded |
-| **Last verified** | 29 Dec 2026 |
+| **Last verified** | 30 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among funding, valuation and disclosed compute. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among funding, valuation and disclosed compute. A fact that is not recorded does not count towards it.
 
 ## What It Builds
 
@@ -41,8 +41,8 @@ The V, R and OCR lines, released with downloadable weights, from DeepSeek-V3 and
 
 ## Money
 
-- **Funding:** Nobody has sourced this. The field is left out of the entry rather than written as a zero.
-- **Valuation:** Nobody has sourced this. The field is left out of the entry rather than written as a zero.
+- **Funding:** Caixin reported: Caixin reported on 17 July 2026 that DeepSeek had raised about 50 billion yuan, some $7.4 billion, in its first external funding round, and that the round became public through a regulatory filing by the listed luggage maker Anhui Korrun Co., Ltd., whose wholly owned subsidiary invested indirectly through a private-equity fund. <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> As of 17 July 2026.
+- **Valuation:** Caixin reported: Caixin reported that the same round put DeepSeek's post-money valuation at more than 350 billion yuan, about $52 billion. <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> As of 17 July 2026.
 
 ## Compute It Has Disclosed
 
@@ -68,6 +68,9 @@ DeepSeek says: DeepSeek-V3 was trained on a cluster equipped with 2,048 NVIDIA H
 - [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437)
 - [deepseek-ai/DeepSeek-R1 model card, Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-R1)
 - [Change Log, DeepSeek API Docs](https://api-docs.deepseek.com/updates.md) (29 Dec 2026)
+- [算谷畅想｜站在算力潮头 (每日商报, via 杭州网)](https://hznews.hangzhou.com.cn/jingji/content/2026-09/04/content_9298154.htm) (04 Sep 2026)
+- [DeepSeek Privacy Policy](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html) (10 Feb 2026)
+- [DeepSeek Reaches $52 Billion Valuation in Round Backed by Tencent, CATL](https://www.caixinglobal.com/2026-07-17/deepseek-reaches-52-billion-valuation-in-round-backed-by-tencent-catl-102465358.html) (17 Jul 2026)
 
 ---
 

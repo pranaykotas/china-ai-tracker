@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-MiniMax attributes the benchmark figures on its model card to outside leaderboards and datasets rather than to its own harness, which is rarer in this file than it should be. It publishes nothing about training hardware, and nothing about its finances that can be opened.
+MiniMax attributes the benchmark figures on its model card to outside leaderboards and datasets rather than to its own harness, which is rarer in this file than it should be. It publishes nothing about training hardware. Its money, by contrast, is now readable off a market price: it listed in Hong Kong on 9 January 2026, the day after Z.ai, which makes it the second of the two listed developers in this file.
 :::
 
 **Chinese name:** 稀宇科技 (Xīyǔ Kējì)
@@ -28,12 +28,12 @@ MiniMax attributes the benchmark figures on its model card to outside leaderboar
 |---|---|
 | **Category** | Independent Lab |
 | **Parent organisation** | None recorded |
-| **Listing status** | Not recorded |
-| **Based in** | Not recorded |
+| **Listing status** | Listed |
+| **Based in** | Shanghai |
 | **Headcount** | Not recorded |
-| **Last verified** | 29 Dec 2026 |
+| **Last verified** | 30 Dec 2026 |
 
-**Entry grade:** <span class="status-badge evidence-none" title="No key fact carries an evidence grade">Not graded</span> The weakest grade among funding, valuation and disclosed compute. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among funding, valuation and disclosed compute. A fact that is not recorded does not count towards it.
 
 ## What It Builds
 
@@ -42,7 +42,9 @@ The MiniMax M series of mixture-of-experts models, most recently the natively mu
 ## Money
 
 - **Funding:** Nobody has sourced this. The field is left out of the entry rather than written as a zero.
-- **Valuation:** Nobody has sourced this. The field is left out of the entry rather than written as a zero.
+- **Valuation:** Caixin reported: MiniMax's shares closed 42.67% above the HK$165 offer price on their Hong Kong trading debut on 9 January 2026, valuing the company at HK$71.9 billion, or $9.2 billion. <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> As of 09 January 2026.
+
+<strong>Tracker's note:</strong> A debut-day market capitalisation is a price, not an audited figure. The listing is the second of the two Hong Kong AI debuts in the same week: Z.ai on 8 January 2026 and MiniMax on 9 January.
 
 ## Compute It Has Disclosed
 
@@ -56,6 +58,9 @@ This lab has disclosed nothing about the silicon it trains on that this tracker 
 ## Sources
 
 - [MiniMaxAI/MiniMax-M3 · Hugging Face](https://huggingface.co/MiniMaxAI/MiniMax-M3)
+- [大模型“上海队”进入丰产阶段 (人民日报, via 环球网)](https://tech.huanqiu.com/article/4NLAC5IVdCA) (03 Jul 2025)
+- [MiniMax homepage footer: 上海稀宇科技有限公司, ICP and public-security filings](https://www.minimax.cn/) (30 Dec 2026)
+- [Chinese AI Startup MiniMax Pops in Hong Kong Debut](https://www.caixinglobal.com/2026-01-09/chinese-ai-startup-minimax-pops-in-hong-kong-debut-102402143.html) (09 Jan 2026)
 - [Notable AI Models dataset (CSV), Epoch AI](https://epoch.ai/data/notable_ai_models.csv) (29 Dec 2026)
 
 ---

@@ -29,7 +29,7 @@ Z.ai is the one developer in this file whose money can be read off a market pric
 | **Category** | Independent Lab |
 | **Parent organisation** | None recorded |
 | **Listing status** | Listed |
-| **Based in** | Not recorded |
+| **Based in** | Beijing |
 | **Headcount** | Not recorded |
 | **Last verified** | 30 Dec 2026 |
 
@@ -44,7 +44,7 @@ The GLM series: the GLM-4.5, GLM-4.6 and GLM-4.7 language models, the GLM-Image 
 - **Funding:** Nobody has sourced this. The field is left out of the entry rather than written as a zero.
 - **Valuation:** Caixin reported: Zhipu AI's shares rose in their Hong Kong trading debut on 8 January 2026, trading 8.43% above the HK$116.20 offering price at HK$126 in the morning session and valuing the company at about HK$55.5 billion, or $7.1 billion. <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> As of 08 January 2026.
 
-<strong>Tracker's note:</strong> A first-morning market capitalisation is a price, not an audited figure, and it is the only openable valuation for any lab in this file. The rest carry none.
+<strong>Tracker's note:</strong> A first-morning market capitalisation is a price, not an audited figure. Two other labs here now carry one: MiniMax, which listed in Hong Kong the day after Z.ai, and DeepSeek, whose first external round surfaced in a listed investor's filing in July 2026. Nine of the twelve carry no valuation at all.
 
 ## Compute It Has Disclosed
 
@@ -88,6 +88,7 @@ Global Times reported: GLM-Image was trained end to end on Ascend Atlas 800T A2 
 - [zai-org/GLM-5.2 LICENSE (MIT)](https://huggingface.co/zai-org/GLM-5.2/raw/main/LICENSE) (30 Dec 2026)
 - [zai-org/GLM-5.3-Flash LICENSE (MIT)](https://huggingface.co/zai-org/GLM-5.3-Flash/raw/main/LICENSE) (30 Dec 2026)
 - [New Released - Overview - Z.AI DEVELOPER DOCUMENT](https://docs.z.ai/release-notes/new-released.md) (30 Dec 2026)
+- [智谱 Z.ai homepage, contact details and copyright line](https://www.zhipuai.cn/) (30 Dec 2026)
 
 ---
 
