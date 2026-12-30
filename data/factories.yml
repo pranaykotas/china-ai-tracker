@@ -44,8 +44,12 @@
 #   an error rather than a default: defaulting to site would promote a part to a whole,
 #   and defaulting the other way would silently drop a site figure out of the totals.
 # Coordinates: `location.precision` says what the point on the map is — city (the
-#   prefecture-level centroid), district (a zone or park a source names), street (a road
-#   a source names) or facility (the site's own footprint). `location.precision_note` is
+#   centroid of the prefecture-level city or municipality), district (a zone, park or
+#   named area a source gives), street (a road a source names) or facility (the site's
+#   own footprint, which for a lab is the building a source names). The four terms mean
+#   the same in data/labs.yml, which maps on the same enum and the same renderer: a
+#   shared vocabulary two layers read differently would be worse than two separate ones.
+#   `location.precision_note` is
 #   required on every entry and states two things: the closest a cited source places the
 #   site, and where the coordinate itself came from. No source read for this file
 #   publishes coordinates, so a facility point is taken from a named OpenStreetMap

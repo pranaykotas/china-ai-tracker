@@ -26,10 +26,13 @@
 #
 # usd_million and rmb_100m hold money; rmb_100m is ¥亿, matching factories.yml.
 #
-# Coordinates follow factories.yml. `location.precision` says what the point is — city
-#   (the municipal or prefecture centroid), district (a zone, park or named area a source
-#   gives), street (a road a source names) or facility (a building a source names) — and
-#   `location.precision_note` states two things: the closest a cited source places the
+# Coordinates follow factories.yml, on the same enum and the same renderer, and the four
+#   terms mean the same in both files. `location.precision` says what the point is — city
+#   (the centroid of the prefecture-level city or municipality; Beijing and Shanghai are
+#   municipalities, which is why the phrase the pages print is not "prefecture-level"),
+#   district (a zone, park or named area a source gives), street (a road a source names)
+#   or facility (the site's own footprint, which for a lab is the building a source
+#   names) — and `location.precision_note` states two things: the closest a cited source places the
 #   lab, and where the coordinate itself came from. No source read for this file publishes
 #   coordinates, so every point is taken from a named OpenStreetMap feature, cited by its
 #   node, way or relation id; OpenStreetMap data is under the ODbL. Where the
@@ -399,9 +402,10 @@ labs:
         about any run. What is particular to this one is that it names both the part and
         how many of them a training run used, in a technical report: DeepSeek's change-log
         sentence gives no count, and Baidu's 30,000-chip figure counts a cluster, not a
-        run. Of the nine other labs in this file, six disclose nothing about their silicon
-        at all, Moonshot names a foreign SKU, Z.ai names a Huawei training server rather
-        than the part inside it, and Meituan names neither a maker nor a part.
+        run. Twelve labs are on file, so nine are none of those three: of those nine, six
+        disclose nothing about their silicon at all, Moonshot names a foreign SKU, Z.ai
+        names a Huawei training server rather than the part inside it, and Meituan names
+        neither a maker nor a part.
     last_verified: "2026-12-30"
     narrative:
       significance: >-
