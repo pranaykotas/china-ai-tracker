@@ -35,8 +35,9 @@
 #   the developer itself. One of the five joins on one part out of two — DeepSeek-V4.1-
 #   Flash, where DeepSeek names the Ascend 950DT and writes "NVIDIA" without a SKU, so
 #   only the domestic half resolves and the Nvidia half is recorded in the note.
-#   A block with `value: null` here — an unnamed SKU list, an unpublished parameter
-#   total — carries a grade and a note and no claimant. The grade grades the evidence
+#   A block that states nothing here — an unnamed SKU list, an unpublished parameter
+#   total, or a named-key block whose every figure is empty — carries a grade and a
+#   note and no claimant. The grade grades the evidence
 #   that exists on the question, which the note sets out; there is no value, so there is
 #   nobody to credit with one. Eleven blocks in this file named a claimant beside an
 #   empty value until December 2026, among them `claimant: Z.ai` on eight trained_on

@@ -27,16 +27,27 @@
 #   day-precise date would read as a filing-grade fact.
 # A graded null, and what its grade means. Every one of the entries below carries
 #   `value: null` here, with a grade and a note, and no entry in this file records a
-#   mass-production date. The grade on such a block does not grade a date, because there
-#   is none: it grades the evidence that exists on the question, which is what the note
-#   sets out — `operator` where the maker's own page is the best thing published on it
-#   (MetaX's milestones page), `press` where only a trade publication or an analyst
-#   speaks (CSET on the 910B, Epoch AI on the 950DT). The note always names what the
-#   sources do say in place of a date, because an absence is a claim and needs the same
-#   evidence as a presence. Two rules follow and both are enforced, not left to care:
-#   a block whose value is null carries no claimant, because there is no value to credit
-#   anyone with — scripts/validate_data.py rejects one in any dataset, after a claimant
-#   was briefly added here crediting TMTPOST with a date it had not given; and the CSV
+#   mass-production date. The Siyuan 590's `specs` block is the same thing in the other
+#   shape: every figure in it is null, so it states nothing either. The grade on such a
+#   block does not grade a figure, because there is none: it grades the evidence that
+#   exists on the question, which is what the note sets out. Read it as the strength of
+#   the best document anyone could open on the point:
+#     `operator`, a company's own document — usually the maker's (MetaX's milestones
+#       page records the C500's mass production and no milestone for the C600), once a
+#       system vendor's about its own product rather than the maker's (Lenovo's
+#       ThinkSystem guide brackets the H800's sale period, where Nvidia published no
+#       production date at all);
+#     `press`, a trade publication or an analyst (CSET on the 910B, Epoch AI on the
+#       950DT, TrendForce on the Siyuan 590), and on the H20 reporting that exists but
+#       that this entry could not verify against a document it could open — the note
+#       says so, and the grade marks the ceiling on what that evidence can bear.
+#   The note always names what the sources do say in place of a figure, because an
+#   absence is a claim and needs the same evidence as a presence. Two rules follow and both are enforced, not left to care:
+#   a block that states nothing carries no claimant, because there is nothing to credit
+#   anyone with — scripts/validate_data.py rejects one in any dataset and in either block
+#   shape, after a claimant was briefly added here crediting TMTPOST with a date it had
+#   not given, and after TrendForce shipped in two download files as the source of a
+#   Siyuan 590 specification Cambricon has never published; and the CSV
 #   and JSON exports blank the grade beside an empty value, so that nothing downstream
 #   can compose "<claimant> reported <value>" out of a row that states nothing. The note
 #   travels into the exports; the grade on a null value does not.
@@ -549,7 +560,6 @@ accelerators:
       interconnect: null
       power_w: null
       evidence_grade: "press"
-      claimant: "TrendForce"
       note: >-
         No specification is recorded because Cambricon publishes none. Its own site lists
         accelerator products for the Siyuan 220, 270 and 370 and nothing later, and its
@@ -559,7 +569,10 @@ accelerators:
         more advanced HBM and additional compute units; that is a relative estimate against
         an earlier part rather than a figure for this one, and TrendForce gives no capacity
         or type for the HBM, so nothing is entered in the fields above. The workload shown
-        in the key facts follows the cloud line the part belongs to, not a datasheet.
+        in the key facts follows the cloud line the part belongs to, not a datasheet. No
+        claimant is named on this block: TrendForce is the best source on the part and
+        published no specification for it, so crediting it with these empty fields would
+        misreport it.
     fabrication:
       foundry: "SMIC"
       node: "N+2 (7nm-class)"

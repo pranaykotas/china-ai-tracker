@@ -184,6 +184,12 @@ factories:
         One contractor's award for one phase: the contract value 内蒙古日报 reported for
         the B25 and B27 expansion buildings, built by 中建三局 and reported complete in
         October 2026. It is not the centre's investment and enters no investment total.
+        The basis is the weak point and the argument is left here rather than the value
+        alone: a contract value is committed money on its face, but 内蒙古日报 reports the
+        buildings as 竣工, complete, which is a reason to ask whether it is spent. Nothing
+        turns on it while the scope keeps the figure out of every total. If scope
+        filtering is ever relaxed, settle committed against spent on the report's own
+        wording before the figure can reach a sum.
     utilisation:
       state: "Reported operating"
       evidence_grade: "press"
