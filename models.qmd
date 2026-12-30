@@ -21,7 +21,12 @@ One entry per release. `developer_id` joins each release to a lab, and `trained_
 ```{r shade-counts, echo=FALSE, results="asis", eval=nrow(models) > 0}
 origin <- model_silicon_origin(models, accelerators)
 cat("The domestic shade rests on ", sum(origin == "Domestic"), " of ", length(origin),
-    " releases, and the foreign shade on ", sum(origin == "Foreign"), ".\n", sep = "")
+    " releases, the foreign shade on ", sum(origin == "Foreign"),
+    ", and ", sum(origin == "Domestic and foreign"),
+    " on a disclosure naming both. A release whose developer named parts of both ",
+    "origins is shaded as both even where only one of them resolves to an entry in ",
+    "this tracker's accelerator register: the shade follows the disclosure, never ",
+    "the subset of it this register happens to be able to join.\n", sep = "")
 ```
 
 ```{r cadence, echo=FALSE, warning=FALSE, message=FALSE, fig.width=9, fig.height=4.5, eval=nrow(models) > 0}

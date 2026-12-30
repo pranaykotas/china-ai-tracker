@@ -313,7 +313,7 @@ GRADED_BLOCK_KEYS = {
     "utilisation": {"state"},
     # accelerators.yml
     "specs": {"peak_flops_p", "precision", "qualifier", "sparsity_enabled", "memory_gb",
-              "memory_type", "interconnect", "power_w"},
+              "memory_type", "memory_qualifier", "interconnect", "power_w", "as_announced"},
     "fabrication": {"foundry", "node"},
     "mass_production_date": {"value"},
     "export_control_status": {"value", "section_title"},
@@ -322,7 +322,7 @@ GRADED_BLOCK_KEYS = {
     "weights": {"value", "licence", "licence_url"},
     "params_total": {"value"},
     "params_active": {"value"},
-    "trained_on": {"value"},
+    "trained_on": {"value", "unresolved_origins"},
     "benchmark_claims": {"benchmark", "metric", "score"},
     # labs.yml
     "funding": {"value", "usd_million", "rmb_100m", "round", "as_of"},
@@ -616,6 +616,14 @@ def validate_accelerator_entry(a: dict, firm_ids: set[str] | None) -> None:
         check_evidence_grade(label, "specs", specs)
         check_enum(label, "specs.precision", specs.get("precision") or "unspecified", PRECISION)
         check_qualifier(label, specs, "specs", "qualifier", "peak_flops_p")
+        check_qualifier(label, specs, "specs", "memory_qualifier", "memory_gb")
+        # as_announced puts ", as announced" in every specs cell on the page, so a
+        # string or a 1 must not pass for true: a renderer reading isTRUE() would
+        # silently drop the hedge the flag exists to print.
+        if specs.get("as_announced") is not None and not isinstance(
+                specs.get("as_announced"), bool):
+            err(label, f"specs.as_announced '{specs.get('as_announced')}' must be true "
+                       "or false")
         for field in ("peak_flops_p", "memory_gb"):
             value = specs.get(field)
             if value is not None and (not isinstance(value, (int, float)) or value <= 0):
@@ -790,6 +798,26 @@ def validate_model_entry(m: dict) -> None:
     trained_on = _graded_value(m.get("trained_on"))
     if trained_on is not None and not isinstance(trained_on, list):
         err(label, f"trained_on '{trained_on}' must be a list of accelerator ids")
+
+    # The cadence chart shades a release by the origins its disclosure names, not by
+    # the ids that happen to resolve. Where a developer names both a domestic and a
+    # foreign part and only one resolves to a SKU, unresolved_origins carries the
+    # other, so the shade cannot contradict the developer on the strength of a gap in
+    # accelerators.yml. An origin already covered by a resolved id is not recorded
+    # twice: that would say the register lacks a part it carries.
+    block = m.get("trained_on")
+    named = (block or {}).get("unresolved_origins") if isinstance(block, dict) else None
+    if named is not None:
+        if not isinstance(named, list) or not named:
+            err(label, f"trained_on.unresolved_origins '{named}' must be a non-empty list "
+                       "of origins")
+        else:
+            for origin in named:
+                check_enum(label, "trained_on.unresolved_origins", origin,
+                           ACCELERATOR_ORIGIN)
+            if not str((block or {}).get("note") or "").strip():
+                err(label, "trained_on.unresolved_origins is set but there is no note "
+                           "saying what was named and why it does not resolve")
 
     # A claimed score is its claimant's claim, never a measurement this tracker made,
     # so every one carries a grade and a claimant. check_evidence_grade enforces the
@@ -1068,10 +1096,24 @@ def validate_internal_refs(data: dict) -> int:
         label = f"models/{m.get('id')}"
         # trained_on is a graded block, so the ids are under its `value`
         if accelerator_ids is not None:
+            resolved = []
             for sku in _graded_value(m.get("trained_on")) or []:
                 checked += 1
                 if sku not in accelerator_ids:
                     err(label, f"trained_on '{sku}' is not an id in accelerators.yml")
+                else:
+                    resolved.append(sku)
+            # An origin a resolved id already carries must not also be listed as
+            # unresolved: that would tell the chart the register lacks a part it has.
+            origins = {a.get("id"): a.get("origin") for a in data.get("accelerators") or []}
+            covered = {origins.get(sku) for sku in resolved}
+            block = m.get("trained_on")
+            for origin in ((block or {}).get("unresolved_origins") or []
+                           if isinstance(block, dict) else []):
+                checked += 1
+                if origin in covered:
+                    err(label, f"trained_on.unresolved_origins lists '{origin}', which "
+                               f"{', '.join(sorted(resolved))} already resolves to")
         developer = m.get("developer_id")
         if lab_ids is not None and developer is not None:
             checked += 1

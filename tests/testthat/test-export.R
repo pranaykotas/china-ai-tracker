@@ -85,12 +85,40 @@ test_that("an empty dataset exports as an empty table", {
 })
 
 test_that("the citation carries Epoch AI's wording and the date its source was read", {
-  record <- list(id = "a", sources = list(list(url = "https://epoch.ai/x", date = "2026-01-02")))
-  text <- epoch_attribution(epoch_accessed_date(record))
+  record <- list(id = "a", sources = list(list(url = "https://epoch.ai/data/notable.csv",
+                                               date = "2026-01-02")))
+  text <- epoch_attribution(list(record))
   expect_match(text, "Epoch AI, 'Data on AI models'. Published online at epoch.ai.", fixed = TRUE)
   expect_match(text, "Accessed 02 Jan 2026.", fixed = TRUE)
   expect_match(text, "CC BY 4.0", fixed = TRUE)
-  expect_error(epoch_accessed_date(list(id = "b", sources = list())), "no dated epoch.ai source")
+  expect_error(epoch_attribution(list(list(id = "b", sources = list()))),
+               "no epoch.ai source")
+  expect_error(epoch_attribution(list(list(id = "c", sources = list(
+                 list(url = "https://epoch.ai/data/x.csv"))))),
+               "undated epoch.ai source")
+})
+
+test_that("an Epoch AI report is credited as a report, not as the models dataset", {
+  # Epoch publishes a dataset and it publishes reports. Citing a report as 'Data on
+  # AI models', with its publication date relabelled "Accessed", misattributes the
+  # work under a licence whose one condition is attribution. The Ascend 950DT entry
+  # is the first in this repo to cite a report, and it found the bug.
+  report <- list(id = "a", sources = list(list(
+    url = "https://epoch.ai/publications/huaweis-roadmap-to-2031",
+    title = "Will Huawei catch up to Nvidia by 2030? (report, Epoch AI)",
+    date = "2026-09-04")))
+  text <- epoch_attribution(list(report))
+  expect_match(text, "Epoch AI, 'Will Huawei catch up to Nvidia by 2030?'", fixed = TRUE)
+  expect_match(text, "epoch.ai/publications/huaweis-roadmap-to-2031'. Published 04 Sep 2026.",
+               fixed = TRUE)
+  expect_false(grepl("Data on AI models", text, fixed = TRUE))
+  expect_false(grepl("Accessed", text, fixed = TRUE))
+  # Both works cited at once are credited separately, neither folded into the other
+  dataset <- list(id = "b", sources = list(list(url = "https://epoch.ai/data/notable.csv",
+                                                date = "2026-12-29")))
+  both <- epoch_attribution(list(report, dataset))
+  expect_match(both, "Data on AI models", fixed = TRUE)
+  expect_match(both, "Will Huawei catch up to Nvidia by 2030?", fixed = TRUE)
 })
 
 test_that("a one-item sequence stays an array", {

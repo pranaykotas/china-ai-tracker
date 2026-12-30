@@ -53,10 +53,9 @@ for (name in names(datasets)) {
   drawn <- vapply(records, uses_epoch, logical(1))
   credit <- NULL
   if (any(drawn)) {
-    accessed <- lapply(records[drawn], epoch_accessed_date)
-    credit <- epoch_attribution(do.call(c, accessed))
+    credit <- epoch_attribution(records[drawn])
     row_credit <- rep(list(NULL), length(records))
-    row_credit[drawn] <- lapply(accessed, epoch_attribution)
+    row_credit[drawn] <- lapply(records[drawn], function(r) epoch_attribution(list(r)))
     # A CSV has no header block, so the citation sits on each row that needs it
     table$third_party_attribution <- unlist(lapply(row_credit, export_cell))
     records <- Map(function(r, text) c(r, list(third_party_attribution = text)),

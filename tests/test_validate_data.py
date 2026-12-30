@@ -458,9 +458,10 @@ def test_seed_accelerator_entry_grades_are_known_values():
                            "metax-c500", "metax-c600", "hanguang-800",
                            "nvidia-h800", "nvidia-h20"}
     assert all(g in vd.EVIDENCE_GRADES for g in grades.values())
-    # The 950DT's specs are Huawei's own and its foundry is Epoch AI's: one press key
-    # fact among three sets the badge, and no part of the entry may be graded upward
-    # because the rest is stronger.
+    # The 950DT's specs are Huawei's own and its foundry is Epoch AI's. Its
+    # mass_production_date states nothing and is skipped, so two key facts contribute
+    # and the weaker of the two sets the badge. No part of an entry may be graded
+    # upward because the rest is stronger.
     assert grades["ascend-950dt"] == "press"
 
 
@@ -565,6 +566,87 @@ def test_qualifier_without_its_figure_is_an_error(block, field, figure):
     entry[block][field] = "about"
     entry[block][figure] = None
     assert any(f"{block}.{field}" in e for e in validate_one(entry))
+
+
+def _accelerator_errors(entry: dict) -> list[str]:
+    """Validate one accelerator entry offline; return the errors."""
+    _reset()
+    vd.validate_accelerator_entry(entry, None)
+    return list(vd.errors)
+
+
+def _bare_accelerator(**extra) -> dict:
+    base = {"id": "x", "name_en": "X", "maker_external": "Nvidia", "origin": "Foreign",
+            "maker_name_en": "Nvidia", "workload": "Both",
+            "sources": [{"url": "https://example.org", "title": "T", "date": "2026-01-01"}]}
+    base.update(extra)
+    return base
+
+
+def test_a_memory_capacity_takes_a_qualifier_the_way_peak_compute_does():
+    """Where a maker lists more than one capacity for one part, the larger printed
+    bare overstates every card that is not the top configuration."""
+    specs = {"memory_gb": 144, "memory_qualifier": "up to", "evidence_grade": "operator",
+             "claimant": "Huawei"}
+    assert _accelerator_errors(_bare_accelerator(specs=specs)) == []
+    bad = dict(specs, memory_qualifier="roughly-ish")
+    assert any("specs.memory_qualifier" in e for e in _accelerator_errors(
+        _bare_accelerator(specs=bad)))
+    orphan = {"memory_gb": None, "memory_qualifier": "up to",
+              "evidence_grade": "operator", "claimant": "Huawei"}
+    assert any("specs.memory_qualifier" in e for e in _accelerator_errors(
+        _bare_accelerator(specs=orphan)))
+
+
+def test_as_announced_must_be_a_boolean():
+    """It puts ", as announced" in every specs cell. A renderer reading isTRUE()
+    would silently drop the hedge if a string were allowed through."""
+    specs = {"memory_gb": 144, "as_announced": True, "evidence_grade": "operator",
+             "claimant": "Huawei"}
+    assert _accelerator_errors(_bare_accelerator(specs=specs)) == []
+    assert any("as_announced" in e for e in _accelerator_errors(
+        _bare_accelerator(specs=dict(specs, as_announced="yes"))))
+
+
+def _model_errors(entry: dict) -> list[str]:
+    _reset()
+    vd.validate_model_entry(entry)
+    return list(vd.errors)
+
+
+def test_unresolved_origins_names_an_origin_and_needs_a_note():
+    """The chart shades a release by the origins its disclosure names, not by the ids
+    that happen to resolve, so this field is what keeps a half-resolving disclosure
+    from being repainted as a single-origin one."""
+    block = {"value": ["ascend-950dt"], "unresolved_origins": ["Foreign"],
+             "evidence_grade": "operator", "claimant": "DeepSeek",
+             "note": "NVIDIA was named without a SKU."}
+    entry = {"id": "m", "name_en": "M", "developer_id": "d", "trained_on": block,
+             "sources": [{"url": "https://example.org", "title": "T", "date": "2026-01-01"}]}
+    assert _model_errors(entry) == []
+    assert any("unresolved_origins" in e for e in _model_errors(
+        dict(entry, trained_on=dict(block, unresolved_origins=["Overseas"]))))
+    assert any("unresolved_origins" in e for e in _model_errors(
+        dict(entry, trained_on=dict(block, unresolved_origins=[]))))
+    no_note = {k: v for k, v in block.items() if k != "note"}
+    assert any("no note" in e for e in _model_errors(dict(entry, trained_on=no_note)))
+
+
+def test_an_origin_a_resolved_id_already_carries_is_not_also_unresolved():
+    """Saying a resolved origin is unresolved tells the chart the register lacks a
+    part it carries."""
+    accelerators = [{"id": "ascend-950dt", "origin": "Domestic"}]
+    model = {"id": "m", "developer_id": "d",
+             "trained_on": {"value": ["ascend-950dt"], "unresolved_origins": ["Domestic"],
+                            "evidence_grade": "operator", "claimant": "DeepSeek",
+                            "note": "n"}}
+    _reset()
+    vd.validate_internal_refs({"accelerators": accelerators, "models": [model]})
+    assert any("already resolves to" in e for e in vd.errors)
+    _reset()
+    model["trained_on"]["unresolved_origins"] = ["Foreign"]
+    vd.validate_internal_refs({"accelerators": accelerators, "models": [model]})
+    assert vd.errors == []
 
 
 def test_attributed_export_control_values_hold_no_tracker_prose():

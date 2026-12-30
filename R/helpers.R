@@ -484,6 +484,11 @@ maker_link <- function(maker_id, maker_external, maker_name_en) {
 
 # ---- One figure from the specs block. `a` is one row of load_accelerators(). ----
 accelerator_spec_html <- function(a, text) {
+  # A roadmap figure printed bare in a table reads as a datasheet figure, whatever
+  # the note says further down the page: the keynote this tracker's Ascend 950DT
+  # figures come from is written in the future tense throughout ("will deliver",
+  # "will reach"), and the cell is where a skimming reader stops.
+  if (isTRUE(a$specs_as_announced)) text <- paste0(text, ", as announced")
   graded_claim_html(text, a$specs_grade, a$specs_claimant, a$specs_inference_note)
 }
 
@@ -500,7 +505,11 @@ accelerator_peak_html <- function(a) {
 accelerator_memory_html <- function(a) {
   if (is.na(a$memory_gb)) return("Not recorded")
   type <- if (is.na(a$memory_type)) "memory" else a$memory_type
-  accelerator_spec_html(a, paste(format_number(a$memory_gb), "GB of", type))
+  # Memory takes a hedge for the same reason peak compute does: where a maker lists
+  # more than one capacity for one part, the larger one printed bare overstates
+  # every card that is not the top configuration.
+  hedge <- if (is.na(a$memory_qualifier)) "" else paste0(a$memory_qualifier, " ")
+  accelerator_spec_html(a, paste0(hedge, format_number(a$memory_gb), " GB of ", type))
 }
 
 # ---- Listing table. Dense and sparsity figures have separate columns and sort
@@ -547,13 +556,24 @@ SILICON_ORIGIN_COLOURS <- c("Domestic" = "#620d3c", "Foreign" = "#1565C0",
                             "Not disclosed" = "#8C8480")
 
 # ---- The origin of the silicon a release was trained on, one value per model ----
+# Reading the shade off `trained_on` alone understates a mixed disclosure, because
+# that field holds only the halves that resolve to a SKU. DeepSeek said V4.1-Flash
+# "was jointly trained on NVIDIA and Ascend 950DT GPUs": the 950DT resolves, the bare
+# word "NVIDIA" names no SKU and so cannot be listed, and one resolved id would
+# otherwise shade the point "Domestic" — the chart contradicting the developer on the
+# strength of a gap in this tracker's own register. `unresolved_origins` on the
+# trained_on block carries the origins the disclosure names that no id covers, and
+# they count towards the shade exactly as a resolved id does.
 model_silicon_origin <- function(models_df, accelerators_df) {
   origin_of <- setNames(accelerators_df$origin, accelerators_df$id)
-  origins <- vapply(models_df$trained_on, function(ids) {
+  unresolved <- models_df$trained_on_unresolved_origins %||%
+    vector("list", length(models_df$trained_on))
+  origins <- vapply(seq_along(models_df$trained_on), function(i) {
+    ids <- models_df$trained_on[[i]]
     ids <- ids[!is.na(ids) & nzchar(ids)]
-    if (length(ids) == 0) return("Not disclosed")
     found <- unique(unname(origin_of[ids]))
-    found <- found[!is.na(found)]
+    named <- unlist(unresolved[[i]] %||% character(0))
+    found <- unique(c(found[!is.na(found)], named[!is.na(named) & nzchar(named)]))
     if (length(found) == 0) return("Not disclosed")
     if (length(found) > 1) return("Domestic and foreign")
     found
@@ -911,6 +931,9 @@ load_accelerators <- function(path = "data/accelerators.yml") {
       peak_flops_p            = as.numeric(a$specs$peak_flops_p %||% NA),
       precision               = a$specs$precision %||% NA_character_,
       specs_qualifier         = a$specs$qualifier %||% NA_character_,
+      memory_qualifier        = a$specs$memory_qualifier %||% NA_character_,
+      # TRUE means every figure in the block is an announcement, not a datasheet
+      specs_as_announced      = isTRUE(a$specs$as_announced),
       # TRUE means peak_flops_p is not comparable with a dense figure
       sparsity_enabled        = as.logical(a$specs$sparsity_enabled %||% NA),
       memory_gb               = as.numeric(a$specs$memory_gb %||% NA),
@@ -988,6 +1011,12 @@ load_models <- function(path = "data/models.yml") {
       architecture     = m$architecture %||% NA_character_,
       modality         = m$modality %||% NA_character_,
       trained_on       = list(as.character(unlist(field_value(m$trained_on)))),
+      # Origins the disclosure names but no id in trained_on covers. See
+      # model_silicon_origin(): a chart may not drop half a mixed disclosure.
+      trained_on_unresolved_origins =
+        list(as.character(unlist(
+          if (is.list(m$trained_on)) m$trained_on$unresolved_origins %||% character(0)
+          else character(0)))),
       benchmark_claims = list(m$benchmark_claims %||% list()),
       channels         = list(as.character(unlist(m$distribution$channels))),
       downloads        = as.numeric(m$distribution$downloads %||% NA),
@@ -1331,25 +1360,49 @@ uses_epoch <- function(record) {
   any(claimants == "Epoch AI") || any(grepl("https://epoch.ai/", values, fixed = TRUE))
 }
 
-# ---- The day this record's Epoch AI source was read, as the entry dates it ----
-epoch_accessed_date <- function(record) {
-  dates <- unlist(lapply(record$sources, function(s) {
-    if (grepl("https://epoch.ai/", s$url, fixed = TRUE)) s$date
-  }))
-  if (length(dates) == 0) {
-    stop("An entry draws on Epoch AI but has no dated epoch.ai source: ", record$id)
+# ---- The Epoch AI sources one record cites, with the guard that a record drawing
+# on Epoch AI must cite one. uses_epoch() is also true of a record whose only tie is
+# a claimant, and an uncited Epoch figure is the error this stop() exists to find. ----
+epoch_sources <- function(record) {
+  found <- Filter(function(s) grepl("https://epoch.ai/", s$url, fixed = TRUE),
+                  record$sources %||% list())
+  if (length(found) == 0) {
+    stop("An entry draws on Epoch AI but has no epoch.ai source: ", record$id)
   }
-  max(as.Date(dates))
+  if (any(vapply(found, function(s) is.null(s$date), logical(1)))) {
+    stop("An entry draws on Epoch AI but has an undated epoch.ai source: ", record$id)
+  }
+  found
 }
 
-# ---- Epoch AI's own citation wording, which travels with its figures ----
-epoch_attribution <- function(accessed) {
+# ---- One citation for one Epoch AI source. Epoch publishes more than one kind of
+# work and they are not cited alike: the notable-models dataset is an online
+# resource that is accessed on a day, a report is a document that was published on
+# one. Crediting a report as the dataset, with its publication date relabelled as an
+# access date, misattributes the work under a licence that requires attribution, so
+# the citation is built from the URL rather than assumed. ----
+epoch_citation <- function(src) {
+  when <- format(as.Date(src$date), "%d %b %Y")
+  if (grepl("https://epoch.ai/data/", src$url, fixed = TRUE)) {
+    return(paste0("Epoch AI, 'Data on AI models'. Published online at epoch.ai. ",
+                  "Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. ",
+                  "Accessed ", when, "."))
+  }
+  title <- sub("\\s*\\(report, Epoch AI\\)$", "", src$title %||% src$url)
+  paste0("Epoch AI, '", title, "'. Published online at epoch.ai. Retrieved from '",
+         src$url, "'. Published ", when, ".")
+}
+
+# ---- Epoch AI's own citation wording, which travels with its figures. Takes the
+# records that draw on Epoch AI, so that each work cited is credited as itself. ----
+epoch_attribution <- function(records) {
+  cites <- unique(unlist(lapply(records, function(r) {
+    vapply(epoch_sources(r), epoch_citation, character(1))
+  })))
   paste0("Figures and statements attributed to Epoch AI are Epoch AI's, under CC BY 4.0 ",
-         "(https://creativecommons.org/licenses/by/4.0/): Epoch AI, 'Data on AI models'. ",
-         "Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' ",
-         "[online resource]. Accessed ",
-         paste(format(sort(unique(as.Date(accessed))), "%d %b %Y"), collapse = ", "),
-         ". Changes made: selected values are quoted in this tracker's entries.")
+         "(https://creativecommons.org/licenses/by/4.0/): ",
+         paste(sort(cites), collapse = " "),
+         " Changes made: selected values are quoted in this tracker's entries.")
 }
 
 # ---- A line on a social card says who is making a claim; a card travels without

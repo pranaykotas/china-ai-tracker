@@ -44,6 +44,41 @@ test_that("silicon origin is Not disclosed when trained_on is empty or unresolva
                c("Not disclosed", "Foreign", "Domestic", "Domestic and foreign"))
 })
 
+test_that("a disclosure naming both origins shades as both when only one resolves", {
+  # The defect this pins: DeepSeek said V4.1-Flash was "jointly trained on NVIDIA and
+  # Ascend 950DT GPUs". The 950DT resolves, the bare word NVIDIA names no SKU, and
+  # reading the shade off trained_on alone painted the point "Domestic" — the chart
+  # contradicting the developer on the strength of a gap in accelerators.yml.
+  chips <- seed_accelerators
+  models <- load_models(yaml_file(c(
+    "models:",
+    "  - id: a",
+    "    trained_on:",
+    "      value: [ascend-910c]",
+    "      unresolved_origins: [Foreign]",
+    "      evidence_grade: operator",
+    "      claimant: Test Lab",
+    "      note: Named a foreign part without a SKU.",
+    "  - id: b",
+    "    trained_on:",
+    "      value: []",
+    "      unresolved_origins: [Domestic]",
+    "      evidence_grade: press",
+    "      claimant: Test Wire",
+    "      note: Named a domestic part this register does not carry.",
+    "  - id: c", "    trained_on: [ascend-910c]")))
+  expect_equal(as.character(model_silicon_origin(models, chips)),
+               c("Domestic and foreign", "Domestic", "Domestic"))
+  # And on the real data: the release whose disclosure names both is shaded both, and
+  # the domestic count the Models page prints does not absorb it.
+  origin <- model_silicon_origin(seed_models, seed_accelerators)
+  expect_equal(as.character(origin[seed_models$id == "deepseek-v4-1-flash"]),
+               "Domestic and foreign")
+  expect_equal(sum(origin == "Domestic"), 2L)
+  expect_true("Domestic and foreign" %in%
+                as.character(model_cadence_plot(seed_models, seed_accelerators)$data$origin))
+})
+
 # ---- The seed datasets ----
 
 test_that("the lab seed data loads with the expected grades", {
