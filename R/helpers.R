@@ -269,7 +269,8 @@ GRADE_METADATA <- c("evidence_grade", "inference_note", "claimant", "note")
 # `precision` and the qualifiers describe another key's figure rather than state
 # one, so a block holding nothing else is an empty claim and must not be graded
 # `no_figure_reason` is one too: it says why the figure is absent, not what it is
-FIGURE_ANNOTATIONS <- c("precision", "qualifier", "pue_qualifier", "no_figure_reason")
+FIGURE_ANNOTATIONS <- c("precision", "qualifier", "pue_qualifier", "no_figure_reason",
+                        "carrying_capacity_qualifier")
 
 states_nothing <- function(block) {
   if ("value" %in% names(block)) return(is.null(block[["value"]]))
@@ -363,20 +364,36 @@ planned_investment <- function(df) {
   !df[["investment_basis"]] %in% c("committed", "spent")
 }
 
+# ---- TRUE for a money figure that covers the facility this entry describes.
+# investment.scope is site | phase | contract, and only a site figure is the
+# site's investment: a contractor's award for one phase is a part, and adding a
+# part to other sites' wholes would make a total of nothing in particular. A row
+# with no figure has no scope and is TRUE here; it carries no number into a sum. ----
+site_investment <- function(df) {
+  if (is.null(df[["investment_scope"]])) return(rep(TRUE, nrow(df)))
+  scope <- df[["investment_scope"]]
+  is.na(scope) | scope == "site"
+}
+
 # ---- Active factories split into what exists and what is only announced or
 # targeted. The two are never added together. ----
 factory_subsets <- function(df) {
   active <- active_factories(df)
   operational <- active$status == "Operational"
   planned <- planned_investment(active)
+  whole <- site_investment(active)
   list(
     active = active,
     claimed_flops_p = active[operational, ],
     target_flops_p = active[!operational, ],
-    investment_rmb_100m = active[!planned, ],
-    planned_investment_rmb_100m = active[planned, ],
-    investment_usd_million = active[!planned, ],
-    planned_investment_usd_million = active[planned, ]
+    # A carrying ceiling is what a site's halls could hold, not what is in them, so
+    # it is totalled on its own and added to neither compute total. It is counted at
+    # every active site, built or not: a ceiling is a property of the building.
+    carrying_capacity_flops_p = active,
+    investment_rmb_100m = active[!planned & whole, ],
+    planned_investment_rmb_100m = active[planned & whole, ],
+    investment_usd_million = active[!planned & whole, ],
+    planned_investment_usd_million = active[planned & whole, ]
   )
 }
 
@@ -388,6 +405,11 @@ factory_totals <- function(df) {
   totals <- list(count = nrow(sets$active),
                  count_operational = nrow(sets$claimed_flops_p),
                  count_not_operational = nrow(sets$target_flops_p))
+  # Money figures that cover a part of a site, so enter neither investment total
+  partial <- sets$active[!site_investment(sets$active), ]
+  totals$count_partial_investment <- sum(!is.na(partial$investment_rmb_100m) |
+                                           !is.na(partial$investment_usd_million))
+
   for (name in setdiff(names(sets), "active")) {
     column <- sub("^planned_", "", sub("^target_", "claimed_", name))
     values <- as.numeric(sets[[name]][[column]])
@@ -421,28 +443,61 @@ factory_status_html <- function(f) {
   graded_claim_html(f$status, f$status_grade, f$status_claimant, f$status_inference_note)
 }
 
+# ---- A published ceiling on what a site's halls could hold. It is a claim like
+# any other, carrying the compute block's grade and claimant, and it is never the
+# site's compute: it is added to no compute total and sizes no map circle. Returns
+# "" where none is recorded. ----
+factory_carrying_capacity_html <- function(f) {
+  if (is.null(f$carrying_capacity_flops_p) || is.na(f$carrying_capacity_flops_p)) return("")
+  qualifier <- if (is.na(f$carrying_capacity_qualifier)) "" else
+    paste0(f$carrying_capacity_qualifier, " ")
+  precision <- if (is.na(f$precision) || f$precision == "unspecified") "precision unstated" else f$precision
+  text <- paste0("a carrying capacity of ", qualifier,
+                 format_number(f$carrying_capacity_flops_p), " PFLOPS (", precision, ")")
+  paste0("<strong>Carrying capacity, not installed compute:</strong> ",
+         graded_claim_html(text, f$compute_grade, f$compute_claimant, f$compute_inference_note),
+         " This is a ceiling on what the halls could hold, not a count of what is in ",
+         "them, and it enters no compute total.")
+}
+
 factory_compute_html <- function(f) {
+  ceiling <- factory_carrying_capacity_html(f)
   # A published figure that is not installed compute is not an absence. Saying
   # "Not disclosed" over one would be the absence rule running backwards: the
   # entry would deny in a table what its narrative sets out.
   if (is.na(f$claimed_flops_p)) {
     reason <- f$compute_no_figure_reason
-    if (is.null(reason) || is.na(reason) || !nzchar(reason)) return("Not disclosed")
-    return(paste("No figure recorded as installed compute.", trimws(reason)))
+    if ((is.null(reason) || is.na(reason) || !nzchar(reason)) && !nzchar(ceiling)) {
+      return("Not disclosed")
+    }
+    stated <- if (is.null(reason) || is.na(reason) || !nzchar(reason)) "" else trimws(reason)
+    return(trimws(paste("No figure recorded as installed compute.", stated, ceiling)))
   }
   qualifier <- if (is.na(f$compute_qualifier)) "" else paste0(f$compute_qualifier, " ")
   # Compute at a site not reported as built is a plan, not capacity
   planned <- if (f$status %in% c("Operational", "Idle")) "" else " planned"
   precision <- if (is.na(f$precision) || f$precision == "unspecified") "precision unstated" else f$precision
   text <- paste0(qualifier, format_number(f$claimed_flops_p), " PFLOPS", planned, " (", precision, ")")
-  graded_claim_html(text, f$compute_grade, f$compute_claimant, f$compute_inference_note)
+  trimws(paste(graded_claim_html(text, f$compute_grade, f$compute_claimant,
+                                 f$compute_inference_note), ceiling))
 }
 
 factory_investment_html <- function(f) {
   text <- format_investment(f$investment_rmb_100m, f$investment_usd_million)
   if (text == "Not disclosed") return(text)
   if (planned_investment(f)) text <- paste(text, "planned")
-  graded_claim_html(text, f$investment_grade, f$investment_claimant, f$investment_inference_note)
+  # A figure for one phase or one contract is a part of the site. Saying so is the
+  # whole point of recording the scope, so it is printed with the figure and never
+  # left to the narrative.
+  scope <- if (is.null(f$investment_scope)) NA_character_ else f$investment_scope
+  covers <- switch(if (is.na(scope)) "none" else scope,
+                   phase = " for one build phase of the site, not the site",
+                   contract = " under one contract for part of the site, not the site",
+                   "")
+  out <- graded_claim_html(paste0(text, covers), f$investment_grade, f$investment_claimant,
+                           f$investment_inference_note)
+  if (nzchar(covers)) out <- paste(out, "It enters no investment total.")
+  out
 }
 
 # ---- Whose figures a headline total adds up, worded by grade and badged with
@@ -894,6 +949,8 @@ load_factories <- function(path = "data/factories.yml") {
       status_inference_note  = f$status$inference_note %||% NA_character_,
       status_claimant = f$status$claimant %||% NA_character_,
       claimed_flops_p        = as.numeric(f$compute$claimed_flops_p %||% NA),
+      carrying_capacity_flops_p = as.numeric(f$compute$carrying_capacity_flops_p %||% NA),
+      carrying_capacity_qualifier = f$compute$carrying_capacity_qualifier %||% NA_character_,
       precision              = f$compute$precision %||% NA_character_,
       compute_qualifier      = f$compute$qualifier %||% NA_character_,
       compute_no_figure_reason = f$compute$no_figure_reason %||% NA_character_,
@@ -911,6 +968,7 @@ load_factories <- function(path = "data/factories.yml") {
       investment_usd_million = as.numeric(f$investment$total_usd_million %||% NA),
       investment_source      = f$investment$source %||% "Not disclosed",
       investment_basis       = f$investment$basis %||% NA_character_,
+      investment_scope       = f$investment$scope %||% NA_character_,
       investment_grade       = f$investment$evidence_grade %||% NA_character_,
       investment_inference_note = f$investment$inference_note %||% NA_character_,
       investment_claimant = f$investment$claimant %||% NA_character_,
@@ -1293,6 +1351,36 @@ flatten_entry <- function(x, prefix = "") {
   out
 }
 
+# ---- A grade and a claimant beside an empty value would let a consumer write
+# "<claimant> reported <value>" out of a CSV or JSON row and manufacture a claim
+# nobody made. Where <fact>_value is empty, <fact>_evidence_grade and
+# <fact>_claimant are emptied with it. The note stays: it is what the entry does
+# say, and it names its own sources in prose. The validator rejects a claimant on
+# such a block in the first place; this is the second lock, on every file the
+# exporter writes. ----
+blank_grades_on_null_value <- function(record) {
+  empty <- names(record)[grepl("_value$", names(record)) &
+                           vapply(record, function(v) length(v) == 0, logical(1))]
+  for (column in sub("_value$", "", empty)) {
+    for (suffix in c("_evidence_grade", "_claimant")) {
+      key <- paste0(column, suffix)
+      if (key %in% names(record)) record[key] <- list(NULL)
+    }
+  }
+  record
+}
+
+# ---- The same rule on a record that is still nested, for the one export written
+# straight from the YAML rather than from a flat record. ----
+blank_nested_grades <- function(x) {
+  if (!is_mapping(x)) return(x)
+  if ("value" %in% names(x) && is.null(x[["value"]])) {
+    for (key in intersect(c("evidence_grade", "claimant"), names(x))) x[[key]] <- NULL
+  }
+  for (name in names(x)) x[[name]] <- blank_nested_grades(x[[name]])
+  x
+}
+
 # ---- The union of the records' names, keeping a column that only some entries
 # have beside its neighbours and not at the far end ----
 merged_columns <- function(records) {
@@ -1335,6 +1423,7 @@ export_records <- function(path, key, loader) {
   lapply(records, function(r) {
     grade <- unname(grades[r$id])
     r["entry_grade"] <- list(if (is.na(grade)) NULL else grade)
+    r <- blank_grades_on_null_value(r)
     setNames(lapply(columns, function(column) r[[column]]), columns)
   })
 }
@@ -1496,7 +1585,36 @@ compute_composition_html <- function(rows) {
          paste(parts, collapse = "; "), ".</span>")
 }
 
-# ---- Prints the four cards; call from a chunk with results="asis" ----
+# ---- The carrying ceilings behind the carrying total, by site. Ceilings for
+# different sites add no better than compute figures do, so the parts are shown
+# for the same reason: a sum of claims is never printed without them. ----
+carrying_composition_html <- function(rows) {
+  rows <- rows[!is.na(rows$carrying_capacity_flops_p), ]
+  if (nrow(rows) == 0) return("")
+  qualifier <- ifelse(is.na(rows$carrying_capacity_qualifier), "",
+                      paste0(rows$carrying_capacity_qualifier, " "))
+  stated <- !is.na(rows$precision) & rows$precision != "unspecified"
+  parts <- paste0(rows$name_en, ", ", qualifier, format_number(rows$carrying_capacity_flops_p),
+                  " PFLOPS (", ifelse(stated, rows$precision, "precision unstated"), ")")
+  lead <- if (nrow(rows) == 1) "It is: " else "Made of: "
+  paste0('<span class="total-composition">', lead, paste(parts, collapse = "; "), ".</span>")
+}
+
+# ---- Money figures held in the register that cover a phase or a contract rather
+# than a site. They are in neither total, so each card says how many there are
+# rather than leaving a reader to find them one page at a time. ----
+partial_investment_note <- function(totals) {
+  n <- totals$count_partial_investment %||% 0
+  if (n == 0) return("")
+  if (n == 1) {
+    return(paste("One further money figure covers one phase or one contract rather than a",
+                 "site. It is in neither total and is shown on its entry page."))
+  }
+  paste0(n, " further money figures cover one phase or one contract rather than a site. ",
+         "They are in neither total and are shown on their entry pages.")
+}
+
+# ---- Prints the five cards; call from a chunk with results="asis" ----
 factory_summary_cards <- function(totals, sets) {
   card <- function(value, label, text, basis) {
     cat(":::: {.g-col-12 .g-col-md-6}\n::: {.summary-card}\n",
@@ -1518,14 +1636,24 @@ factory_summary_cards <- function(totals, sets) {
               ". A design or planned figure, not installed capacity. ",
               compute_composition_html(sets$target_flops_p)),
        total_basis_html(sets$target_flops_p, "claimed_flops_p", "compute"))
+  card(total_figure(totals$carrying_capacity_flops_p),
+       "PFLOPS of carrying capacity, a ceiling and not compute",
+       paste0(total_denominator(totals$n_carrying_capacity_flops_p, totals$count,
+                                "entries in scope"),
+              ". What the halls are built to carry, not what is installed in them. ",
+              "It is added to neither compute total above. ",
+              carrying_composition_html(sets$carrying_capacity_flops_p)),
+       total_basis_html(sets$carrying_capacity_flops_p, "carrying_capacity_flops_p", "compute"))
   card(total_figure(totals$investment_rmb_100m, "¥", "亿"),
        "Investment committed or spent, RMB",
-       paste0(total_denominator(totals$n_investment_rmb_100m, totals$count, "entries in scope"), "."),
+       paste0(total_denominator(totals$n_investment_rmb_100m, totals$count, "entries in scope"),
+              ". Only figures that cover a whole site. ", partial_investment_note(totals)),
        total_basis_html(sets$investment_rmb_100m, "investment_rmb_100m", "investment"))
   card(total_figure(totals$planned_investment_rmb_100m, "¥", "亿"),
        "Investment planned, RMB",
        paste0(total_denominator(totals$n_planned_investment_rmb_100m, totals$count, "entries in scope"),
-              ". A project plan, not money shown to have been spent."),
+              ". A project plan, not money shown to have been spent. Whole-site figures only. ",
+              partial_investment_note(totals)),
        total_basis_html(sets$planned_investment_rmb_100m, "investment_rmb_100m", "investment"))
   cat(":::::\n")
 }

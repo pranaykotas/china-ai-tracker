@@ -26,6 +26,8 @@ usd_sentence <- if (totals$n_investment_usd_million + totals$n_planned_investmen
 
 The totals cover `r totals$count` of `r nrow(factories)` entries. Cancelled (`r n_cancelled`) and idle (`r n_idle`) projects stay on record but are excluded, because compute that was never installed or is reported unused is not capacity. Operational figures are never added to announced or planned ones. Each total adds only the entries that disclose the figure, so it is not an estimate for all sites. None of these figures is audited by this tracker.
 
+A third compute card holds carrying capacity: a ceiling on what a site's halls are built to carry, where a source publishes one. It is not compute anyone has installed, so it is never added to the two totals above it, and it sizes no circle on the map below. Money figures work the same way: only a figure that covers a whole site enters an investment total, and a figure for one build phase or one contractor's award is labelled on its entry and counted in neither.
+
 The two compute totals add PFLOPS figures whose precision their sources almost never state, and figures at different precisions do not add: the same machine counted at FP16, BF16 and FP8 gives three different numbers. Excluding every figure with no stated precision would empty these totals rather than improve them, so the totals are kept and each one itemises below it every figure that went into it, by site, with the precision its source stated or the fact that none did. Read the composition line, not only the number.
 
 ```{r totals, echo=FALSE, results="asis"}

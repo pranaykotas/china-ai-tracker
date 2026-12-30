@@ -196,9 +196,18 @@ test_that("the Hohhot field holds a present-tense figure, not one stated of a fu
   # Both unrecorded figures are named in the narrative rather than dropped
   expect_match(page, "16,700 P is intelligent compute", fixed = TRUE)
   expect_match(page, "overstates this site's AI compute", fixed = TRUE)
-  # The contract value published for the expansion is named and kept out of investment
+  # The contract value published for the expansion is recorded with its scope, which
+  # names it as a part of the site and keeps it out of both investment totals
   expect_match(page, "¥2.7 billion", fixed = TRUE)
-  expect_match(page, "**Investment (as reported)** | Not disclosed", fixed = TRUE)
+  expect_match(page, "¥27亿元 under one contract for part of the site, not the site",
+               fixed = TRUE)
+  expect_match(page, "It enters no investment total.", fixed = TRUE)
+  expect_false(grepl("**Investment (as reported)** | Not disclosed", page, fixed = TRUE))
+  f <- load_factories(testthat::test_path("../../data/factories.yml"))
+  tot <- factory_totals(f)
+  expect_true(is.na(tot$investment_rmb_100m))
+  expect_equal(tot$planned_investment_rmb_100m, 47.08)
+  expect_equal(tot$count_partial_investment, 1)
 })
 
 test_that("a published figure that is not installed compute is not rendered as an absence", {
@@ -208,8 +217,16 @@ test_that("a published figure that is not installed compute is not rendered as a
     expect_match(page, "No figure recorded as installed compute.", fixed = TRUE)
     expect_false(grepl("**Claimed compute** | Not disclosed", page, fixed = TRUE))
   }
-  expect_match(pages[["qingyang-ceec-park"]], "60,000 PFLOPS, the peak", fixed = TRUE)
-  expect_match(pages[["qingyang-cmcc-dc"]], "it can carry about 92,000 PFLOPS", fixed = TRUE)
+  # The ceiling is now a field, printed as a ceiling and in no compute total
+  expect_match(pages[["qingyang-ceec-park"]], "总算力峰值承载规模, the peak", fixed = TRUE)
+  expect_match(pages[["qingyang-ceec-park"]],
+               "carrying capacity of about 60,000 PFLOPS", fixed = TRUE)
+  expect_match(pages[["qingyang-cmcc-dc"]], "可承载算力9.2万PFLOPS", fixed = TRUE)
+  expect_match(pages[["qingyang-cmcc-dc"]],
+               "carrying capacity of about 92,000 PFLOPS", fixed = TRUE)
+  for (id in c("qingyang-ceec-park", "qingyang-cmcc-dc")) {
+    expect_match(pages[[id]], "enters no compute total", fixed = TRUE)
+  }
   # A site that genuinely discloses nothing still says so
   f <- load_factories(testthat::test_path("../../data/factories.yml"))
   row <- f[f$id == "wuhan-aicc", ]
@@ -240,4 +257,100 @@ test_that("a factory page links to its hub node, and says so when none is record
                "[Gansu national hub node](../energy.html)", fixed = TRUE)
   # A site with no hub sourced is not a site outside every hub
   expect_match(pages[["wuhan-aicc"]], "**Hub node** | Not recorded", fixed = TRUE)
+})
+
+# ---- Carrying capacity: a ceiling on what the halls could hold ----
+# It is not compute anyone has installed, so no arrangement of the data may let it
+# reach an installed total. These tests fail if it ever does.
+
+test_that("a carrying ceiling is totalled on its own and enters neither compute total", {
+  df <- data.frame(id = c("ceiling-only", "installed", "under-construction"),
+                   name_en = c("Ceiling", "Installed", "Planned"),
+                   status = c("Operational", "Operational", "Under Construction"),
+                   claimed_flops_p = c(NA, 200, 1000),
+                   carrying_capacity_flops_p = c(92000, NA, NA),
+                   carrying_capacity_qualifier = c("about", NA, NA),
+                   precision = "unspecified",
+                   investment_rmb_100m = NA_real_, investment_usd_million = NA_real_)
+  tot <- factory_totals(df)
+  expect_equal(tot$claimed_flops_p, 200)          # not 92,200
+  expect_equal(tot$target_flops_p, 1000)          # not 93,000
+  expect_equal(tot$carrying_capacity_flops_p, 92000)
+  expect_equal(tot$n_carrying_capacity_flops_p, 1)
+  # A site with only a ceiling discloses no compute figure, so it is not counted
+  # among the sites that disclose one
+  expect_equal(tot$n_claimed_flops_p, 1)
+  expect_equal(tot$count_operational, 2)
+})
+
+test_that("a ceiling at every site still reaches neither compute total", {
+  df <- data.frame(id = c("a", "b"), name_en = c("A", "B"),
+                   status = c("Operational", "Announced"),
+                   claimed_flops_p = c(NA_real_, NA_real_),
+                   carrying_capacity_flops_p = c(60000, 92000),
+                   carrying_capacity_qualifier = NA_character_, precision = "unspecified",
+                   investment_rmb_100m = NA_real_, investment_usd_million = NA_real_)
+  tot <- factory_totals(df)
+  expect_true(is.na(tot$claimed_flops_p))
+  expect_true(is.na(tot$target_flops_p))
+  expect_equal(tot$carrying_capacity_flops_p, 152000)
+})
+
+test_that("the compute cell prints a ceiling as a ceiling, never as installed compute", {
+  f <- data.frame(status = "Operational", claimed_flops_p = NA_real_,
+                  carrying_capacity_flops_p = 60000, carrying_capacity_qualifier = "about",
+                  precision = "unspecified", compute_qualifier = NA_character_,
+                  compute_no_figure_reason = NA_character_, compute_grade = "press",
+                  compute_claimant = "\u4e2d\u56fd\u80fd\u6e90\u62a5",
+                  compute_inference_note = NA_character_)
+  html <- factory_compute_html(f)
+  expect_match(html, "No figure recorded as installed compute", fixed = TRUE)
+  expect_match(html, "carrying capacity of about 60,000 PFLOPS", fixed = TRUE)
+  expect_match(html, "enters no compute total", fixed = TRUE)
+})
+
+test_that("a site with neither figure still says nothing is disclosed", {
+  f <- data.frame(status = "Operational", claimed_flops_p = NA_real_,
+                  carrying_capacity_flops_p = NA_real_,
+                  carrying_capacity_qualifier = NA_character_, precision = NA_character_,
+                  compute_qualifier = NA_character_, compute_no_figure_reason = NA_character_,
+                  compute_grade = NA_character_, compute_claimant = NA_character_,
+                  compute_inference_note = NA_character_)
+  expect_equal(factory_compute_html(f), "Not disclosed")
+})
+
+# ---- Investment scope: what a money figure covers ----
+
+test_that("only a whole-site figure enters an investment total", {
+  df <- data.frame(id = c("site", "part"), status = "Operational",
+                   claimed_flops_p = NA_real_, investment_usd_million = NA_real_,
+                   investment_rmb_100m = c(47.08, 27),
+                   investment_basis = c("spent", "committed"),
+                   investment_scope = c("site", "contract"))
+  tot <- factory_totals(df)
+  expect_equal(tot$investment_rmb_100m, 47.08)    # not 74.08
+  expect_equal(tot$n_investment_rmb_100m, 1)
+  expect_equal(tot$count_partial_investment, 1)
+  expect_match(partial_investment_note(tot), "One further money figure covers")
+})
+
+test_that("a frame with no scope column counts every figure as a site figure", {
+  df <- data.frame(status = "Operational", claimed_flops_p = NA_real_,
+                   investment_rmb_100m = 5, investment_usd_million = NA_real_,
+                   investment_basis = "spent")
+  tot <- factory_totals(df)
+  expect_equal(tot$investment_rmb_100m, 5)
+  expect_equal(tot$count_partial_investment, 0)
+  expect_equal(partial_investment_note(tot), "")
+})
+
+test_that("a part-of-site figure says so on the page and says it is in no total", {
+  f <- data.frame(investment_rmb_100m = 27, investment_usd_million = NA_real_,
+                  investment_basis = "committed", investment_scope = "contract",
+                  investment_grade = "press", investment_claimant = "\u5185\u8499\u53e4\u65e5\u62a5",
+                  investment_inference_note = NA_character_)
+  html <- factory_investment_html(f)
+  expect_match(html, "under one contract for part of the site", fixed = TRUE)
+  expect_match(html, "It enters no investment total.", fixed = TRUE)
+  expect_false(grepl("planned", html, fixed = TRUE))
 })

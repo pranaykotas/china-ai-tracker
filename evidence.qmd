@@ -21,6 +21,7 @@ Sourcing strength on China's AI sector varies widely. An audited exchange filing
 - Grades are **not** quality scores and are never averaged into a composite.
 - `operator` and `press` claims are written in the claimant's voice on profile pages ("Huawei says…", "Reuters reported…"), never in the tracker's voice.
 - An `inferred` figure must carry a note stating how it was derived. An entry without one is rejected.
+- A field recorded with no value names no claimant. The grade on such a field grades the evidence that exists on the question, not a figure, and the note beside it says what the sources give instead. Nobody is credited with a value they did not state, on the page or in the downloads.
 - A page full of `operator` claims is a page about what a company says, not about what is true.
 - A fetch that returns no prose is not a source that contains none. Several cited pages are
   rendered in the browser: Z.ai's launch posts at `z.ai/blog/<slug>` serve a shell, and the

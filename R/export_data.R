@@ -70,6 +70,10 @@ for (name in names(datasets)) {
 # JSON and a single row in CSV, with its headings held in one cell ----
 register <- yaml::read_yaml("data/applications.yml",
                             handlers = list(seq = function(x) x))$miit_register
-write_utf8_csv(export_table(list(flatten_entry(register))), "downloads/miit-register.csv")
-write_json_export(register, "miit_register", "downloads/miit-register.json")
+# The register does not go through export_records, so it is blanked here: every
+# file this script writes must drop a grade and a claimant left beside an empty value.
+register_row <- blank_grades_on_null_value(flatten_entry(register))
+write_utf8_csv(export_table(list(register_row)), "downloads/miit-register.csv")
+write_json_export(blank_nested_grades(register), "miit_register",
+                  "downloads/miit-register.json")
 cat("Exported the MIIT register\n")

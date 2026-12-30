@@ -59,7 +59,7 @@ test_that("a block that states no value does not count towards the grade", {
 # Stops on a declaration it cannot read, so a new one is never skipped silently.
 python_constants <- function(source) {
   source <- gsub("#[^\n]*", "", paste(source, collapse = "\n"))
-  name <- "(GRADE_ORDER|GRADE_METADATA|[A-Z_]*KEY_FACTS)"
+  name <- "(GRADE_ORDER|GRADE_METADATA|FIGURE_ANNOTATIONS|[A-Z_]*KEY_FACTS)"
   declared <- regmatches(source, gregexpr(paste0("(?m)^", name, "\\b[^=\n]*="), source, perl = TRUE))[[1]]
   lists <- regmatches(source, gregexpr(paste0("(?m)^", name, "\\b[^=\n]*=\\s*\\[[^\\]]*\\]"), source, perl = TRUE))[[1]]
   if (length(declared) != length(lists)) stop("A key-fact constant is not written as a [...] list")
@@ -72,7 +72,7 @@ python_constants <- function(source) {
 
 test_that("grade ladder and key facts match the Python validator", {
   py <- python_constants(readLines(testthat::test_path("../../scripts/validate_data.py")))
-  expect_true(all(c("GRADE_ORDER", "GRADE_METADATA", "FACTORY_KEY_FACTS",
+  expect_true(all(c("GRADE_ORDER", "GRADE_METADATA", "FIGURE_ANNOTATIONS", "FACTORY_KEY_FACTS",
                     "ACCELERATOR_KEY_FACTS", "MODEL_KEY_FACTS", "LAB_KEY_FACTS",
                     "APPLICATION_KEY_FACTS") %in% names(py)))
   for (name in names(py)) expect_identical(get(name), py[[name]], info = name)
@@ -166,12 +166,19 @@ test_that("the factory seed data loads with the expected grades", {
   expect_equal(df$compute_claimant[df$id == "hohhot-cmcc-aidc"], "\u4eba\u6c11\u65e5\u62a5")
   expect_true(is.na(df$compute_claimant[df$id == "wuhan-guanggu-aidc"]))
   # A published carrying capacity is not installed compute and is not recorded as one
-  expect_true(all(is.na(df$claimed_flops_p[df$id %in% c("qingyang-ceec-park", "qingyang-cmcc-dc")])))
+  ceilings <- df$id %in% c("qingyang-ceec-park", "qingyang-cmcc-dc")
+  expect_true(all(is.na(df$claimed_flops_p[ceilings])))
+  expect_equal(sort(df$carrying_capacity_flops_p[ceilings]), c(60000, 92000))
+  expect_equal(sum(!is.na(df$carrying_capacity_flops_p)), 2)
   expect_equal(grades[["qingyang-ceec-park"]], "press")
   expect_equal(grades[["qingyang-cmcc-dc"]], "press")
   expect_equal(sum(!is.na(df$claimed_flops_p)), 5)
   expect_type(df$status, "character")
-  expect_equal(sum(!is.na(df$investment_rmb_100m)), 2)
+  # Three money figures: two cover a site, the Hohhot one covers a contract
+  expect_equal(sum(!is.na(df$investment_rmb_100m)), 3)
+  expect_equal(df$investment_scope[df$id == "hohhot-cmcc-aidc"], "contract")
+  expect_equal(sort(df$investment_scope[!is.na(df$investment_rmb_100m)]),
+               c("contract", "site", "site"))
   expect_equal(df$utilisation[df$id == "qingyang-unicom-aidc"], "Unknown")
   expect_equal(df$accelerators[[which(df$id == "wuhan-aicc")]][[1]]$sku_id, "ascend-910")
 })

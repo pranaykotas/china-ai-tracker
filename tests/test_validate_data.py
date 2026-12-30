@@ -554,6 +554,36 @@ def test_a_block_that_states_no_value_needs_no_claimant():
     assert run_check({"mass_production_date": {"value": None, "evidence_grade": "press"}}) == []
 
 
+# ---- a block that states no value credits nobody with one ----
+# A claimant was briefly added to accelerators/ascend-950dt's mass_production_date
+# block, whose value is null, crediting TMTPOST with a date it had explicitly not
+# given. The rule lives in check_evidence_grade, so it covers every dataset.
+
+@pytest.mark.parametrize("field,block", [
+    ("mass_production_date", {"value": None, "evidence_grade": "press",
+                              "claimant": "TMTPOST", "note": "n"}),
+    ("trained_on", {"value": None, "evidence_grade": "operator", "claimant": "Z.ai"}),
+    ("params_total", {"value": None, "evidence_grade": "operator", "claimant": "Z.ai"}),
+    ("status", {"value": None, "evidence_grade": "official", "claimant": "NDRC"}),
+])
+def test_a_claimant_beside_a_null_value_is_rejected(field, block):
+    errs = run_check({field: block})
+    assert any("credits nobody" in e for e in errs), errs
+
+
+def test_a_null_value_may_keep_its_grade_and_note():
+    """The grade grades the evidence on the question, which the note sets out."""
+    assert run_check({"mass_production_date": {
+        "value": None, "evidence_grade": "operator",
+        "note": "MetaX's milestones page records no mass-production milestone."}}) == []
+
+
+def test_a_block_with_no_value_key_may_name_a_claimant_for_its_other_facts():
+    """compute states a carrying ceiling and no installed figure: the claimant is real."""
+    assert run_check({"compute": {"claimed_flops_p": None, "carrying_capacity_flops_p": 60000,
+                                  "evidence_grade": "press", "claimant": "中国能源报"}}) == []
+
+
 def test_other_grades_need_no_claimant():
     assert run_check({"status": {"value": "Operational", "evidence_grade": "official"}}) == []
 
@@ -568,6 +598,45 @@ def test_claimant_is_required_on_an_accelerator_link():
     entry = seed_factory("wuhan-aicc")
     entry["accelerators"][0] = {"sku_id": "ascend-910", "evidence_grade": "press"}
     assert any("claimant" in e for e in validate_one(entry))
+
+
+# ---- investment scope: what a money figure covers ----
+
+def test_a_money_figure_without_a_scope_is_rejected():
+    entry = seed_factory("yangquan-baidu-aicc")
+    del entry["investment"]["scope"]
+    assert any("no scope" in e for e in validate_one(entry)), validate_one(entry)
+
+
+def test_misspelt_investment_scope_is_an_error():
+    entry = seed_factory("yangquan-baidu-aicc")
+    entry["investment"]["scope"] = "buidling"
+    assert any("investment.scope" in e for e in validate_one(entry))
+
+
+def test_an_entry_with_no_investment_block_needs_no_scope():
+    entry = seed_factory("qingyang-cmcc-dc")
+    assert not any("scope" in e for e in validate_one(entry))
+
+
+# ---- carrying capacity: a ceiling, graded like any other figure ----
+
+def test_a_negative_carrying_capacity_is_rejected():
+    entry = seed_factory("qingyang-ceec-park")
+    entry["compute"]["carrying_capacity_flops_p"] = -5
+    assert any("carrying_capacity_flops_p" in e for e in validate_one(entry))
+
+
+def test_a_carrying_qualifier_without_its_figure_is_rejected():
+    entry = seed_factory("qingyang-ceec-park")
+    del entry["compute"]["carrying_capacity_flops_p"]
+    errs = validate_one(entry)
+    assert any("carrying_capacity_qualifier is set" in e for e in errs), errs
+
+
+def test_a_mistyped_carrying_capacity_key_is_rejected():
+    errs = run_check({"compute": {"carrying_capacity_flops": 1, "evidence_grade": "official"}})
+    assert any("unknown key" in e for e in errs), errs
 
 
 def test_misspelt_investment_basis_is_an_error():

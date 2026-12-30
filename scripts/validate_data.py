@@ -49,6 +49,14 @@ HF_REPO = re.compile(r"[\w.-]+/[\w.-]+")
 # A claim in these grades is printed in the claimant's voice, so it must name one
 CLAIMANT_GRADES = {"operator", "press"}
 INVESTMENT_BASIS = {"planned", "committed", "spent"}
+# What a money figure covers. Only a `site` figure is a figure for the facility this
+# entry describes, so only `site` figures enter the headline investment totals. The
+# three values are the three kinds of figure the sources actually publish: a whole-site
+# figure, a figure for one build phase, and one contractor's award. A figure with no
+# scope is an error rather than a default, because every default here is wrong in one
+# direction: defaulting to `site` would promote a part to a whole, and defaulting the
+# other way would silently drop a site figure out of the totals.
+INVESTMENT_SCOPE = {"site", "phase", "contract"}
 # Wording printed before a figure, as in "at least 25,000 PFLOPS"
 QUALIFIER = {"about", "at least", "more than", "up to", "as low as", "below"}
 FUNDING_SOURCE = {"Central Govt", "Local Govt", "Private", "Foreign", "Not disclosed"}
@@ -176,7 +184,8 @@ GRADE_METADATA = ["evidence_grade", "inference_note", "claimant", "note"]
 # must not contribute its grade to the entry grade. `no_figure_reason` is one of
 # these: it says why a figure is absent from the field, which is a statement about
 # the sources and not a figure, so it neither fills the field nor grades the entry.
-FIGURE_ANNOTATIONS = ["precision", "qualifier", "pue_qualifier", "no_figure_reason"]
+FIGURE_ANNOTATIONS = ["precision", "qualifier", "pue_qualifier", "no_figure_reason",
+                      "carrying_capacity_qualifier"]
 
 
 def check_date(label: str, field: str, value, required: bool = False) -> None:
@@ -299,6 +308,15 @@ def check_evidence_grade(label: str, field: str, block: dict) -> None:
     if not block:
         return
     check_block_keys(label, field, block)
+    # An explicit `value: null` states nothing, so there is nobody to credit with it.
+    # A claimant on such a block reads on the page and in the exports as "<claimant>
+    # reported <value>" over a value the claimant never gave: that is how TMTPOST was
+    # briefly credited with a mass-production date it had explicitly not published.
+    # This runs for every graded block in every dataset, not for one call site.
+    if "value" in block and block["value"] is None and str(block.get("claimant") or "").strip():
+        err(label, f"{field}.value is null but {field}.claimant names "
+                   f"'{block['claimant']}' — a block that states no value credits nobody "
+                   "with one; put what the source does say in the note")
     grade = block.get("evidence_grade")
     if grade not in EVIDENCE_GRADES:
         err(label, f"{field}.evidence_grade '{grade}' not one of: {', '.join(GRADE_ORDER)}")
@@ -323,10 +341,11 @@ def check_evidence_grade(label: str, field: str, block: dict) -> None:
 GRADED_BLOCK_KEYS = {
     # factories.yml
     "status": {"value"},
-    "compute": {"claimed_flops_p", "precision", "qualifier", "no_figure_reason"},
+    "compute": {"claimed_flops_p", "precision", "qualifier", "no_figure_reason",
+                "carrying_capacity_flops_p", "carrying_capacity_qualifier"},
     "accelerators": {"sku_id", "count"},
     "power": {"capacity_mw", "pue", "pue_qualifier"},
-    "investment": {"total_rmb_100m", "total_usd_million", "source", "basis"},
+    "investment": {"total_rmb_100m", "total_usd_million", "source", "basis", "scope"},
     "utilisation": {"state"},
     # accelerators.yml
     "specs": {"peak_flops_p", "precision", "qualifier", "sparsity_enabled", "memory_gb",
@@ -480,9 +499,10 @@ def validate_factory_entry(f: dict) -> None:
     compute = f.get("compute")
     if compute:
         check_evidence_grade(label, "compute", compute)
-        flops = compute.get("claimed_flops_p")
-        if flops is not None and (not isinstance(flops, (int, float)) or flops <= 0):
-            err(label, f"compute.claimed_flops_p '{flops}' must be a positive number")
+        for key in ("claimed_flops_p", "carrying_capacity_flops_p"):
+            flops = compute.get(key)
+            if flops is not None and (not isinstance(flops, (int, float)) or flops <= 0):
+                err(label, f"compute.{key} '{flops}' must be a positive number")
         check_enum(label, "compute.precision", compute.get("precision") or "unspecified", PRECISION)
 
     for i, a in enumerate(f.get("accelerators") or []):
@@ -511,6 +531,13 @@ def validate_factory_entry(f: dict) -> None:
             v = inv.get(k)
             if v is not None and (not isinstance(v, (int, float)) or v < 0):
                 err(label, f"investment.{k} '{v}' must be a non-negative number")
+        # A money figure must say what it covers. Without a scope a contractor's award
+        # for one phase is indistinguishable from the facility's investment, and the
+        # totals would add the two.
+        if any(inv.get(k) is not None for k in ("total_rmb_100m", "total_usd_million")) \
+                and inv.get("scope") is None:
+            err(label, "investment states a figure but no scope — say whether it covers "
+                       f"the site, one phase or one contract ({', '.join(sorted(INVESTMENT_SCOPE))})")
 
     util = f.get("utilisation")
     if util:
@@ -539,10 +566,15 @@ def validate_factory_entry(f: dict) -> None:
         warn(label, f"status '{status_value}' with no narrative explaining what happened")
 
     check_qualifier(label, f.get("compute"), "compute", "qualifier", "claimed_flops_p")
+    check_qualifier(label, f.get("compute"), "compute", "carrying_capacity_qualifier",
+                    "carrying_capacity_flops_p")
     check_qualifier(label, f.get("power"), "power", "pue_qualifier", "pue")
     basis = (f.get("investment") or {}).get("basis")
     if basis is not None:
         check_enum(label, "investment.basis", basis, INVESTMENT_BASIS)
+    scope = (f.get("investment") or {}).get("scope")
+    if scope is not None:
+        check_enum(label, "investment.scope", scope, INVESTMENT_SCOPE)
 
 
 def validate_factories(path: str = "data/factories.yml") -> int:

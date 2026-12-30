@@ -163,3 +163,66 @@ test_that("card claims name the claimant", {
   expect_equal(card_claim("Status", NA, "press"), "")
   expect_error(card_claim("Status", "Operational", "press"), "needs a claimant")
 })
+
+# ---- A grade beside an empty value would let a consumer manufacture a claim ----
+# The validator rejects a claimant on a block whose value is null; these pin the
+# second lock, on the files the exporter writes.
+
+blank_fixture <- function() yaml_file(c(
+  "models:",
+  "  - id: a",
+  "    name_en: A",
+  "    release_date: {value: '2025-01-01', evidence_grade: press, claimant: Epoch AI}",
+  "    params_total:",
+  "      value: null",
+  "      evidence_grade: press",
+  "      note: No total is published; the card gives two figures.",
+  "    trained_on: {value: null, evidence_grade: operator, note: The card names no part.}"
+))
+
+test_that("a grade and a claimant beside an empty value are blanked in the exports", {
+  record <- export_records(blank_fixture(), "models", load_models)[[1]]
+  expect_null(record$params_total_value)
+  expect_null(record$params_total_evidence_grade)
+  expect_null(record$trained_on_evidence_grade)
+  # The note is what the entry does say, so it travels
+  expect_match(record$params_total_note, "No total is published")
+  # A stated value keeps its grade and its claimant
+  expect_equal(record$release_date_evidence_grade, "press")
+  expect_equal(record$release_date_claimant, "Epoch AI")
+  row <- export_table(list(record))
+  expect_true(is.na(row$params_total_evidence_grade))
+  expect_equal(row$release_date_claimant, "Epoch AI")
+})
+
+test_that("a claimant left beside an empty value never reaches a row", {
+  record <- list(id = "x", mass_production_date_value = NULL,
+                 mass_production_date_evidence_grade = "press",
+                 mass_production_date_claimant = "TMTPOST",
+                 mass_production_date_note = "No date was published.")
+  blanked <- blank_grades_on_null_value(record)
+  expect_null(blanked$mass_production_date_evidence_grade)
+  expect_null(blanked$mass_production_date_claimant)
+  expect_match(blanked$mass_production_date_note, "No date")
+})
+
+test_that("the nested blanker clears a grade beside an empty value and nothing else", {
+  nested <- list(id = "r",
+                 designated_total = list(value = NULL, evidence_grade = "official",
+                                         claimant = "MIIT", note = "none published"),
+                 summary = list(value = "text", evidence_grade = "press", claimant = "Caixin"))
+  out <- blank_nested_grades(nested)
+  expect_null(out$designated_total$evidence_grade)
+  expect_null(out$designated_total$claimant)
+  expect_equal(out$designated_total$note, "none published")
+  expect_equal(out$summary$claimant, "Caixin")
+})
+
+test_that("every exported file is blanked, not only the ones written by export_records", {
+  # R/export_data.R writes eight files: seven datasets through export_records and
+  # the MIIT register on its own path. The register's path is blanked too.
+  script <- readLines(testthat::test_path("../../R/export_data.R"))
+  expect_true(any(grepl("blank_grades_on_null_value(flatten_entry(register))", script,
+                        fixed = TRUE)))
+  expect_true(any(grepl("blank_nested_grades(register)", script, fixed = TRUE)))
+})

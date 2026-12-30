@@ -72,7 +72,7 @@ layer_card(1, "Energy", "energy.qmd",
 
 ## Compute and investment at AI factories
 
-These totals cover `r totals$count` of `r nrow(factories)` AI factories on record; cancelled and idle projects are left out. Each adds only the sites that disclose the figure, so none is an estimate for China. This tracker audits none of them. The compute totals add figures whose precision their sources almost never state, and figures at different precisions do not add, so each compute card itemises every figure in it, by site, with the precision stated or the fact that none was.
+These totals cover `r totals$count` of `r nrow(factories)` AI factories on record; cancelled and idle projects are left out. Each adds only the sites that disclose the figure, so none is an estimate for China. This tracker audits none of them. The compute totals add figures whose precision their sources almost never state, and figures at different precisions do not add, so each compute card itemises every figure in it, by site, with the precision stated or the fact that none was. The third compute card is a different kind of figure: a ceiling on what a site's halls are built to carry, which is not compute installed and is added to neither of the other two. The investment totals add only figures that cover a whole site.
 
 ```{r totals, echo=FALSE, results="asis"}
 factory_summary_cards(totals, sets)
