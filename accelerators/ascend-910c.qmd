@@ -19,7 +19,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The Ascend generation AI News reported Huawei was moving to large-scale shipment in 2025. This entry used to claim the highest peak compute figure in the dataset and that was wrong twice over: Biren's BR100 was already quoted higher, and the peak figures in this file are quoted at different numeric precisions and on different counting conventions, so ordering them compares a Biren BF16 number against a Huawei FP8 one. No ranking is asserted. AI News reported in April 2025 that sources familiar with the chip say it performs comparably to Nvidia's H100. The open question is how many exist, which turns on SMIC's 7nm yield and on HBM supply.
+The Ascend generation AI News reported Huawei was moving to large-scale shipment in 2025. No ranking against the other parts here is asserted: the peak figures in this file are quoted at different numeric precisions and on different counting conventions, so the 0.8 PFLOPS below is an FP16 number and setting it beside Biren's BF16 figure or the Ascend 950DT's FP8 one would compare nothing. AI News reported in April 2025 that sources familiar with the chip say it performs comparably to Nvidia's H100. The open question is how many exist, which turns on SMIC's 7nm yield and on HBM supply.
 :::
 
 **Chinese name:** 昇腾910C (Shēngténg 910C)

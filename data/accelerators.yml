@@ -285,11 +285,10 @@ accelerators:
     narrative:
       significance: >-
         The Ascend generation AI News reported Huawei was moving to large-scale shipment
-        in 2025. This entry used to claim the highest peak
-        compute figure in the dataset and that was wrong twice over: Biren's BR100 was
-        already quoted higher, and the peak figures in this file are quoted at different
-        numeric precisions and on different counting conventions, so ordering them
-        compares a Biren BF16 number against a Huawei FP8 one. No ranking is asserted. AI
+        in 2025. No ranking against the other parts here is asserted: the peak figures in
+        this file are quoted at different numeric precisions and on different counting
+        conventions, so the 0.8 PFLOPS below is an FP16 number and setting it beside
+        Biren's BF16 figure or the Ascend 950DT's FP8 one would compare nothing. AI
         News reported in April 2025 that sources familiar with
         the chip say it performs comparably to Nvidia's H100. The open
         question is how many exist, which turns on SMIC's 7nm yield and on HBM supply.
@@ -324,10 +323,10 @@ accelerators:
       value: null
       evidence_grade: "press"
       note: >-
-        No claimant, because this block states nothing: a claimant names who made a
-        claim, and attributing a null date to TMTPOST would credit it with a
-        mass-production figure the note shows it did not give. The grade stays, because
-        the grade is about the evidence that exists for the question.
+        No one is named as making this claim, because the entry makes none here: naming
+        TMTPOST would credit it with a mass-production figure the rest of this note shows
+        it did not give. The evidence grade stays, because it describes the evidence that
+        exists on the question rather than any figure recorded.
         None of the sources read for this entry states a volume-production date, and the
         three that state a date state three different kinds of date. Huawei's Connect 2025
         keynote gives an availability quarter: "The Ascend 950DT chip will be available in
@@ -368,21 +367,24 @@ accelerators:
         there is no field for it here, so it stays in this note rather than being folded
         into the interconnect string. The keynote states no sparsity counting and no power
         figure; the compute figure is recorded as dense, as the other Ascend parts here
-        are, and no power is given. Every sentence quoted above is in the future tense —
-        "will use", "will be able to deliver", "will reach" — because Huawei was dating
-        the part to a future quarter when it said them. as_announced is set on this block
-        for that reason, so each figure reaches the page labelled "as announced" rather
-        than reading as a datasheet line, and none of these numbers is a measurement.
+        are, and no power is given. Huawei was dating the part to a future quarter when
+        it said all of this, and most of what is quoted above is in the future tense:
+        "will use", "will be able to deliver", "will reach". The memory sentence is the
+        exception, written in the present, and it was no more shipped for that. Every
+        figure in this block therefore reaches the page labelled "as announced", so that
+        a table cell cannot be read as a datasheet line. None of these numbers is a
+        measurement.
         The capacity carries a hedge for a separate reason. Huawei lists two 950DT memory
         configurations, 144 GB and 96 GB: Epoch AI wrote on 4 September 2026 that its own
         estimates "assume that the 950DT chips shipping in 2026 use the 96 GB
         configuration rather than the 144 GB version", and said of the two that both are
         listed by Huawei at the same 4 TB/s of memory bandwidth. 144 GB is the capacity
         Huawei's keynote published and it is the figure recorded, qualified "up to"
-        because the smaller configuration exists and a card in the field may be it. That
-        bears directly on this entry's strongest claim: DeepSeek's attested run is a 2026
-        run, so on Epoch's reading the cards DeepSeek trained on held 96 GB, not the 144
-        GB this table shows.
+        because the smaller configuration exists and a card in the field may be it. A
+        reader may want to carry that across to this entry's strongest claim, since
+        DeepSeek's attested run is a 2026 run, but Epoch states a modelling assumption
+        about chips shipping in 2026 and says nothing at all about DeepSeek. Which
+        configuration DeepSeek trained on is not established by any source here.
     fabrication:
       foundry: "SMIC"
       node: "N+3"
@@ -431,7 +433,8 @@ accelerators:
         title: "华为云陈林：昇腾950DT 8月上线，一年一代、算力翻倍"
         date: "2026-06-05"
       - url: "https://epoch.ai/publications/huaweis-roadmap-to-2031"
-        title: "Will Huawei catch up to Nvidia by 2030? (report, Epoch AI)"
+        title: "Will Huawei catch up to Nvidia by 2030?"
+        author: "Venkat Somala"
         date: "2026-09-04"
       - url: "https://api-docs.deepseek.com/updates"
         title: "Change Log, DeepSeek API Docs"

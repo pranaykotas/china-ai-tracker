@@ -884,13 +884,14 @@ models:
       note: >-
         The repository README states "8,192 Ascend 910C chips + MindSpore training
         framework", and the technical report puts the figure at 8,192 Ascend 910C cards with
-        pretraining infrastructure built on MindSpore HyperParallel. It was for five weeks
-        after its release the only developer disclosure of a domestic SKU in this dataset
-        that resolved to an entry in accelerators.yml, and it is now one of two: DeepSeek's Ascend 950DT
-        disclosure for V4.1-Flash joins as well, since the register grew to carry that
-        part. This one remains the fuller of the two, naming a chip count and a framework
-        in a technical report, where DeepSeek's is a single change-log sentence with no
-        count. TeleChat3's 910B link, from the same lab, rests on press reporting instead.
+        pretraining infrastructure built on MindSpore HyperParallel. From its release on
+        23 November 2026 until DeepSeek's change log named the Ascend 950DT on 14 December
+        2026, three weeks later, it was the only developer disclosure of a domestic SKU in
+        this dataset; it is now one of two, DeepSeek's having joined once the register grew
+        to carry that part. This one remains the fuller of the two, naming a chip count and
+        a framework in a technical report, where DeepSeek's is a single change-log sentence
+        with no count. TeleChat3's 910B link, from the same lab, is not a third: that part
+        was named by two reporters and never by TeleAI.
     benchmark_claims:
       - benchmark: "MMLU-Pro"
         score: 85.2
@@ -1097,17 +1098,20 @@ models:
         Half of a two-part disclosure, and only half resolves. DeepSeek's change log entry
         of 14 December 2026 opens "DeepSeek V4.1 Flash was jointly trained on NVIDIA and
         Ascend 950DT GPUs" — one of the few times any developer in this register has said a
-        frontier run used domestic parts alongside Nvidia ones. At 552 billion backbone
-        parameters it is also the largest release in this file whose developer named a
-        domestic part: the other two that do are 285 billion and 105 billion. The Ascend 950DT is now in
+        frontier run used domestic parts alongside Nvidia ones. Only one other release
+        here has a developer-named domestic part at all — Xing4.1-Preview, at 285 billion
+        parameters against this one's 552 billion backbone — so this is the largest such
+        run on file. TeleChat3's Ascend 910B is not a third: two reporters named that part
+        and its developer never did. The Ascend 950DT is now in
         accelerators.yml, so that half joins. "NVIDIA" names no SKU at all, so the Nvidia
         half cannot be joined and no Nvidia id is listed: a guess at H800 or H20 would be
         this tracker's inference wearing DeepSeek's grade. The list is therefore shorter
-        than the sentence it comes from, which is the honest shape of it.
-        unresolved_origins records the half that is missing as "Foreign", because a
-        shorter list must not become a different claim: the cadence chart shades a
-        release by the origins its disclosure names, and reading one resolved id as the
-        whole disclosure would paint this release "Domestic" and contradict DeepSeek. "Jointly trained"
+        than the sentence it comes from, which is the honest shape of it. The entry
+        records separately that the missing half is a foreign one, so that a shorter list
+        does not become a different claim: the cadence chart shades a release by the
+        origins its disclosure names, and reading the one joinable part as the whole
+        disclosure would paint this release domestic and contradict DeepSeek.
+        "Jointly trained"
         is DeepSeek's wording and it says nothing about the split between the two
         fleets — not the share of compute, not the stage of training, not the counts.
     benchmark_claims:
@@ -1244,8 +1248,8 @@ models:
       evidence_grade: "press"
       claimant: "Reuters"
       note: >-
-        This is the largest domestic-silicon claim in the dataset and the only large one
-        left that resolves to nothing, now that DeepSeek's Ascend 950DT disclosure joins.
+        This is the largest domestic-silicon claim in the dataset by chip count and it
+        still resolves to nothing, where DeepSeek's smaller one now joins.
         Reuters reported that Meituan said LongCat-2.0 "was trained from scratch
         using 50,000 domestic chips" and made the claim "without naming the chipmaker".
         The model card says only that "[b]oth the full training run and the large-scale
