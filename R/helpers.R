@@ -370,8 +370,20 @@ planned_investment <- function(df) {
 # part to other sites' wholes would make a total of nothing in particular. A row
 # with no figure has no scope and is TRUE here; it carries no number into a sum. ----
 site_investment <- function(df) {
-  if (is.null(df[["investment_scope"]])) return(rep(TRUE, nrow(df)))
-  scope <- df[["investment_scope"]]
+  money <- function(column) {
+    values <- df[[column]]
+    if (is.null(values)) rep(FALSE, nrow(df)) else !is.na(values)
+  }
+  stated <- money("investment_rmb_100m") | money("investment_usd_million")
+  scope <- df[["investment_scope"]] %||% rep(NA_character_, nrow(df))
+  # No default, as in scripts/validate_data.py: a figure whose scope nobody set could
+  # be a whole site or one contractor's invoice, and either default is wrong in one
+  # direction. The validator rejects it, but this must not depend on which script ran
+  # first, so the renderer refuses it too.
+  if (any(stated & is.na(scope))) {
+    stop("A money figure has no investment scope, so it cannot be told from a figure ",
+         "for part of a site: ", paste(df$id[stated & is.na(scope)], collapse = ", "))
+  }
   is.na(scope) | scope == "site"
 }
 
@@ -1356,14 +1368,22 @@ flatten_entry <- function(x, prefix = "") {
 # nobody made. Where <fact>_value is empty, <fact>_evidence_grade and
 # <fact>_claimant are emptied with it. The note stays: it is what the entry does
 # say, and it names its own sources in prose. The validator rejects a claimant on
-# such a block in the first place; this is the second lock, on every file the
-# exporter writes. ----
+# such a block in the first place; this is the second lock, on all sixteen files
+# R/export_data.R writes: a CSV and a JSON for each of the seven datasets, and two
+# more for the MIIT register, which takes its own path and is blanked there. ----
 blank_grades_on_null_value <- function(record) {
-  empty <- names(record)[grepl("_value$", names(record)) &
-                           vapply(record, function(v) length(v) == 0, logical(1))]
-  for (column in sub("_value$", "", empty)) {
+  # The block's own keys, flattened to <prefix>_<key>. A block states something when
+  # any key that is not grade metadata and not an annotation of another key holds a
+  # value. NULL is the only empty: 0, FALSE, "" and an empty list are all stated, and
+  # the Python validator reads them the same way, so the two never disagree.
+  described <- c(GRADE_METADATA, FIGURE_ANNOTATIONS)
+  for (prefix in sub("_evidence_grade$", "", grep("_evidence_grade$", names(record),
+                                                  value = TRUE))) {
+    keys <- grep(paste0("^", prefix, "_"), names(record), value = TRUE)
+    stating <- setdiff(keys, paste0(prefix, "_", described))
+    if (!all(vapply(record[stating], is.null, logical(1)))) next
     for (suffix in c("_evidence_grade", "_claimant")) {
-      key <- paste0(column, suffix)
+      key <- paste0(prefix, suffix)
       if (key %in% names(record)) record[key] <- list(NULL)
     }
   }
@@ -1373,8 +1393,11 @@ blank_grades_on_null_value <- function(record) {
 # ---- The same rule on a record that is still nested, for the one export written
 # straight from the YAML rather than from a flat record. ----
 blank_nested_grades <- function(x) {
-  if (!is_mapping(x)) return(x)
-  if ("value" %in% names(x) && is.null(x[["value"]])) {
+  if (!is.list(x)) return(x)
+  # A sequence holds blocks too: a list of graded links or claimed scores is walked
+  # like a mapping's values, so a block inside one is not skipped.
+  if (!is_mapping(x)) return(lapply(x, blank_nested_grades))
+  if (!is.null(x[["evidence_grade"]]) && states_nothing(x)) {
     for (key in intersect(c("evidence_grade", "claimant"), names(x))) x[[key]] <- NULL
   }
   for (name in names(x)) x[[name]] <- blank_nested_grades(x[[name]])
@@ -1646,13 +1669,15 @@ factory_summary_cards <- function(totals, sets) {
        total_basis_html(sets$carrying_capacity_flops_p, "carrying_capacity_flops_p", "compute"))
   card(total_figure(totals$investment_rmb_100m, "¥", "亿"),
        "Investment committed or spent, RMB",
-       paste0(total_denominator(totals$n_investment_rmb_100m, totals$count, "entries in scope"),
-              ". Only figures that cover a whole site. ", partial_investment_note(totals)),
+       paste0(total_denominator(totals$n_investment_rmb_100m, totals$count,
+                                "entries in scope as a whole-site figure"), ". ",
+              partial_investment_note(totals)),
        total_basis_html(sets$investment_rmb_100m, "investment_rmb_100m", "investment"))
   card(total_figure(totals$planned_investment_rmb_100m, "¥", "亿"),
        "Investment planned, RMB",
-       paste0(total_denominator(totals$n_planned_investment_rmb_100m, totals$count, "entries in scope"),
-              ". A project plan, not money shown to have been spent. Whole-site figures only. ",
+       paste0(total_denominator(totals$n_planned_investment_rmb_100m, totals$count,
+                                "entries in scope as a whole-site figure"),
+              ". A project plan, not money shown to have been spent. ",
               partial_investment_note(totals)),
        total_basis_html(sets$planned_investment_rmb_100m, "investment_rmb_100m", "investment"))
   cat(":::::\n")

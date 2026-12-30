@@ -5,7 +5,7 @@ test_that("totals exclude cancelled and idle factories", {
   df <- data.frame(id = c("a","b","c"),
                    status = c("Operational","Cancelled","Idle"),
                    investment_rmb_100m = c(100, 500, 300),
-                   investment_basis = "spent",
+                   investment_basis = "spent", investment_scope = "site",
                    claimed_flops_p = c(1000, 5000, 2000))
   tot <- factory_totals(df)
   expect_equal(tot$investment_rmb_100m, 100)
@@ -17,6 +17,7 @@ test_that("operational and target figures are totalled apart, each with its deno
   df <- data.frame(status = c("Operational", "Operational", "Under Construction", "Cancelled"),
                    investment_rmb_100m = c(10, 47.08, NA, 25),
                    investment_basis = c("spent", "planned", NA, "planned"),
+                   investment_scope = c("site", "site", NA, "site"),
                    investment_usd_million = c(NA_real_, NA, NA, NA),
                    claimed_flops_p = c(200, NA, 120000, 25000))
   tot <- factory_totals(df)
@@ -31,7 +32,8 @@ test_that("operational and target figures are totalled apart, each with its deno
 
 test_that("an investment with no stated basis is not counted as committed or spent", {
   df <- data.frame(status = "Operational", claimed_flops_p = 1, investment_usd_million = NA_real_,
-                   investment_rmb_100m = 5, investment_basis = NA_character_)
+                   investment_rmb_100m = 5, investment_basis = NA_character_,
+                   investment_scope = "site")
   tot <- factory_totals(df)
   expect_true(is.na(tot$investment_rmb_100m))
   expect_equal(tot$planned_investment_rmb_100m, 5)
@@ -66,7 +68,8 @@ test_that("the drawn China boundary contains nothing inside India's official bou
 
 test_that("a frame with no basis column counts every figure as planned", {
   df <- data.frame(status = "Operational", claimed_flops_p = 1,
-                   investment_rmb_100m = 5, investment_usd_million = NA_real_)
+                   investment_rmb_100m = 5, investment_usd_million = NA_real_,
+                   investment_scope = "site")
   expect_true(is.na(factory_totals(df)$investment_rmb_100m))
   expect_equal(factory_totals(df)$planned_investment_rmb_100m, 5)
 })
@@ -334,14 +337,19 @@ test_that("only a whole-site figure enters an investment total", {
   expect_match(partial_investment_note(tot), "One further money figure covers")
 })
 
-test_that("a frame with no scope column counts every figure as a site figure", {
-  df <- data.frame(status = "Operational", claimed_flops_p = NA_real_,
+test_that("a money figure with no scope is refused rather than counted", {
+  # The validator rejects it too. Neither depends on the other having run first.
+  df <- data.frame(id = "unscoped", status = "Operational", claimed_flops_p = NA_real_,
                    investment_rmb_100m = 5, investment_usd_million = NA_real_,
-                   investment_basis = "spent")
-  tot <- factory_totals(df)
-  expect_equal(tot$investment_rmb_100m, 5)
-  expect_equal(tot$count_partial_investment, 0)
-  expect_equal(partial_investment_note(tot), "")
+                   investment_basis = "spent", investment_scope = NA_character_)
+  expect_error(factory_totals(df), "no investment scope")
+  # The same frame with no scope column at all: an unscoped figure either way
+  expect_error(factory_totals(df[setdiff(names(df), "investment_scope")]),
+               "no investment scope")
+  # A frame with no money figure needs no scope
+  none <- data.frame(id = "x", status = "Operational", claimed_flops_p = 1,
+                     investment_rmb_100m = NA_real_, investment_usd_million = NA_real_)
+  expect_true(is.na(factory_totals(none)$investment_rmb_100m))
 })
 
 test_that("a part-of-site figure says so on the page and says it is in no total", {
@@ -353,4 +361,56 @@ test_that("a part-of-site figure says so on the page and says it is in no total"
   expect_match(html, "under one contract for part of the site", fixed = TRUE)
   expect_match(html, "It enters no investment total.", fixed = TRUE)
   expect_false(grepl("planned", html, fixed = TRUE))
+})
+
+test_that("an entry holding both figures keeps them apart", {
+  df <- data.frame(id = c("both", "installed"), name_en = c("Both", "Installed"),
+                   status = "Operational",
+                   claimed_flops_p = c(20000, 4200),
+                   carrying_capacity_flops_p = c(110000, NA),
+                   carrying_capacity_qualifier = NA_character_, precision = "unspecified",
+                   investment_rmb_100m = NA_real_, investment_usd_million = NA_real_)
+  tot <- factory_totals(df)
+  expect_equal(tot$claimed_flops_p, 24200)        # not 134,200
+  expect_equal(tot$carrying_capacity_flops_p, 110000)
+  expect_equal(tot$n_claimed_flops_p, 2)
+  expect_equal(tot$n_carrying_capacity_flops_p, 1)
+  # Both figures print, the ceiling marked as a ceiling
+  f <- df[1, ]
+  f$compute_qualifier <- NA_character_; f$compute_no_figure_reason <- NA_character_
+  f$compute_grade <- "press"; f$compute_claimant <- "A paper"
+  f$compute_inference_note <- NA_character_
+  html <- factory_compute_html(f)
+  expect_match(html, "20,000 PFLOPS", fixed = TRUE)
+  expect_match(html, "Carrying capacity, not installed compute", fixed = TRUE)
+  expect_match(html, "carrying capacity of 110,000 PFLOPS", fixed = TRUE)
+})
+
+test_that("a ceiling at a cancelled or idle site is dropped like every other figure", {
+  df <- data.frame(id = c("live", "dead", "idle"), name_en = c("L", "D", "I"),
+                   status = c("Operational", "Cancelled", "Idle"),
+                   claimed_flops_p = c(200, NA, NA),
+                   carrying_capacity_flops_p = c(NA, 500000, 300000),
+                   carrying_capacity_qualifier = NA_character_, precision = "unspecified",
+                   investment_rmb_100m = NA_real_, investment_usd_million = NA_real_)
+  tot <- factory_totals(df)
+  expect_true(is.na(tot$carrying_capacity_flops_p))
+  expect_equal(tot$n_carrying_capacity_flops_p, 0)
+  expect_equal(tot$claimed_flops_p, 200)
+  expect_equal(tot$count, 1)
+})
+
+test_that("a carrying ceiling never sizes a map circle", {
+  # marker_radius is called with claimed_flops_p alone, so a 92,000 P ceiling at a
+  # site with no installed figure draws the smallest circle, like any undisclosed one
+  f <- load_factories(testthat::test_path("../../data/factories.yml"))
+  radius <- marker_radius(f$claimed_flops_p, f$status)
+  ceiling_only <- f$id %in% c("qingyang-ceec-park", "qingyang-cmcc-dc")
+  expect_true(all(radius[ceiling_only] == 6))
+  expect_true(all(radius[!is.na(f$claimed_flops_p) & f$status != "Cancelled"] > 6))
+  # The call site passes installed compute, not the ceiling
+  page <- readLines(testthat::test_path("../../factories.qmd"))
+  expect_true(any(grepl("marker_radius(pins$claimed_flops_p, pins$status)", page,
+                        fixed = TRUE)))
+  expect_false(any(grepl("marker_radius(pins$carrying", page, fixed = TRUE)))
 })

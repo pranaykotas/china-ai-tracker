@@ -578,6 +578,43 @@ def test_a_null_value_may_keep_its_grade_and_note():
         "note": "MetaX's milestones page records no mass-production milestone."}}) == []
 
 
+@pytest.mark.parametrize("field,block", [
+    # The Siyuan 590 shape: every figure null, so the block states nothing, and the
+    # `value` idiom never matches it
+    ("specs", {"peak_flops_p": None, "memory_gb": None, "precision": "unspecified",
+               "evidence_grade": "press", "claimant": "TrendForce", "note": "n"}),
+    ("compute", {"claimed_flops_p": None, "carrying_capacity_flops_p": None,
+                 "evidence_grade": "press", "claimant": "新华社"}),
+    ("fabrication", {"foundry": None, "node": None, "evidence_grade": "press",
+                     "claimant": "TechInsights"}),
+])
+def test_a_claimant_on_a_named_key_block_that_states_nothing_is_rejected(field, block):
+    errs = run_check({field: block})
+    assert any("credits nobody" in e for e in errs), errs
+
+
+@pytest.mark.parametrize("field,block", [
+    ("specs", {"peak_flops_p": None, "precision": "unspecified", "evidence_grade": "press",
+               "note": "Cambricon publishes none."}),
+    ("fabrication", {"foundry": None, "node": None, "evidence_grade": "operator"}),
+])
+def test_a_named_key_block_that_states_nothing_needs_no_claimant(field, block):
+    """The enforced rule matches the documented one in both block shapes: what may
+    not name a claimant is exactly what is not required to."""
+    assert run_check({field: block}) == []
+
+
+@pytest.mark.parametrize("block", [
+    {"peak_flops_p": 0.8, "memory_gb": None, "evidence_grade": "press"},
+    {"peak_flops_p": None, "memory_gb": 64, "evidence_grade": "press"},
+])
+def test_one_figure_present_still_requires_a_claimant(block):
+    """A block with some figures present and some null is unaffected by the change."""
+    errs = run_check({"specs": block})
+    assert any("there is no claimant" in e for e in errs), errs
+    assert run_check({"specs": {**block, "claimant": "Tom's Hardware"}}) == []
+
+
 def test_a_block_with_no_value_key_may_name_a_claimant_for_its_other_facts():
     """compute states a carrying ceiling and no installed figure: the claimant is real."""
     assert run_check({"compute": {"claimed_flops_p": None, "carrying_capacity_flops_p": 60000,

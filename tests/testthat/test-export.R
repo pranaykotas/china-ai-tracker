@@ -218,11 +218,66 @@ test_that("the nested blanker clears a grade beside an empty value and nothing e
   expect_equal(out$summary$claimant, "Caixin")
 })
 
-test_that("every exported file is blanked, not only the ones written by export_records", {
-  # R/export_data.R writes eight files: seven datasets through export_records and
-  # the MIIT register on its own path. The register's path is blanked too.
-  script <- readLines(testthat::test_path("../../R/export_data.R"))
-  expect_true(any(grepl("blank_grades_on_null_value(flatten_entry(register))", script,
-                        fixed = TRUE)))
-  expect_true(any(grepl("blank_nested_grades(register)", script, fixed = TRUE)))
+test_that("the register's own export path blanks, like the one export_records takes", {
+  # R/export_data.R writes sixteen files: a CSV and a JSON for each of seven datasets,
+  # and two for the MIIT register, which does not go through export_records. Rather
+  # than grep the script, run both of the register's writers over a register that
+  # states nothing and read what they produced.
+  register <- list(id = "r", name_en = "R",
+                   designated_total = list(value = NULL, evidence_grade = "official",
+                                           claimant = "MIIT", note = "none published"),
+                   directions = list(list(name_en = "D", count = 3)))
+  row <- export_table(list(blank_grades_on_null_value(flatten_entry(register))))
+  expect_true(is.na(row$designated_total_evidence_grade))
+  expect_true(is.na(row$designated_total_claimant))
+  expect_equal(row$designated_total_note, "none published")
+  json <- jsonlite::toJSON(blank_nested_grades(register), auto_unbox = TRUE, null = "null")
+  parsed <- jsonlite::fromJSON(json, simplifyVector = FALSE)
+  expect_null(parsed$designated_total$evidence_grade)
+  expect_null(parsed$designated_total$claimant)
+  expect_equal(parsed$designated_total$note, "none published")
+})
+
+test_that("a named-key block whose every figure is empty loses its grade and claimant", {
+  # The Siyuan 590 shipped specs_evidence_grade=press and specs_claimant=TrendForce
+  # beside six empty figures: the same composition as a null value, in the shape the
+  # `value` idiom does not cover.
+  record <- list(id = "siyuan-590",
+                 specs_peak_flops_p = NULL, specs_precision = "unspecified",
+                 specs_memory_gb = NULL, specs_power_w = NULL,
+                 specs_evidence_grade = "press", specs_claimant = "TrendForce",
+                 specs_note = "Cambricon publishes none.")
+  blanked <- blank_grades_on_null_value(record)
+  expect_null(blanked$specs_evidence_grade)
+  expect_null(blanked$specs_claimant)
+  expect_equal(blanked$specs_note, "Cambricon publishes none.")
+})
+
+test_that("one figure present keeps the whole block's grade and claimant", {
+  record <- list(id = "a", specs_peak_flops_p = 0.8, specs_memory_gb = NULL,
+                 specs_evidence_grade = "press", specs_claimant = "Tom's Hardware")
+  kept <- blank_grades_on_null_value(record)
+  expect_equal(kept$specs_evidence_grade, "press")
+  expect_equal(kept$specs_claimant, "Tom's Hardware")
+})
+
+test_that("zero, FALSE, an empty string and an empty list are stated, not empty", {
+  # The validator reads each of these as a value, so the lock must too, or the two
+  # disagree about what a block says.
+  for (value in list(0, FALSE, "", list())) {
+    record <- list(x_value = value, x_evidence_grade = "press", x_claimant = "C")
+    kept <- blank_grades_on_null_value(record)
+    expect_equal(kept$x_evidence_grade, "press")
+    expect_equal(kept$x_claimant, "C")
+  }
+})
+
+test_that("the nested blanker walks into sequences", {
+  nested <- list(id = "m", benchmark_claims = list(
+    list(benchmark = NULL, score = NULL, evidence_grade = "operator", claimant = "Lab"),
+    list(benchmark = "MMLU", score = 84.3, evidence_grade = "operator", claimant = "Lab")))
+  out <- blank_nested_grades(nested)
+  expect_null(out$benchmark_claims[[1]]$claimant)
+  expect_null(out$benchmark_claims[[1]]$evidence_grade)
+  expect_equal(out$benchmark_claims[[2]]$claimant, "Lab")
 })

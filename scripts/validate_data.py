@@ -308,24 +308,30 @@ def check_evidence_grade(label: str, field: str, block: dict) -> None:
     if not block:
         return
     check_block_keys(label, field, block)
-    # An explicit `value: null` states nothing, so there is nobody to credit with it.
-    # A claimant on such a block reads on the page and in the exports as "<claimant>
-    # reported <value>" over a value the claimant never gave: that is how TMTPOST was
-    # briefly credited with a mass-production date it had explicitly not published.
-    # This runs for every graded block in every dataset, not for one call site.
-    if "value" in block and block["value"] is None and str(block.get("claimant") or "").strip():
-        err(label, f"{field}.value is null but {field}.claimant names "
-                   f"'{block['claimant']}' — a block that states no value credits nobody "
-                   "with one; put what the source does say in the note")
+    # A block that states nothing has nobody to credit. A claimant on one reads on the
+    # page and in the exports as "<claimant> reported <value>" over a value the claimant
+    # never gave: that is how TMTPOST was briefly credited with a mass-production date it
+    # had explicitly not published, and how TrendForce shipped in two download files as
+    # the source of a Siyuan 590 specification Cambricon has never published.
+    # The test is states_nothing(), not `value is None`, so it covers both block shapes:
+    # the `value` idiom and a named-key block (specs, compute) whose every figure is
+    # empty. A block with one figure present and another null still states something and
+    # is untouched. This runs for every graded block in every dataset.
+    nothing_stated = states_nothing(block)
+    if nothing_stated and str(block.get("claimant") or "").strip():
+        err(label, f"{field} states nothing but {field}.claimant names "
+                   f"'{block['claimant']}' — a block that states nothing credits nobody "
+                   "with anything; put what the source does say in the note")
     grade = block.get("evidence_grade")
     if grade not in EVIDENCE_GRADES:
         err(label, f"{field}.evidence_grade '{grade}' not one of: {', '.join(GRADE_ORDER)}")
         return
     if grade == "inferred" and not str(block.get("inference_note") or "").strip():
         err(label, f"{field}.evidence_grade is 'inferred' but there is no inference_note")
-    # An explicit `value: null` states nothing, so there is no claim to attribute
-    null_value = "value" in block and block["value"] is None
-    if grade in CLAIMANT_GRADES and not null_value and not str(block.get("claimant") or "").strip():
+    # A block that states nothing has no claim to attribute, so it needs no claimant.
+    # The same test governs both halves of the rule: what may not name a claimant is
+    # exactly what is not required to.
+    if grade in CLAIMANT_GRADES and not nothing_stated and not str(block.get("claimant") or "").strip():
         err(label, f"{field}.evidence_grade is '{grade}' but there is no claimant")
 
 
