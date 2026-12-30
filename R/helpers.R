@@ -1375,33 +1375,58 @@ epoch_sources <- function(record) {
   found
 }
 
-# ---- One citation for one Epoch AI source. Epoch publishes more than one kind of
-# work and they are not cited alike: the notable-models dataset is an online
-# resource that is accessed on a day, a report is a document that was published on
-# one. Crediting a report as the dataset, with its publication date relabelled as an
-# access date, misattributes the work under a licence that requires attribution, so
-# the citation is built from the URL rather than assumed. ----
-epoch_citation <- function(src) {
-  when <- format(as.Date(src$date), "%d %b %Y")
-  if (grepl("https://epoch.ai/data/", src$url, fixed = TRUE)) {
-    return(paste0("Epoch AI, 'Data on AI models'. Published online at epoch.ai. ",
-                  "Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. ",
-                  "Accessed ", when, "."))
-  }
-  title <- sub("\\s*\\(report, Epoch AI\\)$", "", src$title %||% src$url)
-  paste0("Epoch AI, '", title, "'. Published online at epoch.ai. Retrieved from '",
-         src$url, "'. Published ", when, ".")
+# ---- One Epoch AI work, as Epoch itself cites it, plus the day this entry read
+# it. Epoch publishes more than one kind of work and renders them differently: the
+# notable-models dataset is cited as a work of the organisation, a report by its
+# author, and Epoch's own Cite box for this report reads
+#   Venkat Somala (2026), "Will Huawei catch up to Nvidia by 2030?". Published online
+#   at epoch.ai. Retrieved from '<url>' [online resource]. Accessed <date>.
+# Both strings below are Epoch's rendering, copied from its Cite boxes, not a format
+# invented here. The access date for a dataset is the snapshot date the entry cites,
+# which is the day it was read; for a report it is the entry's last_verified, because
+# the source date is the day Epoch published, not the day this tracker opened it. ----
+EPOCH_DATASET_WORK <- paste0(
+  "Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from ",
+  "'https://epoch.ai/data/ai-models' [online resource].")
+
+epoch_works <- function(record) {
+  lapply(epoch_sources(record), function(s) {
+    if (grepl("https://epoch.ai/data/", s$url, fixed = TRUE)) {
+      # Owed: a declared work type per source, so a second Epoch dataset cannot be
+      # credited as this one. Until then an unknown /data/ path stops the build
+      # rather than being mis-credited under a licence whose condition is attribution.
+      if (!grepl("ai[-_]models", s$url)) {
+        stop("Unrecognised Epoch AI dataset URL, so it cannot be credited as a named ",
+             "work: ", s$url)
+      }
+      return(list(work = EPOCH_DATASET_WORK, accessed = as.Date(s$date)))
+    }
+    if (is.null(s$author) || !nzchar(s$author)) {
+      stop("An Epoch AI publication is cited by its author and this source names none: ",
+           s$url)
+    }
+    list(work = paste0(s$author, " (", format(as.Date(s$date), "%Y"), "), \"", s$title,
+                       "\". Published online at epoch.ai. Retrieved from '", s$url,
+                       "' [online resource]."),
+         accessed = as.Date(record$last_verified %||% s$date))
+  })
 }
 
 # ---- Epoch AI's own citation wording, which travels with its figures. Takes the
-# records that draw on Epoch AI, so that each work cited is credited as itself. ----
+# records that draw on Epoch AI. One citation per work, however many records cite it
+# and however many days they were read on: a header repeating the same dataset once
+# per access date credits nobody better and reads as two sources. ----
 epoch_attribution <- function(records) {
-  cites <- unique(unlist(lapply(records, function(r) {
-    vapply(epoch_sources(r), epoch_citation, character(1))
-  })))
+  works <- unlist(lapply(records, epoch_works), recursive = FALSE)
+  text <- vapply(works, function(w) w$work, character(1))
+  read <- vapply(works, function(w) format(w$accessed), character(1))
+  cites <- vapply(sort(unique(text)), function(w) {
+    days <- format(sort(unique(as.Date(read[text == w]))), "%d %b %Y")
+    paste0(w, " Accessed ", paste(days, collapse = ", "), ".")
+  }, character(1), USE.NAMES = FALSE)
   paste0("Figures and statements attributed to Epoch AI are Epoch AI's, under CC BY 4.0 ",
          "(https://creativecommons.org/licenses/by/4.0/): ",
-         paste(sort(cites), collapse = " "),
+         paste(cites, collapse = " "),
          " Changes made: selected values are quoted in this tracker's entries.")
 }
 

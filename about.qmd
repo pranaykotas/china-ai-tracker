@@ -87,7 +87,7 @@ The Epoch AI rows in that file, and figures attributed to Epoch AI elsewhere on 
 
 > Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed `r epoch_accessed`.
 
-The access date above, and the date retrieved (`r epoch_retrieved`), are for the statistics file `data/model_stats.yml`: the day it was last fetched. Figures and statements that an entry quotes from Epoch AI carry a separate date, the day that entry's Epoch AI source was read, shown among the entry's sources and in the `third_party_attribution` column of the downloads. The two dates can differ.
+The access date above, and the date retrieved (`r epoch_retrieved`), are for the statistics file `data/model_stats.yml`: the day it was last fetched. Figures and statements that an entry quotes from Epoch AI carry their own dates in the `third_party_attribution` column of the downloads, and they are not all the same kind of date. Epoch publishes more than one kind of work, and the downloads cite each as Epoch itself does: the models dataset as a work of the organisation, accessed on the day the entry's snapshot of it is dated; a report by its author, accessed on the day that entry was last verified, since the date beside a report in an entry's sources is the day Epoch published it rather than the day this tracker opened it.
 
 Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.
 

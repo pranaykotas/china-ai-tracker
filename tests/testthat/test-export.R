@@ -85,8 +85,8 @@ test_that("an empty dataset exports as an empty table", {
 })
 
 test_that("the citation carries Epoch AI's wording and the date its source was read", {
-  record <- list(id = "a", sources = list(list(url = "https://epoch.ai/data/notable.csv",
-                                               date = "2026-01-02")))
+  record <- list(id = "a", sources = list(list(
+    url = "https://epoch.ai/data/notable_ai_models.csv", date = "2026-01-02")))
   text <- epoch_attribution(list(record))
   expect_match(text, "Epoch AI, 'Data on AI models'. Published online at epoch.ai.", fixed = TRUE)
   expect_match(text, "Accessed 02 Jan 2026.", fixed = TRUE)
@@ -98,27 +98,50 @@ test_that("the citation carries Epoch AI's wording and the date its source was r
                "undated epoch.ai source")
 })
 
-test_that("an Epoch AI report is credited as a report, not as the models dataset", {
-  # Epoch publishes a dataset and it publishes reports. Citing a report as 'Data on
-  # AI models', with its publication date relabelled "Accessed", misattributes the
-  # work under a licence whose one condition is attribution. The Ascend 950DT entry
-  # is the first in this repo to cite a report, and it found the bug.
-  report <- list(id = "a", sources = list(list(
-    url = "https://epoch.ai/publications/huaweis-roadmap-to-2031",
-    title = "Will Huawei catch up to Nvidia by 2030? (report, Epoch AI)",
-    date = "2026-09-04")))
-  text <- epoch_attribution(list(report))
-  expect_match(text, "Epoch AI, 'Will Huawei catch up to Nvidia by 2030?'", fixed = TRUE)
-  expect_match(text, "epoch.ai/publications/huaweis-roadmap-to-2031'. Published 04 Sep 2026.",
-               fixed = TRUE)
+report_record <- function() list(
+  id = "a", last_verified = "2026-12-30",
+  sources = list(list(url = "https://epoch.ai/publications/huaweis-roadmap-to-2031",
+                      title = "Will Huawei catch up to Nvidia by 2030?",
+                      author = "Venkat Somala", date = "2026-09-04")))
+
+test_that("an Epoch AI report is cited by its author, as Epoch itself renders it", {
+  # Epoch publishes a dataset and it publishes reports, and its own Cite box renders
+  # them differently: the dataset as a work of the organisation, a report as
+  #   Venkat Somala (2026), "Will Huawei catch up to Nvidia by 2030?". Published
+  #   online at epoch.ai. Retrieved from '<url>' [online resource]. Accessed <date>.
+  # Crediting the report as the dataset misattributes it under a licence whose one
+  # condition is attribution. The string below is Epoch's, not this repo's invention.
+  text <- epoch_attribution(list(report_record()))
+  expect_match(text, paste0('Venkat Somala (2026), "Will Huawei catch up to Nvidia by ',
+                            '2030?". Published online at epoch.ai. Retrieved from ',
+                            "'https://epoch.ai/publications/huaweis-roadmap-to-2031' ",
+                            "[online resource]. Accessed 30 Dec 2026."), fixed = TRUE)
   expect_false(grepl("Data on AI models", text, fixed = TRUE))
-  expect_false(grepl("Accessed", text, fixed = TRUE))
-  # Both works cited at once are credited separately, neither folded into the other
-  dataset <- list(id = "b", sources = list(list(url = "https://epoch.ai/data/notable.csv",
-                                                date = "2026-12-29")))
-  both <- epoch_attribution(list(report, dataset))
+  # The access date is the day the entry was verified, not the day Epoch published
+  expect_false(grepl("04 Sep 2026", text, fixed = TRUE))
+  # A report with no author cannot be cited as Epoch cites one, so the build stops
+  anon <- report_record()
+  anon$sources[[1]]$author <- NULL
+  expect_error(epoch_attribution(list(anon)), "cited by its author")
+  # An Epoch dataset this repo has no citation for is not credited as the models one
+  other <- list(id = "c", last_verified = "2026-12-30", sources = list(
+    list(url = "https://epoch.ai/data/gpu-clusters.csv", date = "2026-12-29")))
+  expect_error(epoch_attribution(list(other)), "Unrecognised Epoch AI dataset URL")
+})
+
+test_that("each work is credited once, with every date it was read on", {
+  # A header that repeats the same dataset once per access date credits nobody
+  # better and reads as two sources.
+  reads <- lapply(c("2026-12-28", "2026-12-29"), function(d)
+    list(id = d, sources = list(list(url = "https://epoch.ai/data/notable_ai_models.csv",
+                                     date = d))))
+  text <- epoch_attribution(reads)
+  expect_equal(lengths(regmatches(text, gregexpr("Data on AI models", text)))[[1]], 1L)
+  expect_match(text, "Accessed 28 Dec 2026, 29 Dec 2026.", fixed = TRUE)
+  # Two different works are both credited, neither folded into the other
+  both <- epoch_attribution(c(reads, list(report_record())))
   expect_match(both, "Data on AI models", fixed = TRUE)
-  expect_match(both, "Will Huawei catch up to Nvidia by 2030?", fixed = TRUE)
+  expect_match(both, "Venkat Somala (2026)", fixed = TRUE)
 })
 
 test_that("a one-item sequence stays an array", {

@@ -218,6 +218,13 @@ def check_offshore_exclusions(label: str, loc: dict | None) -> None:
 
 
 def check_enum(label: str, field: str, value, allowed: set) -> None:
+    # A nested list or mapping where a scalar belongs is a data error like any other,
+    # and `value not in allowed` raises TypeError on one because a set membership test
+    # hashes its operand. A validator that dies on malformed input reports nothing
+    # about the rest of the file, which is the opposite of its job.
+    if isinstance(value, (list, dict, set)):
+        err(label, f"{field} must be a single value, not {type(value).__name__}: {value!r}")
+        return
     if value not in allowed:
         err(label, f"{field} '{value}' not one of: {', '.join(sorted(allowed))}")
 
@@ -234,6 +241,14 @@ def check_sources(label: str, sources) -> None:
             err(label, f"sources[{i}] is a Google News proxy URL — use the real article URL")
         if not s.get("title"):
             err(label, f"sources[{i}] has no title")
+        if "author" in s and not str(s.get("author") or "").strip():
+            err(label, f"sources[{i}].author is present but empty")
+        # Epoch AI's own citation for a report begins with the author; its dataset is
+        # cited as a work of the organisation. R/helpers.R stops the export without
+        # one, so catching it here keeps the failure in the validator.
+        if "epoch.ai/publications/" in url and not str(s.get("author") or "").strip():
+            err(label, f"sources[{i}] is an Epoch AI publication and names no author — "
+                       "Epoch cites a report by its author, and CC BY requires it")
         # Date optional (undated company pages); must parse when given
         check_date(label, f"sources[{i}].date", s.get("date"))
 

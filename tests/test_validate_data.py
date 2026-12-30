@@ -649,6 +649,41 @@ def test_an_origin_a_resolved_id_already_carries_is_not_also_unresolved():
     assert vd.errors == []
 
 
+def test_a_nested_value_where_a_scalar_belongs_is_reported_not_raised():
+    """A validator that dies on malformed input reports nothing about the rest of the
+    file. check_enum hashes its operand against a set, so a list or mapping used to
+    raise TypeError and take the whole run down with it."""
+    _reset()
+    vd.check_enum("test", "f", ["Foreign"], vd.ACCELERATOR_ORIGIN)
+    vd.check_enum("test", "g", {"origin": "Foreign"}, vd.ACCELERATOR_ORIGIN)
+    assert len(vd.errors) == 2
+    assert all("must be a single value" in e for e in vd.errors)
+    # And through the real path a model entry takes
+    block = {"value": [], "unresolved_origins": [["Foreign"]],
+             "evidence_grade": "operator", "claimant": "D", "note": "n"}
+    errors = _model_errors({"id": "m", "name_en": "M", "developer_id": "d",
+                            "trained_on": block,
+                            "sources": [{"url": "https://example.org", "title": "T",
+                                         "date": "2026-01-01"}]})
+    assert any("must be a single value" in e for e in errors)
+
+
+def test_an_epoch_publication_source_names_its_author():
+    """Epoch cites a report by its author and the dataset as a work of the
+    organisation. Attribution is CC BY's one condition, so a missing author is an
+    error here rather than a surprise at export time."""
+    entry = {"id": "x", "name_en": "X", "maker_external": "Nvidia", "origin": "Foreign",
+             "maker_name_en": "Nvidia", "workload": "Both",
+             "sources": [{"url": "https://epoch.ai/publications/huaweis-roadmap-to-2031",
+                          "title": "Will Huawei catch up to Nvidia by 2030?",
+                          "date": "2026-09-04"}]}
+    assert any("names no author" in e for e in _accelerator_errors(entry))
+    entry["sources"][0]["author"] = "Venkat Somala"
+    assert _accelerator_errors(entry) == []
+    entry["sources"][0]["author"] = "  "
+    assert any("author is present but empty" in e for e in _accelerator_errors(entry))
+
+
 def test_attributed_export_control_values_hold_no_tracker_prose():
     """A value printed as "<claimant> reported: ..." cannot speak for this tracker."""
     data = vd.yaml.safe_load(open(Path(__file__).resolve().parents[1] / "data" / "accelerators.yml",
