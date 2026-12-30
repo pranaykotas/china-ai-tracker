@@ -51,7 +51,7 @@ A mixture-of-experts language model that widens the context window to 1,048,576 
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** The card names no accelerator for the run. It names Ascend NPUs once, in its deployment section, pointing at vLLM-Ascend, xLLM and SGLang through an example file in Z.ai's GitHub repository, and that is what GLM-5.2 can be served on rather than what trained it. No SKU appears there either. Epoch AI carries no row for this release and so asserts nothing about its hardware.
+**Tracker's note:** Neither the card nor the launch post names an accelerator for the run; the post's "Serve GLM-5.2 Locally" section names Hugging Face, ModelScope, transformers, vLLM and SGLang and no hardware. The card names Ascend NPUs once, in its deployment section, pointing at vLLM-Ascend, xLLM and SGLang through an example file in Z.ai's GitHub repository, and that is what GLM-5.2 can be served on rather than what trained it. No SKU appears there either. Epoch AI carries no row for this release and so asserts nothing about its hardware.
 
 ## Claimed Benchmark Scores
 
@@ -69,6 +69,7 @@ These are scores as their claimant published them. This tracker has run none of 
 ## Distribution
 
 - Hugging Face
+- ModelScope
 - GitHub
 - API
 - Web app
@@ -81,6 +82,7 @@ Epoch AI carries no row for this release, so its specifications are not cross-ch
 
 ## Sources
 
+- [GLM-5.2](https://z.ai/blog/glm-5.2) (16 Jun 2026)
 - [zai-org/GLM-5.2 · Hugging Face](https://huggingface.co/zai-org/GLM-5.2)
 - [zai-org/GLM-5.2 LICENSE (MIT)](https://huggingface.co/zai-org/GLM-5.2/raw/main/LICENSE) (30 Dec 2026)
 - [zai-org/GLM-5.2 repository metadata, Hugging Face model API](https://huggingface.co/api/models/zai-org/GLM-5.2) (30 Dec 2026)

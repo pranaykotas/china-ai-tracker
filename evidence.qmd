@@ -22,6 +22,12 @@ Sourcing strength on China's AI sector varies widely. An audited exchange filing
 - `operator` and `press` claims are written in the claimant's voice on profile pages ("Huawei says…", "Reuters reported…"), never in the tracker's voice.
 - An `inferred` figure must carry a note stating how it was derived. An entry without one is rejected.
 - A page full of `operator` claims is a page about what a company says, not about what is true.
+- A fetch that returns no prose is not a source that contains none. Several cited pages are
+  rendered in the browser: Z.ai's launch posts at `z.ai/blog/<slug>` serve a shell, and the
+  post's full text — including the figures and hardware sentences quoted on model pages —
+  lives in plain text inside the script the shell loads, at `/blog/assets/<slug>-<hash>.js`.
+  Those citations are live, and a link checker or a reader using `curl` will wrongly read
+  them as empty.
 
 ## Entry grade
 

@@ -51,7 +51,7 @@ A mixture-of-experts language model with 744 billion total parameters and 40 bil
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** Neither the card, the launch post nor the technical report names any accelerator the run used. The card's deployment section names inference frameworks, which say what GLM-5 can be served on and nothing about what trained it, and every mention of Ascend in the report is likewise about deployment. Epoch AI's row for GLM-5 does state one, "Huawei Ascend 910C", and this field refuses it rather than passing over it in silence. The refusal is deliberate and arguable: this register does carry ascend-910c, and TeleChat3's link to ascend-910b rests on press reporting too. The difference is that the TeleChat3 figure comes from journalism written about that model, which states the hardware, whereas Epoch's is an uncited field on a row its own confidence column marks "Likely", contradicted by every primary document this entry cites. Joining it would put a domestic-silicon point on the cadence chart that no document supports. The disagreement is recorded in data/model_stats.yml, which carries Epoch's value, and on this page.
+**Tracker's note:** Neither the card, the launch post nor the technical report names any accelerator the run used. The launch post does name silicon, and names a lot of it, all on the serving side: "We also support deploying GLM-5 on non-NVIDIA chips, including Huawei Ascend, Moore Threads, Cambricon, Kunlun Chip, MetaX, Enflame, and Hygon. Through kernel optimization and model quantization, GLM-5 can achieve a reasonable throughput on those chips." That is seven vendors. This register carries parts from five of them — Huawei's HiSilicon, Moore Threads, Cambricon, Kunlunxin and MetaX — and none from Enflame or Hygon. Not one of the seven is named with a SKU, and not one of them is named in connection with training. The card's deployment section likewise names inference frameworks, which say what GLM-5 can be served on and nothing about what trained it, and every mention of Ascend in the report is about deployment too. Epoch AI's row for GLM-5 does state one, "Huawei Ascend 910C", and this field refuses it rather than passing over it in silence. The refusal is deliberate and arguable: this register does carry ascend-910c, and TeleChat3's link to ascend-910b rests on press reporting too. The difference is that the TeleChat3 figure comes from journalism written about that model, which states the hardware, whereas Epoch's is an uncited field on a row its own confidence column marks "Likely", contradicted by every primary document this entry cites. Joining it would put a domestic-silicon point on the cadence chart that no document supports. The disagreement is recorded in data/model_stats.yml, which carries Epoch's value, and on this page.
 
 ## Claimed Benchmark Scores
 
@@ -69,6 +69,7 @@ These are scores as their claimant published them. This tracker has run none of 
 ## Distribution
 
 - Hugging Face
+- ModelScope
 - GitHub
 - API
 

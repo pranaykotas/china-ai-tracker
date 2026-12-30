@@ -51,7 +51,7 @@ A natively multimodal mixture-of-experts model, which Z.ai calls the first in th
 
 No accelerator is recorded for this release. That is an absence of evidence about the hardware, not a finding about it.
 
-**Tracker's note:** Z.ai writes more about silicon here than in any other GLM release note, and all of it is about serving rather than training. Its documentation devotes a section to "Serving at Scale on Chinese AI Chips", saying it ran GLM-5.3-Flash on a large cluster of Chinese chips with a dedicated SGLang-based inference engine, W8A8 quantisation and a disaggregated encode-prefill-decode architecture across "tens of thousands of domestically developed accelerators", reaching per-token cost comparable to mainstream Nvidia GPUs. It names no vendor and no SKU, and every sentence of it is about inference. What trained the model is not stated anywhere, and Epoch AI's row leaves its training-hardware column empty.
+**Tracker's note:** Z.ai's launch post and its documentation page both devote a section to "Serving at Scale on Chinese AI Chips", and every sentence of it is about serving rather than training. They say Z.ai ran GLM-5.3-Flash on a large cluster of Chinese chips with a dedicated SGLang-based inference engine, W8A8 quantisation and a disaggregated encode-prefill-decode architecture across "tens of thousands of domestically developed accelerators", reaching per-token cost comparable to mainstream Nvidia GPUs. That section names no vendor and no SKU, where GLM-5's post named seven vendors for the same purpose. What trained the model is not stated anywhere, and Epoch AI's row leaves its training-hardware column empty.
 
 ## Claimed Benchmark Scores
 

@@ -96,7 +96,7 @@ models:
       claimant: Epoch AI
     hugging_face:
       repo: moonshotai/Kimi-K2-Instruct
-      downloads: 143094
+      downloads: 141289
       as_of: '2026-12-30'
       evidence_grade: operator
       claimant: Hugging Face
@@ -114,7 +114,7 @@ models:
       claimant: Epoch AI
     hugging_face:
       repo: zai-org/GLM-4.5
-      downloads: 195433
+      downloads: 192479
       as_of: '2026-12-30'
       evidence_grade: operator
       claimant: Hugging Face
@@ -414,7 +414,7 @@ models:
     epoch: null
     hugging_face:
       repo: ByteDance-Seed/Seed-OSS-36B-Instruct
-      downloads: 82674
+      downloads: 84021
       as_of: '2026-12-30'
       evidence_grade: operator
       claimant: Hugging Face

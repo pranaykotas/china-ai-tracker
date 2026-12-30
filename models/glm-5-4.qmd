@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The one release in this register that buys capability with depth rather than with parameters. Z.ai converted an already pre-trained base into a weight-shared loop by continued training, which it says reaches "intelligence levels comparable to 2T-3T parameter models" at about 754 billion stored parameters, and the stored total barely moves from GLM-5's. Whether that comparison holds cannot be checked here: Z.ai publishes no benchmark table for GLM-5.4 and no third party has, so this entry carries no benchmark claims at all, which is unusual for a flagship release. What can be checked is the licence, and it tightened: the revenue at which Z.AI's security review bites fell tenfold between GLM-5.3 and this release.
+The one release in this register that buys capability with depth rather than with parameters. Z.ai converted an already pre-trained base into a weight-shared loop by continued training, which it says reaches "intelligence levels comparable to 2T-3T parameter models" at about 754 billion stored parameters, and the stored total barely moves from GLM-5's. Whether that comparison holds cannot be checked here: Z.ai publishes no benchmark table for GLM-5.4 and no third party has, so this entry is one of seven of the twenty-seven here that carry no benchmark claim at all. The other six are GLM-Image, Qwen3-235B-A22B, MiniCPM4-8B, MiniMax-M3, Step-5-Preview and TeleChat3-105B. What can be checked is the licence, and it tightened: the revenue at which Z.AI's security review bites fell tenfold between GLM-5.3 and this release.
 :::
 
 

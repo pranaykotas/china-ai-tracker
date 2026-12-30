@@ -4,6 +4,22 @@
 # One entry per release. developer_id resolves to an id in labs.yml and trained_on to ids
 #   in accelerators.yml; scripts/validate_data.py fails the build on either dangling.
 #
+# What counts as a release. An entry records a model its developer published as a release
+#   in its own right and distributed under its own name, normally as its own weights
+#   repository — every entry here has one except TeleChat3-105B. It does not record every
+#   artefact a lab uploads. Three kinds of thing go inside the parent entry rather than
+#   beside it:
+#     (a) a compact companion shipped with and under the parent's announcement, sharing
+#         its generation and architecture: GLM-4.5-Air, GLM-4.7-Flash;
+#     (b) a requantised or reformatted copy of weights already recorded: GLM-5.3-BF16,
+#         GLM-5.4-BF16;
+#     (c) a re-dated build of the same model in the same repository: DeepSeek's -1017 and
+#         -1214, where Epoch AI's contrary split is recorded inside the entry.
+#   A release is not a companion merely because its name ends in Flash or Preview. Six
+#   entries here are so named, among them DeepSeek-V4.1-Flash beside DeepSeek-V4-Pro and
+#   GLM-5.3-Flash beside GLM-5.3: each is a distinct model with its own parameter count,
+#   architecture, modality or licence, not a smaller cut of its neighbour.
+#
 # Weights:         Open | Open-with-restrictions | Closed, with the licence the developer names
 # Architecture:    Dense | MoE | Hybrid
 # Evidence grade:  filing | official | operator | press | inferred  (inferred needs an inference_note)
@@ -484,8 +500,11 @@ models:
       evidence_grade: "operator"
       claimant: "Z.ai"
       note: >-
-        Neither the model card nor Z.AI's documentation page names any accelerator. What
-        the card does name is the inference side — Claude Code, Cline, Roo Code and Kilo
+        Neither the model card, the launch post nor Z.AI's documentation page names any
+        accelerator. The post's "Serve GLM-4.6 Locally" section names Hugging Face,
+        ModelScope, vLLM and SGLang and no hardware at all, where GLM-5's equivalent
+        section went on to list seven chip vendors. What the card does name is the
+        inference side — Claude Code, Cline, Roo Code and Kilo
         Code as the agent harnesses GLM-4.6 was tested in — and the GLM-4.5 technical
         report it points at is a report on a different model. Epoch AI's row leaves its
         training-hardware column empty, which is a different thing from the Ascend 910C it
@@ -496,10 +515,11 @@ models:
         evidence_grade: "operator"
         claimant: "Z.ai"
         note: >-
-          GLM-4.6's own card publishes its results only as an image, so no figure can be
-          read off it as text. These five are Z.ai's GLM-4.6 figures as published three
-          months later in the GLM-4.7 card's comparison table, which is still Z.ai
-          reporting on its own model, and they are dated by that card and not by this one.
+          GLM-4.6's own card and launch post publish its results only as an image, so no
+          figure can be read off either as text. This score and the four below it are
+          Z.ai's GLM-4.6 figures as published three months later in the GLM-4.7 card's
+          comparison table, which is still Z.ai reporting on its own model, and all five
+          are dated by that later card and not by this release.
       - benchmark: "GPQA-Diamond"
         score: 81.0
         evidence_grade: "operator"
@@ -519,6 +539,7 @@ models:
     distribution:
       channels:
         - "Hugging Face"
+        - "ModelScope"
         - "GitHub"
         - "API"
         - "Web app"
@@ -540,6 +561,9 @@ models:
         Its configuration is GLM-4.5's: 92 layers, 160 routed experts and one shared
         expert, with eight routed experts per token.
     sources:
+      - url: "https://z.ai/blog/glm-4.6"
+        title: "GLM-4.6: Advanced Agentic, Reasoning and Coding Capabilities"
+        date: "2025-09-30"
       - url: "https://huggingface.co/zai-org/GLM-4.6"
         title: "zai-org/GLM-4.6 · Hugging Face"
       - url: "https://huggingface.co/api/models/zai-org/GLM-4.6"
@@ -603,9 +627,9 @@ models:
       evidence_grade: "operator"
       claimant: "Z.ai"
       note: >-
-        The card names no accelerator. The hardware-adjacent text it does carry is a
-        deployment section listing vLLM and SGLang, and the paper it cites is the GLM-4.5
-        technical report. Epoch AI leaves the training-hardware column of this row empty
+        Neither the card nor the launch post names an accelerator. The hardware-adjacent
+        text either carries is a deployment section listing vLLM and SGLang, and the paper
+        both cite is the GLM-4.5 technical report. Epoch AI leaves the training-hardware column of this row empty
         and estimates the training compute instead, from GLM-4.5's token count on the
         stated assumption that GLM-4.7 is a post-training update of that base.
     benchmark_claims:
@@ -640,6 +664,7 @@ models:
     distribution:
       channels:
         - "Hugging Face"
+        - "ModelScope"
         - "GitHub"
         - "API"
         - "Web app"
@@ -660,6 +685,9 @@ models:
         and 128K maximum output. A compact companion, GLM-4.7-Flash, followed on 19
         January 2026 in a repository of its own.
     sources:
+      - url: "https://z.ai/blog/glm-4.7"
+        title: "GLM-4.7"
+        date: "2025-12-22"
       - url: "https://huggingface.co/zai-org/GLM-4.7"
         title: "zai-org/GLM-4.7 · Hugging Face"
       - url: "https://huggingface.co/api/models/zai-org/GLM-4.7"
@@ -791,9 +819,17 @@ models:
       claimant: "Z.ai"
       note: >-
         Neither the card, the launch post nor the technical report names any accelerator
-        the run used. The card's deployment section names inference frameworks, which say
-        what GLM-5 can be served on and nothing about what trained it, and every mention of
-        Ascend in the report is likewise about deployment. Epoch AI's row for GLM-5 does
+        the run used. The launch post does name silicon, and names a lot of it, all on the
+        serving side: "We also support deploying GLM-5 on non-NVIDIA chips, including
+        Huawei Ascend, Moore Threads, Cambricon, Kunlun Chip, MetaX, Enflame, and Hygon.
+        Through kernel optimization and model quantization, GLM-5 can achieve a reasonable
+        throughput on those chips." That is seven vendors. This register carries parts
+        from five of them — Huawei's HiSilicon, Moore Threads, Cambricon, Kunlunxin and
+        MetaX — and none from Enflame or Hygon. Not one of the seven is named with a SKU,
+        and not one of them is named in connection with training. The
+        card's deployment section likewise names inference frameworks, which say what
+        GLM-5 can be served on and nothing about what trained it, and every mention of
+        Ascend in the report is about deployment too. Epoch AI's row for GLM-5 does
         state one, "Huawei Ascend 910C", and this field refuses it rather than passing over
         it in silence. The refusal is deliberate and arguable: this register does carry
         ascend-910c, and TeleChat3's link to ascend-910b rests on press reporting too. The
@@ -837,6 +873,7 @@ models:
     distribution:
       channels:
         - "Hugging Face"
+        - "ModelScope"
         - "GitHub"
         - "API"
     epoch_model_name: "GLM-5"
@@ -892,8 +929,8 @@ models:
       evidence_grade: "operator"
       claimant: "Z.ai"
       note: >-
-        The first GLM release to carry an actual licence file rather than a metadata
-        field: the repository's LICENSE is the unmodified MIT text, copyright 2026 Zhipu
+        The first of the ten GLM releases recorded here to carry an actual licence file
+        rather than a metadata field: the repository's LICENSE is the unmodified MIT text, copyright 2026 Zhipu
         AI, with no revenue trigger, no security review and no Chinese-language variant
         alongside it. GLM-5's repository has no such file at all, and GLM-5.3's carries an
         MIT-style text with a condition bolted on. Read in full on 30 December 2026.
@@ -902,8 +939,8 @@ models:
       evidence_grade: "press"
       claimant: "Epoch AI"
       note: >-
-        Z.ai states no total: the card describes long-horizon capability and publishes a
-        17-row benchmark table, and the Z.AI documentation page gives a 200K context and
+        Z.ai states no total: the card describes long-horizon capability and publishes an
+        18-row benchmark table, and the Z.AI documentation page gives a 200K context and
         128K maximum output and no parameter figure. Epoch AI's row carries 754 billion
         annotated "Based on HF page", which is Epoch summing the same weight files this
         tracker can see — Hugging Face counts 753,864,139,008 in them, identical to
@@ -920,8 +957,10 @@ models:
       evidence_grade: "operator"
       claimant: "Z.ai"
       note: >-
-        The card names no accelerator for the run. The hardware it does touch is on the
-        serving side: its deployment list points at an Ascend example file in Z.ai's own
+        Neither the card nor the launch post names an accelerator for the run; the post's
+        "Serve GLM-5.1 Locally" section names Hugging Face, ModelScope, vLLM and SGLang
+        and no hardware. The hardware the card does touch is on the serving side: its
+        deployment list points at an Ascend example file in Z.ai's own
         GitHub repository alongside SGLang, vLLM, xLLM, Transformers and KTransformers,
         and a deployment example says nothing about what trained the model and names no
         SKU. Epoch AI's row for GLM-5.1 leaves the training-hardware column empty, unlike
@@ -958,6 +997,7 @@ models:
     distribution:
       channels:
         - "Hugging Face"
+        - "ModelScope"
         - "GitHub"
         - "API"
         - "Web app"
@@ -976,9 +1016,15 @@ models:
       what_it_is: >-
         A mixture-of-experts language model aimed at long-horizon agentic work, which
         Z.ai says can run unattended on a single task for up to eight hours. Its
-        configuration is GLM-5's: 78 layers, 256 routed experts and one shared expert,
-        eight routed experts per token, a 200K context and 128K maximum output.
+        configuration is GLM-5's: 256 routed experts and one shared expert, eight routed
+        experts per token, a 200K context and 128K maximum output, and 78 hidden layers.
+        That last figure is the configuration file's; Z.ai's GLM-5 report says GLM-5
+        "reduces its layer count to 80", and the two are recorded as they stand because
+        nothing published reconciles them.
     sources:
+      - url: "https://z.ai/blog/glm-5.1"
+        title: "GLM-5.1: Towards Long-Horizon Tasks"
+        date: "2026-04-07"
       - url: "https://huggingface.co/zai-org/GLM-5.1"
         title: "zai-org/GLM-5.1 · Hugging Face"
       - url: "https://huggingface.co/zai-org/GLM-5.1/raw/main/LICENSE"
@@ -1051,8 +1097,10 @@ models:
       evidence_grade: "operator"
       claimant: "Z.ai"
       note: >-
-        The card names no accelerator for the run. It names Ascend NPUs once, in its
-        deployment section, pointing at vLLM-Ascend, xLLM and SGLang through an example
+        Neither the card nor the launch post names an accelerator for the run; the post's
+        "Serve GLM-5.2 Locally" section names Hugging Face, ModelScope, transformers, vLLM
+        and SGLang and no hardware. The card names Ascend NPUs once, in its deployment
+        section, pointing at vLLM-Ascend, xLLM and SGLang through an example
         file in Z.ai's GitHub repository, and that is what GLM-5.2 can be served on rather
         than what trained it. No SKU appears there either. Epoch AI carries no row for
         this release and so asserts nothing about its hardware.
@@ -1090,6 +1138,7 @@ models:
     distribution:
       channels:
         - "Hugging Face"
+        - "ModelScope"
         - "GitHub"
         - "API"
         - "Web app"
@@ -1111,6 +1160,9 @@ models:
         reusing one indexer across every four sparse-attention layers to cut per-token
         attention cost at full context. Its layer and expert counts are GLM-5's.
     sources:
+      - url: "https://z.ai/blog/glm-5.2"
+        title: "GLM-5.2"
+        date: "2026-06-16"
       - url: "https://huggingface.co/zai-org/GLM-5.2"
         title: "zai-org/GLM-5.2 · Hugging Face"
       - url: "https://huggingface.co/zai-org/GLM-5.2/raw/main/LICENSE"
@@ -1293,16 +1345,15 @@ models:
       evidence_grade: "operator"
       claimant: "Z.ai"
       note: >-
-        Z.ai writes more about silicon here than in any other GLM release note, and all
-        of it is about serving rather than training. Its documentation devotes a section
-        to "Serving
-        at Scale on Chinese AI Chips", saying it ran GLM-5.3-Flash on a large cluster of
-        Chinese chips with a dedicated SGLang-based inference engine, W8A8 quantisation
+        Z.ai's launch post and its documentation page both devote a section to "Serving
+        at Scale on Chinese AI Chips", and every sentence of it is about serving rather
+        than training. They say Z.ai ran GLM-5.3-Flash on a large cluster of Chinese
+        chips with a dedicated SGLang-based inference engine, W8A8 quantisation
         and a disaggregated encode-prefill-decode architecture across "tens of thousands
         of domestically developed accelerators", reaching per-token cost comparable to
-        mainstream Nvidia GPUs. It names no vendor and no SKU, and every sentence of it is
-        about inference. What trained the model is not stated anywhere, and Epoch AI's row
-        leaves its training-hardware column empty.
+        mainstream Nvidia GPUs. That section names no vendor and no SKU, where GLM-5's
+        post named seven vendors for the same purpose. What trained the model is not
+        stated anywhere, and Epoch AI's row leaves its training-hardware column empty.
     benchmark_claims:
       - benchmark: "Terminal-Bench 2.1"
         score: 84.3
@@ -1474,8 +1525,10 @@ models:
         continued training, which it says reaches "intelligence levels comparable to 2T-3T
         parameter models" at about 754 billion stored parameters, and the stored total
         barely moves from GLM-5's. Whether that comparison holds cannot be checked here:
-        Z.ai publishes no benchmark table for GLM-5.4 and no third party has, so this entry
-        carries no benchmark claims at all, which is unusual for a flagship release. What
+        Z.ai publishes no benchmark table for GLM-5.4 and no third party has, so this
+        entry is one of seven of the twenty-seven here that carry no benchmark claim at
+        all. The other six are GLM-Image, Qwen3-235B-A22B, MiniCPM4-8B, MiniMax-M3,
+        Step-5-Preview and TeleChat3-105B. What
         can be checked is the licence, and it tightened: the revenue at which Z.AI's
         security review bites fell tenfold between GLM-5.3 and this release.
       what_it_is: >-
