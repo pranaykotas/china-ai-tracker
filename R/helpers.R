@@ -268,7 +268,8 @@ APPLICATION_KEY_FACTS <- c("claimed_effect")
 GRADE_METADATA <- c("evidence_grade", "inference_note", "claimant", "note")
 # `precision` and the qualifiers describe another key's figure rather than state
 # one, so a block holding nothing else is an empty claim and must not be graded
-FIGURE_ANNOTATIONS <- c("precision", "qualifier", "pue_qualifier")
+# `no_figure_reason` is one too: it says why the figure is absent, not what it is
+FIGURE_ANNOTATIONS <- c("precision", "qualifier", "pue_qualifier", "no_figure_reason")
 
 states_nothing <- function(block) {
   if ("value" %in% names(block)) return(is.null(block[["value"]]))
@@ -421,7 +422,14 @@ factory_status_html <- function(f) {
 }
 
 factory_compute_html <- function(f) {
-  if (is.na(f$claimed_flops_p)) return("Not disclosed")
+  # A published figure that is not installed compute is not an absence. Saying
+  # "Not disclosed" over one would be the absence rule running backwards: the
+  # entry would deny in a table what its narrative sets out.
+  if (is.na(f$claimed_flops_p)) {
+    reason <- f$compute_no_figure_reason
+    if (is.null(reason) || is.na(reason) || !nzchar(reason)) return("Not disclosed")
+    return(paste("No figure recorded as installed compute.", trimws(reason)))
+  }
   qualifier <- if (is.na(f$compute_qualifier)) "" else paste0(f$compute_qualifier, " ")
   # Compute at a site not reported as built is a plan, not capacity
   planned <- if (f$status %in% c("Operational", "Idle")) "" else " planned"
@@ -888,6 +896,7 @@ load_factories <- function(path = "data/factories.yml") {
       claimed_flops_p        = as.numeric(f$compute$claimed_flops_p %||% NA),
       precision              = f$compute$precision %||% NA_character_,
       compute_qualifier      = f$compute$qualifier %||% NA_character_,
+      compute_no_figure_reason = f$compute$no_figure_reason %||% NA_character_,
       compute_grade          = f$compute$evidence_grade %||% NA_character_,
       compute_inference_note = f$compute$inference_note %||% NA_character_,
       compute_claimant = f$compute$claimant %||% NA_character_,

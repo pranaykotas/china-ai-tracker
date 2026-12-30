@@ -164,6 +164,30 @@ def test_a_block_holding_only_an_annotation_states_nothing():
     assert entry_grade({"compute": block}, FACTORY_KEY_FACTS) is None
 
 
+def test_a_reason_for_a_missing_figure_is_not_a_figure():
+    """`no_figure_reason` says why the field is empty. It must not fill the field,
+    must not grade the entry, and must not be an unknown key."""
+    block = {"claimed_flops_p": None, "precision": "unspecified",
+             "no_figure_reason": "中国能源报 states a carrying ceiling, not installed compute.",
+             "evidence_grade": "press", "claimant": "中国能源报"}
+    assert vd.states_nothing(block)
+    assert entry_grade({"compute": block}, FACTORY_KEY_FACTS) is None
+    assert not any("unknown key" in e for e in validate_one({"compute": block}))
+
+
+def test_the_two_qingyang_entries_give_a_reason_instead_of_a_figure():
+    """Read from factories.yml, so the rule is checked against the real data."""
+    import yaml
+    repo = Path(__file__).resolve().parents[1]
+    with open(repo / "data" / "factories.yml", encoding="utf-8") as f:
+        entries = yaml.safe_load(f)["factories"]
+    by_id = {e["id"]: e for e in entries}
+    for site in ("qingyang-ceec-park", "qingyang-cmcc-dc"):
+        compute = by_id[site]["compute"]
+        assert compute["claimed_flops_p"] is None, site
+        assert compute["no_figure_reason"].strip(), site
+
+
 def test_explicit_null_precision_falls_back_to_unspecified():
     errs = validate_one({"compute": {"claimed_flops_p": 100, "precision": None,
                                      "evidence_grade": "press"}})

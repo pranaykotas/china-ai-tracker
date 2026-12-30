@@ -173,8 +173,10 @@ GRADE_METADATA = ["evidence_grade", "inference_note", "claimant", "note"]
 # Keys that describe another key's figure rather than state one of their own. A
 # block holding nothing but these states nothing, whatever they say: a compute
 # block of {claimed_flops_p: null, precision: unspecified} is an empty claim and
-# must not contribute its grade to the entry grade.
-FIGURE_ANNOTATIONS = ["precision", "qualifier", "pue_qualifier"]
+# must not contribute its grade to the entry grade. `no_figure_reason` is one of
+# these: it says why a figure is absent from the field, which is a statement about
+# the sources and not a figure, so it neither fills the field nor grades the entry.
+FIGURE_ANNOTATIONS = ["precision", "qualifier", "pue_qualifier", "no_figure_reason"]
 
 
 def check_date(label: str, field: str, value, required: bool = False) -> None:
@@ -321,7 +323,7 @@ def check_evidence_grade(label: str, field: str, block: dict) -> None:
 GRADED_BLOCK_KEYS = {
     # factories.yml
     "status": {"value"},
-    "compute": {"claimed_flops_p", "precision", "qualifier"},
+    "compute": {"claimed_flops_p", "precision", "qualifier", "no_figure_reason"},
     "accelerators": {"sku_id", "count"},
     "power": {"capacity_mw", "pue", "pue_qualifier"},
     "investment": {"total_rmb_100m", "total_usd_million", "source", "basis"},

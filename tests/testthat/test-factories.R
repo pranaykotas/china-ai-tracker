@@ -119,8 +119,8 @@ test_that("the real compute totals carry their composition, not a silent sum", {
   f <- load_factories(testthat::test_path("../../data/factories.yml"))
   sets <- factory_subsets(f)
   totals <- factory_totals(f)
-  # 200 + 16,700 + 4,000: three of the five sites reported operating disclose a figure
-  expect_equal(totals$claimed_flops_p, 20900)
+  # 200 + 20,000 + 4,000: three of the five sites reported operating disclose a figure
+  expect_equal(totals$claimed_flops_p, 24200)
   expect_equal(totals$n_claimed_flops_p, 3)
   expect_equal(totals$count_operational, 5)
   text <- compute_composition_html(sets$claimed_flops_p)
@@ -135,7 +135,7 @@ test_that("the real compute totals carry their composition, not a silent sum", {
   expect_false(grepl("FP16", text, fixed = TRUE))
   cards <- paste(utils::capture.output(factory_summary_cards(totals, sets)), collapse = "\n")
   expect_match(cards, "total-composition", fixed = TRUE)
-  expect_match(cards, "16,700 PFLOPS (precision unstated)", fixed = TRUE)
+  expect_match(cards, "20,000 PFLOPS (precision unstated)", fixed = TRUE)
 })
 
 test_that("cancelled sites do not shrink the circles of built ones", {
@@ -186,13 +186,43 @@ test_that("filing-graded facts are stated plainly, with no claimant voice over t
   expect_match(page, "1220338072.PDF", fixed = TRUE)
 })
 
-test_that("the Hohhot entry carries its expanded compute and the paper that reported it", {
+test_that("the Hohhot field holds a present-tense figure, not one stated of a future state", {
   page <- generate_pages()[["hohhot-cmcc-aidc"]]
-  expect_match(page, "内蒙古日报 reported: 16,700 PFLOPS (precision unstated)", fixed = TRUE)
+  # 人民日报, 6 Dec 2026, present tense. Not 内蒙古日报's 投运后 figures, which are
+  # stated of the site after it enters operation and so are not installed capacity.
+  expect_match(page, "人民日报 reported: more than 20,000 PFLOPS (precision unstated)", fixed = TRUE)
+  expect_false(grepl("| 16,700 PFLOPS", page, fixed = TRUE))
   expect_false(grepl("| 6,700 PFLOPS", page, fixed = TRUE))
+  # Both unrecorded figures are named in the narrative rather than dropped
+  expect_match(page, "16,700 P is intelligent compute", fixed = TRUE)
+  expect_match(page, "overstates this site's AI compute", fixed = TRUE)
   # The contract value published for the expansion is named and kept out of investment
   expect_match(page, "¥2.7 billion", fixed = TRUE)
   expect_match(page, "**Investment (as reported)** | Not disclosed", fixed = TRUE)
+})
+
+test_that("a published figure that is not installed compute is not rendered as an absence", {
+  pages <- generate_pages()
+  for (id in c("qingyang-ceec-park", "qingyang-cmcc-dc")) {
+    page <- pages[[id]]
+    expect_match(page, "No figure recorded as installed compute.", fixed = TRUE)
+    expect_false(grepl("**Claimed compute** | Not disclosed", page, fixed = TRUE))
+  }
+  expect_match(pages[["qingyang-ceec-park"]], "60,000 PFLOPS, the peak", fixed = TRUE)
+  expect_match(pages[["qingyang-cmcc-dc"]], "it can carry about 92,000 PFLOPS", fixed = TRUE)
+  # A site that genuinely discloses nothing still says so
+  f <- load_factories(testthat::test_path("../../data/factories.yml"))
+  row <- f[f$id == "wuhan-aicc", ]
+  row$claimed_flops_p <- NA_real_
+  row$compute_no_figure_reason <- NA_character_
+  expect_equal(factory_compute_html(row), "Not disclosed")
+})
+
+test_that("the same IT-load conversion is graded the same way wherever it is made", {
+  f <- load_factories(testthat::test_path("../../data/factories.yml"))
+  converted <- f[f$id %in% c("qingyang-unicom-aidc", "qingyang-ceec-park"), ]
+  expect_equal(unique(converted$power_grade), "inferred")
+  expect_true(all(grepl("IT load excludes cooling", converted$power_inference_note)))
 })
 
 test_that("the Qingyang figure is marked as the site's own, not the cluster's", {
