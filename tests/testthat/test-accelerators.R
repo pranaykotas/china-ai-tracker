@@ -26,6 +26,28 @@ test_that("the index never puts a sparsity figure in the dense column", {
   expect_match(c910$`Entry grade`, "evidence-press", fixed = TRUE)
 })
 
+test_that("the Ascend 950DT carries operator specs over a press foundry and no date", {
+  chips <- real_chips()
+  dt <- chips[chips$id == "ascend-950dt", ]
+  # Huawei published the compute, memory and interconnect itself at Huawei Connect
+  # 2025, so specs are operator. The foundry and node are Epoch AI's reading of
+  # Huawei's supply chain, not Huawei's, so fabrication is press. No source read for
+  # the entry states a volume-production date: an availability quarter, a cloud
+  # launch month and an analyst's expectation are three other things. One press key
+  # fact sets the entry grade however strong the rest are.
+  expect_equal(dt$peak_flops_p, 1)
+  expect_equal(dt$precision, "FP8")
+  expect_false(dt$sparsity_enabled)
+  expect_equal(dt$memory_gb, 144)
+  expect_equal(dt$specs_grade, "operator")
+  expect_equal(dt$fabrication_grade, "press")
+  expect_equal(dt$foundry, "SMIC")
+  expect_true(is.na(dt$mass_production_date))
+  expect_equal(dt$entry_grade, "press")
+  expect_equal(dt$maker_id, "hisilicon")
+  expect_equal(dt$origin, "Domestic")
+})
+
 # ---- The generator, run on the real data in a throwaway directory ----
 generate_accelerators <- function(models = NULL) {
   dir <- tempfile("site")
@@ -64,6 +86,14 @@ test_that("generated accelerator pages voice claims and keep notes outside them"
   # models.yml exists now, so the empty-dataset wording is gone; the first-generation
   # 910 is simply not named by any release in it
   expect_match(pages[["ascend-910"]], "No model in this tracker is recorded", fixed = TRUE)
+
+  # The join DeepSeek's change log made possible, rendered from the chip's side
+  dt <- pages[["ascend-950dt"]]
+  expect_match(dt, "DeepSeek says: [DeepSeek-V4.1-Flash](../models/deepseek-v4-1-flash.html)",
+               fixed = TRUE)
+  expect_match(dt, "## Mass Production\n\nNo date recorded.", fixed = TRUE)
+  expect_match(dt, "Huawei says: 144 GB of HiZQ 2.0 HBM", fixed = TRUE)
+  expect_match(dt, "Epoch AI reported: SMIC", fixed = TRUE)
 
   h800 <- pages[["nvidia-h800"]]
   expect_match(h800, "Not comparable with dense figures", fixed = TRUE)

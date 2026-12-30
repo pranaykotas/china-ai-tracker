@@ -452,11 +452,16 @@ def test_seed_accelerator_entry_grades_are_known_values():
     repo = Path(__file__).resolve().parents[1]
     entries = vd.load_dataset(str(repo / "data" / "accelerators.yml"), "accelerators")
     grades = {a["id"]: entry_grade(a, vd.ACCELERATOR_KEY_FACTS) for a in entries}
-    assert set(grades) == {"ascend-910", "ascend-910b", "ascend-910c", "mtt-s4000",
+    assert set(grades) == {"ascend-910", "ascend-910b", "ascend-910c", "ascend-950dt",
+                           "mtt-s4000",
                            "siyuan-590", "kunlunxin-p800", "biren-br100", "biren-br104",
                            "metax-c500", "metax-c600", "hanguang-800",
                            "nvidia-h800", "nvidia-h20"}
     assert all(g in vd.EVIDENCE_GRADES for g in grades.values())
+    # The 950DT's specs are Huawei's own and its foundry is Epoch AI's: one press key
+    # fact among three sets the badge, and no part of the entry may be graded upward
+    # because the rest is stronger.
+    assert grades["ascend-950dt"] == "press"
 
 
 # ---- the CLI ----

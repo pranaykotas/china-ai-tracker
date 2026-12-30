@@ -121,15 +121,19 @@ test_that("a parameter count nobody but Epoch AI states drags the entry down to 
   expect_equal(by_id("entry_grade", "glm-5-3"), "press")
 })
 
-test_that("a named training part that resolves to no SKU leaves trained_on empty", {
+test_that("a two-part disclosure joins the half that names a SKU and no more", {
   by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
-  # DeepSeek-V4.1-Flash: DeepSeek's change log names the Ascend 950DT, which
-  # accelerators.yml does not carry, so the block states nothing and contributes no
-  # grade. Everything else is operator, which is what the entry must show — the
-  # disclosure lives in the note, never as an invented join.
-  expect_length(seed_models$trained_on[[which(seed_models$id == "deepseek-v4-1-flash")]], 0)
+  # DeepSeek-V4.1-Flash: the change log says the run used "NVIDIA and Ascend 950DT
+  # GPUs". The register now carries ascend-950dt, so that half joins. "NVIDIA" names
+  # no SKU, so no Nvidia id may appear here however obvious a guess looks — the list
+  # is exactly one long, and the missing half lives in the note.
+  expect_equal(seed_models$trained_on[[which(seed_models$id == "deepseek-v4-1-flash")]],
+               "ascend-950dt")
   expect_equal(by_id("trained_on_grade", "deepseek-v4-1-flash"), "operator")
   expect_equal(by_id("entry_grade", "deepseek-v4-1-flash"), "operator")
+  # The lab-level disclosure carries both links it can: two models, two years apart.
+  expect_equal(seed_labs$compute_accelerators[[which(seed_labs$id == "deepseek")]],
+               c("nvidia-h800", "ascend-950dt"))
 })
 
 test_that("a parameter total this tracker summed itself is inferred, not operator", {
