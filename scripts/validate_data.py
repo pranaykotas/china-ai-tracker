@@ -1290,6 +1290,80 @@ def validate_policy(path: str = "data/policy.yml") -> int:
     return len(entries)
 
 
+# ---- points shared across layers ----
+
+# Where the combined pins come from. The landing page draws all three layers on one
+# canvas; each layer's own validator already rejects a collision inside its file, and
+# nothing before this looked across files.
+# Query: see tests/test_validate_data.py::test_a_cross_layer_collision_warns
+MAPPED_LAYERS = ("factories", "labs", "energy")
+
+
+def cross_layer_points(data: dict) -> list:
+    """Every point the landing map draws, as (layer, name, lat, lon).
+
+    The three layers site their pins differently: factories and labs carry a
+    `location` on the entry, while energy.yml carries one on each cluster nested
+    inside a hub entry and none on the hub itself, because a hub node is a
+    designation over whole provinces.
+    """
+    points = []
+    for entry in data.get("factories") or []:
+        points.append(("factories", entry.get("id"), entry.get("location")))
+    for entry in data.get("labs") or []:
+        points.append(("labs", entry.get("id"), entry.get("location")))
+    for entry in data.get("energy") or []:
+        for cluster in entry.get("clusters") or []:
+            if isinstance(cluster, dict):
+                points.append(("energy", f"{entry.get('id')}:{cluster.get('name_en')}",
+                               cluster.get("location")))
+    out = []
+    for layer, name, loc in points:
+        loc = loc or {}
+        lat, lon = loc.get("lat"), loc.get("lon")
+        if isinstance(lat, (int, float)) and isinstance(lon, (int, float)):
+            out.append((layer, name, lat, lon))
+    return out
+
+
+def check_cross_layer_points(data: dict) -> int:
+    """Warn where two layers put a pin on the same point. Returns the point count.
+
+    This warns where check_distinct_points errors, and the difference is deliberate.
+    Inside one file a shared point means at least one coordinate is wrong or too
+    coarse: two data centres are two buildings, two labs are two headquarters, and
+    neither pair can honestly occupy one spot. Across files the objects nest. A data
+    centre stands inside the cluster that contains it, and where the only feature a
+    source gives for the cluster's starting area is the same OpenStreetMap node the
+    site is located by, both coordinates are the truthful record of what the sources
+    say. The repairs available to a within-file collision — a closer coordinate, or a
+    precision_note explaining why there is none — may not exist here, and the two
+    that are barred outright (invent precision, nudge a point) stay barred. So this
+    cannot be an error.
+
+    It is still a defect on the combined map, where the pin drawn first is
+    unclickable at every zoom, which is why it is not silent either. The landing page
+    recomputes the same collision at render time and names the hidden pin to the
+    reader, so a warning nobody reads does not become a map that lies.
+    """
+    points = cross_layer_points(data)
+    seen: dict[tuple, tuple] = {}
+    for layer, name, lat, lon in points:
+        key = (lat, lon)
+        first = seen.get(key)
+        if first is None:
+            seen[key] = (layer, name)
+        elif first[0] != layer:
+            warn(f"{layer}/{name}",
+                 f"coordinates ({lat}, {lon}) are already used by "
+                 f"'{first[0]}/{first[1]}' in another layer — on the landing map one "
+                 "of the two pins is drawn over the other and cannot be clicked at "
+                 "any zoom. If a closer coordinate is sourceable for either, source "
+                 "it; never nudge a point to separate them.")
+        # A collision inside one layer is that layer's own error, already reported
+    return len(points)
+
+
 # ---- references between datasets in this repo ----
 
 def validate_internal_refs(data: dict) -> int:
@@ -1408,8 +1482,12 @@ def main(argv: list[str] | None = None) -> None:
             counts[name] = validator(path)
         loaded[name] = load_dataset(path, name)
     validate_internal_refs(loaded)
+    n_points = check_cross_layer_points(loaded)
     if counts:
         print("Checked " + ", ".join(f"{n} {k}" for k, n in counts.items()) + ".")
+        print(f"Checked {n_points} map points across "
+              + ", ".join(k for k in MAPPED_LAYERS if k in loaded)
+              + " for collisions between layers.")
     else:
         print("No data files found yet — nothing to check.")
 

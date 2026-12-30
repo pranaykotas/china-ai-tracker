@@ -1382,3 +1382,67 @@ def test_no_hub_entry_carries_a_coordinate_of_its_own():
     # the map is drawn from its clusters.
     entries = vd.load_dataset("data/energy.yml", "energy")
     assert all(e.get("location") is None for e in entries)
+
+
+# ---- points shared across layers ----
+#
+# Each layer validates its own file and no guard spanned them. On the landing map,
+# which draws all three on one canvas, a point used by two files hides one pin as
+# surely as two points inside one file do.
+
+def _three_layers(factory_point=None, lab_point=None, cluster_point=None):
+    """The smallest shape cross_layer_points reads: one entry per mapped layer."""
+    return {
+        "factories": [{"id": "f", "location": factory_point}],
+        "labs": [{"id": "l", "location": lab_point}],
+        "energy": [{"id": "h", "clusters": [{"name_en": "C", "location": cluster_point}]}],
+    }
+
+
+def test_cross_layer_points_reads_entry_locations_and_nested_cluster_ones():
+    data = _three_layers({"lat": 1.0, "lon": 2.0}, {"lat": 3.0, "lon": 4.0},
+                         {"lat": 5.0, "lon": 6.0})
+    assert vd.cross_layer_points(data) == [
+        ("factories", "f", 1.0, 2.0),
+        ("labs", "l", 3.0, 4.0),
+        ("energy", "h:C", 5.0, 6.0),
+    ]
+
+
+def test_a_point_with_no_coordinate_is_not_a_landing_map_pin():
+    # The hub entries carry no coordinate on purpose, and a lab may have none yet
+    data = _three_layers(None, {}, {"lat": 5.0, "lon": 6.0})
+    assert vd.cross_layer_points(data) == [("energy", "h:C", 5.0, 6.0)]
+
+
+def test_a_cross_layer_collision_warns():
+    _reset()
+    shared = {"lat": 26.3744, "lon": 106.1271}
+    n = vd.check_cross_layer_points(_three_layers(shared, {"lat": 3.0, "lon": 4.0}, shared))
+    assert n == 3
+    assert vd.errors == []
+    assert len(vd.warnings) == 1
+    assert "already used by 'factories/f'" in vd.warnings[0]
+    assert "cannot be clicked" in vd.warnings[0]
+    assert "never nudge" in vd.warnings[0]
+
+
+def test_a_collision_inside_one_layer_is_left_to_that_layer_as_an_error():
+    # check_distinct_coords already errors on this pair; a second report of the same
+    # pair as a cross-layer warning would read as a different, softer defect
+    _reset()
+    shared = {"lat": 26.3744, "lon": 106.1271}
+    vd.check_cross_layer_points({"factories": [{"id": "a", "location": shared},
+                                               {"id": "b", "location": shared}]})
+    assert vd.warnings == []
+    assert vd.errors == []
+
+
+def test_the_shipped_data_puts_every_layer_pin_on_its_own_point():
+    _reset()
+    loaded = {name: vd.load_dataset(f"data/{name}.yml", name) for name in vd.MAPPED_LAYERS}
+    n = vd.check_cross_layer_points(loaded)
+    assert vd.warnings == []
+    assert vd.errors == []
+    # 13 factories + 12 labs + 10 clusters, the count the landing map draws
+    assert n == 35
