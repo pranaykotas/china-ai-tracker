@@ -72,9 +72,14 @@ tracker_map() %>%
     popup = ~popup, popupOptions = tracker_popup_options(), label = ~name_en
   ) %>%
   addLegend(
-    position = "bottomright", title = "Hub node",
+    # Eight entries, every one of them ending in the same three words, made a box
+    # wide enough to cover the southeast of the map and swallow the clicks of the
+    # markers beneath it. The suffix moves into the title, where it is stated once,
+    # and the box moves to the corner the fitted China bounds leave empty at every
+    # viewport width: bottomright is Guangdong, bottomleft is open water.
+    position = "bottomleft", title = "National hub node",
     colors = unname(vapply(hubs_drawn$id, hub_color, character(1))),
-    labels = hubs_drawn$name_en
+    labels = sub(" national hub node$", "", hubs_drawn$name_en)
   )
 ```
 
