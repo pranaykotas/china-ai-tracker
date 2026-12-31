@@ -52,14 +52,33 @@ $body-color: $ink;
      Wordmark only:   Georgia serif (brand exception — not used here)
 */
 
+/* Every page here is read, not skimmed: a researcher works down a page of sourced
+   prose and wants to come out knowing what is true and how well attested it is.
+   15px at 1.5 is a UI size; this is reading matter, so the body is set larger and
+   looser, and paragraphs are held to a measure a reader can track line to line. */
 body {
   font-family: 'Inter', -apple-system, system-ui, sans-serif;
   color: $ink;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 17px;
+  line-height: 1.62;
 }
 
 p { text-wrap: pretty; }
+
+// Prose keeps a readable measure; maps, tables, cards and figures do not, so the
+// limit is put on the text elements themselves rather than on a page container.
+main {
+  p, ul, ol, blockquote {
+    max-width: 68ch;
+  }
+  // ...except where the element is itself furniture, or sits inside some
+  li p, .layer-card p, .layer-join p, .callout p, .card p, .summary-card p,
+  figure p, .figure p, table p, .facility-popup p, .quarto-figure p {
+    max-width: none;
+  }
+  ul, ol { padding-left: 1.35em; }
+  li + li { margin-top: 0.3em; }
+}
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Inter', -apple-system, system-ui, sans-serif;
@@ -67,10 +86,29 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
-h1 { font-weight: 400; letter-spacing: -0.025em; line-height: 0.98; }
-h2 { font-weight: 400; letter-spacing: -0.02em;  line-height: 1.05; }
-h3 { font-weight: 500; letter-spacing: -0.005em; line-height: 1.2; }
-h4 { font-weight: 500; line-height: 1.3; }
+h1 { font-weight: 400; letter-spacing: -0.025em; line-height: 1.04; }
+h2 { font-weight: 400; letter-spacing: -0.02em;  line-height: 1.15; }
+h3 { font-weight: 500; letter-spacing: -0.005em; line-height: 1.25; }
+h4 { font-weight: 500; line-height: 1.35; }
+
+// A heading belongs to what follows it, so it sits far from the paragraph above
+// and close to the one below. Quarto's default spacing is nearly symmetrical,
+// which makes a long page read as one undifferentiated column.
+main {
+  h2 { margin-top: 2.6rem; margin-bottom: 0.7rem; }
+  h3 { margin-top: 2rem;   margin-bottom: 0.55rem; }
+  h4 { margin-top: 1.6rem; margin-bottom: 0.45rem; }
+  > :first-child { margin-top: 0; }
+  p { margin-bottom: 1.05rem; }
+}
+
+@media (max-width: 575.98px) {
+  body { font-size: 16.5px; line-height: 1.6; }
+  main {
+    h2 { margin-top: 2.1rem; }
+    h3 { margin-top: 1.7rem; }
+  }
+}
 
 /* ── Navbar ── */
 .navbar {
@@ -358,31 +396,106 @@ a:hover {
 .inference-note { display: block; margin-top: 4px; font-size: 0.85em; color: $ink-70; }
 .total-composition { display: block; margin-top: 4px; font-size: 0.85em; color: $ink-70; }
 
-/* ── Front page: the five-layer stack ── */
-.layer-card {
+/* ── Front page: the five-layer stack ──
+   Drawn as one block of courses with shared edges, not as five cards. The layers
+   are a stack -- each rests on the one beneath -- and separate rounded boxes with
+   their own shadows read as an unordered list of features. The rank sits in a
+   gutter on the left so the eye can run down 5-4-3-2-1 without a caps label on
+   every course. */
+.layer-stack {
   border: 1px solid $ink-20;
-  border-left: 4px solid $primary;
-  border-radius: 6px;
-  padding: 0.9em 1.3em;
-  margin-bottom: 0.6em;
-  p { margin-bottom: 0.3em; }
-  .layer-name { font-size: 1.3em; }
-  .card-value { font-size: 1.5em; font-weight: 700; color: $primary; font-variant-numeric: tabular-nums; }
+  border-radius: 8px;
+  overflow: hidden;              // so the end courses inherit the rounded corners
+  margin: 1.6rem 0 2rem;
 }
 
-// Tracked in the sibling site: dashed and unshaded, so it does not read as ours
+.layer-card {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  align-items: start;
+  gap: 0 0.25rem;
+  padding: 1.1rem 1.4rem 1.15rem 0.9rem;
+  border-top: 1px solid $ink-20;
+  background: $bg;
+
+  &:first-child { border-top: 0; }
+  p { margin-bottom: 0.35em; }
+  p:last-child { margin-bottom: 0; }
+}
+
+// The gutter figure. Quiet, not a headline: it orders the courses and stops there.
+.layer-rank {
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-size: 0.95rem;
+  color: $ink-50;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+  padding-top: 0.15rem;
+}
+
+.layer-name {
+  font-size: 1.22rem;
+  font-weight: 650;
+  line-height: 1.3;
+  a { text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+}
+
+.layer-counts {
+  display: block;
+  color: $ink-70;
+  .card-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: $primary;
+    font-variant-numeric: tabular-nums;
+    margin-right: 0.1rem;
+  }
+  .count-item + .count-item::before {
+    content: "·";
+    color: $ink-50;
+    margin: 0 0.5rem 0 0.35rem;
+  }
+}
+
+.layer-go {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+// The course this tracker does not hold. Marked as a gap in our own wall -- paper
+// shows through, and the rule above it is dashed -- so the absence reads as a
+// decision rather than an oversight.
 .layer-sibling {
-  border: 2px dashed $ink-50;
-  background: $bg-deep;
+  background: repeating-linear-gradient(
+    135deg, $bg-deep, $bg-deep 6px, rgba(255,255,255,0.75) 6px, rgba(255,255,255,0.75) 12px);
+  border-top: 1px dashed $ink-50;
+  border-bottom: 1px dashed $ink-50;
+  .layer-name a { color: $ink-70; }
 }
 
+// Accelerators sit on the seam between the data centres and the chips, so they are
+// drawn on the seam: inset, marigold, and belonging to neither course.
 .layer-join {
-  border-left: 4px solid $accent;
+  margin: 0;
+  padding: 0.55rem 1.4rem 0.6rem 4.15rem;
   background: $accent-soft;
-  border-radius: 4px;
-  padding: 0.5em 1.3em;
-  margin: 0 1.5em 0.6em;
+  border-top: 1px solid $ink-20;
+  font-size: 0.95rem;
   p { margin-bottom: 0; }
+}
+
+@media (max-width: 575.98px) {
+  .layer-card {
+    grid-template-columns: 2.1rem 1fr;
+    padding: 0.95rem 1rem 1rem 0.75rem;
+  }
+  .layer-join { padding-left: 2.85rem; padding-right: 1rem; }
+  .layer-name { font-size: 1.12rem; }
+  .layer-counts .card-value { font-size: 1.2rem; }
+  // Two counts side by side wrap mid-phrase on a phone, stranding the separator
+  .layer-counts .count-item { display: block; }
+  .layer-counts .count-item + .count-item::before { content: none; }
 }
 
 // What a map pin is: a prefecture centroid is not a building, and the Key Facts

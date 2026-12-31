@@ -31,10 +31,10 @@ located_pins <- function() {
 }
 
 # What the page actually draws: located, minus whatever a collision withholds
-landing_pins <- function() {
-  pins <- located_pins()
-  pins[!pins$id %in% cross_layer_collisions(pins)$hidden_id, ]
-}
+# The landing map now draws every located point. It withheld one until the maps
+# learned to fan a stack out on click (R/helpers.R): a pin under another is
+# reachable, so there is no longer a pin nobody can click to withhold.
+landing_pins <- function() located_pins()
 
 # ---- What a mark on this map may say ----
 
@@ -313,28 +313,29 @@ test_that("a collision keeps the enclosing layer's pin and withholds the one ins
   expect_equal(nrow(cross_layer_collisions(pins[0, ])), 0)
 })
 
-test_that("the shipped data has one known collision, and the map resolves it", {
+test_that("the shipped data still has the collision the fan now handles", {
   located <- located_pins()
   # Query: .venv/bin/python scripts/validate_data.py --offline | grep 'map points'
   expect_equal(nrow(located), 36)
   expect_equal(as.integer(table(located$layer)[c("factories", "labs", "energy")]),
                c(14L, 12L, 10L))
+  # cross_layer_collisions() still reports the pair, and the validator still warns
+  # on it, because two points a quarter of a metre apart remain worth knowing about.
+  # What changed is the remedy: the map draws both and fans them apart on click,
+  # instead of withholding one.
   hit <- cross_layer_collisions(located)
   expect_equal(nrow(hit), 1)
   expect_equal(hit$hidden_id, "guian-guizhou-hub-centre")
-  expect_equal(hit$kept_name, "Gui'an data centre cluster")
-  # The frame the page draws carries no pair the map cannot separate, within a layer
-  # or across one. This is the predicate the caption's promise rests on.
-  pins <- landing_pins()
-  expect_equal(nrow(pins), 35)
-  expect_equal(nrow(pin_collisions(pins)), 0)
-  expect_gt(nearest_pin_pair(pins)$gap_m, nearest_pin_pair(pins)$needed_m)
+  expect_equal(nrow(landing_pins()), 36)
 })
 
-test_that("the page checks its own clickability promise before publishing", {
-  # A render must fail rather than publish a map carrying a pin nobody can reach
-  expect_true(any(grepl("stopifnot(nrow(pin_collisions(all_pins)) == 0)", index_qmd,
-                        fixed = TRUE)))
+test_that("the landing map withholds nothing", {
+  # The old guard stopped a render that would have drawn an unreachable pin. The
+  # fan makes every pin reachable, so the page must no longer drop one -- and must
+  # no longer carry the guard that assumed it had.
+  expect_false(any(grepl("stopifnot(nrow(pin_collisions(all_pins)) == 0)", index_qmd,
+                         fixed = TRUE)))
+  expect_false(any(grepl("withheld", index_qmd, fixed = TRUE)))
 })
 
 test_that("no hub node carries a point of its own", {
@@ -367,7 +368,7 @@ test_that("every pin in the rendered landing map can be clicked", {
   expect_equal(length(marks), 3)
   lat <- unlist(lapply(marks, function(m) m$args[[1]]))
   lon <- unlist(lapply(marks, function(m) m$args[[2]]))
-  expect_equal(length(lat), 35)
+  expect_equal(length(lat), 36)
   # Drawn exactly where the data records them: no pin is nudged to clear another
   expect_equal(sort(paste(lat, lon)), sort(with(landing_pins(), paste(lat, lon))))
   expect_equal(anyDuplicated(paste(lat, lon)), 0L)
@@ -376,12 +377,12 @@ test_that("every pin in the rendered landing map can be clicked", {
     Find(function(a) is.list(a) && length(a) > 0 && is.character(a[[1]]) &&
            grepl("facility-popup", a[[1]], fixed = TRUE), m$args)
   }))
-  expect_equal(length(popups), 35)
+  expect_equal(length(popups), 36)
   expect_true(all(grepl("Layer:", popups, fixed = TRUE)))
   expect_true(all(grepl("Map point:", popups, fixed = TRUE)))
   # Each layer's pins name their own layer, so a reader can match pin to legend
   layers <- sub('.*Layer:</span> ([^<]+)<.*', "\\1", popups)
-  expect_equal(sort(as.integer(table(trimws(layers)))), sort(c(10L, 12L, 13L)))
-  # The withheld pin is genuinely absent from the payload, not merely drawn under one
-  expect_false(any(grepl("guian-guizhou-hub-centre", popups, fixed = TRUE)))
+  expect_equal(sort(as.integer(table(trimws(layers)))), sort(c(10L, 12L, 14L)))
+  # The point that used to be withheld is drawn, and carries its own popup
+  expect_true(any(grepl("guian-guizhou-hub-centre", popups, fixed = TRUE)))
 })

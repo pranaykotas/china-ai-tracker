@@ -65,13 +65,11 @@ n_beijing <- sum(labs$city == "Beijing" & !is.na(labs$lat), na.rm = TRUE)
 n_haidian <- sum(grepl("海淀|Haidian", labs$location_precision_note), na.rm = TRUE)
 ```
 
-One entry per model developer. The chip designers and fabs belong to the [China Semiconductor Tracker](https://fabs-china.pranaykotas.com); a firm appears here because it ships models, which is why Alibaba is listed as the developer of Qwen and not as a chip designer.
+The organisations that train and release China's models: `r nrow(labs)` of them, from startups to the AI arms of Alibaba, ByteDance and Tencent. A firm is here because it ships models, which is why Alibaba appears as the developer of Qwen rather than as a chip designer. Chip designers and fabs belong to the [China Semiconductor Tracker](https://fabs-china.pranaykotas.com).
 
 ## Map
 
-A model is not a place. It is released, not sited, so the only geography this dataset honestly has is the developer's — and the way to reach a model from a map is through the lab that shipped it. **Click a pin for that lab's releases, each a link to the model's own page.** Colour shows the category; every pin is the same size, because nothing this tracker holds for all `r nrow(labs)` labs is a quantity worth putting in a radius.
-
-`r point_sentence` `r if (n_parent_hq > 0) paste0("A further caveat the pins carry: ", n_parent_hq, " of them are a parent firm's headquarters rather than an address the team itself publishes, and each of those entries says so in its first line.")`
+A model is released, not sited, so the only geography here is the developer's. **Click a pin for that lab's releases, each a link to the model's own page.** Colour shows the category; every pin is the same size, because nothing this tracker holds for all `r nrow(labs)` labs is worth putting in a radius.
 
 ```{r map, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(labs) > 0}
 popup <- function(l) {
@@ -107,7 +105,13 @@ tracker_map() %>%
   )
 ```
 
-`r n_beijing` of the pins stand in Beijing and `r n_haidian` entries name Haidian in their note. `r separation_sentence` At the opening zoom a cluster of pins a few kilometres apart still reads as one. `r FANNED_PINS_SENTENCE`
+`r n_beijing` of the `r nrow(labs)` pins stand in Beijing, and `r n_haidian` entries name Haidian: the concentration is the finding, not an artefact of what this tracker could find. At the opening zoom they read as one dot. `r FANNED_PINS_SENTENCE`
+
+::: {.callout-note collapse="true"}
+## What each pin marks
+
+`r point_sentence` `r if (n_parent_hq > 0) paste0(n_parent_hq, " pins are a parent firm's headquarters rather than an address the team itself publishes, and each of those entries says so in its first line.")` `r separation_sentence`
+:::
 
 ```{r grade-count, echo=FALSE, results="asis", eval=nrow(labs) > 0}
 # Counted from the data, so the sentence cannot go stale when an entry changes
@@ -128,9 +132,15 @@ datatable(
   escape = FALSE,
   rownames = FALSE,
   class = "display compact",
+  # Responsive collapses the columns that will not fit into a row the
+  # reader can open, instead of making a phone scroll a table sideways
+  extensions = "Responsive",
   options = list(
-    pageLength = 25, dom = "ft", scrollX = TRUE,
+    pageLength = 25, dom = "ft",
     columnDefs = list(
+      list(targets = col("Lab"), responsivePriority = 1),
+      list(targets = col("Releases tracked"), responsivePriority = 2),
+      list(targets = col("Category"), responsivePriority = 3),
       list(targets = col("Entry grade"), orderData = col("grade_rank")),
       list(targets = col("grade_rank"), visible = FALSE, searchable = FALSE)
     )

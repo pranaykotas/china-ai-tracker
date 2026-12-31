@@ -1472,9 +1472,10 @@ def check_cross_layer_points(data: dict) -> int:
         warn(second,
              f"sits {gap:.2f} m from '{first}' in another layer, which is closer than "
              f"the {needed:.0f} m two landing-map pins need at zoom {MAP_MAX_ZOOM} to "
-             "be separately clickable. The landing map draws the pin of whichever "
-             "of the two is the larger object and names the other beneath it, rather "
-             "than carrying a pin nobody can click. If a closer coordinate is "
+             "be separately clickable. Both are drawn: the map fans a stack apart "
+             "when it is clicked, so neither pin is lost. This stays a warning "
+             "because two points a quarter of a metre apart usually means one of "
+             "them is coarser than its precision claims. If a closer coordinate is "
              "sourceable for either, source it; never nudge a point to separate them.")
     return len(points)
 

@@ -4,7 +4,7 @@ subtitle: "How much weight each claim on this site can bear"
 description: "The evidence-grade ladder used by the China AI Tracker, the rules for applying it, and how to challenge an entry."
 ---
 
-Sourcing strength on China's AI sector varies widely. An audited exchange filing and a company's launch-day boast should not look alike on a page. Every claim-bearing field in this tracker therefore carries an evidence grade.
+An audited exchange filing and a company's launch-day boast should not look alike on a page. Every claim-bearing field in this tracker therefore carries a grade saying what kind of source it came from — not how true the claim is, but how much weight its source can bear.
 
 ## The ladder
 

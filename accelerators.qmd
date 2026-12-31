@@ -25,9 +25,15 @@ datatable(
   escape = FALSE,
   rownames = FALSE,
   class = "display compact",
+  # Responsive collapses the columns that will not fit into a row the
+  # reader can open, instead of making a phone scroll a table sideways
+  extensions = "Responsive",
   options = list(
-    pageLength = 25, dom = "ft", scrollX = TRUE,
+    pageLength = 25, dom = "ft",
     columnDefs = list(
+      list(targets = col("Name"), responsivePriority = 1),
+      list(targets = col("Maker"), responsivePriority = 2),
+      list(targets = col("Peak PFLOPS, dense"), responsivePriority = 3),
       list(targets = col("Peak PFLOPS, dense"), orderData = col("dense_flops")),
       list(targets = col("Peak PFLOPS, with sparsity"), orderData = col("sparse_flops")),
       list(targets = col("Memory"), orderData = col("memory_gb")),
@@ -38,4 +44,8 @@ datatable(
 )
 ```
 
+::: {.callout-note collapse="true"}
+## How an entry is graded
+
 The entry grade is the weakest grade among an entry's specifications, fabrication and mass production date. The ladder, strongest first, is filing, official, operator, press, inferred.
+:::

@@ -1,7 +1,7 @@
 ---
 title: "China AI Tracker"
 subtitle: "A sourced reference map of China's AI sector above the silicon layer"
-description: "Where China's AI compute, chips, models, labs, power and deployments are, what each claims, and how strong the evidence is behind every figure."
+description: "Where China's AI compute, models, labs, power and deployments are, and how good the evidence is for each figure."
 toc: false
 ---
 
@@ -26,21 +26,35 @@ count <- function(n, one, many) {
   paste0("[", n, "]{.card-value} ", if (n == 1) one else many)
 }
 
-# One layer of the stack. `counts` is empty for the layer tracked elsewhere.
+# One course of the stack. The layers are drawn as one block with shared edges
+# rather than as five separate cards, because they are a stack: each rests on the
+# one beneath it, and five detached boxes say "list". The number sits in a gutter
+# instead of in a tracked-out caps label above the name. `counts` is empty for the
+# layer tracked elsewhere.
 layer_card <- function(number, name, href, counts, description, link_text, class = "") {
   cat("::: {.layer-card ", class, "}\n",
-      "[Layer ", number, "]{.tk-meta}\n\n",
+      "[", number, "]{.layer-rank}\n\n",
+      "::: {.layer-body}\n",
       "[**[", name, "](", href, ")**]{.layer-name}\n\n",
-      if (length(counts) > 0) paste0(paste(counts, collapse = " · "), "\n\n") else "",
+      # Each count is its own span so that the separator between them can be a
+      # CSS rule rather than a literal "·": on a narrow screen the counts stack,
+      # and a dot left stranded at the end of a wrapped line reads as a typo.
+      if (length(counts) > 0) paste0(
+        "[", paste(paste0("[", counts, "]{.count-item}"), collapse = " "),
+        "]{.layer-counts}\n\n") else "",
       description, "\n\n",
-      "[", link_text, "](", href, ")\n",
+      "[", link_text, "](", href, "){.layer-go}\n",
+      ":::\n",
       ":::\n\n", sep = "")
 }
 ```
 
-Five layers, each depending on the one beneath it. The framing is Jensen Huang's and is explained on the [About](about.qmd#the-five-layers) page. Every entry is sourced, claims carry [evidence grades](evidence.qmd), and the data is [free to download](about.qmd#downloads).
+China's AI build-out stacks: power and land at the bottom, then chips, the data centres that house them, the models trained there, and the uses they are put to. Each layer rests on the one beneath. The framing is Jensen Huang's, set out on the [About](about.qmd#the-five-layers) page.
+
+This tracker covers four of the five. Every figure names its source and carries a [grade](evidence.qmd), so a company's own announcement never reads like a filing, and where the evidence is thin the page says so rather than estimating. All of it is [free to download](about.qmd#downloads).
 
 ```{r stack, echo=FALSE, results="asis"}
+cat("::: {.layer-stack}\n\n")
 layer_card(5, "Applications", "applications.qmd",
            count(nrow(applications), "deployment recorded", "deployments recorded"),
            "Deployed uses of AI, each with the effect claimed for it and who claimed it.",
@@ -64,16 +78,17 @@ cat("::: {.layer-join}\n",
     ":::\n\n", sep = "")
 
 layer_card(2, "Chips", "https://fabs-china.pranaykotas.com", character(0),
-           "**Not tracked here.** Fabs and chip design firms live in the sibling China Semiconductor Tracker.",
-           "Go to fabs-china.pranaykotas.com \u2197", class = ".layer-sibling")
+           "Fabs and chip design firms are mapped in the sibling China Semiconductor Tracker, not here.",
+           "fabs-china.pranaykotas.com \u2197", class = ".layer-sibling")
 
 layer_card(1, "Energy", "energy.qmd",
            count(nrow(energy), "hub node", "hub nodes"),
            "National hub nodes of the integrated computing network and the data centre clusters inside them.",
            "See the energy layer")
+cat(":::\n\n")
 ```
 
-## Where It All Is
+## Where it is
 
 ```{r map-setup, include=FALSE}
 # What this map encodes, and what it refuses to.
@@ -152,8 +167,9 @@ factory_located <- factories[!is.na(factories$lat) & !is.na(factories$lon), ]
 lab_located <- labs[!is.na(labs$lat) & !is.na(labs$lon), ]
 cluster_located <- clusters[!is.na(clusters$lat) & !is.na(clusters$lon), ]
 
-# Every located point, before any of them is withheld. The collision check reads this
-# frame, so what it resolves is what the page would otherwise have drawn.
+# Every located point. All of them are drawn: where two land on the same pixel the
+# map fans the stack out on click (R/helpers.R), so a pin under another is still
+# reachable and there is no longer any reason to withhold one.
 located_pins <- rbind(
   data.frame(layer = "factories", id = factory_located$id,
              name_en = factory_located$name_en,
@@ -168,17 +184,9 @@ located_pins <- rbind(
              stringsAsFactors = FALSE)
 )
 
-# Where two layers land close enough together to render as one pin, the map draws the
-# enclosing object and withholds the one inside it, rather than carrying a pin nobody
-# can click. cross_layer_collisions() picks which, by an order over layers rather than
-# a judgement about any pair; the caption names every pin withheld and links to it.
-collisions <- cross_layer_collisions(located_pins)
-withheld <- collisions$hidden_id
-
-factory_pins <- factory_located[!factory_located$id %in% withheld, ]
-lab_pins <- lab_located[!lab_located$id %in% withheld, ]
-cluster_pins <- cluster_located[
-  !paste0(cluster_located$hub_id, ":", cluster_located$name_en) %in% withheld, ]
+factory_pins <- factory_located
+lab_pins <- lab_located
+cluster_pins <- cluster_located
 
 factory_pins$popup <- vapply(seq_len(nrow(factory_pins)),
                              function(i) factory_popup(factory_pins[i, ]), character(1))
@@ -187,26 +195,19 @@ lab_pins$popup <- vapply(seq_len(nrow(lab_pins)),
 cluster_pins$popup <- vapply(seq_len(nrow(cluster_pins)),
                              function(i) cluster_popup(cluster_pins[i, ]), character(1))
 
-# The frame the caption counts, which is exactly what the three calls below draw.
-all_pins <- located_pins[!located_pins$id %in% withheld, ]
+all_pins <- located_pins
 
-# The caption promises every drawn pin can be clicked. That promise is checked here
-# over every pair, within a layer as well as across, and a render fails rather than
-# publishing a map that carries a pin nobody can reach.
-stopifnot(nrow(pin_collisions(all_pins)) == 0)
-
-# Every number in the caption below is read from the data at render time. The
-# factories map's hand-written honesty caption went stale within hours of being
-# written, because four new entries falsified it without touching the sentence.
-# Query: nrow(load_factories("data/factories.yml")), nrow(load_labs("data/labs.yml")),
-#        nrow(energy_cluster_points(load_energy("data/energy.yml")))
+# Every count on this page is read from the data at render time. The factories map's
+# hand-written caption went stale within hours of being written, because four new
+# entries falsified it without touching the sentence.
 n_factory_pins <- nrow(factory_pins)
 n_lab_pins <- nrow(lab_pins)
 n_cluster_pins <- nrow(cluster_pins)
 n_pins <- nrow(all_pins)
 n_located <- nrow(located_pins)
-# The margin the clickability claim rests on, measured at the tightest pair
-nearest <- nearest_pin_pair(all_pins)
+
+# The hubs are absent on purpose, not for want of a coordinate.
+n_hubs <- nrow(energy)
 
 undrawn <- c(
   if (nrow(factories) > nrow(factory_located))
@@ -218,59 +219,26 @@ undrawn <- c(
     paste0(nrow(clusters) - nrow(cluster_located), " of ", nrow(clusters),
            " computing clusters")
 )
+# An entry with no coordinate is named, never dropped quietly: a reader counting pins
+# against the layer pages must be able to see where the difference went.
 undrawn_sentence <- if (length(undrawn) == 0) {
-  "Every entry in those three layers that carries a coordinate is drawn, and all of them do."
+  ""
 } else {
-  paste0("Not drawn, because no source opened for this tracker places them: ",
-         and_list(undrawn), ". Each of those entries says so on its own page.")
+  paste0(" No source opened for this tracker places ", and_list(undrawn),
+         ", so they carry no pin; each says so on its own page.")
 }
 
 # The hubs are absent on purpose, not for want of a coordinate.
 # Query: grep -c 'location:' data/energy.yml compared with the cluster count
 n_hubs <- nrow(energy)
 
-# What the collision resolution cost the map, in the reader's terms. Two pins are
-# separately clickable only where their centres are further apart than the sum of
-# their radii, so the test is metres against pixels and not equal decimals: the pair
-# this withholds carries two different coordinates a quarter of a metre apart.
-page_href <- function(layer, id) {
-  if (layer == "energy") paste0("energy.qmd#", sub(":.*$", "", id))
-  else paste0(layer, "/", id, ".html")
-}
-withheld_sentence <- if (nrow(collisions) == 0) {
-  ""
-} else {
-  items <- vapply(seq_len(nrow(collisions)), function(i) {
-    paste0("[", collisions$hidden_name[i], "](",
-           page_href(collisions$hidden_layer[i], collisions$hidden_id[i]), "), ",
-           "an ", HIDDEN_LAYER_NOUN[[collisions$hidden_layer[i]]], " ",
-           sprintf("%.2f", collisions$gap_m[i]), " m from the ",
-           HIDDEN_LAYER_NOUN[[collisions$kept_layer[i]]], " ",
-           collisions$kept_name[i])
-  }, character(1))
-  paste0("**", nrow(collisions),
-         if (nrow(collisions) == 1) " located point is not drawn" else
-           " located points are not drawn",
-         ", because at this map's maximum zoom it would fall under a pin in another ",
-         "layer and could not be clicked**: ", and_list(items),
-         ". Two pins need about ", round(collisions$needed_m[1]),
-         " m between them to be separately clickable here, and the map keeps the pin ",
-         "of the larger object, because a cluster contains the sites inside it. ",
-         "Each entry left out is linked above, and is drawn on its own layer's map.")
-}
-clickable_sentence <- paste0(
-  "Every one of the ", n_pins, " pins drawn can be clicked, at any zoom: the ",
-  "closest two sit ", floor(nearest$gap_m), " m apart, against the ",
-  round(nearest$needed_m), " m two pins need there to be separately clickable at ",
-  "this map's maximum zoom, and at the opening zoom one pixel is about 8 km, so ",
-  "most of this map's pins start out under another. ", FANNED_PINS_SENTENCE)
 ```
 
-Three of this tracker's datasets carry coordinates, and this map holds all three at once: `r n_factory_pins` AI factories, `r n_lab_pins` model developers and `r n_cluster_pins` computing clusters inside the `r n_hubs` 东数西算 hub nodes, `r n_pins` pins out of `r n_located` located points. **Colour and outline show which layer a pin belongs to, and nothing else is encoded: every pin is the same size.** Click any point for what it is, the one fact its layer leads with, and a link onward; a developer's pin lists that lab's releases, each a link to the model's own page. Use the control at the top right to show one layer at a time.
+`r n_factory_pins` AI factories, `r n_lab_pins` model developers and `r n_cluster_pins` computing clusters inside the `r n_hubs` 东数西算 hub nodes. Colour shows the layer and nothing else: every pin is the same size, because sizing them would imply a comparison the sources do not support. Click a pin for what it is and a link onward. Use the control at the top right to show one layer at a time.
 
-`r clickable_sentence` `r withheld_sentence` `r undrawn_sentence`
+Pins sit on top of each other at this zoom, because the sites really are a few hundred metres apart. `r FANNED_PINS_SENTENCE``r undrawn_sentence`
 
-**This is not the whole tracker.** Most of it has no geography to draw. A model is released rather than sited, so it reaches this map only through the developer that shipped it; an application is deployed wherever its buyer operates; a chip is sold rather than built into one place; and a policy instrument acts on a layer rather than on a spot. So `r nrow(applications)` applications, `r nrow(accelerators)` accelerators and `r nrow(policy)` policy instruments appear on no map here. Nor are the `r n_hubs` hub nodes themselves drawn, because a hub node is a designation over whole provinces and a single dot for one would put an instrument on a spot no instrument names.
+Most of the tracker has no place on a map. A model is released rather than sited, a chip is sold rather than built into one spot, and a policy instrument acts on a layer rather than on a place, so `r nrow(applications)` applications, `r nrow(accelerators)` accelerators and `r nrow(policy)` policy instruments appear here only through whoever operates them. The hub nodes are not drawn either: a hub node is a designation over whole provinces, and a single dot would put it somewhere no document places it.
 
 ```{r map, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(all_pins) > 0}
 popup_opts <- tracker_popup_options()
@@ -326,17 +294,17 @@ map %>%
   )
 ```
 
-A pin here is not always the building. Each popup's **Map point** row says what its own point is, and the [AI factories](factories.qmd), [labs](labs.qmd) and [energy](energy.qmd) pages set out where every coordinate came from.
+A pin is not always the building. Some are a district or a street a source named, and each popup says which. The [AI factories](factories.qmd), [labs](labs.qmd) and [energy](energy.qmd) pages set out where every coordinate came from.
 
 ## Compute and investment at AI factories
 
-These totals cover `r totals$count` of `r nrow(factories)` AI factories on record; cancelled and idle projects are left out. Each adds only the sites that disclose the figure, so none is an estimate for China. This tracker audits none of them. The compute totals add figures whose precision their sources almost never state, and figures at different precisions do not add, so each compute card itemises every figure in it, by site, with the precision stated or the fact that none was. The third compute card is a different kind of figure: a ceiling on what a site's halls are built to carry, which is not compute installed and is added to neither of the other two. The investment totals add only figures that cover a whole site.
+These cover the `r totals$count` of `r nrow(factories)` AI factories that are live, and add only the sites that disclose each figure. None is an estimate for China, and this tracker audits none of them: they are what operators and the press have claimed, added up. Each card itemises the sites inside it.
 
 ```{r totals, echo=FALSE, results="asis"}
 factory_summary_cards(totals, sets)
 ```
 
-The full method is on the [AI factories](factories.qmd) page.
+Compute figures rarely state their own precision, and a site's carrying capacity is not compute installed, so the three compute cards are kept apart rather than summed. The [AI factories](factories.qmd) page sets out the method.
 
 ## Model releases
 

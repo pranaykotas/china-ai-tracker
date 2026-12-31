@@ -44,17 +44,23 @@ usd_sentence <- if (totals$n_investment_usd_million + totals$n_planned_investmen
 }
 ```
 
-The totals cover `r totals$count` of `r nrow(factories)` entries. Cancelled (`r n_cancelled`) and idle (`r n_idle`) projects stay on record but are excluded, because compute that was never installed or is reported unused is not capacity. Operational figures are never added to announced or planned ones. Each total adds only the entries that disclose the figure, so it is not an estimate for all sites. None of these figures is audited by this tracker.
-
-The two compute totals add PFLOPS figures whose precision their sources almost never state, and figures at different precisions do not add: the same machine counted at FP16, BF16 and FP8 gives three different numbers. Excluding every figure with no stated precision would empty these totals rather than improve them, so the totals are kept and each one itemises below it every figure that went into it, by site, with the precision its source stated or the fact that none did. Read the composition line, not only the number.
-
-A third compute card holds carrying capacity: a ceiling on what a site's halls are built to carry, where a source publishes one. It is not compute anyone has installed, so it is never added to the two totals above it, and it sizes no circle on the map below. Money figures work the same way: only a figure that covers a whole site enters an investment total, and a figure for one build phase or one contractor's award is labelled on its entry and counted in neither.
+An AI factory here is an intelligent computing centre (智算中心) or an AI data centre: a building full of accelerators, usually with a provincial government or a state telecom operator behind it. `r nrow(factories)` are on record. These totals cover the `r totals$count` that are live, and add only the sites that disclose each figure, so none is an estimate for China.
 
 ```{r totals, echo=FALSE, results="asis"}
 factory_summary_cards(totals, sets)
 ```
 
 `r usd_sentence`
+
+::: {.callout-note collapse="true"}
+## How these totals are built, and what they are not
+
+Cancelled (`r n_cancelled`) and idle (`r n_idle`) projects stay on record but are excluded, because compute that was never installed or is reported unused is not capacity. Operational figures are never added to announced or planned ones. None of these figures is audited by this tracker: they are what operators and the press have claimed.
+
+The two compute totals add PFLOPS figures whose precision their sources almost never state, and figures at different precisions do not add — the same machine counted at FP16, BF16 and FP8 gives three different numbers. Dropping every figure with no stated precision would empty the totals rather than improve them, so each total itemises below it every figure that went into it, by site, with the precision its source stated or the fact that none did. Read the composition line, not only the number.
+
+Carrying capacity is a different kind of figure: a ceiling on what a site's halls are built to hold, where a source publishes one. Nobody has installed it, so it is never added to the two totals above and it sizes no circle on the map. Money works the same way: only a figure covering a whole site enters an investment total, and a figure for one build phase or one contractor's award is labelled on its entry and counted in neither.
+:::
 
 ## Map
 
@@ -148,9 +154,15 @@ datatable(
   escape = FALSE,
   rownames = FALSE,
   class = "display compact",
+  # Responsive collapses the columns that will not fit into a row the
+  # reader can open, instead of making a phone scroll a table sideways
+  extensions = "Responsive",
   options = list(
-    pageLength = 25, dom = "ft", scrollX = TRUE,
+    pageLength = 25, dom = "ft",
     columnDefs = list(
+      list(targets = col("Name"), responsivePriority = 1),
+      list(targets = col("Compute"), responsivePriority = 2),
+      list(targets = col("Status"), responsivePriority = 3),
       list(targets = col("Entry grade"), orderData = col("grade_rank")),
       list(targets = col("Compute"), orderData = col("flops")),
       list(targets = c(col("grade_rank"), col("flops")), visible = FALSE, searchable = FALSE)

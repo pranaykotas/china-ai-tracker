@@ -34,15 +34,19 @@ unmapped_sentence <- if (n_mapped == n_clusters) {
 }
 ```
 
-Layer one of the frame. An entry here is a national hub node of the 全国一体化算力网络 (the national integrated computing network) or a data centre cluster inside one, never an individual power plant. The megawatts drawn by a particular site live on that site's own page in the [AI factories](factories.qmd) layer, and are usually inferred.
+China decided where its computing would be built. 东数西算 — eastern data, western computing — sends the heavy processing to `r nrow(energy)` designated hub nodes in the west and north, where power is cheap and cooling is cold, and keeps latency-sensitive work near the eastern cities. This page holds those hub nodes and the data centre clusters inside them. It holds no power plants: the megawatts a particular site draws sit on its own page in the [AI factories](factories.qmd) layer, usually inferred.
 
-Each hub was approved by a reply letter from the NDRC, the Cyberspace Administration of China, MIIT and the National Energy Administration. Those letters are the source for everything on this page. They set the clusters, draw the starting-area boundary, and fix two targets: a cap on power usage effectiveness and a floor on how full the racks must be. **They state no installed capacity and no generation mix, so none is recorded here.** The four hubs approved in December 2021 carry a PUE target below 1.2; the four approved in February 2022 carry one of up to 1.25.
+Each hub was approved by a reply letter from the NDRC, the Cyberspace Administration of China, MIIT and the National Energy Administration. Those letters are the source for everything here: they set the clusters, draw the starting-area boundary, and fix two targets — a cap on power usage effectiveness and a floor on how full the racks must be. The four hubs approved in December 2021 carry a PUE target below 1.2; the four approved in February 2022, up to 1.25. **The letters state no installed capacity and no generation mix, so none is recorded here.**
 
 ## Map
 
 **The points are the clusters, not the hubs.** A national hub node is a designation over whole provinces — the Yangtze River Delta node covers Shanghai, Jiangsu, Zhejiang and Anhui — so a single dot for one would put an instrument on a spot no instrument names. What the approval letters actually site is the data centre cluster, each with a named starting area. Colour shows which hub a cluster belongs to. Click a point for its starting area and its hub's targets. `r FANNED_PINS_SENTENCE`
 
-`r unmapped_sentence` A point is still an approximation of a cluster, and often a coarse one: `r n_partial` of the `r n_mapped` drawn sit on **one of the several places** their approval letter names, because a letter typically sets a starting area at three separate counties or districts. Those pins say so, and each cluster's `precision_note` in `data/energy.yml` names the places left undrawn and how far off they are.
+::: {.callout-note collapse="true"}
+## How coarse these points are
+
+`r unmapped_sentence` A point is an approximation of a cluster, and often a coarse one: `r n_partial` of the `r n_mapped` drawn sit on **one of the several places** their approval letter names, because a letter typically sets a starting area at three separate counties or districts. Those pins say so, and each cluster's `precision_note` in `data/energy.yml` names the places left undrawn and how far off they are.
+:::
 
 ```{r map, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(mapped) > 0}
 popup <- function(c) {
@@ -93,7 +97,10 @@ datatable(
   escape = FALSE,
   rownames = FALSE,
   class = "display compact",
-  options = list(pageLength = 10, dom = "ft", scrollX = TRUE)
+  # Responsive collapses the columns that will not fit into a row the
+  # reader can open, instead of making a phone scroll a table sideways
+  extensions = "Responsive",
+  options = list(pageLength = 10, dom = "ft")
 )
 ```
 
@@ -127,6 +134,9 @@ datatable(
   escape = FALSE,
   rownames = FALSE,
   class = "display compact",
-  options = list(pageLength = 10, dom = "t", scrollX = TRUE)
+  # Responsive collapses the columns that will not fit into a row the
+  # reader can open, instead of making a phone scroll a table sideways
+  extensions = "Responsive",
+  options = list(pageLength = 10, dom = "t")
 )
 ```

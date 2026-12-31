@@ -14,9 +14,9 @@ labs <- load_labs("data/labs.yml")
 accelerators <- load_accelerators("data/accelerators.yml")
 ```
 
-One entry per release. `developer_id` joins each release to a lab, and `trained_on` joins it to an accelerator SKU where the developer named one. Most do not.
+Every model release this tracker has on record: `r nrow(models)` of them, with what each developer disclosed about weights, parameters and the hardware it was trained on. Most name no hardware at all.
 
-There is no map on this page, and there will not be one. A model is released, not sited: the only place a release has is its developer's, and putting a model on a map would invent a geography the data does not hold. The [labs map](labs.qmd#map) is where releases meet geography — each pin lists that developer's releases, every one a link back to this layer.
+There is no map here and there will not be one: a model is released, not sited, and putting one on a map would invent a geography the data does not hold. The [labs map](labs.qmd#map) is where releases meet geography.
 
 **Read the grey points as missing evidence, not as a finding.** A release with no disclosed training hardware tells you nothing about what trained it. The chart shades those points explicitly rather than leaving them out, because a timeline that showed only the disclosed runs would imply the rest were Nvidia.
 
@@ -45,10 +45,16 @@ datatable(
   escape = FALSE,
   rownames = FALSE,
   class = "display compact",
+  # Responsive collapses the columns that will not fit into a row the
+  # reader can open, instead of making a phone scroll a table sideways
+  extensions = "Responsive",
   options = list(
-    pageLength = 25, dom = "ft", scrollX = TRUE,
+    pageLength = 25, dom = "ft",
     order = list(list(col("released_on"), "desc")),
     columnDefs = list(
+      list(targets = col("Model"), responsivePriority = 1),
+      list(targets = col("Developer"), responsivePriority = 2),
+      list(targets = col("Released"), responsivePriority = 3),
       list(targets = col("Released"), orderData = col("released_on")),
       list(targets = col("Parameters"), orderData = col("params")),
       list(targets = col("Entry grade"), orderData = col("grade_rank")),
@@ -58,6 +64,8 @@ datatable(
 )
 ```
 
-Parameter counts are in billions. The entry grade is the weakest grade among an entry's weights, total parameters, training hardware and release date. The ladder, strongest first, is filing, official, operator, press, inferred.
+::: {.callout-note collapse="true"}
+## How to read this page
 
-Benchmark scores live on each release's own page and are recorded as claims, with their claimant named. This tracker runs no benchmarks and verifies none.
+Parameter counts are in billions. `developer_id` joins each release to a lab, and `trained_on` joins it to an accelerator SKU where the developer named one. An entry's grade is the weakest grade among its weights, total parameters, training hardware and release date; the ladder, strongest first, is filing, official, operator, press, inferred. Benchmark scores live on each release's own page and are recorded as claims, with their claimant named: this tracker runs no benchmarks and verifies none.
+:::

@@ -13,7 +13,7 @@ register <- load_miit_register("data/applications.yml")
 policy <- load_policy("data/policy.yml")
 ```
 
-Layer five. Almost everything published about AI in use in China is published by the organisation that built it or bought it. This page keeps the two kinds of material apart: an official count of what the state has designated, then individual deployments, each with the effect claimed for it and the strength of the evidence.
+What China's AI is actually used for. This is the thinnest layer in the tracker, and the reason is worth stating plainly: almost everything published about AI in use in China is published by the organisation that built it or bought it. The page keeps two kinds of material apart — an official count of what the state has designated, then individual deployments, each with the effect claimed for it and who claimed it.
 
 ## The MIIT Register
 
@@ -33,7 +33,10 @@ datatable(
   escape = FALSE,
   rownames = FALSE,
   class = "display compact",
-  options = list(pageLength = 10, dom = "t", scrollX = TRUE)
+  # Responsive collapses the columns that will not fit into a row the
+  # reader can open, instead of making a phone scroll a table sideways
+  extensions = "Responsive",
+  options = list(pageLength = 10, dom = "t")
 )
 ```
 
@@ -57,8 +60,11 @@ datatable(
   escape = FALSE,
   rownames = FALSE,
   class = "display compact",
+  # Responsive collapses the columns that will not fit into a row the
+  # reader can open, instead of making a phone scroll a table sideways
+  extensions = "Responsive",
   options = list(
-    pageLength = 25, dom = "ft", scrollX = TRUE,
+    pageLength = 25, dom = "ft",
     columnDefs = list(
       list(targets = col("Entry grade"), orderData = col("grade_rank")),
       list(targets = col("grade_rank"), visible = FALSE, searchable = FALSE)
@@ -95,6 +101,9 @@ datatable(
   escape = FALSE,
   rownames = FALSE,
   class = "display compact",
-  options = list(pageLength = 10, dom = "t", scrollX = TRUE)
+  # Responsive collapses the columns that will not fit into a row the
+  # reader can open, instead of making a phone scroll a table sideways
+  extensions = "Responsive",
+  options = list(pageLength = 10, dom = "t")
 )
 ```

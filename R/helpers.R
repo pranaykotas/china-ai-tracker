@@ -914,10 +914,8 @@ SPIDERFY_JS <- "function(el, x, data) {
 # described in four places drifts in three of them: this repo has already shipped
 # six sentences whose twin went stale. Change the behaviour and change this once. ----
 FANNED_PINS_SENTENCE <- paste0(
-  "Where pins sit on top of each other, clicking the stack fans it out around the ",
-  "point you clicked, with a line to each pin; click one of those for its popup, ",
-  "and click the map to put them back. Nothing moves in the data: a fanned pin is ",
-  "drawn away from its coordinate only until the stack closes."
+  "Where pins overlap, clicking the stack fans it out; click one of them for its ",
+  "popup, and click the map to put them back."
 )
 
 # ---- The popup options every map uses. maxHeight makes a long popup scroll inside
