@@ -551,13 +551,19 @@ total_basis_html <- function(rows, value, prefix) {
 
 # ---- Map circle radius from claimed compute. Scaled to the largest site that is
 # not cancelled, so a cancelled announcement cannot shrink every built one.
-# Cancelled sites get a fixed ring; an undisclosed figure the smallest circle. ----
+# Cancelled sites get a fixed ring; an undisclosed figure the smallest circle.
+# The three numbers come from config/map-geometry.yml, read below, which is also
+# where the validator gets the 22 px ceiling it holds factory pairs to. ----
 marker_radius <- function(flops, status) {
+  base <- FACTORY_MARKER_RADIUS_PX[["base"]]
+  scale <- FACTORY_MARKER_RADIUS_PX[["scale"]]
   live <- flops[status != "Cancelled" & !is.na(flops)]
-  radius <- rep(6, length(flops))
+  radius <- rep(base, length(flops))
   known <- status != "Cancelled" & !is.na(flops)
-  if (length(live) > 0 && max(live) > 0) radius[known] <- 6 + 16 * sqrt(flops[known] / max(live))
-  radius[status == "Cancelled"] <- 12
+  if (length(live) > 0 && max(live) > 0) {
+    radius[known] <- base + scale * sqrt(flops[known] / max(live))
+  }
+  radius[status == "Cancelled"] <- FACTORY_MARKER_RADIUS_PX[["cancelled"]]
   radius
 }
 
@@ -611,12 +617,85 @@ location_point_text <- function(precision) {
 # what a pin is. Both live here so that the next fix is made once.
 
 # ---- The zoom ceiling, and the geometry that follows from it.
-# Mirrored in scripts/validate_data.py (MAP_MAX_ZOOM, MARKER_RADIUS_PX, and the Web
-# Mercator constants); tests/testthat/test-index-map.R fails if the two drift apart.
-MAP_MAX_ZOOM <- 16
-LANDING_MARKER_RADIUS_PX <- 7
-EARTH_CIRCUMFERENCE_M <- 40075016.686
-TILE_SIZE_PX <- 256
+#
+# These numbers are not written here. They are read from config/map-geometry.yml,
+# which scripts/validate_data.py reads too, so the renderer and the validator cannot
+# hold different ideas of how big a pin is or how far it can be zoomed. They used to
+# be written twice, once in each language, with a test that grepped one file for the
+# other's values: that proved they matched, it did not stop them diverging.
+#
+# There is no fallback. A missing or malformed file stops the build here, because a
+# default would be the two-sources problem in its worst form — the validator quietly
+# passing maps the renderer cannot draw clickably.
+
+# The config file lives beside this one in the repo, not beside the caller's working
+# directory: helpers.R is sourced from the repo root by the page generators and from
+# tests/testthat by the test suite, and both must find the same file.
+map_config_path <- function(name = "map-geometry.yml") {
+  here <- NULL
+  for (i in seq_len(sys.nframe())) {
+    ofile <- sys.frame(i)$ofile
+    if (!is.null(ofile)) here <- dirname(normalizePath(ofile))
+  }
+  if (is.null(here)) {
+    stop("R/helpers.R cannot locate itself, so it cannot find config/", name,
+         ". Load it with source(\"R/helpers.R\").")
+  }
+  # Deliberately no second candidate relative to the working directory: a fallback
+  # would let a consumer run against a different file from the one beside it, which
+  # is the divergence config/map-geometry.yml exists to end.
+  path <- file.path(here, "..", "config", name)
+  if (!file.exists(path)) {
+    stop("Map geometry config not found at ", path,
+         ". R/helpers.R will not guess the map's dimensions; restore config/", name, ".")
+  }
+  normalizePath(path)
+}
+
+# Read it, and refuse anything that is not the full set of numbers. A partial file
+# is as dangerous as a missing one: it would leave one side of the geometry stale.
+read_map_geometry <- function(path = map_config_path()) {
+  cfg <- yaml::read_yaml(path)
+  need <- list(c("zoom", "min"), c("zoom", "max"),
+               c("web_mercator", "tile_size_px"), c("web_mercator", "earth_circumference_m"),
+               c("marker_radius_px", "labs"), c("marker_radius_px", "energy"),
+               c("marker_radius_px", "landing"),
+               c("factory_marker_radius_px", "base"),
+               c("factory_marker_radius_px", "scale"),
+               c("factory_marker_radius_px", "cancelled"))
+  for (keys in need) {
+    value <- tryCatch(cfg[[keys[1]]][[keys[2]]], error = function(e) NULL)
+    if (!is.numeric(value) || length(value) != 1 || is.na(value) || value <= 0) {
+      stop(path, " is malformed: ", paste(keys, collapse = "."),
+           " must be a single positive number.")
+    }
+  }
+  cfg
+}
+
+MAP_GEOMETRY <- read_map_geometry()
+MAP_MIN_ZOOM <- MAP_GEOMETRY$zoom$min
+MAP_MAX_ZOOM <- MAP_GEOMETRY$zoom$max
+EARTH_CIRCUMFERENCE_M <- MAP_GEOMETRY$web_mercator$earth_circumference_m
+TILE_SIZE_PX <- MAP_GEOMETRY$web_mercator$tile_size_px
+FACTORY_MARKER_RADIUS_PX <- unlist(MAP_GEOMETRY$factory_marker_radius_px)
+
+# The radius one map draws. The three map pages call this rather than writing a
+# number into the leaflet call, so the figure the validator holds their coordinates
+# to is the figure the page draws. `factories` is the largest circle its scale can
+# reach, which is what a pair of factory pins has to clear.
+map_radius_px <- function(layer) {
+  if (identical(layer, "factories")) {
+    return(unname(FACTORY_MARKER_RADIUS_PX[["base"]] + FACTORY_MARKER_RADIUS_PX[["scale"]]))
+  }
+  radius <- MAP_GEOMETRY$marker_radius_px[[layer]]
+  if (is.null(radius)) {
+    stop("No marker radius for map layer '", layer, "' in config/map-geometry.yml.")
+  }
+  radius
+}
+
+LANDING_MARKER_RADIUS_PX <- map_radius_px("landing")
 
 # Ground distance one screen pixel covers at this latitude and zoom.
 metres_per_pixel <- function(lat, zoom = MAP_MAX_ZOOM) {
@@ -644,7 +723,7 @@ great_circle_m <- function(lat1, lon1, lat2, lon2) {
 # as one dot and the pin underneath cannot be clicked. 16 is roughly 2 m to the
 # pixel. The bounds are mainland China; the boundary layer is the China polygon
 # clipped of India's officially claimed territory (see add_boundary_layers). ----
-tracker_map <- function(min_zoom = 3, max_zoom = MAP_MAX_ZOOM) {
+tracker_map <- function(min_zoom = MAP_MIN_ZOOM, max_zoom = MAP_MAX_ZOOM) {
   leaflet::leaflet(options = leaflet::leafletOptions(minZoom = min_zoom, maxZoom = max_zoom)) %>%
     leaflet::addProviderTiles(leaflet::providers$Esri.WorldGrayCanvas) %>%
     leaflet::fitBounds(lng1 = 73, lat1 = 18, lng2 = 135, lat2 = 53) %>%

@@ -280,7 +280,7 @@ map <- tracker_map()
 # one is drawn on top of it rather than under it.
 if (nrow(cluster_pins) > 0) {
   map <- map %>% addCircleMarkers(
-    data = cluster_pins, lng = ~lon, lat = ~lat, radius = 7,
+    data = cluster_pins, lng = ~lon, lat = ~lat, radius = map_radius_px("landing"),
     # Leaflet's default stroke opacity is 0.5, which on a dashed outline over a grey
     # basemap is the faintest mark on the page and easy to miss on a phone. A pin
     # that is clickable but hard to see fails the same reader a hidden pin does, so
@@ -294,7 +294,7 @@ if (nrow(cluster_pins) > 0) {
 }
 if (nrow(factory_pins) > 0) {
   map <- map %>% addCircleMarkers(
-    data = factory_pins, lng = ~lon, lat = ~lat, radius = 7,
+    data = factory_pins, lng = ~lon, lat = ~lat, radius = map_radius_px("landing"),
     color = map_layer_color("factories"), fillColor = map_layer_color("factories"),
     fillOpacity = 0.85, weight = 1.5, opacity = 1,
     popup = ~popup, popupOptions = popup_opts, label = ~name_en,
@@ -303,7 +303,7 @@ if (nrow(factory_pins) > 0) {
 }
 if (nrow(lab_pins) > 0) {
   map <- map %>% addCircleMarkers(
-    data = lab_pins, lng = ~lon, lat = ~lat, radius = 7,
+    data = lab_pins, lng = ~lon, lat = ~lat, radius = map_radius_px("landing"),
     color = map_layer_color("labs"), fillColor = "#ffffff", fillOpacity = 0.95,
     weight = 3, opacity = 1,
     popup = ~popup, popupOptions = popup_opts, label = ~name_en,

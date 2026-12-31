@@ -298,7 +298,8 @@ test_that("every benchmark claim in the dataset names its claimant and is graded
 generate_pages <- function() {
   dir <- tempfile("site")
   dir.create(dir)
-  file.copy(testthat::test_path(c("../../R", "../../data")), dir, recursive = TRUE)
+  file.copy(testthat::test_path(c("../../R", "../../data", "../../config")), dir,
+            recursive = TRUE)
   old <- setwd(dir); on.exit(setwd(old))
   for (script in c("R/generate_lab_pages.R", "R/generate_model_pages.R")) {
     utils::capture.output(sys.source(script, envir = new.env()))
@@ -385,7 +386,8 @@ test_that("a note on a graded fact travels with the figure onto the page", {
 test_that("an inferred money figure carries its derivation onto the lab page", {
   dir <- tempfile("site")
   dir.create(dir)
-  file.copy(testthat::test_path(c("../../R", "../../data")), dir, recursive = TRUE)
+  file.copy(testthat::test_path(c("../../R", "../../data", "../../config")), dir,
+            recursive = TRUE)
   old <- setwd(dir); on.exit(setwd(old))
   writeLines(c(
     "labs:",
@@ -476,7 +478,7 @@ test_that("a generated page keeps the entered headline when a stat disagrees", {
   root <- normalizePath(testthat::test_path("../.."))
   work <- tempfile("site")
   dir.create(work)
-  file.copy(file.path(root, c("R", "data")), work, recursive = TRUE)
+  file.copy(file.path(root, c("R", "data", "config")), work, recursive = TRUE)
   stats <- yaml::read_yaml(file.path(work, "data/model_stats.yml"))
   stats$models[["deepseek-v3"]]$epoch$parameters <- 700e9
   yaml::write_yaml(stats, file.path(work, "data/model_stats.yml"))

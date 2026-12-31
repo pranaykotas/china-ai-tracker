@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 import requests
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -1520,3 +1521,44 @@ def test_colliding_pairs_reports_the_gap_and_what_was_needed():
     name_a, name_b, gap, needed = pairs[0]
     assert (name_a, name_b) == ("a", "b")
     assert gap < needed
+
+
+# ---- The map's dimensions come from config/map-geometry.yml, never from here ----
+
+
+def test_the_geometry_is_the_file_s_and_not_a_literal():
+    cfg = yaml.safe_load(vd.MAP_GEOMETRY_PATH.read_text(encoding="utf-8"))
+    assert vd.MAP_MAX_ZOOM == cfg["zoom"]["max"]
+    assert vd.TILE_SIZE_PX == cfg["web_mercator"]["tile_size_px"]
+    assert vd.EARTH_CIRCUMFERENCE_M == cfg["web_mercator"]["earth_circumference_m"]
+    assert vd.MARKER_RADIUS_PX["landing"] == cfg["marker_radius_px"]["landing"]
+    # The factories figure is the largest circle its scale reaches, derived here and
+    # in marker_radius() in R/helpers.R from the same two numbers
+    assert vd.MARKER_RADIUS_PX["factories"] == (cfg["factory_marker_radius_px"]["base"]
+                                                + cfg["factory_marker_radius_px"]["scale"])
+
+
+def test_a_changed_config_changes_the_geometry_the_validator_reports(tmp_path):
+    cfg = yaml.safe_load(vd.MAP_GEOMETRY_PATH.read_text(encoding="utf-8"))
+    cfg["zoom"]["max"] = 14
+    cfg["marker_radius_px"]["landing"] = 9
+    path = tmp_path / "map-geometry.yml"
+    path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
+    # Confirm the tamper landed before believing what the reader reports
+    assert yaml.safe_load(path.read_text(encoding="utf-8"))["zoom"]["max"] == 14
+    reread = vd._read_map_geometry(path)
+    assert reread["zoom"]["max"] == 14
+    assert reread["marker_radius_px"]["landing"] == 9
+
+
+@pytest.mark.parametrize("contents", [None, "zoom:\n  max: 16\n", "{{not yaml",
+                                      "- a list\n"])
+def test_an_unusable_config_stops_the_validator_rather_than_defaulting(tmp_path, contents):
+    # A silent fallback would be the two-sources problem at its worst: the validator
+    # checking a different map from the one the renderer draws.
+    path = tmp_path / "map-geometry.yml"
+    if contents is not None:
+        path.write_text(contents, encoding="utf-8")
+    assert path.exists() is (contents is not None)
+    with pytest.raises(SystemExit):
+        vd._read_map_geometry(path)

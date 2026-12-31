@@ -154,7 +154,8 @@ test_that("cancelled sites do not shrink the circles of built ones", {
 generate_pages <- function() {
   dir <- tempfile("site")
   dir.create(dir)
-  file.copy(testthat::test_path(c("../../R", "../../data")), dir, recursive = TRUE)
+  file.copy(testthat::test_path(c("../../R", "../../data", "../../config")), dir,
+            recursive = TRUE)
   old <- setwd(dir); on.exit(setwd(old))
   utils::capture.output(sys.source("R/generate_factory_pages.R", envir = new.env()))
   files <- list.files("factories", full.names = TRUE)

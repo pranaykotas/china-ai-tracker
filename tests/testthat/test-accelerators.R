@@ -53,7 +53,8 @@ test_that("the Ascend 950DT carries operator specs over a press foundry and no d
 generate_accelerators <- function(models = NULL) {
   dir <- tempfile("site")
   dir.create(dir)
-  file.copy(testthat::test_path(c("../../R", "../../data")), dir, recursive = TRUE)
+  file.copy(testthat::test_path(c("../../R", "../../data", "../../config")), dir,
+            recursive = TRUE)
   if (!is.null(models)) writeLines(models, file.path(dir, "data", "models.yml"), useBytes = TRUE)
   old <- setwd(dir); on.exit(setwd(old))
   utils::capture.output(sys.source("R/generate_accelerator_pages.R", envir = new.env()))

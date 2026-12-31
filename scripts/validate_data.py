@@ -263,22 +263,62 @@ def check_location_precision(label: str, loc: dict | None) -> None:
 # which is a question about metres and pixels, not about decimal places. Exact
 # equality is the zero-distance special case of that, not the rule.
 #
+# The numbers below are not written here. config/map-geometry.yml holds them, and
+# R/helpers.R reads the same file, so the validator and the renderer cannot hold
+# different ideas of how big a pin is or how far the map zooms. They were written
+# twice, once per language, with a test that grepped this file for R's values: that
+# proved they matched, it did not stop them diverging. There is no fallback default
+# — a missing or malformed file stops the validator, because quietly checking a
+# different map from the one the site draws is the failure this guard exists to stop.
+MAP_GEOMETRY_PATH = Path(__file__).resolve().parent.parent / "config/map-geometry.yml"
+
+
+def _read_map_geometry(path: Path = MAP_GEOMETRY_PATH) -> dict:
+    """Load the map's dimensions, or stop. A partial file is as bad as none."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            cfg = yaml.safe_load(fh)
+    except FileNotFoundError:
+        raise SystemExit(
+            f"Map geometry config not found at {path}. scripts/validate_data.py will "
+            "not guess the map's dimensions; restore config/map-geometry.yml.")
+    except yaml.YAMLError as exc:
+        raise SystemExit(f"{path} is not valid YAML: {exc}")
+    if not isinstance(cfg, dict):
+        raise SystemExit(f"{path} is malformed: expected a mapping at the top level.")
+    for section, key in (("zoom", "min"), ("zoom", "max"),
+                         ("web_mercator", "tile_size_px"),
+                         ("web_mercator", "earth_circumference_m"),
+                         ("marker_radius_px", "labs"),
+                         ("marker_radius_px", "energy"),
+                         ("marker_radius_px", "landing"),
+                         ("factory_marker_radius_px", "base"),
+                         ("factory_marker_radius_px", "scale"),
+                         ("factory_marker_radius_px", "cancelled")):
+        value = (cfg.get(section) or {}).get(key) if isinstance(cfg.get(section), dict) else None
+        if not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
+            raise SystemExit(f"{path} is malformed: {section}.{key} must be a single "
+                             "positive number.")
+    return cfg
+
+
+MAP_GEOMETRY = _read_map_geometry()
 # Web Mercator resolution, which is what Leaflet draws in: the equatorial
 # circumference over one tile's pixels, narrowed by latitude.
-EARTH_CIRCUMFERENCE_M = 40075016.686
-TILE_SIZE_PX = 256
-# Must match tracker_map()'s ceiling in R/helpers.R; tests/testthat/test-index-map.R
-# fails if the two drift apart.
-MAP_MAX_ZOOM = 16
+EARTH_CIRCUMFERENCE_M = MAP_GEOMETRY["web_mercator"]["earth_circumference_m"]
+TILE_SIZE_PX = MAP_GEOMETRY["web_mercator"]["tile_size_px"]
+# tracker_map()'s ceiling in R/helpers.R, from the same file.
+MAP_MAX_ZOOM = MAP_GEOMETRY["zoom"]["max"]
 # The radius each map draws, in pixels. Two circles are separately clickable only
 # where their centres are further apart than the sum of their radii, so a map that
-# draws bigger circles needs more metres between two correct coordinates. The
-# factories map sizes its circles by claimed compute and tops out at 6 + 16 = 22 px
-# (marker_radius in R/helpers.R), which is the figure its pairs are held to, because
-# either entry in a pair may be the largest site on the map. The labs and energy maps
-# draw a fixed 8, the landing map a fixed 7.
-# Query: grep -n 'radius = ' *.qmd and marker_radius() in R/helpers.R
-MARKER_RADIUS_PX = {"factories": 22, "labs": 8, "energy": 8, "landing": 7}
+# draws bigger circles needs more metres between two correct coordinates. The labs,
+# energy and landing maps draw a fixed circle, which their pages take from the same
+# config through map_radius_px(). The factories map sizes its circles by claimed
+# compute, so the figure its pairs are held to is the largest its scale can reach —
+# base + scale — because either entry in a pair may be the largest site on the map.
+MARKER_RADIUS_PX = dict(MAP_GEOMETRY["marker_radius_px"])
+MARKER_RADIUS_PX["factories"] = (MAP_GEOMETRY["factory_marker_radius_px"]["base"]
+                                 + MAP_GEOMETRY["factory_marker_radius_px"]["scale"])
 # A caller that names no map gets the largest radius any map draws, so forgetting the
 # argument is conservative rather than permissive.
 DEFAULT_RADIUS_PX = max(MARKER_RADIUS_PX.values())

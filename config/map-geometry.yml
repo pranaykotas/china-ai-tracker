@@ -1,0 +1,51 @@
+# map-geometry.yml — the dimensions of every map this site draws.
+#
+# THE ONE PLACE THESE NUMBERS LIVE. The renderer (R/helpers.R, and the three map
+# pages through map_radius_px()) and the validator (scripts/validate_data.py) both
+# read this file and nothing else. Change a number here and both follow; neither
+# carries a fallback default, so a missing or malformed file stops the build rather
+# than letting the two sides draw and check different maps.
+#
+# They have to agree exactly. The validator refuses a coordinate pair the renderer
+# could not draw clickably: two circles are separately clickable only where their
+# centres are further apart than the sum of their radii, and how many metres that is
+# depends on the zoom ceiling, the radius, and the Web Mercator constants below. A
+# validator working from a smaller radius or a lower ceiling passes a map with a pin
+# drawn over another, which is a pin nobody can reach at any zoom.
+#
+# YAML, not JSON, because every number here needs the paragraph that says why it is
+# that number, and JSON cannot carry one. It sits in config/ rather than data/
+# because data/ is the tracker's published dataset about China, licensed CC BY; this
+# is a property of the website that draws it.
+
+zoom:
+  # The floor is mainland China in one view. The ceiling is the live defect the
+  # collision guard was built around: maxZoom was 10 on the factories map, about
+  # 130 m to the pixel, at which two correct coordinates 300 m apart render as one
+  # dot and the pin underneath cannot be clicked. 16 is roughly 2 m to the pixel.
+  min: 3
+  max: 16
+
+web_mercator:
+  # What Leaflet draws in: the equatorial circumference over one tile's pixels,
+  # narrowed by latitude. EARTH_CIRCUMFERENCE_M also gives the sphere radius the
+  # great-circle distance uses, so the guard measures in the same geometry it draws.
+  tile_size_px: 256
+  earth_circumference_m: 40075016.686
+
+# The radius each map draws its circles at, in pixels. A map that draws bigger
+# circles needs more metres between two correct coordinates.
+marker_radius_px:
+  labs: 8      # labs.qmd: a fixed pin; nothing about a developer is sized
+  energy: 8    # energy.qmd: a fixed pin coloured by hub
+  landing: 7   # index.qmd: a fixed pin encoding only which layer it belongs to
+
+# factories.qmd sizes its circles by claimed compute, so its radius is a scale
+# rather than one number. The largest circle any factories pin can reach is
+# base + scale, and that is the figure a factories pair is held to, because either
+# entry in a pair may be the largest site on the map. Deriving it here rather than
+# writing 22 down keeps the scale and the figure the validator uses from drifting.
+factory_marker_radius_px:
+  base: 6        # an undisclosed figure, and the floor of the scale
+  scale: 16      # added in full at the largest site that is not cancelled
+  cancelled: 12  # a fixed ring; a cancelled announcement sizes nothing

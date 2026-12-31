@@ -72,8 +72,12 @@ test_that("nothing on the landing map is sized", {
   # Size would otherwise mean claimed compute on 13 pins and nothing on the other 22
   marks <- grep("radius = ", index_qmd, value = TRUE)
   expect_equal(length(marks), 3)
-  expect_true(all(grepl("radius = 7", marks, fixed = TRUE)))
+  # Every mark takes the one landing radius from config/map-geometry.yml, which is
+  # the radius the validator holds these coordinates to. A literal here could drift
+  # from that file without any test noticing.
+  expect_true(all(grepl('radius = map_radius_px("landing")', marks, fixed = TRUE)))
   expect_false(any(grepl("marker_radius", index_qmd, fixed = TRUE)))
+  expect_equal(map_radius_px("landing"), LANDING_MARKER_RADIUS_PX)
 })
 
 test_that("each of the three popups says what its pin is and which layer it is on", {
@@ -96,14 +100,111 @@ test_that("the pixel geometry matches scripts/validate_data.py and Leaflet", {
   expect_equal(metres_per_pixel(0, 15), 2 * metres_per_pixel(0, 16))
   # Both circles are radius_px, so the centres must clear the sum of the two radii
   expect_equal(min_pin_separation_m(0, 7), 14 * metres_per_pixel(0))
-  # The constants are duplicated in the validator, which is the only place they can
-  # drift: this reads that file rather than trusting the comment saying they match
-  py <- readLines(testthat::test_path("../../scripts/validate_data.py"))
-  expect_true(any(grepl(paste0("^MAP_MAX_ZOOM = ", MAP_MAX_ZOOM, "$"), py)))
-  expect_true(any(grepl("^TILE_SIZE_PX = 256$", py)))
-  expect_true(any(grepl("^EARTH_CIRCUMFERENCE_M = 40075016.686$", py)))
-  expect_true(any(grepl(paste0('"landing": ', LANDING_MARKER_RADIUS_PX), py,
-                        fixed = TRUE)))
+  # The geometry the renderer uses is the geometry the file holds, not a literal
+  cfg <- yaml::read_yaml(testthat::test_path("../../config/map-geometry.yml"))
+  expect_equal(MAP_MAX_ZOOM, cfg$zoom$max)
+  expect_equal(TILE_SIZE_PX, cfg$web_mercator$tile_size_px)
+  expect_equal(EARTH_CIRCUMFERENCE_M, cfg$web_mercator$earth_circumference_m)
+  expect_equal(map_radius_px("landing"), cfg$marker_radius_px$landing)
+  expect_equal(map_radius_px("factories"),
+               cfg$factory_marker_radius_px$base + cfg$factory_marker_radius_px$scale)
+})
+
+# ---- Both consumers read config/map-geometry.yml, and neither remembers it ----
+#
+# This replaces a test that grepped scripts/validate_data.py for the values written
+# in R/helpers.R. That test could only prove the two copies matched; it could not
+# stop them diverging, and it would have gone on passing against a stale expectation
+# if both copies were changed and the expectation was not.
+#
+# The test below changes the file instead. It builds a scratch tree holding nothing
+# but a tampered config and a copy of each consumer, runs each consumer there, and
+# requires both to report the tampered geometry. A consumer that stopped reading the
+# file — a literal 16 put back into either language — reports 16 and fails here.
+test_that("changing config/map-geometry.yml changes what both consumers report", {
+  root <- normalizePath(testthat::test_path("../.."))
+  scratch <- tempfile("map-geometry-")
+  for (d in c("config", "R", "scripts")) dir.create(file.path(scratch, d), recursive = TRUE)
+
+  cfg <- yaml::read_yaml(file.path(root, "config", "map-geometry.yml"))
+  cfg$zoom$max <- 14
+  cfg$marker_radius_px$landing <- 9
+  cfg$factory_marker_radius_px$base <- 5
+  cfg$factory_marker_radius_px$scale <- 12
+  tampered <- file.path(scratch, "config", "map-geometry.yml")
+  yaml::write_yaml(cfg, tampered)
+  # Confirm the tamper landed before believing anything the consumers report: a
+  # tamper that silently failed to write would make a hardcoded consumer look right.
+  back <- yaml::read_yaml(tampered)
+  expect_equal(back$zoom$max, 14)
+  expect_equal(back$marker_radius_px$landing, 9)
+  expect_false(identical(back$factory_marker_radius_px$base,
+                         MAP_GEOMETRY$factory_marker_radius_px$base))
+
+  expect_true(file.copy(file.path(root, "R", "helpers.R"),
+                        file.path(scratch, "R", "helpers.R")))
+  expect_true(file.copy(file.path(root, "scripts", "validate_data.py"),
+                        file.path(scratch, "scripts", "validate_data.py")))
+
+  # The renderer: sourced from the scratch tree, it must find the scratch config
+  probe_r <- file.path(scratch, "probe.R")
+  writeLines(c(sprintf('source("%s")', file.path(scratch, "R", "helpers.R")),
+               'cat(MAP_MAX_ZOOM, map_radius_px("landing"), map_radius_px("factories"))'),
+             probe_r)
+  r_said <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
+                                     shQuote(probe_r), stdout = TRUE, stderr = FALSE))
+  # yaml::write_yaml writes R numerics as 14.0, which Python reads as a float, so
+  # the comparison is numeric rather than a string match on the printed form
+  expect_equal(as.numeric(strsplit(trimws(tail(r_said, 1)), " +")[[1]]), c(14, 9, 17))
+
+  # The validator: imported from the scratch tree, same config, same three numbers
+  python <- file.path(root, ".venv", "bin", "python")
+  if (!file.exists(python)) python <- unname(Sys.which("python3"))
+  skip_if(python == "", "no Python interpreter to run the validator with")
+  probe_py <- file.path(scratch, "probe.py")
+  writeLines(c("import sys",
+               sprintf('sys.path.insert(0, "%s")', file.path(scratch, "scripts")),
+               "import validate_data as v",
+               paste0('print(v.MAP_MAX_ZOOM, v.MARKER_RADIUS_PX["landing"], ',
+                      'v.MARKER_RADIUS_PX["factories"])')),
+             probe_py)
+  py_said <- suppressWarnings(system2(python, shQuote(probe_py), stdout = TRUE,
+                                      stderr = TRUE))
+  expect_equal(as.numeric(strsplit(trimws(tail(py_said, 1)), " +")[[1]]), c(14, 9, 17))
+})
+
+test_that("neither consumer falls back to a default when the config is unusable", {
+  root <- normalizePath(testthat::test_path("../.."))
+  python <- file.path(root, ".venv", "bin", "python")
+  if (!file.exists(python)) python <- unname(Sys.which("python3"))
+
+  for (contents in list(NULL, "zoom:\n  max: 16\n", "{{not yaml")) {
+    scratch <- tempfile("map-geometry-broken-")
+    for (d in c("config", "R", "scripts")) dir.create(file.path(scratch, d), recursive = TRUE)
+    file.copy(file.path(root, "R", "helpers.R"), file.path(scratch, "R", "helpers.R"))
+    file.copy(file.path(root, "scripts", "validate_data.py"),
+              file.path(scratch, "scripts", "validate_data.py"))
+    target <- file.path(scratch, "config", "map-geometry.yml")
+    if (!is.null(contents)) writeLines(contents, target)
+    expect_equal(file.exists(target), !is.null(contents))
+
+    probe_r <- file.path(scratch, "probe.R")
+    writeLines(c(sprintf('source("%s")', file.path(scratch, "R", "helpers.R")),
+                 "cat(MAP_MAX_ZOOM)"), probe_r)
+    status <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
+                                       shQuote(probe_r), stdout = FALSE, stderr = FALSE))
+    expect_gt(status, 0)
+
+    if (python != "") {
+      probe_py <- file.path(scratch, "probe.py")
+      writeLines(c("import sys",
+                   sprintf('sys.path.insert(0, "%s")', file.path(scratch, "scripts")),
+                   "import validate_data as v", "print(v.MAP_MAX_ZOOM)"), probe_py)
+      status <- suppressWarnings(system2(python, shQuote(probe_py), stdout = FALSE,
+                                         stderr = FALSE))
+      expect_gt(status, 0)
+    }
+  }
 })
 
 test_that("two pins collide when the map cannot separate them, not when the numbers match", {

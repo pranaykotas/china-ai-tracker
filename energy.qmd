@@ -67,7 +67,7 @@ mapped$color <- unname(vapply(mapped$hub_id, hub_color, character(1), USE.NAMES 
 hubs_drawn <- energy[energy$id %in% mapped$hub_id, ]
 tracker_map() %>%
   addCircleMarkers(
-    data = mapped, lng = ~lon, lat = ~lat, radius = 8,
+    data = mapped, lng = ~lon, lat = ~lat, radius = map_radius_px("energy"),
     color = ~color, fillColor = ~color, fillOpacity = 0.8, weight = 1.5,
     popup = ~popup, popupOptions = tracker_popup_options(), label = ~name_en
   ) %>%

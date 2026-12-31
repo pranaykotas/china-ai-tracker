@@ -51,6 +51,14 @@ Do not use Wikipedia, Baidu Baike, Zhihu, 网易号 or 搜狐号 reposts, or con
 5. Commit the data, the pages and the cards. Then run `scripts/check_generated_pages.sh`, which confirms that nothing is stale. The same check runs on every pull request.
 6. Open a pull request saying what changed, against which source, at which grade.
 
+A coordinate that the validator rejects as too close to another is a question about
+the map's dimensions, which live in one place: `config/map-geometry.yml` holds the
+zoom ceiling, the Web Mercator constants and the radius each map draws its pins at.
+Both the renderer (`R/helpers.R`, and the map pages through `map_radius_px()`) and
+the validator (`scripts/validate_data.py`) read that file and carry no defaults, so
+changing a number there changes what is drawn and what is checked together. Never
+nudge a coordinate to clear the check.
+
 ## Licence
 
 Data contributions are published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Figures drawn from Epoch AI remain Epoch AI's, under CC BY 4.0, and are cited in its own wording:
