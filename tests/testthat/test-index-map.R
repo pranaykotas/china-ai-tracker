@@ -117,92 +117,166 @@ test_that("the pixel geometry matches scripts/validate_data.py and Leaflet", {
 # stop them diverging, and it would have gone on passing against a stale expectation
 # if both copies were changed and the expectation was not.
 #
-# The test below changes the file instead. It builds a scratch tree holding nothing
-# but a tampered config and a copy of each consumer, runs each consumer there, and
-# requires both to report the tampered geometry. A consumer that stopped reading the
-# file — a literal 16 put back into either language — reports 16 and fails here.
+# The tests below change the file instead. They build a scratch tree holding nothing
+# but a tampered or broken config and a copy of each consumer, run each consumer
+# there, and require it to report the tampered geometry or to stop. A consumer that
+# stopped reading the file — a literal 16 put back into either language — reports 16
+# and fails here.
+
+# How a probe reports: one line, sentinel first. Reading the last line of a merged
+# stdout+stderr stream was the first version's defect and it broke in CI, where the
+# R job's Python had no `requests` and `import validate_data` printed a traceback:
+# "ModuleNotFoundError: No module named 'requests'" is five tokens, so the test
+# reported a length mismatch rather than a probe that never ran. The streams are
+# kept apart, the line is selected by its sentinel rather than by position, and a
+# probe that did not run fails saying so, with everything both streams said.
+PROBE_SENTINEL <- "MAPGEO"
+
+run_probe <- function(command, script, label) {
+  err_file <- tempfile("probe-stderr-")
+  out <- suppressWarnings(system2(command, shQuote(script), stdout = TRUE,
+                                  stderr = err_file))
+  status <- attr(out, "status")
+  said <- if (file.exists(err_file)) readLines(err_file, warn = FALSE) else character(0)
+  list(status = if (is.null(status)) 0L else as.integer(status),
+       stdout = out, stderr = said,
+       context = paste0("\n", label, " exited ", if (is.null(status)) 0L else status,
+                        "\n--- stdout ---\n", paste(out, collapse = "\n"),
+                        "\n--- stderr ---\n", paste(said, collapse = "\n")))
+}
+
+# The numbers a probe reported, or a failure that says why there are none. A probe
+# that errored must not be able to look like a mismatch, and must never look like a
+# pass: every path out of here either returns numbers or calls fail().
+probe_numbers <- function(command, script, label) {
+  probe <- run_probe(command, script, label)
+  if (probe$status != 0L) {
+    testthat::fail(paste0("the ", label, " probe did not run at all.", probe$context))
+    return(invisible(NULL))
+  }
+  hit <- grep(paste0("^", PROBE_SENTINEL, " "), probe$stdout, value = TRUE)
+  if (length(hit) != 1) {
+    testthat::fail(paste0("the ", label, " probe printed no single ", PROBE_SENTINEL,
+                          " line.", probe$context))
+    return(invisible(NULL))
+  }
+  numbers <- suppressWarnings(
+    as.numeric(strsplit(trimws(sub(paste0("^", PROBE_SENTINEL, " "), "", hit)), " +")[[1]]))
+  if (anyNA(numbers)) {
+    testthat::fail(paste0("the ", label, " probe printed something that is not a row of ",
+                          "numbers.", probe$context))
+    return(invisible(NULL))
+  }
+  numbers
+}
+
+# Which Python runs the validator. Locally that is the repo venv; in CI the workflow
+# installs one. A missing interpreter in CI is a broken job, not a reason to skip the
+# only test that proves both consumers read the config — a guard that skips is a
+# guard that has stopped guarding, and the whole point of this one is that the two
+# sides cannot drift unnoticed. Outside CI, on a machine with no Python at all, it
+# skips rather than failing work that has nothing to do with Python.
+probe_python <- function(root) {
+  python <- file.path(root, ".venv", "bin", "python")
+  if (!file.exists(python)) python <- unname(Sys.which("python3"))
+  if (python == "") {
+    if (nzchar(Sys.getenv("CI"))) {
+      testthat::fail(paste("no .venv/bin/python and no python3 on PATH, in CI, where",
+                           "the workflow installs Python: the validator half of this",
+                           "guard cannot run and must not be skipped"))
+    }
+    testthat::skip("no Python interpreter to run the validator with")
+  }
+  python
+}
+
+write_python_probe <- function(scratch, body) {
+  path <- file.path(scratch, "probe.py")
+  writeLines(c("import sys",
+               sprintf('sys.path.insert(0, "%s")', file.path(scratch, "scripts")),
+               "import validate_data as v", body), path)
+  path
+}
+
+write_r_probe <- function(scratch, body) {
+  path <- file.path(scratch, "probe.R")
+  writeLines(c(sprintf('source("%s")', file.path(scratch, "R", "helpers.R")), body), path)
+  path
+}
+
+# A scratch tree with a copy of each consumer and whatever config is given
+scratch_tree <- function(root, prefix, config = NULL) {
+  scratch <- tempfile(prefix)
+  for (d in c("config", "R", "scripts")) dir.create(file.path(scratch, d), recursive = TRUE)
+  expect_true(file.copy(file.path(root, "R", "helpers.R"),
+                        file.path(scratch, "R", "helpers.R")))
+  expect_true(file.copy(file.path(root, "scripts", "validate_data.py"),
+                        file.path(scratch, "scripts", "validate_data.py")))
+  target <- file.path(scratch, "config", "map-geometry.yml")
+  if (is.list(config)) yaml::write_yaml(config, target)
+  if (is.character(config)) writeLines(config, target)
+  scratch
+}
+
 test_that("changing config/map-geometry.yml changes what both consumers report", {
   root <- normalizePath(testthat::test_path("../.."))
-  scratch <- tempfile("map-geometry-")
-  for (d in c("config", "R", "scripts")) dir.create(file.path(scratch, d), recursive = TRUE)
-
   cfg <- yaml::read_yaml(file.path(root, "config", "map-geometry.yml"))
   cfg$zoom$max <- 14
   cfg$marker_radius_px$landing <- 9
   cfg$factory_marker_radius_px$base <- 5
   cfg$factory_marker_radius_px$scale <- 12
-  tampered <- file.path(scratch, "config", "map-geometry.yml")
-  yaml::write_yaml(cfg, tampered)
+  scratch <- scratch_tree(root, "map-geometry-", cfg)
+
   # Confirm the tamper landed before believing anything the consumers report: a
   # tamper that silently failed to write would make a hardcoded consumer look right.
-  back <- yaml::read_yaml(tampered)
+  back <- yaml::read_yaml(file.path(scratch, "config", "map-geometry.yml"))
   expect_equal(back$zoom$max, 14)
   expect_equal(back$marker_radius_px$landing, 9)
   expect_false(identical(back$factory_marker_radius_px$base,
                          MAP_GEOMETRY$factory_marker_radius_px$base))
 
-  expect_true(file.copy(file.path(root, "R", "helpers.R"),
-                        file.path(scratch, "R", "helpers.R")))
-  expect_true(file.copy(file.path(root, "scripts", "validate_data.py"),
-                        file.path(scratch, "scripts", "validate_data.py")))
-
-  # The renderer: sourced from the scratch tree, it must find the scratch config
-  probe_r <- file.path(scratch, "probe.R")
-  writeLines(c(sprintf('source("%s")', file.path(scratch, "R", "helpers.R")),
-               'cat(MAP_MAX_ZOOM, map_radius_px("landing"), map_radius_px("factories"))'),
-             probe_r)
-  r_said <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
-                                     shQuote(probe_r), stdout = TRUE, stderr = FALSE))
-  # yaml::write_yaml writes R numerics as 14.0, which Python reads as a float, so
-  # the comparison is numeric rather than a string match on the printed form
-  expect_equal(as.numeric(strsplit(trimws(tail(r_said, 1)), " +")[[1]]), c(14, 9, 17))
+  # The renderer: sourced from the scratch tree, it must find the scratch config.
+  # yaml::write_yaml writes R numerics as 14.0, which Python reads back as a float,
+  # so the comparison is numeric rather than a match on the printed form.
+  r_probe <- write_r_probe(scratch, sprintf(
+    'cat("%s", MAP_MAX_ZOOM, map_radius_px("landing"), map_radius_px("factories"), "\\n")',
+    PROBE_SENTINEL))
+  expect_equal(probe_numbers(file.path(R.home("bin"), "Rscript"), r_probe, "renderer"),
+               c(14, 9, 17))
 
   # The validator: imported from the scratch tree, same config, same three numbers
-  python <- file.path(root, ".venv", "bin", "python")
-  if (!file.exists(python)) python <- unname(Sys.which("python3"))
-  skip_if(python == "", "no Python interpreter to run the validator with")
-  probe_py <- file.path(scratch, "probe.py")
-  writeLines(c("import sys",
-               sprintf('sys.path.insert(0, "%s")', file.path(scratch, "scripts")),
-               "import validate_data as v",
-               paste0('print(v.MAP_MAX_ZOOM, v.MARKER_RADIUS_PX["landing"], ',
-                      'v.MARKER_RADIUS_PX["factories"])')),
-             probe_py)
-  py_said <- suppressWarnings(system2(python, shQuote(probe_py), stdout = TRUE,
-                                      stderr = TRUE))
-  expect_equal(as.numeric(strsplit(trimws(tail(py_said, 1)), " +")[[1]]), c(14, 9, 17))
+  python <- probe_python(root)
+  py_probe <- write_python_probe(scratch, sprintf(
+    'print("%s", v.MAP_MAX_ZOOM, v.MARKER_RADIUS_PX["landing"], v.MARKER_RADIUS_PX["factories"])',
+    PROBE_SENTINEL))
+  expect_equal(probe_numbers(python, py_probe, "validator"), c(14, 9, 17))
 })
 
 test_that("neither consumer falls back to a default when the config is unusable", {
   root <- normalizePath(testthat::test_path("../.."))
-  python <- file.path(root, ".venv", "bin", "python")
-  if (!file.exists(python)) python <- unname(Sys.which("python3"))
+  python <- probe_python(root)
 
-  for (contents in list(NULL, "zoom:\n  max: 16\n", "{{not yaml")) {
-    scratch <- tempfile("map-geometry-broken-")
-    for (d in c("config", "R", "scripts")) dir.create(file.path(scratch, d), recursive = TRUE)
-    file.copy(file.path(root, "R", "helpers.R"), file.path(scratch, "R", "helpers.R"))
-    file.copy(file.path(root, "scripts", "validate_data.py"),
-              file.path(scratch, "scripts", "validate_data.py"))
+  for (contents in list(NULL, "zoom:\n  max: 16\n", "{{not yaml", "- a list")) {
+    scratch <- scratch_tree(root, "map-geometry-broken-", contents)
     target <- file.path(scratch, "config", "map-geometry.yml")
-    if (!is.null(contents)) writeLines(contents, target)
+    # Confirm the state under test before believing either exit code
     expect_equal(file.exists(target), !is.null(contents))
 
-    probe_r <- file.path(scratch, "probe.R")
-    writeLines(c(sprintf('source("%s")', file.path(scratch, "R", "helpers.R")),
-                 "cat(MAP_MAX_ZOOM)"), probe_r)
-    status <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
-                                       shQuote(probe_r), stdout = FALSE, stderr = FALSE))
-    expect_gt(status, 0)
-
-    if (python != "") {
-      probe_py <- file.path(scratch, "probe.py")
-      writeLines(c("import sys",
-                   sprintf('sys.path.insert(0, "%s")', file.path(scratch, "scripts")),
-                   "import validate_data as v", "print(v.MAP_MAX_ZOOM)"), probe_py)
-      status <- suppressWarnings(system2(python, shQuote(probe_py), stdout = FALSE,
-                                         stderr = FALSE))
-      expect_gt(status, 0)
+    for (probe in list(
+      list(label = "renderer", command = file.path(R.home("bin"), "Rscript"),
+           script = write_r_probe(scratch, sprintf('cat("%s", MAP_MAX_ZOOM, "\\n")',
+                                                   PROBE_SENTINEL))),
+      list(label = "validator", command = python,
+           script = write_python_probe(scratch, sprintf('print("%s", v.MAP_MAX_ZOOM)',
+                                                        PROBE_SENTINEL))))) {
+      ran <- run_probe(probe$command, probe$script, probe$label)
+      # Non-zero is not enough: an unrelated breakage also exits non-zero and would
+      # read as this guard firing. The message has to name the file it refused.
+      expect_gt(ran$status, 0)
+      expect_false(any(grepl(PROBE_SENTINEL, ran$stdout, fixed = TRUE)),
+                   info = paste(probe$label, ran$context))
+      expect_true(any(grepl("map-geometry.yml", ran$stderr, fixed = TRUE)),
+                  info = paste(probe$label, ran$context))
     }
   }
 })

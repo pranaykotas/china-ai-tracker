@@ -43,8 +43,12 @@ jobs:
         with:
           python-version: '3.12'
 
+      # The R suite runs scripts/validate_data.py in a subprocess, to prove the
+      # renderer and the validator read the same config/map-geometry.yml. The
+      # validator imports requests at module level, so without it the probe dies on
+      # import and the guard reports a mismatch instead of a job that cannot run.
       - name: Install Python dependencies
-        run: pip install pyyaml
+        run: pip install pyyaml requests
 
       - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
