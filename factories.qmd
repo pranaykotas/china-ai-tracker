@@ -58,7 +58,7 @@ factory_summary_cards(totals, sets)
 
 ## Map
 
-Colour shows reported status and circle size shows claimed compute, planned figures included. Cancelled projects are hollow dashed circles of fixed size. Click a point for its figures and a link to its page; zoom in where two sites sit close together.
+Colour shows reported status and circle size shows claimed compute, planned figures included. Cancelled projects are hollow dashed circles of fixed size. Click a point for its figures and a link to its page. `r FANNED_PINS_SENTENCE`
 
 `r point_sentence`
 

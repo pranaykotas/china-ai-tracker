@@ -40,7 +40,7 @@ Each hub was approved by a reply letter from the NDRC, the Cyberspace Administra
 
 ## Map
 
-**The points are the clusters, not the hubs.** A national hub node is a designation over whole provinces — the Yangtze River Delta node covers Shanghai, Jiangsu, Zhejiang and Anhui — so a single dot for one would put an instrument on a spot no instrument names. What the approval letters actually site is the data centre cluster, each with a named starting area. Colour shows which hub a cluster belongs to. Click a point for its starting area and its hub's targets.
+**The points are the clusters, not the hubs.** A national hub node is a designation over whole provinces — the Yangtze River Delta node covers Shanghai, Jiangsu, Zhejiang and Anhui — so a single dot for one would put an instrument on a spot no instrument names. What the approval letters actually site is the data centre cluster, each with a named starting area. Colour shows which hub a cluster belongs to. Click a point for its starting area and its hub's targets. `r FANNED_PINS_SENTENCE`
 
 `r unmapped_sentence` A point is still an approximation of a cluster, and often a coarse one: `r n_partial` of the `r n_mapped` drawn sit on **one of the several places** their approval letter names, because a letter typically sets a starting area at three separate counties or districts. Those pins say so, and each cluster's `precision_note` in `data/energy.yml` names the places left undrawn and how far off they are.
 

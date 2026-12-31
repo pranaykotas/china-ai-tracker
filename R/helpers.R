@@ -735,8 +735,190 @@ tracker_map <- function(min_zoom = MAP_MIN_ZOOM, max_zoom = MAP_MAX_ZOOM) {
   leaflet::leaflet(options = leaflet::leafletOptions(minZoom = min_zoom, maxZoom = max_zoom)) %>%
     leaflet::addProviderTiles(leaflet::providers$Esri.WorldGrayCanvas) %>%
     leaflet::fitBounds(lng1 = 73, lat1 = 18, lng2 = 135, lat2 = 53) %>%
-    add_boundary_layers()
+    add_boundary_layers() %>%
+    # Attached to the base map, so every map on the site gets it and no page can
+    # ship a stack of pins the reader cannot reach. The hook runs after the widget
+    # has drawn its markers, which is why it can find them.
+    htmlwidgets::onRender(SPIDERFY_JS)
 }
+
+# ---- Make a stack of overlapping pins reachable without zooming. ----
+# At the opening view one pixel is about 8 km, so pins that are correctly a few
+# hundred metres apart -- the four Beijing labs, Qingyang's three sites, Wuhan's
+# three -- land on the same pixel and only the topmost can be clicked. 53 pairs on
+# the landing map overlap at that zoom and none do by zoom 14.
+#
+# Moving the coordinates was considered and rejected: a random offset large enough
+# to see at the opening zoom (about 2 km) is larger than the real distances it would
+# be drawn over, so it would turn true spatial relationships into noise, and it is
+# random rather than repulsive, so it separates nothing reliably at any zoom. This
+# is a screen-space problem and takes a screen-space answer.
+#
+# Clicking a stack fans it out around the point it was clicked, with a leg to each
+# pin, and the next click opens that pin's popup. Nothing moves in the data: the
+# markers are returned to their own coordinates on zoom, on a click elsewhere, or
+# when a layer is switched off. Written here rather than taken from a library
+# because these are CircleMarkers, which OverlappingMarkerSpiderfier does not
+# support, and because leaflet.markercluster replaces the pins with numbered count
+# bubbles, which would break the rule that a mark encodes its layer and nothing else.
+SPIDERFY_JS <- "function(el, x, data) {
+  var map = this;
+
+  // Leaflet opens a bound popup from its own click listener, which would fire at
+  // the same time as a spiderfy. The popup is taken off the marker and reopened by
+  // hand below, so one click never both fans the stack out and opens a popup.
+  var pins = [];
+  map.eachLayer(function (l) {
+    if (!(l instanceof L.CircleMarker) || !l.getPopup()) return;
+    var p = l.getPopup();
+    l.__popupContent = p.getContent();
+    l.__popupOptions = p.options;
+    l.unbindPopup();
+    pins.push(l);
+  });
+  if (!pins.length) return;
+
+  var legs = L.layerGroup().addTo(map);
+  var open = [];
+
+  function shown(m) { return map.hasLayer(m); }
+  function pointOf(m) { return map.latLngToLayerPoint(m.__home || m.getLatLng()); }
+
+  // Two pins touch when their centres are closer than the sum of their radii. The
+  // radius is read from the marker rather than from the config, because the
+  // factories map sizes a pin by compute and they are not all the same.
+  function touching(a, b) {
+    var gap = pointOf(a).distanceTo(pointOf(b));
+    return gap <= (a.getRadius() + b.getRadius() + 2);
+  }
+
+  // Everything that touches the clicked pin, and everything that touches those, so
+  // a chain of four labs fans out as one group rather than as two overlapping pairs.
+  function stackAround(start) {
+    var group = [start], queue = [start], seen = [start];
+    while (queue.length) {
+      var cur = queue.pop();
+      pins.forEach(function (m) {
+        if (seen.indexOf(m) !== -1 || !shown(m)) return;
+        if (!touching(cur, m)) return;
+        seen.push(m); group.push(m); queue.push(m);
+      });
+    }
+    return group;
+  }
+
+  // A ring, not a spiral: no stack here is large enough to need one, and a ring
+  // keeps every fanned pin the same distance from where the reader clicked.
+  function ringAt(anchor, n, radius, turn) {
+    var pts = [];
+    for (var i = 0; i < n; i++) {
+      var angle = (2 * Math.PI * i) / n - Math.PI / 2 + (turn || 0);
+      pts.push(L.point(anchor.x + radius * Math.cos(angle),
+                       anchor.y + radius * Math.sin(angle)));
+    }
+    return pts;
+  }
+
+  // The ring is drawn some way out from the anchor, so it can land a fanned pin on
+  // top of a neighbour that was never close enough to be in the stack: on the
+  // landing map that left one cluster pin unreachable however often it was clicked.
+  // Widening the ring clears the neighbour without dragging it into the group,
+  // which is what grouping everything the ring could touch did -- each pin added
+  // widened the ring, which reached more pins, and dense areas collapsed into one
+  // unusable fan. The search is bounded and falls back to the widest ring tried.
+  function clearRing(anchor, group) {
+    var outsiders = pins.filter(function (m) {
+      return group.indexOf(m) === -1 && shown(m);
+    });
+    // The legend and the layer switch sit above the map pane, so a pin fanned
+    // under one is as unreachable as a pin fanned under another pin. Three of the
+    // landing map's pins failed exactly this way before the controls were counted
+    // as obstacles: they fanned, drew their legs, and landed beneath the legend.
+    var box = map.getContainer().getBoundingClientRect();
+    var blocked = [];
+    map.getContainer().querySelectorAll('.leaflet-control').forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      if (r.width > 0) blocked.push(r);
+    });
+    function underControl(pt) {
+      var cp = map.layerPointToContainerPoint(pt);
+      var x = box.left + cp.x, y = box.top + cp.y;
+      return blocked.some(function (r) {
+        return x > r.left - 10 && x < r.right + 10 && y > r.top - 10 && y < r.bottom + 10;
+      });
+    }
+    var base = Math.max(34, (22 * group.length) / (2 * Math.PI));
+    // Widen the ring, and turn it, before giving up: turning frees a pin that a
+    // wider ring only pushes further along the edge it was already caught on.
+    for (var step = 0; step < 8; step++) {
+      for (var turn = 0; turn < 4; turn++) {
+        var pts = ringAt(anchor, group.length, base + step * 14,
+                         (turn * Math.PI) / (2 * group.length));
+        var clash = pts.some(function (pt, i) {
+          if (underControl(pt)) return true;
+          return outsiders.some(function (o) {
+            return pt.distanceTo(pointOf(o)) < (group[i].getRadius() + o.getRadius() + 2);
+          });
+        });
+        if (!clash) return pts;
+      }
+    }
+    return ringAt(anchor, group.length, base + 8 * 14, 0);
+  }
+
+  function popupFor(m) {
+    L.popup(m.__popupOptions).setLatLng(m.getLatLng())
+      .setContent(m.__popupContent).openOn(map);
+  }
+
+  function collapse() {
+    if (!open.length) return;
+    open.forEach(function (m) { if (m.__home) { m.setLatLng(m.__home); m.__home = null; } });
+    legs.clearLayers();
+    open = [];
+  }
+
+  function fan(group, start) {
+    var anchor = pointOf(start);
+    var pts = clearRing(anchor, group);
+    var from = map.layerPointToLatLng(anchor);
+    group.forEach(function (m, i) {
+      m.__home = m.getLatLng();
+      var to = map.layerPointToLatLng(pts[i]);
+      m.setLatLng(to);
+      L.polyline([from, to],
+                 { color: '#6b6b6b', weight: 1.5, opacity: 0.8, interactive: false })
+        .addTo(legs);
+    });
+    open = group;
+  }
+
+  pins.forEach(function (m) {
+    m.on('click', function (e) {
+      L.DomEvent.stopPropagation(e);
+      if (open.indexOf(m) !== -1) { popupFor(m); return; }
+      collapse();
+      var group = stackAround(m);
+      if (group.length > 1) fan(group, m); else popupFor(m);
+    });
+  });
+
+  // The fanned positions are computed in pixels, so they are wrong the moment the
+  // view changes or the layer they belong to is switched off.
+  map.on('zoomstart movestart click', collapse);
+  map.on('overlayremove overlayadd', collapse);
+}"
+
+# ---- The one sentence every map page uses to tell the reader what a click on a
+# stack of pins does. It lives here, not on four pages, because a behaviour
+# described in four places drifts in three of them: this repo has already shipped
+# six sentences whose twin went stale. Change the behaviour and change this once. ----
+FANNED_PINS_SENTENCE <- paste0(
+  "Where pins sit on top of each other, clicking the stack fans it out around the ",
+  "point you clicked, with a line to each pin; click one of those for its popup, ",
+  "and click the map to put them back. Nothing moves in the data: a fanned pin is ",
+  "drawn away from its coordinate only until the stack closes."
+)
 
 # ---- The popup options every map uses. maxHeight makes a long popup scroll inside
 # itself rather than run off the viewport. ----

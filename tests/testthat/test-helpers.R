@@ -311,6 +311,43 @@ test_that("the shared base map opens at a zoom that can separate two close pins"
   expect_true(!is.null(map$x$options$mapFactory))
 })
 
+test_that("every map carries the spiderfier, and it reads what it needs to", {
+  # The hook is attached to the base map rather than to each page, so a new map
+  # page cannot ship without it. These assertions are on the emitted JS because
+  # that is the only form the behaviour has here; the behaviour itself is checked
+  # in a browser against the rendered pages, which this cannot do.
+  skip_if_not_installed("leaflet")
+  map <- tracker_map()
+  js <- paste(vapply(map$jsHooks$render, function(h) as.character(h$code),
+                     character(1)), collapse = "\n")
+  expect_match(js, "L.CircleMarker", fixed = TRUE)
+  # The popup is taken off the marker so that one click cannot both fan the stack
+  # and open a popup; if this goes, every stacked pin opens the wrong popup.
+  expect_match(js, "unbindPopup", fixed = TRUE)
+  # A fanned pin must be put back, or the map keeps coordinates it invented
+  expect_match(js, "setLatLng(m.__home)", fixed = TRUE)
+  expect_match(js, "zoomstart movestart click", fixed = TRUE)
+  # Both classes of obstacle the ring has to miss: other pins, and the controls
+  # the legend and layer switch are drawn in
+  expect_match(js, "leaflet-control", fixed = TRUE)
+  expect_match(js, "outsiders", fixed = TRUE)
+})
+
+test_that("the sentence describing the fan is written once, not once per page", {
+  # Four pages print this. The repo has shipped six sentences whose twin on
+  # another page went stale, so the pages must read it rather than repeat it.
+  expect_match(FANNED_PINS_SENTENCE, "fans it out", fixed = TRUE)
+  pages <- c("index.qmd", "labs.qmd", "energy.qmd", "factories.qmd")
+  for (page in pages) {
+    body <- paste(readLines(file.path("../..", page), warn = FALSE), collapse = "\n")
+    expect_match(body, "FANNED_PINS_SENTENCE", fixed = TRUE,
+                 info = paste(page, "must use the shared sentence"))
+    # ...and must not have grown its own copy of the wording alongside it
+    expect_false(grepl("fans it out", body, fixed = TRUE),
+                 info = paste(page, "has its own copy of the fan wording"))
+  }
+})
+
 test_that("the boundary polygon is not a click target", {
   # The factory fetches the GeoJSON, so the boundary path is painted AFTER every
   # circle marker and sits above all of them in the overlay pane. A filled SVG

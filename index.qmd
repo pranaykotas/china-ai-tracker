@@ -259,9 +259,11 @@ withheld_sentence <- if (nrow(collisions) == 0) {
          "Each entry left out is linked above, and is drawn on its own layer's map.")
 }
 clickable_sentence <- paste0(
-  "Every one of the ", n_pins, " pins drawn can be clicked: the closest two sit ",
-  floor(nearest$gap_m), " m apart, against the ", round(nearest$needed_m),
-  " m two pins need there to be separately clickable at this map's maximum zoom.")
+  "Every one of the ", n_pins, " pins drawn can be clicked, at any zoom: the ",
+  "closest two sit ", floor(nearest$gap_m), " m apart, against the ",
+  round(nearest$needed_m), " m two pins need there to be separately clickable at ",
+  "this map's maximum zoom, and at the opening zoom one pixel is about 8 km, so ",
+  "most of this map's pins start out under another. ", FANNED_PINS_SENTENCE)
 ```
 
 Three of this tracker's datasets carry coordinates, and this map holds all three at once: `r n_factory_pins` AI factories, `r n_lab_pins` model developers and `r n_cluster_pins` computing clusters inside the `r n_hubs` 东数西算 hub nodes, `r n_pins` pins out of `r n_located` located points. **Colour and outline show which layer a pin belongs to, and nothing else is encoded: every pin is the same size.** Click any point for what it is, the one fact its layer leads with, and a link onward; a developer's pin lists that lab's releases, each a link to the model's own page. Use the control at the top right to show one layer at a time.

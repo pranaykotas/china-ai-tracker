@@ -107,7 +107,7 @@ tracker_map() %>%
   )
 ```
 
-`r n_beijing` of the pins stand in Beijing and `r n_haidian` entries name Haidian in their note. `r separation_sentence` At the opening zoom a cluster of pins a few kilometres apart still reads as one: zoom in before concluding that a pin is missing.
+`r n_beijing` of the pins stand in Beijing and `r n_haidian` entries name Haidian in their note. `r separation_sentence` At the opening zoom a cluster of pins a few kilometres apart still reads as one. `r FANNED_PINS_SENTENCE`
 
 ```{r grade-count, echo=FALSE, results="asis", eval=nrow(labs) > 0}
 # Counted from the data, so the sentence cannot go stale when an entry changes
