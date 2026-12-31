@@ -65,10 +65,12 @@
 #   investment totals: announced compute that was never installed is not capacity.
 #
 # Accelerators: a block is filled only where a cited source ties a named SKU to the site.
-#   Eleven of the thirteen entries below carry none, because their sources name no chip:
+#   Twelve of the fourteen entries below carry none, because their sources name no chip:
 #   the Hohhot entry's sources give a domestic percentage and no part, the Yangquan entry's
 #   hedges that an "XPU" share "should mainly refer to" Kunlun, the three Qingyang entries
-#   and the Guanggu one describe buildings, racks and megawatts only, and the Huailai,
+#   and the Guanggu one describe buildings, racks and megawatts only, the China Mobile
+#   Wuhan entry's sources name two vendors and no part — 英伟达 on one plane and 华为昇腾
+#   servers on the other, which is a supplier and not a SKU — and the Huailai,
 #   Zhongwei, Gui'an, Zhengzhou and Shenzhen entries say 国产 or 全国产 — a statement about
 #   where a chip was made, not a part number, which this file will not turn into one. Two
 #   carry a block. Shaoguan's is the stronger: 科技日报 names 昇腾910C, counts 11,520 cards
@@ -112,10 +114,18 @@ factories:
       evidence_grade: "press"
       claimant: "人民日报"
     compute:
-      claimed_flops_p: 200
+      claimed_flops_p: 400
       precision: "unspecified"
       evidence_grade: "press"
-      claimant: "人民日报"
+      claimant: "长江日报"
+      note: >-
+        去年9月，武汉人工智能计算中心经历再次扩容后，总算力已达400P — 长江日报 reported on
+        7 April 2024, in a piece the Wuhan municipal portal carries, that after a further
+        expansion in September 2023 the centre's total compute had reached 400 P. It is a
+        present-tense statement about the named centre and it supersedes 人民日报's 200 P
+        of July 2023, which is kept in the narrative as the earlier step. The portal is
+        where the piece was read; the claimant is the paper that wrote it, which the page
+        names in its own text (长江日报记者梳理发现).
     accelerators:
       - sku_id: "ascend-910"
         count: null
@@ -139,7 +149,7 @@ factories:
       state: "Reported operating"
       evidence_grade: "press"
       claimant: "人民日报"
-    last_verified: "2026-12-30"
+    last_verified: "2026-12-31"
     narrative:
       significance: >-
         An early public-service 智算中心, and a clear instance of the model: 人民日报
@@ -156,13 +166,29 @@ factories:
         chinaopticsvalley.com, the East Lake High-tech Zone's own portal, reported on
         8 February 2022 that the second phase was completed on 7 February and took the
         centre from 100 P to 200 P, in a page that writes the unit as "petahash per
-        second" rather than as PFLOPS. The 200 PFLOPS in the compute field is
-        人民日报's, which states it directly; the zone's page is recorded as corroboration
-        of the step that produced it, and it attributes the completion date to local news
+        second" rather than as PFLOPS. That page is recorded as corroboration
+        of the step that produced the 200 P, and it attributes the completion date to local news
         reports rather than to a record of its own, so it is a relay and not an
-        administrative record. None of the three reports names the Ascend SKU; the Ascend 910 link below is inferred
+        administrative record. The figure in the compute field is no longer that one:
+        长江日报 reported on 7 April 2024, in a piece the Wuhan municipal portal carries,
+        that the centre had expanded again in September 2023 and that 总算力已达400P, its
+        total compute had reached 400 P, that its monthly average AI compute occupancy was
+        above 95 per cent, and that it had by then served more than 300 key enterprises
+        against the 186 institutions 人民日报 counted in July 2023. 长江日报 reported again
+        on 5 June 2026, in a piece the same portal carries, that 武汉光谷爱计算有限公司
+        operates both this centre and the neighbouring 武汉超算中心, quoting its general
+        manager 周伟, and that the pair had by then served about 300 enterprises and
+        research institutions between them. That last figure is for the two centres
+        together and is not comparable with the two figures for this centre alone, so it is
+        recorded here and nowhere else. None of the reports names the Ascend SKU; the Ascend 910 link below is inferred
         from the Atlas 900 system name and is graded accordingly.
     sources:
+      - url: "https://www.wuhan.gov.cn/sy/whyw/202404/t20240407_2384744.shtml"
+        title: "让算力像水电一样“上楼入街” 武汉一季度多座算力基建建成投用（长江日报，武汉市人民政府门户网站）"
+        date: "2024-04-07"
+      - url: "https://www.wuhan.gov.cn/sy/whyw/202606/t20260605_2774071.shtml"
+        title: "没有国家超算中心的武汉，如何逆袭？（长江日报，武汉市人民政府门户网站）"
+        date: "2026-06-05"
       - url: "https://www.peopleapp.com/article/7153502/7000735"
         title: "人民日报一线调研武汉人工智能计算中心：算力基础设施 赋能千行百业"
         date: "2023-07-25"
@@ -176,6 +202,124 @@ factories:
         title: "Phase-two of Wuhan AI center begins operation (chinaopticsvalley.com，中国日报区域频道转载)"
         date: "2022-02-08"
 
+  - id: wuhan-cmcc-aidc
+    name_en: "China Mobile Intelligent Computing Centre (Wuhan)"
+    name_zh: "中国移动智算中心（武汉）"
+    name_pinyin: "Zhōngguó Yídòng Zhìsuàn Zhōngxīn (Wǔhàn)"
+    operator_en: "China Mobile Communications Group Hubei Co., Ltd"
+    operator_zh: "中国移动通信集团湖北有限公司"
+    partners: []
+    location:
+      city: "Wuhan"
+      province: "Hubei"
+      lat: 30.492581
+      lon: 114.5344425
+      precision: "district"
+      precision_note: >-
+        人民网湖北频道 places the centre 在武汉光谷未来科技城 and 长江日报
+        位于光谷武汉未来科技城; the 2023 launch report adds that it stands inside 湖北移动's
+        东湖高新数据中心. None of them names a street or a number. The point is the centre
+        of the multipolygon OpenStreetMap publishes for 未来科技城 / Future Technologies
+        City (relation 13710242, tagged amenity=research_institute and landuse=forest), so
+        it is the park and not the building, and the park is several square kilometres.
+        The identification of that feature with this entry is this tracker's, from the
+        park's name, not any source's. An Overpass query of OpenStreetMap on 31 December
+        2026 for a feature named 智算, 算力, 数据中心, 超算 or 未来科技城 between
+        30.30–30.70 N and 114.30–114.80 E returned fourteen rows — the 未来科技城 features
+        used here, a library, a clinic, two bus stops and 中国建设银行武汉数据中心 (way
+        1158482154) — and no feature carrying this centre's name; a second query over the
+        Optics Valley for 中国电信, 中国移动, building=data_center or telecom=data_center
+        returned six rows, among them a China Mobile building on 南湖大道 (way 563798387),
+        and nothing inside this park. 中国电信中部智算中心 stands in the same park on the
+        same sources' wording and is deliberately not in this file yet: nothing read
+        separates the two to finer than 未来科技城, so a second entry would take this
+        point or a nudged copy of it, and a nudge is the one repair this file refuses.
+    type: "Intelligent Computing Centre"
+    category: "State-Backed"
+    hub: null
+    status:
+      value: "Operational"
+      evidence_grade: "press"
+      claimant: "人民网湖北频道"
+    compute:
+      claimed_flops_p: 2876
+      precision: "unspecified"
+      evidence_grade: "press"
+      claimant: "人民网湖北频道"
+      note: >-
+        已上架算力达2876PFLOPS — compute already racked, which is a statement about what
+        is installed rather than about what the halls could hold, so it goes in this field
+        and not in carrying capacity. 新华网 published the same figure in the same wording
+        on the same day, 11 August 2026, under the same 图/文 byline (王政) that carries
+        湖北移动's own announcements on 人民网湖北频道, so the two are one piece of supplied
+        material rather than two independent reports, and the entry leans on neither as
+        corroboration of the other. The grade is press because what was read is a
+        publication's page in the publication's voice; the byline is the reason the
+        narrative says where the figure comes from rather than treating it as reporting.
+        No precision is stated, as almost nowhere in this file.
+    power:
+      capacity_mw: null
+      pue: 1.19
+      pue_qualifier: "as low as"
+      evidence_grade: "press"
+      claimant: "极目新闻"
+    utilisation:
+      state: "Reported operating"
+      evidence_grade: "press"
+      claimant: "人民网湖北频道"
+    last_verified: "2026-12-31"
+    narrative:
+      significance: >-
+        China Mobile's first regional node to open, and the larger of the two Wuhan sites
+        this file records as operating: 2,876 P against 武汉人工智能计算中心's 400 P, the
+        third Wuhan entry being the cancelled Guanggu build. 极目新闻
+        reported on 24 March 2026 that it is 中国移动全国首个落地运营的区域中心节点, the first
+        of China Mobile's regional centre nodes to land and operate. 人民网湖北频道
+        reported on 5 February 2026, in a piece by its own reporters 张沛 and 周恬 written
+        from inside the halls over the spring festival, that it is 华中地区规模最大、安全
+        等级最高的智算中枢 and that it runs a 7×24 duty roster, and 人民网湖北频道 reported
+        on 11 August 2026 that 8 machine halls and more than 700 racks run round the
+        clock. No investment figure has been published for this node and the entry carries
+        none: the ¥1.2 billion 长江日报 reported in April 2024 is for a second China Mobile
+        node at 车谷, not for this one, and putting it here would attach another site's
+        money to this entry.
+      what_it_runs: >-
+        人民网湖北频道 reported on 11 August 2026 that the centre's racked compute had
+        reached 2,876 PFLOPS and that it is linked to 湖北移动's 27 data centres and 42
+        operating and under-construction compute nodes. 人民网湖北频道 reported on
+        27 December 2023, when the node opened, that it uses a two-plane design — 英伟达
+        on one plane with an InfiniBand lossless fabric, and 华为昇腾 servers on the
+        domestic plane — and that compute would reach 6,800 PFLOPS during 2024. That last
+        figure is a target its source states of a future state and is not recorded as
+        installed capacity; what 2026 reports is the 2,876 P above. The same 2023 report
+        names the vendors and no part number, which is why this entry carries no
+        accelerators block. 极目新闻 reported on 24 March 2026 that a further expansion of
+        the power and cooling plant had taken PUE 低至1.19, below the 1.2 ceiling set for
+        national hub nodes, saving more than 10 million kWh a year. The work it carries is
+        described rather than counted: 长江日报 reported in April 2024 that compute
+        utilisation passed 95 per cent within a hundred days of opening and that a
+        vehicle-grade chip design firm was among the first customers, and 人民网湖北频道
+        reported in February 2026 that 湖北移动's own 九天 model is developed on it. Hubei
+        sits in none of the eight 东数西算 hub nodes, so the entry carries no hub.
+    sources:
+      - url: "http://hb.people.com.cn/n2/2026/0811/c192237-41665008.html"
+        title: "湖北移动：算启新程 毫秒智算赋能千行百业（人民网湖北频道，图/文 王政）"
+        date: "2026-08-11"
+      - url: "http://hb.people.com.cn/n2/2026/0205/c194063-41493614.html"
+        title: "新春走基层丨智算中心里的“新年脉动”（人民网湖北频道，人民网记者 张沛、周恬）"
+        date: "2026-02-05"
+      - url: "https://www.ctdsb.net/c1666_202603/2695117.html"
+        title: "算力像水电一样“随用随取”，武汉入选全国首批“毫秒用算”专项行动（极目新闻，记者 兰莎）"
+        date: "2026-03-24"
+      - url: "http://hb.news.cn/20260811/0b1878ff4a774fdfbf55c92ca2e40e68/c.html"
+        title: "湖北移动：毫秒智算赋能千行百业（新华网，王政）"
+        date: "2026-08-11"
+      - url: "https://www.wuhan.gov.cn/sy/whyw/202404/t20240407_2384744.shtml"
+        title: "让算力像水电一样“上楼入街” 武汉一季度多座算力基建建成投用（长江日报，武汉市人民政府门户网站）"
+        date: "2024-04-07"
+      - url: "http://hb.people.com.cn/n2/2023/1227/c192237-40693552.html"
+        title: "中国移动全国首批智算中心武汉节点投产（人民网湖北频道，图/文 王政、刘长红）"
+        date: "2023-12-27"
   - id: hohhot-cmcc-aidc
     name_en: "China Mobile Intelligent Computing Centre (Hohhot)"
     name_zh: "中国移动智算中心（呼和浩特）"
