@@ -61,7 +61,7 @@ These are scores as their claimant published them. This tracker has run none of 
 
 - Hugging Face
 
-Hugging Face says: the platform's own download count for the repository ByteDance-Seed/Seed-OSS-36B-Instruct alone was 84,021 in the 30 days to 30 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository ByteDance-Seed/Seed-OSS-36B-Instruct alone was 84,657 in the 30 days to 31 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 
