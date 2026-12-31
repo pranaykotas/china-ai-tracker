@@ -90,7 +90,15 @@ add_boundary_layers <- function(map, boundaries = NULL) {
             });
             L.polygon(rings, {
               color: '#620d3c', weight: 2, opacity: 0.5,
-              fillColor: '#E8EAF0', fillOpacity: 0.1, fill: true, stroke: true
+              fillColor: '#E8EAF0', fillOpacity: 0.1, fill: true, stroke: true,
+              // The fetch resolves AFTER the markers are drawn, so this path is
+              // painted last and sits above every circle marker in the overlay
+              // pane. A filled SVG path takes pointer events by default, so an
+              // interactive boundary swallows every click on every marker inside
+              // China -- the whole map. R's addPolygons escapes this only because
+              // it runs before the markers. The boundary is decoration and has no
+              // popup, so it must never be a click target.
+              interactive: false
             }).addTo(map);
           });
         });

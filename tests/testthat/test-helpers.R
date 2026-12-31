@@ -311,6 +311,23 @@ test_that("the shared base map opens at a zoom that can separate two close pins"
   expect_true(!is.null(map$x$options$mapFactory))
 })
 
+test_that("the boundary polygon is not a click target", {
+  # The factory fetches the GeoJSON, so the boundary path is painted AFTER every
+  # circle marker and sits above all of them in the overlay pane. A filled SVG
+  # path takes pointer events by default, so without this option the boundary
+  # swallowed every click on every marker inside China, on all four maps at once:
+  # the markers kept their popups in the payload and simply could not be reached.
+  # Asserting on the emitted JS is the only check available here, because the
+  # option is set inside a string the browser evaluates, not in the widget's data.
+  skip_if_not_installed("leaflet")
+  factory <- as.character(tracker_map()$x$options$mapFactory)
+  expect_match(factory, "interactive: false", fixed = TRUE)
+  # ...and that it belongs to the L.polygon call, not some later addition
+  polygon_call <- sub("^.*L\\.polygon\\(rings, \\{", "", factory)
+  polygon_call <- sub("\\}\\).*$", "", polygon_call)
+  expect_match(polygon_call, "interactive: false", fixed = TRUE)
+})
+
 test_that("a popup row says what its own pin is, for each term in the enum", {
   for (precision in names(LOCATION_POINT_TEXT)) {
     row <- popup_point_row(precision)
