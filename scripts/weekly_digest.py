@@ -475,7 +475,7 @@ def generate_digest(data: dict[str, list], today: str) -> tuple[str, str | None]
     # the HTTP timeout. fallbacks="default" re-runs the request on Anthropic's
     # recommended fallback model if a safety classifier declines it.
     with client.beta.messages.stream(
-        model="claude-sonnet-5-5",
+        model="claude-sonnet-5-6",
         # Thinking shares this budget. In china-semicon, effort "high"
         # (then the default) spent all 32k tokens thinking and wrote no digest.
         max_tokens=64000,
