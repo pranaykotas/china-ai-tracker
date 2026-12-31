@@ -35,15 +35,15 @@ An early public-service 智算中心, and a clear instance of the model: 人民�
 | **Location** | Wuhan, Hubei<br/><span class="map-point-note">Map point: a district or park named in a source, not the site. chinaopticsvalley.com, the East Lake High-tech Zone's own portal, places the centre in the Optics Valley Chinese Sci-tech City inside the East Lake High-tech Development Zone, and gives no street or number; 人民日报 and 量子位 name only 武汉. The point is the centroid OpenStreetMap publishes for the boundary of 东湖新技术开发区 (relation 3080443), so it is the zone and not the building. An Overpass query of OpenStreetMap on 30 December 2026 for a feature named 人工智能计算中心 or 智算中心 anywhere in 武汉市 returned no rows, which is a fact about that database on that day and not evidence about where the centre stands.</span> |
 | **Hub node** | Not recorded |
 | **Status** | 人民日报 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
-| **Claimed compute** | 人民日报 reported: 200 PFLOPS (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
+| **Claimed compute** | 长江日报 reported: 400 PFLOPS (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Investment (as reported)** | Not disclosed |
-| **Last verified** | 30 Dec 2026 |
+| **Last verified** | 31 Dec 2026 |
 
 **Entry grade:** <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> The weakest grade among status, compute, accelerators and investment. A fact that is not disclosed does not count towards it. Power and utilisation are graded separately below.
 
 ## What It Runs
 
-量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on several thousand Huawei Ascend AI processors. 人民日报 reported in July 2023 that the centre had served 186 enterprises and research institutions. chinaopticsvalley.com, the East Lake High-tech Zone's own portal, reported on 8 February 2022 that the second phase was completed on 7 February and took the centre from 100 P to 200 P, in a page that writes the unit as "petahash per second" rather than as PFLOPS. The 200 PFLOPS in the compute field is 人民日报's, which states it directly; the zone's page is recorded as corroboration of the step that produced it, and it attributes the completion date to local news reports rather than to a record of its own, so it is a relay and not an administrative record. None of the three reports names the Ascend SKU; the Ascend 910 link below is inferred from the Atlas 900 system name and is graded accordingly.
+量子位 reported in July 2021 that phase one was an Atlas 900 cluster built on several thousand Huawei Ascend AI processors. 人民日报 reported in July 2023 that the centre had served 186 enterprises and research institutions. chinaopticsvalley.com, the East Lake High-tech Zone's own portal, reported on 8 February 2022 that the second phase was completed on 7 February and took the centre from 100 P to 200 P, in a page that writes the unit as "petahash per second" rather than as PFLOPS. That page is recorded as corroboration of the step that produced the 200 P, and it attributes the completion date to local news reports rather than to a record of its own, so it is a relay and not an administrative record. The figure in the compute field is no longer that one: 长江日报 reported on 7 April 2024, in a piece the Wuhan municipal portal carries, that the centre had expanded again in September 2023 and that 总算力已达400P, its total compute had reached 400 P, that its monthly average AI compute occupancy was above 95 per cent, and that it had by then served more than 300 key enterprises against the 186 institutions 人民日报 counted in July 2023. 长江日报 reported again on 5 June 2026, in a piece the same portal carries, that 武汉光谷爱计算有限公司 operates both this centre and the neighbouring 武汉超算中心, quoting its general manager 周伟, and that the pair had by then served about 300 enterprises and research institutions between them. That last figure is for the two centres together and is not comparable with the two figures for this centre alone, so it is recorded here and nowhere else. None of the reports names the Ascend SKU; the Ascend 910 link below is inferred from the Atlas 900 system name and is graded accordingly.
 
 ## Accelerators
 
@@ -59,6 +59,8 @@ No power figure disclosed.
 
 ## Sources
 
+- [让算力像水电一样“上楼入街” 武汉一季度多座算力基建建成投用（长江日报，武汉市人民政府门户网站）](https://www.wuhan.gov.cn/sy/whyw/202404/t20240407_2384744.shtml) (07 Apr 2024)
+- [没有国家超算中心的武汉，如何逆袭？（长江日报，武汉市人民政府门户网站）](https://www.wuhan.gov.cn/sy/whyw/202606/t20260605_2774071.shtml) (05 Jun 2026)
 - [人民日报一线调研武汉人工智能计算中心：算力基础设施 赋能千行百业](https://www.peopleapp.com/article/7153502/7000735) (25 Jul 2023)
 - [武汉速度：100000000000000000（别数了，这是十亿亿）](https://www.qbitai.com/2021/07/26416.html) (13 Jul 2021)
 - [Huawei Unveils Atlas 900, the World's Fastest AI Training Cluster (Huawei BrandPost)](https://www.cio.com/article/3449558/huawei-unveils-atlas-900-the-worlds-fastest-ai-training-cluster.html) (30 Oct 2019)

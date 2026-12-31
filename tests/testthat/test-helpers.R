@@ -153,7 +153,7 @@ test_that("loaders stop on a duplicate id", {
 
 test_that("the factory seed data loads with the expected grades", {
   df <- load_factories(data_path("factories.yml"))
-  expect_equal(nrow(df), 13)
+  expect_equal(nrow(df), 14)
   grades <- setNames(df$entry_grade, df$id)
   expect_equal(grades[["wuhan-aicc"]], "inferred")
   expect_equal(grades[["hohhot-cmcc-aidc"]], "press")
@@ -172,9 +172,9 @@ test_that("the factory seed data loads with the expected grades", {
   expect_equal(sum(!is.na(df$carrying_capacity_flops_p)), 2)
   expect_equal(grades[["qingyang-ceec-park"]], "press")
   expect_equal(grades[["qingyang-cmcc-dc"]], "press")
-  # Six sites state a compute figure; seven state none, and each of those seven says
+  # Eight sites state a compute figure; six state none, and each of those six says
   # in its own field why — a ceiling, a plan, a card count or a rack capability.
-  expect_equal(sum(!is.na(df$claimed_flops_p)), 7)
+  expect_equal(sum(!is.na(df$claimed_flops_p)), 8)
   expect_type(df$status, "character")
   # Four money figures: three cover a site, the Hohhot one covers a contract
   expect_equal(sum(!is.na(df$investment_rmb_100m)), 4)

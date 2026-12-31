@@ -316,9 +316,9 @@ test_that("a collision keeps the enclosing layer's pin and withholds the one ins
 test_that("the shipped data has one known collision, and the map resolves it", {
   located <- located_pins()
   # Query: .venv/bin/python scripts/validate_data.py --offline | grep 'map points'
-  expect_equal(nrow(located), 35)
+  expect_equal(nrow(located), 36)
   expect_equal(as.integer(table(located$layer)[c("factories", "labs", "energy")]),
-               c(13L, 12L, 10L))
+               c(14L, 12L, 10L))
   hit <- cross_layer_collisions(located)
   expect_equal(nrow(hit), 1)
   expect_equal(hit$hidden_id, "guian-guizhou-hub-centre")
@@ -326,7 +326,7 @@ test_that("the shipped data has one known collision, and the map resolves it", {
   # The frame the page draws carries no pair the map cannot separate, within a layer
   # or across one. This is the predicate the caption's promise rests on.
   pins <- landing_pins()
-  expect_equal(nrow(pins), 34)
+  expect_equal(nrow(pins), 35)
   expect_equal(nrow(pin_collisions(pins)), 0)
   expect_gt(nearest_pin_pair(pins)$gap_m, nearest_pin_pair(pins)$needed_m)
 })
@@ -367,7 +367,7 @@ test_that("every pin in the rendered landing map can be clicked", {
   expect_equal(length(marks), 3)
   lat <- unlist(lapply(marks, function(m) m$args[[1]]))
   lon <- unlist(lapply(marks, function(m) m$args[[2]]))
-  expect_equal(length(lat), 34)
+  expect_equal(length(lat), 35)
   # Drawn exactly where the data records them: no pin is nudged to clear another
   expect_equal(sort(paste(lat, lon)), sort(with(landing_pins(), paste(lat, lon))))
   expect_equal(anyDuplicated(paste(lat, lon)), 0L)
@@ -376,12 +376,12 @@ test_that("every pin in the rendered landing map can be clicked", {
     Find(function(a) is.list(a) && length(a) > 0 && is.character(a[[1]]) &&
            grepl("facility-popup", a[[1]], fixed = TRUE), m$args)
   }))
-  expect_equal(length(popups), 34)
+  expect_equal(length(popups), 35)
   expect_true(all(grepl("Layer:", popups, fixed = TRUE)))
   expect_true(all(grepl("Map point:", popups, fixed = TRUE)))
   # Each layer's pins name their own layer, so a reader can match pin to legend
   layers <- sub('.*Layer:</span> ([^<]+)<.*', "\\1", popups)
-  expect_equal(sort(as.integer(table(trimws(layers)))), sort(c(10L, 12L, 12L)))
+  expect_equal(sort(as.integer(table(trimws(layers)))), sort(c(10L, 12L, 13L)))
   # The withheld pin is genuinely absent from the payload, not merely drawn under one
   expect_false(any(grepl("guian-guizhou-hub-centre", popups, fixed = TRUE)))
 })

@@ -1288,7 +1288,7 @@ def test_the_shipped_factories_file_has_no_two_pins_on_one_point():
     entries = vd.load_dataset("data/factories.yml", "factories")
     vd.check_distinct_coords(entries, "factories")
     assert vd.errors == []
-    assert len(entries) == 13
+    assert len(entries) == 14
 
 
 # ---- energy.yml: the cluster, not the hub, is the point on the map ----
@@ -1450,7 +1450,7 @@ def test_the_shipped_data_has_exactly_one_known_cross_layer_collision():
     loaded = {name: vd.load_dataset(f"data/{name}.yml", name) for name in vd.MAPPED_LAYERS}
     n = vd.check_cross_layer_points(loaded)
     assert vd.errors == []
-    assert n == 35   # 13 factories + 12 labs + 10 clusters
+    assert n == 36   # 14 factories + 12 labs + 10 clusters
     assert len(vd.warnings) == 1
     assert "guian-guizhou-hub-centre" in vd.warnings[0]
     assert "Gui'an data centre cluster" in vd.warnings[0]
