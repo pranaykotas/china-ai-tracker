@@ -65,7 +65,7 @@ These are scores as their claimant published them. This tracker has run none of 
 - ModelScope
 - GitHub
 
-Hugging Face says: the platform's own download count for the repository XingChen-AGI/Xing4.1-Preview alone was 7,775 in the 30 days to 31 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository XingChen-AGI/Xing4.1-Preview alone was 6,102 in the 30 days to 01 Jan 2027 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 

@@ -1,7 +1,7 @@
 ---
 title: "Moonshot AI · 月之暗面"
-subtitle: "Independent Lab | 2 releases tracked"
-description: "Moonshot publishes a technical report with each Kimi release, and those reports are the only reason this tracker can say anything about the silicon behind …"
+subtitle: "Independent Lab | 3 releases tracked"
+description: "Moonshot publishes a technical report with each major Kimi release, and the K2 report is the reason this tracker can say anything about the silicon behind …"
 format:
   html:
     open-graph:
@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-Moonshot publishes a technical report with each Kimi release, and those reports are the only reason this tracker can say anything about the silicon behind the line.
+Moonshot publishes a technical report with each major Kimi release, and the K2 report is the reason this tracker can say anything about the silicon behind the line; the K3.1 Pro card links a technical blog instead and names no hardware at all.
 :::
 
 **Chinese name:** 月之暗面 (Yuè Zhī Àn Miàn)
@@ -37,7 +37,7 @@ Moonshot publishes a technical report with each Kimi release, and those reports 
 
 ## What It Builds
 
-The Kimi series, including the trillion-parameter K2 mixture-of-experts model.
+The Kimi series, from the trillion-parameter K2 mixture-of-experts model to K3.1 Pro, a 2.8-trillion-parameter successor post-trained from K3.
 
 ## Money
 
@@ -57,6 +57,8 @@ Moonshot AI says: Kimi K2 was trained on a cluster equipped with NVIDIA H800 GPU
 - [Kimi K2](../models/kimi-k2.html), 11 Jul 2025
     - Trained on: Moonshot AI says: <a href="../accelerators/nvidia-h800.html">H800</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 - [Kimi K3](../models/kimi-k3.html), 16 Jul 2026
+    - Trained on: Not disclosed
+- [Kimi K3.1 Pro](../models/kimi-k3-1-pro.html), 02 Nov 2026
     - Trained on: Not disclosed
 
 ## Sources

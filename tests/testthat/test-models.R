@@ -101,7 +101,7 @@ test_that("the lab seed data loads with the expected grades", {
 })
 
 test_that("the model seed data loads with its graded blocks and Epoch join keys", {
-  expect_equal(nrow(seed_models), 27)
+  expect_equal(nrow(seed_models), 30)
   by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
   expect_equal(by_id("params_total", "deepseek-v3"), 671)
   expect_equal(by_id("params_active", "kimi-k2"), 32)

@@ -31,7 +31,7 @@
 #
 # trained_on is the export-controls-relevant field and the one most often empty. It holds
 #   accelerator SKU ids only where a document names the SKU. Most name none: of the
-#   twenty-seven releases here, five carry a SKU, and four of those five were named by
+#   thirty releases here, five carry a SKU, and four of those five were named by
 #   the developer itself. One of the five joins on one part out of two — DeepSeek-V4.1-
 #   Flash, where DeepSeek names the Ascend 950DT and writes "NVIDIA" without a SKU, so
 #   only the domestic half resolves and the Nvidia half is recorded in the note.
@@ -1524,7 +1524,7 @@ models:
         parameter models" at about 754 billion stored parameters, and the stored total
         barely moves from GLM-5's. Whether that comparison holds cannot be checked here:
         Z.ai publishes no benchmark table for GLM-5.4 and no third party has, so this
-        entry is one of seven of the twenty-seven here that carry no benchmark claim at
+        entry is one of seven of the thirty here that carry no benchmark claim at
         all. The other six are GLM-Image, Qwen3-235B-A22B, MiniCPM4-8B, MiniMax-M3,
         Step-5-Preview and TeleChat3-105B. What
         can be checked is the licence, and it tightened: the revenue at which Z.AI's
@@ -2630,3 +2630,284 @@ models:
       - url: "https://www.silicon.co.uk/e-innovation/artificial-intelligence/china-telecom-huawei-628418"
         title: "China Telecom Trains Demanding AI Model Using Huawei Chips"
         date: "2026-01-21"
+
+  - id: kimi-k3-1-pro
+    name_en: "Kimi K3.1 Pro"
+    developer_id: moonshot-ai
+    release_date:
+      value: "2026-11-02"
+      evidence_grade: "operator"
+      claimant: "Hugging Face"
+      note: >-
+        The card states no release date. The Hugging Face API gives the repository a
+        createdAt of 2026-11-02, so the date recorded here is when the weights were
+        published. Epoch AI carries no row for this release.
+    weights:
+      value: "Open-with-restrictions"
+      licence: "Kimi K3.1-Pro License"
+      licence_url: "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE"
+      evidence_grade: "operator"
+      claimant: "Moonshot AI"
+      note: >-
+        An MIT-style grant with two conditions. Section 2: a licensee whose
+        model-as-a-service business brings in more than US$20 million over any
+        consecutive twelve months "must enter into a separate agreement with Moonshot
+        AI" before using the model commercially. Section 3: a product with more than
+        100 million monthly active users, or more than US$20 million in monthly
+        revenue, must display "Kimi K3.1-Pro" prominently in its interface. Section 4
+        exempts internal use, and use through Moonshot AI's own products or certified
+        inference partners, from both. The licence file's own title hyphenates the
+        name where the card does not.
+    params_total:
+      value: 2800
+      evidence_grade: "operator"
+      claimant: "Moonshot AI"
+    params_active:
+      value: 104
+      evidence_grade: "operator"
+      claimant: "Moonshot AI"
+      note: >-
+        The summary table gives 104B activated; the architecture section gives 16
+        selected experts per token out of 896, with 2 shared.
+    architecture: "MoE"
+    modality: "Vision-Language"
+    benchmark_claims:
+      - benchmark: "GPQA-Diamond"
+        score: 94.2
+        evidence_grade: "operator"
+        claimant: "Moonshot AI"
+        note: >-
+          All figures on the card are Moonshot's own, run at reasoning effort "max",
+          temperature 1.0 and top-p 0.95. The comparison models are Claude Fable 5.1,
+          GPT-6 Astra, Claude Opus 5.5, DeepSeek-V4.1-Flash-1017 and GLM-5.3.
+      - benchmark: "Terminal-Bench 4.0"
+        score: 65.7
+        evidence_grade: "operator"
+        claimant: "Moonshot AI"
+      - benchmark: "SWE Marathon v1.1"
+        score: 51.7
+        evidence_grade: "operator"
+        claimant: "Moonshot AI"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The card names no accelerator. Its deployment section names inference engines
+        — vLLM, SGLang, TokenSpeed — and the weights ship pre-quantised to MXFP4 with
+        quantization-aware training, which says how the model is meant to be served
+        and nothing about what trained it.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "ModelScope"
+        - "API"
+        - "Web app"
+    epoch_model_name: null
+    hf_repo: "moonshotai/Kimi-K3.1-Pro"
+    last_verified: "2027-01-01"
+    narrative:
+      significance: >-
+        Post-trained from Kimi K3 with "large-scale joint reinforcement learning
+        across hundreds of downstream domains", and the card calls it Moonshot's
+        most capable 3T-class model to date — 2.8 trillion parameters to K2's one.
+        Its attention replaces K3's full-attention layers with Gated DeepSeek Sparse
+        Attention, a design that came out of DeepSeek-V3.2 and that Tencent's Hy4
+        card also says it employs, so three developers in this register now ship
+        models on DeepSeek sparse attention. The published weights are
+        quantisation-aware trained MXFP4, which the card states as a training
+        property rather than a conversion. Like every Kimi card here, it states no
+        release date, and it names no training hardware.
+      what_it_is: >-
+        A 2.8-trillion-parameter mixture-of-experts model with 104 billion active per
+        token, taking text and image input through a 401-million-parameter MoonViT-V2
+        vision encoder, with a 1,048,576-token context.
+    sources:
+      - url: "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+        title: "moonshotai/Kimi-K3.1-Pro · Hugging Face"
+      - url: "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE"
+        title: "Kimi K3.1-Pro License"
+
+  - id: hy4
+    name_en: "Hy4"
+    developer_id: tencent-hunyuan
+    release_date:
+      value: "2026-11-04"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        The card's News section announces the open-sourcing of Hy4, Hy4-FP8 and the
+        pre-trained Hy4 base weights and dates none of it. Epoch AI's dataset dates
+        the release 2026-11-04, and that is the date recorded here.
+    weights:
+      value: "Open-with-restrictions"
+      licence: "Tencent Hy License"
+      licence_url: "https://huggingface.co/tencent/Hy4/raw/main/LICENSE"
+      evidence_grade: "operator"
+      claimant: "Tencent"
+      note: >-
+        The licence file carries the same Tencent Hy License, Version 1.0 recorded at
+        Hy4.1 flash: a grant derived from Apache 2.0, whose Section 10 adds terms for
+        model-as-a-service businesses above US$50 million of revenue in any
+        consecutive twelve-month period or more than 100 million monthly active users.
+    params_total:
+      value: 770
+      evidence_grade: "operator"
+      claimant: "Tencent"
+      note: >-
+        The specifications table gives 770B total "excluding ViT, adapter, and
+        DFly2", and states the ViT at 1.23B and the built-in DFly2
+        speculative-decoding drafter at 3.3B separately. The convention is the
+        opposite of Hy4.1 flash's card, which gave 220B including its 64B of Engram
+        embedding parameters: this figure is the language backbone alone.
+    params_active:
+      value: 49
+      evidence_grade: "operator"
+      claimant: "Tencent"
+      note: >-
+        49B activated per token for text, and 1.23B for vision; the card gives both.
+    architecture: "MoE"
+    modality: "Vision-Language"
+    benchmark_claims:
+      - benchmark: "MMLU, 5-shot"
+        score: 91.6
+        evidence_grade: "operator"
+        claimant: "Tencent"
+        note: >-
+          Base-model few-shot results, macro-averaged; the card warns that the base
+          model was exposed to synthetic instruction data in mid-training and
+          "occasionally fails to follow the expected answer format", which may
+          distort such scores. The same table puts DeepSeek-V4-Pro-Base at 91.1 and
+          Hy4 flash Base at 88.7.
+      - benchmark: "Finance-workspace evaluation (579 tasks, 213 finance professionals)"
+        score: 3.04
+        evidence_grade: "operator"
+        claimant: "Tencent"
+        note: >-
+          Scored out of 4. Tencent says Hy4 ranks first among open-weight models on
+          this evaluation, ahead of DeepSeek-V4.1-Flash-1017 at 2.97, with Kimi
+          K3.1 Pro and GLM-5.3 at 2.68.
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The card names no accelerator. It does say that Hy4 with the Hyra 2.0 harness
+        autonomously trained a smaller variant of its own architecture, which says
+        what Hy4 can train and nothing about what trained Hy4.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "ModelScope"
+        - "GitHub"
+    epoch_model_name: "Tencent Hy4"
+    hf_repo: "tencent/Hy4"
+    last_verified: "2027-01-01"
+    narrative:
+      significance: >-
+        Hy4.1 flash's larger sibling in the same generation, dated by Epoch seven
+        weeks earlier, and a different shape rather than a scaled copy: 78 layers to
+        flash's 42, 256 routed experts to its 512 with 8 activated to its 16, Gated
+        DeepSeek Sparse Attention with IndexCache, a DFly2 drafter that shares Hy4's
+        KV cache and top-2,048 sparse indices for constant-cost speculative decoding,
+        and iHC residual streams. The card's benchmark appendix is an image, so its
+        headline scores are unreadable as text, and like the flash card it states no
+        release date and no training hardware. It also carries a limitations section
+        conceding gaps to top proprietary models on research-level mathematics,
+        long-horizon coding, model self-improvement and advanced visual question
+        answering.
+      what_it_is: >-
+        A 770-billion-parameter mixture-of-experts model with 49 billion active per
+        token, taking text and image input, with a 1,048,576-token context, published
+        with a pre-trained base model and an FP8 conversion beside it.
+    sources:
+      - url: "https://huggingface.co/tencent/Hy4"
+        title: "tencent/Hy4 · Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2027-01-01"
+
+  - id: qwen4-35b-a3b
+    name_en: "Qwen4-35B-A3B"
+    developer_id: alibaba-qwen
+    release_date:
+      value: "2026-12-04"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        The card states no release date; the one dated line in it is an update note
+        of 2026/12/07 saying the multi-token-prediction module was revised "to improve
+        generation speed" with the main weights unchanged. Epoch AI's dataset dates
+        the release 2026-12-04, and the Hugging Face API gives the repository a
+        createdAt of 2026-12-03.
+    weights:
+      value: "Open"
+      licence: "Apache 2.0"
+      evidence_grade: "operator"
+      claimant: "Alibaba"
+    params_total:
+      value: 35
+      evidence_grade: "operator"
+      claimant: "Alibaba"
+      note: >-
+        The overview gives "35B with 3B activated" for the language model and states
+        separately a 20B n-gram embedding table — ten million bigrams and trigrams at
+        layer 2 — and a 2B multi-token-prediction module, which the 35B excludes. A
+        total that added them would be this tracker's arithmetic rather than
+        Alibaba's statement.
+    params_active:
+      value: 3
+      evidence_grade: "operator"
+      claimant: "Alibaba"
+    architecture: "Hybrid"
+    modality: "Vision-Language"
+    benchmark_claims:
+      - benchmark: "GPQA, Diamond"
+        score: 86.9
+        evidence_grade: "operator"
+        claimant: "Hugging Face"
+        note: >-
+          A community run by Hugging Face on HF Jobs, quoted from the repository's
+          evaluation-results panel. Qwen's own benchmark table on the card is an
+          image, and the card's text states none of its scores.
+      - benchmark: "TerminalBench 4.1"
+        score: 21.2
+        evidence_grade: "press"
+        claimant: "Artificial Analysis"
+        note: >-
+          The repository's evaluation panel cites Artificial Analysis as the source
+          of this score.
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The card names no accelerator. Its serving section names inference engines —
+        vLLM, SGLang, TokenSpeed — and lists llama.cpp, ollama and MLX support, all
+        of which say how the model is meant to run and none of which says what
+        trained it.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "API"
+    epoch_model_name: "Qwen4-35B-A3B"
+    hf_repo: "Qwen/Qwen4-35B-A3B"
+    last_verified: "2027-01-01"
+    narrative:
+      significance: >-
+        The first open release of the Qwen4 generation: the card frames it as built
+        on the architecture the community took up after Qwen3.8-Flash-Next, and names
+        a closed flagship, Qwen4-Max, announced ahead of it on Qwen's blog. The
+        attention is a hybrid of Gated DeltaNet linear attention and Qwen Sparse
+        Attention over a native 1,048,576-token context, with the n-gram embedding
+        sitting at layer 2 — and, as the lab entry records of every Qwen card read
+        for this register, it states no training hardware. The benchmark table is an
+        image and the only scores in text are third-party runs, which is why this
+        entry's benchmark claims are not Qwen's.
+      what_it_is: >-
+        A 35-billion-parameter hybrid-attention mixture-of-experts model with about 3
+        billion active per token, taking text and image input — the quickstart also
+        demonstrates video — with a 1,048,576-token context.
+    sources:
+      - url: "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        title: "Qwen/Qwen4-35B-A3B · Hugging Face"
+      - url: "https://epoch.ai/data/notable_ai_models.csv"
+        title: "Notable AI Models dataset (CSV), Epoch AI"
+        date: "2027-01-01"

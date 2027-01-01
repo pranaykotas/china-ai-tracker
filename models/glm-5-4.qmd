@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The one release in this register that buys capability with depth rather than with parameters. Z.ai converted an already pre-trained base into a weight-shared loop by continued training, which it says reaches "intelligence levels comparable to 2T-3T parameter models" at about 754 billion stored parameters, and the stored total barely moves from GLM-5's. Whether that comparison holds cannot be checked here: Z.ai publishes no benchmark table for GLM-5.4 and no third party has, so this entry is one of seven of the twenty-seven here that carry no benchmark claim at all. The other six are GLM-Image, Qwen3-235B-A22B, MiniCPM4-8B, MiniMax-M3, Step-5-Preview and TeleChat3-105B. What can be checked is the licence, and it tightened: the revenue at which Z.AI's security review bites fell tenfold between GLM-5.3 and this release.
+The one release in this register that buys capability with depth rather than with parameters. Z.ai converted an already pre-trained base into a weight-shared loop by continued training, which it says reaches "intelligence levels comparable to 2T-3T parameter models" at about 754 billion stored parameters, and the stored total barely moves from GLM-5's. Whether that comparison holds cannot be checked here: Z.ai publishes no benchmark table for GLM-5.4 and no third party has, so this entry is one of seven of the thirty here that carry no benchmark claim at all. The other six are GLM-Image, Qwen3-235B-A22B, MiniCPM4-8B, MiniMax-M3, Step-5-Preview and TeleChat3-105B. What can be checked is the licence, and it tightened: the revenue at which Z.AI's security review bites fell tenfold between GLM-5.3 and this release.
 :::
 
 
@@ -65,17 +65,17 @@ No benchmark score is recorded for this release.
 - API
 - Web app
 
-Hugging Face says: the platform's own download count for the repository zai-org/GLM-5.4 alone was 23,342 in the 30 days to 31 Dec 2026 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository zai-org/GLM-5.4 alone was 26,325 in the 30 days to 01 Jan 2027 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 
 Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `GLM-5.4`. Epoch rows are independently compiled and cited, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.
 
-> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 31 Dec 2026.
+> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 01 Jan 2027.
 
 Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.
 
-Figures that differ, as of 31 Dec 2026:
+Figures that differ, as of 01 Jan 2027:
 
 - <strong>Weights:</strong> entered here as Open-with-restrictions. Epoch AI reported: open weights: No <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
