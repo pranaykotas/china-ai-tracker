@@ -162,3 +162,24 @@ candidates:
   sources:
   - https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/
   status: open
+- dataset: applications
+  name_zh: 宇树科技
+  name_en: Unitree Robotics
+  why: 'China''s best-known robot maker and absent from every dataset here. Checked
+    against its STAR Market prospectus of 2026-08-14 (382pp, read in full for the
+    robotics entry): no deployment can be entered from it, because the document names
+    no customer at all — the five largest are anonymised, the biggest is 3.20% of
+    revenue and the five together 12.69%, so no single installation is big enough
+    to have been written about. Shipments (5,632 humanoids and 33,294 quadrupeds
+    cumulative 2023-2025) are supplier figures and fail the domain bar. Leave open:
+    what would close it is a named operator with a figure — the Southern Power Grid
+    multi-legged inspection robot framework award reported for early 2026 is the
+    strongest lead, but every version traces to Unitree marketing or self-media,
+    and its "80% less inspection workload" is the company''s own. A CSG or State
+    Grid tender notice would settle it.'
+  evidence_grade: filing
+  first_seen: '2027-01-02'
+  last_seen: '2027-01-02'
+  sources:
+  - http://static.cninfo.com.cn/finalpage/2026-08-14/1225472621.PDF
+  status: open
