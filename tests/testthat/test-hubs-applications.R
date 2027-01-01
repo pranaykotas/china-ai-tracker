@@ -393,3 +393,73 @@ test_that("the national mix callout states the physical-contractual distinction"
   # No record, no callout: the page prints nothing rather than an empty box.
   expect_equal(as.character(national_supply_callout(NULL)), "")
 })
+
+test_that("the domain vocabulary loads and is the one the validator checks", {
+  # One list, two readers. scripts/validate_data.py checks entries against this
+  # block and applications.qmd groups the page by it; a second copy in R is the
+  # drift this block exists to prevent.
+  s <- load_sectors("../../data/applications.yml")
+  expect_false(is.null(s))
+  expect_true(nrow(s) >= 10)
+  expect_true("Robotics and embodied AI" %in% s$name_en)
+  # Order is editorial and is the page's render order, so it must survive loading.
+  expect_equal(s$name_en[1], "Healthcare")
+  expect_true(all(nzchar(s$name_en)))
+
+  expect_null(load_sectors("../../data/does-not-exist.yml"))
+})
+
+test_that("domain coverage counts the empty domains rather than dropping them", {
+  apps <- load_applications("../../data/applications.yml")
+  s <- load_sectors("../../data/applications.yml")
+  cov <- application_domain_coverage(apps, s)
+
+  # Every domain keeps a row. The empty ones are the reason the strip exists.
+  expect_equal(nrow(cov), nrow(s))
+  expect_equal(sum(cov$n), nrow(apps))
+  expect_true(any(cov$n == 0))
+
+  # Occupied domains sort first, so the page does not open on empty headings.
+  expect_false(is.unsorted(cov$n == 0))
+
+  # Supplier names come from the entries, so an empty domain names nobody and
+  # no firm appears on the page without a cited entry behind it.
+  expect_true(all(cov$suppliers[cov$n == 0] == ""))
+  expect_true(all(nzchar(cov$suppliers[cov$n > 0])))
+
+  robotics <- cov[cov$name_en == "Robotics and embodied AI", ]
+  expect_equal(robotics$n, 0L)
+  expect_match(robotics$note, "not a deployment", fixed = TRUE)
+})
+
+test_that("the coverage strip links to headings that exist", {
+  apps <- load_applications("../../data/applications.yml")
+  cov <- application_domain_coverage(apps, load_sectors("../../data/applications.yml"))
+  html <- as.character(domain_coverage_html(cov))
+
+  expect_match(html, "domain-grid", fixed = TRUE)
+  expect_match(html, "none sourced", fixed = TRUE)
+  # An occupied domain links to the heading applications.qmd writes with the same
+  # function; an empty one is plain text, because it has no heading to reach.
+  expect_match(html, paste0("href=\"#", domain_anchor("Healthcare"), "\""), fixed = TRUE)
+  expect_false(grepl(domain_anchor("Agriculture"), html, fixed = TRUE))
+
+  # Quarto slugs a heading from its whole text, so "Healthcare · 医疗健康" becomes
+  # "healthcare-医疗健康". The prefix keeps this id off that collision course.
+  expect_equal(domain_anchor("Mining and heavy industry"), "domain-mining-and-heavy-industry")
+
+  expect_equal(as.character(domain_coverage_html(NULL)), "")
+})
+
+test_that("the applications page is grouped by domain and names its gaps", {
+  body <- paste(readLines("../../applications.qmd", warn = FALSE), collapse = "\n")
+  expect_match(body, "## Coverage by domain", fixed = TRUE)
+  expect_match(body, "## Deployments, by domain", fixed = TRUE)
+  expect_match(body, "domain_coverage_html", fixed = TRUE)
+  # The heading carries the same id the chips link to, written by one function.
+  expect_match(body, "domain_anchor(domain)", fixed = TRUE)
+  # The test for what earns an entry has to be on the page, or "thin" reads as
+  # an admission rather than as a standard.
+  expect_match(body, "a figure that would change if the system were switched off",
+               fixed = TRUE)
+})

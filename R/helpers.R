@@ -2655,3 +2655,72 @@ national_supply_callout <- function(n, disclosure_sentence = "") {
     "<a href=\"energy.html\">energy page</a>.</p>",
     "</div></div>"))
 }
+
+# ---- The domain vocabulary, and coverage against it ----
+# Read from the `sectors` block of data/applications.yml, the same block
+# scripts/validate_data.py checks entries against. Returns a data frame in the
+# file's own order, which is the order the page renders.
+load_sectors <- function(path = "data/applications.yml") {
+  raw <- if (file.exists(path)) yaml::read_yaml(path) else NULL
+  sectors <- raw$sectors
+  if (is.null(sectors) || length(sectors) == 0) return(NULL)
+  do.call(rbind, lapply(sectors, function(s) data.frame(
+    name_en = s$name_en %||% NA_character_,
+    name_zh = s$name_zh %||% NA_character_,
+    note    = s$note %||% "",
+    stringsAsFactors = FALSE
+  )))
+}
+
+# How many deployments sit in each domain, and which suppliers they name. A domain
+# with none keeps its row: the empty ones are the reason this table exists, and
+# dropping them would hide exactly what the page is meant to show.
+application_domain_coverage <- function(applications, sectors) {
+  if (is.null(sectors)) return(NULL)
+  sectors$n <- vapply(sectors$name_en, function(s) {
+    sum(!is.na(applications$sector) & applications$sector == s)
+  }, integer(1))
+  # Supplier names come from the entries themselves, so every firm named on the
+  # page is already carried by a cited entry. An empty domain names nobody, which
+  # is correct: this tracker has no sourced supplier for it.
+  sectors$suppliers <- vapply(sectors$name_en, function(s) {
+    rows <- applications[!is.na(applications$sector) & applications$sector == s, ]
+    names <- unique(rows$supplier_en[!is.na(rows$supplier_en)])
+    if (length(names) == 0) "" else and_list(names)
+  }, character(1))
+  # Occupied domains first, each group keeping the file's editorial order.
+  sectors[order(sectors$n == 0, seq_len(nrow(sectors))), ]
+}
+
+# The strip at the top of the page: every domain, its count, and who supplies it.
+domain_coverage_html <- function(cov) {
+  if (is.null(cov) || nrow(cov) == 0) return(htmltools::HTML(""))
+  esc <- htmltools::htmlEscape
+  cell <- function(i) {
+    filled <- cov$n[i] > 0
+    paste0(
+      "<div class=\"domain-chip", if (filled) "" else " domain-chip-empty", "\">",
+      "<div class=\"domain-chip-name\">",
+      if (filled) paste0("<a href=\"#", domain_anchor(cov$name_en[i]), "\">",
+                         esc(cov$name_en[i]), "</a>") else esc(cov$name_en[i]),
+      "</div>",
+      "<div class=\"domain-chip-count\">",
+      if (filled) paste0(cov$n[i], if (cov$n[i] == 1) " deployment" else " deployments")
+      else "none sourced",
+      "</div></div>")
+  }
+  htmltools::HTML(paste0(
+    "<div class=\"domain-grid\">",
+    paste(vapply(seq_len(nrow(cov)), cell, character(1)), collapse = ""),
+    "</div>"))
+}
+
+# The id a domain heading carries. Quarto slugs a heading from its full text, so
+# "Healthcare · 医疗健康" becomes "healthcare-医疗健康" and a link to "#healthcare"
+# goes nowhere. applications.qmd writes this id onto the heading explicitly and
+# the coverage chips link to the same function, so the two cannot drift.
+domain_anchor <- function(name) {
+  slug <- tolower(name)
+  slug <- gsub("[^a-z0-9]+", "-", slug)
+  paste0("domain-", gsub("^-|-$", "", slug))
+}

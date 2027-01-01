@@ -991,9 +991,18 @@ def test_a_distribution_that_is_not_a_mapping_reports_rather_than_crashes(value)
 
 # ---- energy.yml, applications.yml and policy.yml ----
 
-def validate_applications_data(entries: list[dict]) -> list[str]:
+# The domain vocabulary lives in data/applications.yml and is loaded into the
+# module global by validate_applications(). A test that calls the entry validator
+# directly has to supply it, or every sector reads as unknown.
+TEST_SECTORS = {"Healthcare", "Mining and heavy industry", "Finance",
+                "Robotics and embodied AI"}
+
+
+def validate_applications_data(entries: list[dict],
+                               sectors: set | None = None) -> list[str]:
     """Validate a list of application entries as given; return the errors."""
     _reset()
+    vd.APPLICATION_SECTOR = TEST_SECTORS if sectors is None else sectors
     for a in entries:
         vd.validate_application_entry(a)
     return list(vd.errors)
@@ -1033,10 +1042,53 @@ def test_application_effect_dated_in_the_future_is_rejected():
 
 def test_an_application_with_no_effect_recorded_warns_rather_than_errors():
     _reset()
-    vd.validate_application_entry({"id": "a", "sector": "Mining", "name_en": "x",
+    vd.APPLICATION_SECTOR = TEST_SECTORS
+    vd.validate_application_entry({"id": "a", "sector": "Mining and heavy industry",
+                                   "name_en": "x",
                                    "sources": [{"url": "https://e.x/a", "title": "t"}]})
     assert vd.errors == []
     assert any("claimed_effect" in w for w in vd.warnings)
+
+
+def test_sectors_block_is_required_and_its_names_must_be_unique():
+    # The block is the vocabulary both this validator and applications.qmd read.
+    _reset()
+    assert vd.validate_sectors(None) == set()
+    assert any("sectors" in e for e in vd.errors)
+
+    _reset()
+    assert vd.validate_sectors([{"name_en": "Finance"}, {"name_en": "Finance"}])
+    assert any("listed twice" in e for e in vd.errors)
+
+    _reset()
+    assert vd.validate_sectors([{"name_zh": "金融"}]) == set()
+    assert any("no name_en" in e for e in vd.errors)
+
+    _reset()
+    got = vd.validate_sectors([{"name_en": "Finance"}, {"name_en": "Healthcare"}])
+    assert got == {"Finance", "Healthcare"}
+    assert vd.errors == []
+
+
+def test_a_missing_sectors_block_reports_once_not_once_per_entry():
+    # With no vocabulary every entry would otherwise fail with "not one of: ",
+    # burying the single error that actually says what is wrong.
+    errs = validate_applications_data(
+        [{"id": "a", "sector": "Finance"}, {"id": "b", "sector": "Healthcare"}],
+        sectors=set())
+    assert not any("not one of" in e for e in errs)
+
+
+def test_the_shipped_vocabulary_covers_every_sector_in_use():
+    # The rename from "Mining" to "Mining and heavy industry" had to reach the
+    # entry that used it; this catches the next rename that does not.
+    import yaml
+    with open("data/applications.yml", encoding="utf-8") as fh:
+        doc = yaml.safe_load(fh)
+    allowed = {s["name_en"] for s in doc["sectors"]}
+    used = {a["sector"] for a in doc["applications"] if a.get("sector")}
+    assert used <= allowed, sorted(used - allowed)
+    assert "Robotics and embodied AI" in allowed
 
 
 def test_hub_cluster_keys_are_checked():

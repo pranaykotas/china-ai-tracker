@@ -116,9 +116,12 @@ MODEL_MODALITY = {"Text", "Code", "Vision-Language", "Image Generation", "Audio"
 DISTRIBUTION_CHANNEL = {"Hugging Face", "ModelScope", "GitHub", "API", "Web app"}
 
 # ---- applications.yml allowed values ----
-APPLICATION_SECTOR = {"Healthcare", "Transport", "Mining", "Public Administration",
-                      "Manufacturing", "Energy", "Education", "Finance", "Agriculture",
-                      "Telecoms", "Retail", "Scientific Research"}
+# The domain vocabulary is NOT defined here. It lives in the `sectors` block of
+# data/applications.yml, because applications.qmd groups the page by it and a
+# second copy in R would drift from this one. validate_applications reads the
+# block and fills this in before checking any entry; it stays empty otherwise so
+# that a missing block fails loudly rather than silently passing everything.
+APPLICATION_SECTOR: set = set()
 
 # ---- policy.yml allowed values ----
 # The layers of the frame an instrument can act on. policy.yml is supporting data,
@@ -1550,7 +1553,12 @@ def validate_application_entry(a: dict) -> None:
     if not a.get("name_zh"):
         warn(label, "name_zh not yet verified")
     if a.get("sector") is not None:
-        check_enum(label, "sector", a.get("sector"), APPLICATION_SECTOR)
+        # An empty vocabulary means the `sectors` block is missing, which
+        # validate_sectors has already reported once. Checking each entry against
+        # nothing would bury that one error under one per entry, all of them
+        # reading "not one of: ".
+        if APPLICATION_SECTOR:
+            check_enum(label, "sector", a.get("sector"), APPLICATION_SECTOR)
     else:
         warn(label, "sector is missing — the page prints 'Not recorded' for it")
     if not a.get("deployed_by_en"):
@@ -1660,8 +1668,38 @@ def validate_miit_register(register: dict | None) -> None:
                        f"states {stated} — the headings must account for the total")
 
 
+def validate_sectors(block) -> set:
+    """Check the domain vocabulary and return the set of names it allows.
+
+    The block is the single source of the vocabulary for both this validator and
+    applications.qmd, so a malformed one has to stop the build rather than quietly
+    narrow what entries are allowed to say.
+    """
+    label = "applications/sectors"
+    if not isinstance(block, list) or not block:
+        err(label, "the `sectors` block is missing or empty — it is the domain "
+                   "vocabulary every entry's sector is checked against, and "
+                   "applications.qmd groups the page by it")
+        return set()
+    names = []
+    for i, sector in enumerate(block):
+        if not isinstance(sector, dict):
+            err(label, f"sectors[{i}] is not a mapping")
+            continue
+        name = sector.get("name_en")
+        if not name:
+            err(label, f"sectors[{i}] has no name_en")
+            continue
+        if name in names:
+            err(label, f"'{name}' is listed twice")
+        names.append(name)
+    return set(names)
+
+
 def validate_applications(path: str = "data/applications.yml") -> int:
     """Validate every application entry and the register; returns the entry count."""
+    global APPLICATION_SECTOR
+    APPLICATION_SECTOR = validate_sectors(read_sibling_block(path, "sectors"))
     entries = load_dataset(path, "applications")
     check_ids(entries, path)
     for a in entries:

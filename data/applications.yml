@@ -7,6 +7,53 @@
 # deployments, and almost every effect claimed for one is claimed by the party
 # that built or bought it. Each is stored with its claimant and printed in that
 # claimant's voice.
+# ---- The domain vocabulary ----
+# The list every entry's `sector` must come from, stored here rather than in code
+# because two readers need it: scripts/validate_data.py checks entries against it
+# and applications.qmd groups the page by it. It lived as a hardcoded Python set
+# and R never saw it, which is the same drift FACTORY_STATUS already has.
+#
+# The list is this tracker's own. MIIT's five headings (技术底座, 行业赋能, 产品应用,
+# 支撑保障, 专题) are directions rather than industries, and the attachment to
+# 工信厅科函〔2026〕340号 is not organised by industry at all, so they cannot serve as
+# a domain taxonomy however convenient the provenance would be.
+#
+# Order is editorial and is the order the page renders, within occupied and empty
+# groups. A domain with no entry is not an error: the page names it and says that
+# nothing has been sourced, which is a finding a reader can act on.
+sectors:
+  - name_en: "Healthcare"
+    name_zh: "医疗健康"
+  - name_en: "Manufacturing"
+    name_zh: "制造业"
+  - name_en: "Transport"
+    name_zh: "交通运输"
+  - name_en: "Robotics and embodied AI"
+    name_zh: "机器人与具身智能"
+    note: >-
+      Humanoid and mobile robots doing work, recorded the way any other
+      deployment is: an operator, a supplier and a figure that would change if
+      the machines were switched off. A robot maker's shipment total or
+      valuation is not a deployment and does not belong here.
+  - name_en: "Mining and heavy industry"
+    name_zh: "矿业与重工业"
+  - name_en: "Finance"
+    name_zh: "金融"
+  - name_en: "Telecoms"
+    name_zh: "电信"
+  - name_en: "Public Administration"
+    name_zh: "公共行政"
+  - name_en: "Energy"
+    name_zh: "能源"
+  - name_en: "Education"
+    name_zh: "教育"
+  - name_en: "Agriculture"
+    name_zh: "农业"
+  - name_en: "Retail and logistics"
+    name_zh: "零售与物流"
+  - name_en: "Content and media"
+    name_zh: "内容与传媒"
+
 miit_register:
   id: miit-2025-ai-application-cases
   name_en: "List of 2025 typical AI application cases"
@@ -223,7 +270,7 @@ applications:
     name_en: "Pangu mine model at Shandong Energy"
     name_zh: "盘古矿山大模型"
     name_pinyin: "Pángǔ Kuàngshān Dà Móxíng"
-    sector: "Mining"
+    sector: "Mining and heavy industry"
     deployed_by_en: "Shandong Energy Group"
     deployed_by_zh: "山东能源集团"
     supplier_en: "Huawei"
