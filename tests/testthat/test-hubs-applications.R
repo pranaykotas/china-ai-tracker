@@ -46,7 +46,10 @@ test_that("every factory hub resolves to a hub entry", {
 })
 
 test_that("applications load with the claimed effect and its grade columns", {
-  expect_equal(nrow(seed_applications), 7)
+  # A lower bound, not the exact count: this test is about the shape of what
+  # loads, and pinning the number made every new entry fail a test that has
+  # nothing to say about entry counts.
+  expect_gte(nrow(seed_applications), 7)
   expect_true(all(c("claimed_effect_grade", "claimed_effect_claimant",
                     "claimed_effect_inference_note", "claimed_effect_note")
                   %in% names(seed_applications)))
@@ -427,9 +430,13 @@ test_that("domain coverage counts the empty domains rather than dropping them", 
   expect_true(all(cov$suppliers[cov$n == 0] == ""))
   expect_true(all(nzchar(cov$suppliers[cov$n > 0])))
 
+  # Robotics was the domain the vocabulary was extended for and it now carries
+  # the Zhaofeng line. Its note still states the bar, because the next robotics
+  # lead will be a shipment total and has to fail against something.
   robotics <- cov[cov$name_en == "Robotics and embodied AI", ]
-  expect_equal(robotics$n, 0L)
+  expect_true(robotics$n >= 1)
   expect_match(robotics$note, "not a deployment", fixed = TRUE)
+  expect_match(robotics$suppliers, "Leju", fixed = TRUE)
 })
 
 test_that("the coverage strip links to headings that exist", {
@@ -462,4 +469,31 @@ test_that("the applications page is grouped by domain and names its gaps", {
   # an admission rather than as a standard.
   expect_match(body, "a figure that would change if the system were switched off",
                fixed = TRUE)
+})
+
+test_that("a jointly claimed effect is voiced in the plural", {
+  # Two companies announced the Zhaofeng line together, and "Zhaofeng and Leju
+  # says" is the kind of wart that makes a sourced page read as assembled by
+  # machine. Only the present tense needs the agreement.
+  expect_match(claim_voice("x", "operator", "Zhaofeng and Leju"),
+               "^Zhaofeng and Leju say: ")
+  expect_match(claim_voice("x", "operator", "Huawei"), "^Huawei says: ")
+  expect_match(claim_voice("x", "press", "Reuters and Caixin"),
+               "^Reuters and Caixin reported: ")
+})
+
+test_that("robotics carries a sourced deployment, not a shipment total", {
+  apps <- load_applications("../../data/applications.yml")
+  r <- apps[apps$sector == "Robotics and embodied AI", ]
+  expect_equal(nrow(r), 1)
+  # The operator is the factory, not the robot maker: a supplier's own sales
+  # figure is the thing this domain's note rules out.
+  expect_match(r$deployed_by_en, "Zhaofeng", fixed = TRUE)
+  expect_match(r$supplier_en, "Leju", fixed = TRUE)
+  expect_equal(r$claimed_effect_grade, "operator")
+  # The counter-figure has to survive: the robots are slower than the worker
+  # beside them, and an entry that dropped that would be a press release.
+  expect_match(r$claimed_effect_note, "about 15 seconds", fixed = TRUE)
+  expect_match(r$significance, "921", fixed = TRUE)
+  expect_true(length(r$sources[[1]]) >= 2)
 })

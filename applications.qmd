@@ -44,12 +44,13 @@ cat(as.character(domain_coverage_html(coverage)), "\n\n")
 ```
 
 ```{r coverage-gap, echo=FALSE, results="asis", eval=n_empty > 0}
+# Named from the data, so closing a gap removes it from this sentence rather
+# than leaving a page that still calls a filled domain empty.
 cat("\n", and_list(empty_names), if (n_empty == 1) " carries" else " carry",
-    " no entry. Robotics is the largest of those gaps, and the hardest to close ",
-    "properly: the figures that dominate the coverage are shipment counts and ",
-    "funding rounds, which belong to a firm rather than to a deployment. What ",
-    "would qualify is a named operator running the machines and publishing what ",
-    "changed on the line.\n\n", sep = "")
+    " no entry yet. The obstacle is rarely that nothing is happening: it is that ",
+    "what gets published is a supplier's shipment total or funding round, which ",
+    "belongs to that firm's business rather than to anything measurable on a ",
+    "factory floor, in a classroom or on a field.\n\n", sep = "")
 ```
 
 ## The MIIT Register

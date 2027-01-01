@@ -219,6 +219,114 @@ applications:
         title: "iFlytek Healthcare Co., Ltd. 2026 Interim Report (讯飞医疗科技股份有限公司 二零二六年中期报告)"
         date: "2026-09-18"
 
+  - id: zhaofeng-leju-humanoid-loading
+    name_en: "Humanoid loading cells on Zhaofeng's wheel-hub bearing lines"
+    name_zh: "兆丰机电汽车零部件上料人形机器人"
+    name_pinyin: "Zhàofēng Jīdiàn Qìchē Língbùjiàn Shàngliào Rénxíng Jīqìrén"
+    sector: "Robotics and embodied AI"
+    deployed_by_en: "Zhejiang Zhaofeng Mechanical and Electronic (300695.SZ)"
+    deployed_by_zh: "浙江兆丰机电股份有限公司"
+    supplier_en: "Leju Robotics"
+    supplier_zh: "乐聚机器人"
+    claimed_effect:
+      value: >-
+        Fifteen humanoid robots in what the two companies call normalised
+        operation (常态化运行) on the No. 3 factory's machining lines at Xiaoshan,
+        Hangzhou, covering 15 workstations and more than ten part types, gripping
+        small components of 80 to 120 mm inner diameter, with a loading cycle
+        held under 40 seconds, a loading success rate stable at 98 per cent, more
+        than two months on site without a breakdown, about 1,000 cumulative
+        operating hours and more than 60,000 parts produced with their help
+      as_of: "2026-10-15"
+      evidence_grade: "operator"
+      claimant: "Zhaofeng and Leju"
+      note: >-
+        Every figure is the two companies', given at a joint launch on 15 October
+        2026 and relayed by reporters who were on the line that day. The 98 per
+        cent is a loading success rate, not a quality or yield figure, and nothing
+        published says what the other 2 per cent does to the line. "More than two
+        months without a breakdown" is the robots' own uptime and not a statement
+        about the line's. The 1,000 hours and 60,000 parts are cumulative since
+        the robots went in, and neither paper gives a comparison against the same
+        workstations before they did. On speed the two reports differ: 证券时报 puts
+        the human doing the same job at about 15 seconds against the robots' under
+        40, while 界面新闻 observed the robots at about 35 seconds and described the
+        worker as taking a dozen-odd. Both are slower than the 10 to 15 second takt
+        Zhaofeng says its fixed arms have reached on some steps since 2013.
+      checkable_by: >-
+        Nobody outside, on what has been published. Zhaofeng is listed in Shenzhen
+        as 300695 and its periodic reports are the one place a figure of this kind
+        could surface in an audited form, but the reports published to date carry
+        no humanoid deployment figure, and a loading success rate is not a line
+        item any disclosure rule requires. Cycle time, success rate and uptime are
+        read off the plant's own MES and the robots' telemetry, held by Zhaofeng
+        and Leju and by nobody else. What can be checked from outside is the
+        claim's direction of travel rather than its size: Zhaofeng's chairman put
+        a number on what would make humanoids worth rolling out, about 15 seconds,
+        and said it was six months to a year away, so the same line revisited
+        after mid-2027 either reached it or did not.
+    last_verified: "2027-01-01"
+    narrative:
+      significance: >-
+        The first entry on this tracker for embodied AI, and it is here because it
+        is the rare case where a Chinese humanoid deployment comes with an
+        operator, a task, a duration and a number rather than a shipment total.
+        The layer's usual difficulty is acute in robotics: what gets published is
+        units sold and funding raised, both of which belong to the supplier's
+        business rather than to anything happening on a factory floor. UBTech's
+        2026 interim report, for instance, books 921 full-size humanoids sold in
+        the first half at RMB 590.3 million, and the only production-floor
+        percentage in the document is a 75 per cent success rate its own text
+        places in laboratory settings.
+        What makes this deployment worth recording is that its own participants
+        undercut it. Zhaofeng's chairman 孔爱祥 told reporters the factory has run
+        fixed robot arms since 2013 and gets 10 to 15 seconds a cycle on some
+        steps, that humanoids would need to reach about 15 seconds before the
+        industry could roll them out, and that he expects another six months to a
+        year. The general manager 孔辰寰 explained where they earn their place
+        meanwhile: overseas after-sales orders of 250 to 300 sets with frequent
+        changeovers, which fixed automation handles badly, leaving manual carrying
+        and loading between the automated steps. On that account a humanoid is
+        filling the gaps in an automated line, not replacing one, and it is
+        currently between two and three times slower than the person it stands
+        next to.
+        Read it against the shipment figures rather than instead of them. IDC put
+        global humanoid shipments in the first half of 2026 at close to 25,000
+        units, up 432.1 per cent year on year, with more than 19,000 of those in
+        the Chinese market, and in the same period research and education,
+        performance and display, and government data-collection centres still
+        accounted for 69 per cent of the global total. Fifteen robots loading
+        bearings in Xiaoshan is a small number set against that, and it is the
+        kind of number the shipment figures do not contain.
+      what_it_does: >-
+        Humanoid robots stand at machining workstations and do the loading step:
+        identifying a part in a wire mesh bin whose position changes, picking it
+        up, carrying it and placing it at the next station, through more than ten
+        action sequences and without teleoperation. Leju splits the loading skill
+        into more than 30 base modules that combine without writing low-level
+        code, which it says cuts development from months to weeks, and a
+        multi-robot scheduler that pushes a skill to several machines at once,
+        which it says cuts deployment from days to hours. Those two are process
+        claims about Leju's own toolchain rather than measurements of the line.
+        The robots also collect data as they work, more than 40,000 records a
+        month across the fifteen by the companies' reckoning, and failures such as
+        dropped parts feed model training. Zhaofeng and Leju donated the resulting
+        real-machine loading dataset to the OpenAtom Foundation's OpenLET
+        community. Zhaofeng says inspection, quality checking and equipment
+        calibration are the tasks it wants next, the last of these because
+        engineers currently spend two to three hours confirming and adjusting
+        equipment after a product changeover.
+    sources:
+      - url: "https://www.stcn.com/article/detail/4221295.html"
+        title: "兆丰股份“新同事”：15台机器人上岗 上料成功率98%（证券时报）"
+        date: "2026-10-15"
+      - url: "https://www.jiemian.com/article/15195827.html"
+        title: "人形机器人开始进入汽车产线，但工厂要的不只是会干活（界面新闻）"
+        date: "2026-10-16"
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401451.pdf"
+        title: "UBTECH ROBOTICS CORP LTD 2026 Interim Report (優必選 9880, for the shipment figures set against this deployment)"
+        date: "2026-09-24"
+
   - id: apollo-go-robotaxi
     name_en: "Apollo Go autonomous ride-hailing"
     name_zh: "萝卜快跑"

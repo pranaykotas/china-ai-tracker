@@ -357,7 +357,11 @@ claim_voice <- function(text, grade, claimant) {
   if (is.null(claimant) || is.na(claimant) || !nzchar(claimant)) {
     stop("A claim graded ", grade, " needs a claimant: ", text)
   }
-  verb <- if (grade == "operator") "says" else "reported"
+  # A claim can be made jointly, and "Zhaofeng and Leju says" is the kind of
+  # wart that makes a sourced page read as machine-assembled. Only the present
+  # tense needs the agreement; "reported" is the same either way.
+  plural <- grepl(" and ", claimant, fixed = TRUE)
+  verb <- if (grade == "operator") (if (plural) "say" else "says") else "reported"
   paste0(claimant, " ", verb, ": ", text)
 }
 
