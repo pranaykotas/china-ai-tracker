@@ -157,12 +157,14 @@ national_supply:
       per cent of the supply. The report attributes the nuclear part to small
       modular reactors arriving after 2030, and names no Chinese SMR project or
       capacity.
+  # Reader-facing: this sentence is printed on factories.qmd, so it carries no
+  # file path and no internal cross-reference. The geography it describes is the
+  # same 东数西算 siting recorded in data/hubs.yml, seen from the supply side.
   siting_note: >-
     The report places China's data centres mostly in the east of the country,
     which is where the coal-dominated mix comes from, and describes policies
     that aim to prioritise siting in the renewables-rich west along with
-    provincial co-location mandates. That is the same 东数西算 geography
-    recorded in data/hubs.yml, described from the supply side.
+    provincial co-location mandates.
   last_verified: "2027-01-01"
   sources:
     - url: "https://www.iea.org/reports/energy-and-ai/energy-supply-for-ai"

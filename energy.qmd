@@ -1,7 +1,7 @@
 ---
 title: "Energy"
-subtitle: "The generation built to run China's AI compute"
-description: "Wind and solar projects built to supply China's AI data centre clusters, with capacity, generation mix, supply arrangement and the evidence behind every figure."
+subtitle: "What runs China's AI compute: coal, nuclear, and the generation built for it"
+description: "What powers China's AI data centres: the IEA's coal, nuclear and renewables mix for the country as a whole, and the wind and solar projects built to supply named clusters."
 format:
   html:
     open-graph:
@@ -27,6 +27,17 @@ n_hubs_served <- length(unique(energy$serves_hub[!is.na(energy$serves_hub)]))
 Data centres are built where the power is. This page holds the generation China has built, or is building, to run its AI compute: `r tot$n` projects, `r format_mw(tot$built_mw)` of wind and solar in their current phase, wired to `r n_hubs_served` of the eight [东数西算 hub nodes](hubs.qmd).
 
 An entry here is generation with a named offtaker. A wind farm in Inner Mongolia is not an entry; a wind farm whose output runs to a data centre hall down a dedicated 41 km line is. The test is whether a source ties the electricity to the compute.
+
+**Read the entries against the national figure, not instead of it.** Every project below is wind and solar, and the country's data centres run mostly on coal.
+
+```{r national-lede, echo=FALSE, results="asis"}
+# The national mix belongs above the entry list, not after it: a reader who meets
+# three renewables projects first will carry the wrong picture into everything else.
+ns <- load_national_supply()
+cat(national_supply_sentence(ns, capitalise = TRUE),
+    " Coal, nuclear and what the policy says about each are set out in",
+    " [the supply section below](#the-rest-of-the-supply-coal-nuclear-and-the-grid).\n", sep = "")
+```
 
 ::: {.callout-important}
 ## This layer is thin, and the thinness is the finding
@@ -145,18 +156,19 @@ for (i in seq_len(nrow(energy))) {
 }
 ```
 
-## What powers everything else
+## The rest of the supply: coal, nuclear and the grid
 
 Every project on this page is wind and solar. That is a fact about what gets published, not about what runs Chinese AI: a dedicated renewables build for a data centre cluster arrives with a ribbon and a state-media write-up, and the coal unit carrying the same hall through a still February night does not. The national picture is close to the opposite of what this page's entries suggest.
 
 ```{r national-supply, echo=FALSE, results="asis"}
-ns <- load_national_supply()
-cat(national_supply_sentence(ns))
+cat(national_supply_sentence(ns, capitalise = TRUE))
 ```
 
 That is the IEA's modelled figure for China's data centres as a whole, in its Base Case, and it is the number to hold against everything below. China's data centres took about a quarter of the world's data centre electricity in 2024, from a global total the IEA puts near 415 TWh, and the agency's later East Asia report projects them to reach around 280 TWh by 2030, almost 30 per cent of the global figure.
 
 Coal's **share** falls over that period while coal **burn** rises: the IEA has coal and renewables each adding about 90 TWh of annual generation to China's data centre supply between 2024 and 2030. A falling percentage and a growing tonnage are not in tension, and reporting either one alone misleads.
+
+### Coal
 
 Three things follow, and they bound what this page's entries can be taken to show.
 
@@ -166,10 +178,12 @@ Three things follow, and they bound what this page's entries can be taken to sho
 
 **Coal appears in the policy as something to be displaced, not banned.** [650号](https://www.ndrc.gov.cn/xxgk/zcfb/tz/202505/t20250530_1398138.html) contemplates sites whose existing load is served by 燃煤燃气自备电厂, coal and gas captive plants, and permits them a direct connection on condition that those plants have fully paid the renewable energy development fund and that their output is cut. Captive coal beside large industrial load is assumed to exist. No captive coal plant built for a data centre has been sourced into this tracker, and absence of an entry is not evidence of absence.
 
-::: {.callout-note collapse="true"}
-## Nuclear, what counts as "green supply", and a paraphrase that does not survive the primary text
+### Nuclear
 
-**Nuclear.** The IEA puts nuclear close to 10 per cent of the electricity China's data centres consume today, which is grid nuclear reaching them like any other load, not reactors dedicated to compute. No nuclear project supplying a Chinese AI data centre has been sourced into this tracker, and none of the reporting read for it describes one operating. Neither direct-connection notice mentions 核电 at all: both name only wind, solar and biomass followed by 等新能源, and 650号 says other green sources are under study (加强对其他绿色电源开展直连的研究). Nuclear is neither admitted nor excluded by name. The IEA expects small modular reactors to lift the nuclear share after 2030, and projects renewables and nuclear together to reach 60 per cent of China's data centre supply by 2035; it names no Chinese SMR project or capacity, and neither does this tracker. Financial press has reported a platform operator approaching a nuclear group about a small modular reactor, and a nuclear group suggesting direct connection becomes an option after 2028, but those reports are second-hand and describe intentions, so nothing is recorded from them. The `nuclear_mw`, `thermal_mw` and `hydro_mw` fields exist in `data/energy.yml` and are empty.
+The IEA puts nuclear close to 10 per cent of the electricity China's data centres consume today, which is grid nuclear reaching them like any other load, not reactors dedicated to compute. No nuclear project supplying a Chinese AI data centre has been sourced into this tracker, and none of the reporting read for it describes one operating. Neither direct-connection notice mentions 核电 at all: both name only wind, solar and biomass followed by 等新能源, and 650号 says other green sources are under study (加强对其他绿色电源开展直连的研究). Nuclear is neither admitted nor excluded by name. The IEA expects small modular reactors to lift the nuclear share after 2030, and projects renewables and nuclear together to reach 60 per cent of China's data centre supply by 2035; it names no Chinese SMR project or capacity, and neither does this tracker. Financial press has reported a platform operator approaching a nuclear group about a small modular reactor, and a nuclear group suggesting direct connection becomes an option after 2028, but those reports are second-hand and describe intentions, so nothing is recorded from them. The `nuclear_mw`, `thermal_mw` and `hydro_mw` fields exist in `data/energy.yml` and are empty.
+
+::: {.callout-note collapse="true"}
+## What counts as "green supply", and a paraphrase that does not survive the primary text
 
 **Physical supply, not contractual.** The IEA's mix is of electricity physically consumed, counting onsite generation and the local grid mix. It is not the contractual mix from power purchase agreements or green certificates. The distinction matters whenever an operator's green claim is set beside it: a PPA moves the accounting, not the electrons. A dedicated line is physical and does change what a hall draws; a certificate bought against grid power does not.
 

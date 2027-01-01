@@ -134,6 +134,23 @@ map %>%
   )
 ```
 
+## What powers these sites
+
+Where a site sits is also what burns to run it, and the east-west split on the map above is the reason the answer is mostly coal. Moving that compute west is what the [东数西算 design](hubs.qmd) exists to do.
+
+```{r national-supply, echo=FALSE, results="asis"}
+# One record, two pages: this prints the same IEA figures the energy page works
+# through at length, from the single national_supply block in data/energy.yml.
+n_power <- sum(!is.na(factories$capacity_mw))
+disclosure <- paste0(
+  n_power, " of the ", nrow(factories), " entries here publish a power capacity. ",
+  "One publishes a supply claim: 中国能源报 reported that the China Energy Engineering ",
+  "Qingyang park buys renewable power directly through the regional market at a ",
+  "green-power share of 100 per cent — a contractual share, which is the quantity the ",
+  "IEA's figure above is not.")
+national_supply_callout(load_national_supply(), disclosure)
+```
+
 ## All Sites
 
 ```{r table, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(factories) > 0}

@@ -280,9 +280,18 @@ test_that("the energy page states what it does not cover", {
   # published rather than about what runs Chinese AI. The page has to say so, or
   # its silence reads as a finding it has not earned.
   body <- paste(readLines("../../energy.qmd", warn = FALSE), collapse = "\n")
-  expect_match(body, "What powers everything else", fixed = TRUE)
+  expect_match(body, "## The rest of the supply: coal, nuclear and the grid", fixed = TRUE)
   expect_match(body, "84.57", fixed = TRUE)
   expect_match(body, "nuclear_mw", fixed = TRUE)
+  # Coal and nuclear each carry a heading of their own. Buried in a collapsed
+  # callout, as nuclear once was, they read as footnotes to three renewables
+  # entries rather than as the bulk of what runs the halls.
+  expect_match(body, "\n### Coal\n", fixed = TRUE)
+  expect_match(body, "\n### Nuclear\n", fixed = TRUE)
+  # The national mix is stated above the entry list, not only below it.
+  lede <- regexpr("national_supply_sentence", body, fixed = TRUE)
+  entries <- regexpr("## The projects", body, fixed = TRUE)
+  expect_true(lede > 0 && lede < entries)
   # Any complement of the 84.57 per cent figure is this tracker's subtraction,
   # not a published quantity, and the page must keep saying so.
   expect_match(body, "this tracker's subtraction rather than a published quantity",
@@ -325,6 +334,13 @@ test_that("the national mix loads and is stated in the IEA's voice", {
   # Gas has no figure in the report, so the sentence names it without one.
   expect_match(s, "natural gas the remainder", fixed = TRUE)
   expect_false(grepl("NA", s, fixed = TRUE))
+
+  # The stored claimant is "the IEA" because most uses are mid-sentence. Where
+  # the sentence opens a paragraph the page asks for the capital, and nothing
+  # else about the sentence changes.
+  up <- national_supply_sentence(n, capitalise = TRUE)
+  expect_match(up, "^The IEA puts")
+  expect_equal(substring(up, 2), substring(s, 2))
 })
 
 test_that("the energy page sets the national mix against its own entries", {
@@ -341,4 +357,36 @@ test_that("the energy page sets the national mix against its own entries", {
   expect_match(body, "showcase numbers, not the norm", fixed = TRUE)
   # The IEA counts electrons, not certificates, and the page has to say so.
   expect_match(body, "a PPA moves the accounting, not the electrons", fixed = TRUE)
+})
+
+test_that("the factories page carries the national mix from the same record", {
+  # The map shows where the halls are, and eastern siting is the IEA's own
+  # explanation for the coal-dominated mix. A reader who sees the geography
+  # without the supply draws the wrong conclusion from the right picture.
+  body <- paste(readLines("../../factories.qmd", warn = FALSE), collapse = "\n")
+  expect_match(body, "national_supply_callout", fixed = TRUE)
+  expect_match(body, "## What powers these sites", fixed = TRUE)
+  # The figures are read from data/energy.yml, never retyped here: a correction
+  # to the IEA block must reach both pages or neither.
+  expect_match(body, "load_national_supply()", fixed = TRUE)
+  expect_false(grepl("70 per cent coal", body, fixed = TRUE))
+})
+
+test_that("the national mix callout states the physical-contractual distinction", {
+  n <- load_national_supply("../../data/energy.yml")
+  html <- as.character(national_supply_callout(n, "3 of the 14 entries here publish a power capacity."))
+  expect_match(html, "about 70% coal", fixed = TRUE)
+  expect_match(html, "close to 10% nuclear", fixed = TRUE)
+  # The IEA's mix is electricity consumed, not electricity contracted. Without
+  # that line an operator's green PPA claim looks like a contradiction of it.
+  expect_match(html, "not the contractual mix", fixed = TRUE)
+  # The siting attribution is the reason this belongs on a page about where
+  # sites are, so it travels with the figures.
+  expect_match(html, "mostly in the east", fixed = TRUE)
+  expect_match(html, "3 of the 14 entries", fixed = TRUE)
+  expect_match(html, "energy.html", fixed = TRUE)
+  expect_false(grepl("NA", html, fixed = TRUE))
+
+  # No record, no callout: the page prints nothing rather than an empty box.
+  expect_equal(as.character(national_supply_callout(NULL)), "")
 })

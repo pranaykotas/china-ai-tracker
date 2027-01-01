@@ -2604,7 +2604,10 @@ load_national_supply <- function(path = "data/energy.yml") {
 # the wording its source qualifies it by. Percentages are never rounded here: the
 # qualifier is the source's hedge and dropping it would harden a modelled estimate
 # into a measurement.
-national_supply_sentence <- function(n) {
+# `capitalise` raises the claimant's first letter for a sentence that opens a
+# paragraph. The claimant is stored as "the IEA" because most uses put it
+# mid-sentence, and "the IEA" starting a paragraph reads as a typesetting error.
+national_supply_sentence <- function(n, capitalise = FALSE) {
   if (is.null(n)) return("")
   part <- function(v, q, label) {
     if (is.na(v)) return(NULL)
@@ -2613,6 +2616,42 @@ national_supply_sentence <- function(n) {
   bits <- c(part(n$coal, n$coal_q, "coal"),
             part(n$renewables, n$renewables_q, "renewables"),
             part(n$nuclear, n$nuclear_q, "nuclear"))
-  paste0(n$claimant, " puts the electricity supply of China's data centres at ",
+  claimant <- if (capitalise) {
+    paste0(toupper(substring(n$claimant, 1, 1)), substring(n$claimant, 2))
+  } else n$claimant
+  paste0(claimant, " puts the electricity supply of China's data centres at ",
          paste(bits, collapse = ", "), ", with natural gas the remainder.")
+}
+
+# The same national mix, rendered as a compact callout for a page whose subject is
+# not energy. factories.qmd prints this; energy.qmd writes the figures out at
+# length instead. Both read the one record in data/energy.yml, so a correction to
+# the IEA figures cannot land on one page and miss the other.
+national_supply_callout <- function(n, disclosure_sentence = "") {
+  if (is.null(n)) return(htmltools::HTML(""))
+  esc <- htmltools::htmlEscape
+  twh <- if (!is.na(n$twh_2030)) paste0(
+    " The agency's later East Asia report projects China's data centres to reach ",
+    "around ", n$twh_2030, " TWh a year by 2030, almost 30 per cent of the world's ",
+    "data centre electricity, with coal and renewables each adding about ",
+    n$coal_added, " TWh of annual generation over that period.") else ""
+  htmltools::HTML(paste0(
+    "<div class=\"callout callout-note\"><div class=\"callout-body\">",
+    # The sentence opens with its claimant in lower case by design, so the lead-in
+    # ends in a colon rather than a full stop.
+    "<p><strong>What runs these halls is mostly coal:</strong> ",
+    esc(national_supply_sentence(n)),
+    " That is a modelled figure for China's data centres as a whole, in the IEA's ",
+    esc(n$scenario), " and for ", esc(n$baseline),
+    ", and it is the supply physically consumed — onsite generation plus the local ",
+    "grid mix — not the contractual mix of power purchase agreements or green ",
+    "certificates.", twh, "</p>",
+    "<p>", esc(n$siting_note), "</p>",
+    "<p>Individual sites are another matter, and this tracker records what each ",
+    "one publishes about its own supply on its entry. ",
+    if (nzchar(disclosure_sentence)) paste0(esc(disclosure_sentence), " ") else "",
+    "The generation built specifically for these sites, and what the policy does ",
+    "and does not say about coal and nuclear, is on the ",
+    "<a href=\"energy.html\">energy page</a>.</p>",
+    "</div></div>"))
 }
