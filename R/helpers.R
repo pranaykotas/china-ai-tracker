@@ -2565,3 +2565,54 @@ policy_caveats_html <- function(df) {
     "official text, not a paraphrase of it.</p><ul>",
     paste(items, collapse = ""), "</ul></div></div>"))
 }
+
+# ---- The national mix the entries sit inside ----
+# Returns a list, not a row. It is one modelled record about the whole country,
+# and binding it to the generation projects would invite summing the two.
+load_national_supply <- function(path = "data/energy.yml") {
+  raw <- if (file.exists(path)) yaml::read_yaml(path) else NULL
+  n <- raw$national_supply
+  if (is.null(n)) return(NULL)
+  pct <- function(b) {
+    if (is.null(b) || is.null(b$value)) return(NA_real_)
+    as.numeric(b$value)
+  }
+  qual <- function(b) if (is.null(b) || is.null(b$qualifier)) "" else b$qualifier
+  list(
+    id          = n$id %||% NA_character_,
+    claimant    = n$claimant %||% NA_character_,
+    publisher   = n$publisher_en %||% NA_character_,
+    baseline    = n$baseline %||% NA_character_,
+    scenario    = n$scenario %||% NA_character_,
+    coal        = pct(n$mix$coal_pct),
+    coal_q      = qual(n$mix$coal_pct),
+    renewables  = pct(n$mix$renewables_pct),
+    renewables_q = qual(n$mix$renewables_pct),
+    nuclear     = pct(n$mix$nuclear_pct),
+    nuclear_q   = qual(n$mix$nuclear_pct),
+    share_2024  = pct(n$share_of_global_consumption_pct),
+    twh_2030    = n$growth_to_2030$consumption_2030_twh$value %||% NA_real_,
+    coal_added  = n$growth_to_2030$coal_generation_added_twh$value %||% NA_real_,
+    renew_added = n$growth_to_2030$renewables_generation_added_twh$value %||% NA_real_,
+    low_2035    = pct(n$outlook_2035$renewables_and_nuclear_pct),
+    siting_note = n$siting_note %||% "",
+    sources     = n$sources
+  )
+}
+
+# One sentence stating the mix in its claimant's voice, with each figure carrying
+# the wording its source qualifies it by. Percentages are never rounded here: the
+# qualifier is the source's hedge and dropping it would harden a modelled estimate
+# into a measurement.
+national_supply_sentence <- function(n) {
+  if (is.null(n)) return("")
+  part <- function(v, q, label) {
+    if (is.na(v)) return(NULL)
+    paste0(if (nzchar(q)) paste0(q, " ") else "", v, "% ", label)
+  }
+  bits <- c(part(n$coal, n$coal_q, "coal"),
+            part(n$renewables, n$renewables_q, "renewables"),
+            part(n$nuclear, n$nuclear_q, "nuclear"))
+  paste0(n$claimant, " puts the electricity supply of China's data centres at ",
+         paste(bits, collapse = ", "), ", with natural gas the remainder.")
+}

@@ -1637,3 +1637,81 @@ def test_the_shipped_data_has_no_folded_chinese_wraps():
     for path in sorted(glob.glob("data/*.yml")):
         vd.check_folded_cjk_wraps(path)
     assert vd.errors == []
+
+
+def _supply(**over):
+    block = {
+        "id": "iea-x", "name_en": "mix", "publisher_en": "IEA",
+        "claimant": "the IEA", "baseline": "2024", "scenario": "Base Case",
+        "last_verified": "2027-01-01",
+        "sources": [{"url": "https://www.iea.org/reports/energy-and-ai",
+                     "title": "Energy and AI", "date": "2025-04-10"}],
+        "mix": {
+            "coal_pct": {"value": 70, "qualifier": "about",
+                         "claimant": "the IEA", "evidence_grade": "press"},
+            "renewables_pct": {"value": 20, "claimant": "the IEA",
+                               "evidence_grade": "press"},
+            "nuclear_pct": {"value": 10, "claimant": "the IEA",
+                            "evidence_grade": "press"},
+            "gas_pct": {"value": None, "evidence_grade": "press",
+                        "note": "given as the remainder"},
+        },
+    }
+    block.update(over)
+    return block
+
+
+def test_a_modelled_mix_may_not_be_graded_above_press():
+    """The IEA models this figure. Grading it official would put a government's
+    authority behind an agency's projection."""
+    b = _supply()
+    b["mix"]["coal_pct"]["evidence_grade"] = "official"
+    vd.errors.clear()
+    vd.validate_national_supply(b)
+    assert any("too strong for a modelled figure" in e for e in vd.errors)
+
+
+def test_mix_shares_may_not_exceed_one_hundred():
+    b = _supply()
+    b["mix"]["renewables_pct"]["value"] = 40
+    vd.errors.clear()
+    vd.validate_national_supply(b)
+    assert any("over 100" in e for e in vd.errors)
+
+
+def test_mix_shares_need_not_reach_one_hundred():
+    """The IEA gives gas as a remainder and states no figure, so the stated
+    shares sum to 100 only by accident. A short sum is the expected shape."""
+    vd.errors.clear()
+    vd.validate_national_supply(_supply())
+    assert vd.errors == []
+
+
+def test_a_figure_the_iea_does_not_publish_must_be_marked_as_derived():
+    """25% of 415 TWh is about 104 TWh, but the IEA publishes no China total.
+    Printing the arithmetic as the IEA's would invent an attribution."""
+    b = _supply(consumption_twh={"value": 104, "claimant": "the IEA",
+                                 "evidence_grade": "press"})
+    vd.errors.clear()
+    vd.validate_national_supply(b)
+    assert any("the IEA does not publish" in e for e in vd.errors)
+
+
+def test_the_shipped_national_supply_block_is_valid():
+    vd.errors.clear()
+    vd.validate_national_supply(vd.read_sibling_block("data/energy.yml",
+                                                      "national_supply"))
+    assert vd.errors == []
+
+
+def test_the_shipped_mix_says_coal_dominates():
+    """The layer's three entries are all wind and solar. The national mix is the
+    denominator that stops a reader taking them for the picture, so its presence
+    and its direction are both load-bearing."""
+    n = vd.read_sibling_block("data/energy.yml", "national_supply")
+    assert n["mix"]["coal_pct"]["value"] == 70
+    assert n["mix"]["coal_pct"]["qualifier"] == "about"
+    assert n["mix"]["coal_pct"]["value"] > n["mix"]["renewables_pct"]["value"]
+    # The IEA states no figure for gas, so none is recorded and none is derived.
+    assert n["mix"]["gas_pct"]["value"] is None
+    assert "claimant" not in n["mix"]["gas_pct"]

@@ -535,6 +535,14 @@ def check_evidence_grade(label: str, field: str, block: dict) -> None:
 # every block may carry. A block whose field name is not listed is an error, so a
 # new graded field cannot reach a page without being declared here first.
 GRADED_BLOCK_KEYS = {
+    # energy.yml — national_supply, the IEA's modelled mix. Every figure is a
+    # percentage or a TWh total with the wording its source qualifies it by.
+    "mix.coal_pct": {"value", "qualifier"},
+    "mix.renewables_pct": {"value", "qualifier"},
+    "mix.nuclear_pct": {"value", "qualifier"},
+    "mix.gas_pct": {"value", "qualifier", "note"},
+    "share_of_global_consumption_pct": {"value", "qualifier", "note"},
+    "consumption_twh": {"value", "qualifier", "note", "inference_note"},
     # factories.yml
     "status": {"value"},
     "compute": {"claimed_flops_p", "precision", "qualifier", "no_figure_reason",
@@ -1445,12 +1453,85 @@ def validate_energy_entry(e: dict) -> None:
         warn(label, "narrative.significance is missing")
 
 
+def validate_national_supply(block: dict | None) -> None:
+    """Check the IEA mix carried alongside the entries in energy.yml.
+
+    This is a modelled national figure, not a project, so it takes no location,
+    no capacity and no investment, and it never enters a total. It is the
+    denominator the entries sit inside: without it the file reads as a claim that
+    Chinese AI runs on wind and solar, which is what its three entries happen to
+    be and not what the evidence says.
+    """
+    if not block:
+        return
+    label = f"energy/{block.get('id') or 'national_supply'}"
+
+    for field in ("name_en", "publisher_en", "claimant", "baseline", "scenario"):
+        if not block.get(field):
+            err(label, f"{field} is missing")
+    check_date(label, "last_verified", block.get("last_verified"))
+    check_sources(label, block.get("sources"))
+
+    # A modelled percentage is never stronger than press: it is analysis, not a
+    # figure the operator or a government states about itself.
+    def graded_pct(key: str, node) -> None:
+        if not isinstance(node, dict):
+            err(label, f"{key} must be a graded block {{value, evidence_grade}}")
+            return
+        check_evidence_grade(label, key, node)
+        grade = node.get("evidence_grade")
+        if grade not in (None, "press", "inferred"):
+            err(label, f"{key}.evidence_grade '{grade}' is too strong for a "
+                       f"modelled figure — use press, or inferred with a note")
+        v = node.get("value")
+        if v is None:
+            if not node.get("note"):
+                err(label, f"{key} states no value and must say why in a note")
+            if node.get("claimant"):
+                err(label, f"{key} states no value, so it takes no claimant")
+            return
+        if not isinstance(v, (int, float)) or not 0 <= v <= 100:
+            err(label, f"{key}.value '{v}' must be a percentage between 0 and 100")
+
+    mix = block.get("mix")
+    if not isinstance(mix, dict):
+        err(label, "mix is missing")
+        return
+    for key in ("coal_pct", "renewables_pct", "nuclear_pct", "gas_pct"):
+        if key not in mix:
+            err(label, f"mix.{key} is missing")
+        else:
+            graded_pct(f"mix.{key}", mix[key])
+
+    # The stated shares must not exceed 100. They need not reach it: the IEA
+    # gives gas as a remainder and states no figure for it, so a sum short of
+    # 100 is the expected shape and only an overshoot is an error.
+    stated = [m.get("value") for m in mix.values()
+              if isinstance(m, dict) and isinstance(m.get("value"), (int, float))]
+    if sum(stated) > 100:
+        err(label, f"mix shares sum to {sum(stated)}%, which is over 100")
+
+    for key in ("share_of_global_consumption_pct", "consumption_twh"):
+        if key in block:
+            graded_pct(key, block[key]) if key.endswith("_pct") else None
+
+    # A figure this tracker derives must be marked as derived, never attributed
+    # to the IEA. The consumption_twh block exists to hold that reasoning with a
+    # null value rather than to publish the arithmetic as the IEA's.
+    consumption = block.get("consumption_twh")
+    if isinstance(consumption, dict) and consumption.get("value") is not None \
+            and not consumption.get("inference_note"):
+        err(label, "consumption_twh states a value the IEA does not publish — "
+                   "give an inference_note or leave it null")
+
+
 def validate_energy(path: str = "data/energy.yml") -> int:
     """Validate every energy entry; returns the entry count."""
     entries = load_dataset(path, "energy")
     check_ids(entries, path)
     for e in entries:
         validate_energy_entry(e)
+    validate_national_supply(read_sibling_block(path, "national_supply"))
     return len(entries)
 
 

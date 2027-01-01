@@ -34,6 +34,150 @@
 # `status`: operating | partially_operating | under_construction | approved |
 #   announced. `partially_operating` is for a project where a source says one
 #   tranche is connected and another is not, which is the usual state here.
+# `national_supply` is the mix for China's data centres as a whole, modelled by
+# the IEA. It is the denominator the entries below sit inside, and it is carried
+# here because without it this file reads as a claim it cannot support: every
+# entry is wind and solar, and a reader would take that for the national picture.
+# It is not a sixth entry and never enters a capacity or investment total.
+#
+# The IEA's mix is of electricity PHYSICALLY consumed — onsite generation plus
+# the local grid mix — not the contractual mix from power purchase agreements or
+# green certificates. That distinction is why it can report near-70% coal while
+# individual operators report high green shares: a PPA moves the accounting, not
+# the electrons. Keep it in mind before setting any figure here beside one from
+# an operator.
+national_supply:
+  id: iea-2025-china-data-centre-supply
+  name_en: "China's data centre electricity supply mix"
+  source_title_en: "Energy and AI"
+  publisher_en: "International Energy Agency"
+  # The IEA is independent analysis, modelled rather than measured, so it is
+  # graded press on the same rule that grades Epoch AI rows press. The claimant
+  # is the IEA, and the pages print it in the IEA's voice.
+  claimant: "the IEA"
+  baseline: "2024"
+  # The report words this as "today" and states no year in the sentence. 2024 is
+  # its baseline for the consumption figures on the same pages, so that is what
+  # is recorded, with this note so the inference is visible rather than implied.
+  baseline_note: >-
+    The report says "today" without naming a year. 2024 is its baseline
+    elsewhere in the same chapter, and that is the year recorded here.
+  scenario: "Base Case"
+  mix:
+    coal_pct:
+      value: 70
+      qualifier: "about"
+      claimant: "the IEA"
+      evidence_grade: "press"
+    renewables_pct:
+      value: 20
+      qualifier: "nearly"
+      claimant: "the IEA"
+      evidence_grade: "press"
+    nuclear_pct:
+      value: 10
+      qualifier: "close to"
+      claimant: "the IEA"
+      evidence_grade: "press"
+    gas_pct:
+      # The report gives gas as the remainder and states no figure for it. A
+      # number computed here would be this tracker's subtraction presented as
+      # the IEA's, so none is recorded.
+      value: null
+      evidence_grade: "press"
+      note: >-
+        The report states no figure for gas, giving it as the remainder after
+        coal, renewables and nuclear.
+  share_of_global_consumption_pct:
+    value: 25
+    claimant: "the IEA"
+    evidence_grade: "press"
+    note: >-
+      China's share of global data centre electricity consumption in 2024, with
+      the United States at 45 per cent and Europe at 15 per cent, of a global
+      total the report puts at about 415 TWh, around 1.5 per cent of world
+      electricity consumption.
+  consumption_twh:
+    # The report gives China's share and the global total but no China total in
+    # the page text. 25 per cent of 415 TWh is about 104 TWh, and the 170 per
+    # cent growth figure implies a base near 103 TWh, but both are this
+    # tracker's arithmetic over two of the IEA's figures, not a figure the IEA
+    # publishes. A chart may carry one; the chart was not read.
+    value: null
+    evidence_grade: "press"
+    note: >-
+      The report states no China total in the text read. Its share and global
+      total imply roughly 104 TWh, which is this tracker's arithmetic and is
+      recorded as such rather than attributed to the IEA.
+  growth_to_2030:
+    # The 2030 total is from the IEA's East Asia report of March 2026, which is
+    # newer than the April 2025 report the mix comes from and states the figure
+    # outright rather than leaving it to be derived. It is consistent with the
+    # older report's increase: about 104 TWh in 2024 plus 175 is about 280.
+    consumption_2030_twh:
+      value: 280
+      qualifier: "around"
+      evidence_grade: "press"
+      note: >-
+        IEA, Energy and AI in East Asia (March 2026), which also puts China at
+        almost 30 per cent of global data centre consumption in 2030, up from
+        25 per cent in 2024.
+    consumption_increase_twh:
+      value: 175
+      qualifier: "around"
+      evidence_grade: "press"
+    increase_pct:
+      value: 170
+      qualifier: "up"
+      evidence_grade: "press"
+    coal_generation_added_twh:
+      value: 90
+      qualifier: "nearly"
+      evidence_grade: "press"
+    renewables_generation_added_twh:
+      value: 90
+      qualifier: "nearly"
+      evidence_grade: "press"
+    note: >-
+      Coal is the largest single source of additional generation for China's
+      data centres to 2030 and renewables add a comparable amount, so the coal
+      share falls while coal burn rises. China and the United States together
+      account for nearly 80 per cent of global growth in data centre
+      consumption to 2030.
+  outlook_2035:
+    renewables_and_nuclear_pct:
+      # The report states 60 per cent flat for China, with no qualifier. It uses
+      # "nearly 60%" of Japan and Korea in the next paragraph; the two are easy
+      # to conflate and the China figure is the unqualified one.
+      value: 60
+      evidence_grade: "press"
+    note: >-
+      Between 2030 and 2035 the rise in renewables and nuclear puts coal into
+      decline, and by 2035 renewables and nuclear together make up nearly 60
+      per cent of the supply. The report attributes the nuclear part to small
+      modular reactors arriving after 2030, and names no Chinese SMR project or
+      capacity.
+  siting_note: >-
+    The report places China's data centres mostly in the east of the country,
+    which is where the coal-dominated mix comes from, and describes policies
+    that aim to prioritise siting in the renewables-rich west along with
+    provincial co-location mandates. That is the same 东数西算 geography
+    recorded in data/hubs.yml, described from the supply side.
+  last_verified: "2027-01-01"
+  sources:
+    - url: "https://www.iea.org/reports/energy-and-ai/energy-supply-for-ai"
+      title: "Energy supply for AI — Energy and AI (IEA, 2025), Licence: CC BY 4.0"
+      date: "2025-04-10"
+    - url: "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai"
+      title: "Energy demand from AI — Energy and AI (IEA, 2025), Licence: CC BY 4.0"
+      date: "2025-04-10"
+    - url: "https://www.iea.org/reports/energy-and-ai/executive-summary"
+      title: "Executive summary — Energy and AI (IEA, 2025), Licence: CC BY 4.0"
+      date: "2025-04-10"
+    - url: "https://www.iea.org/reports/energy-and-ai-in-east-asia"
+      title: "Energy and AI in East Asia (IEA, 2026), Licence: CC BY 4.0"
+      date: "2026-03-27"
+
 energy:
   - id: zhongwei-datang-cloud-base-green-power
     name_en: "Datang Zhongwei cloud base data centre green power supply project"

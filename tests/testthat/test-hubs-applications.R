@@ -283,9 +283,10 @@ test_that("the energy page states what it does not cover", {
   expect_match(body, "What powers everything else", fixed = TRUE)
   expect_match(body, "84.57", fixed = TRUE)
   expect_match(body, "nuclear_mw", fixed = TRUE)
-  # The residual is this tracker's subtraction, not a published figure, and the
-  # page must keep saying so.
-  expect_match(body, "residual this tracker computed by subtraction", fixed = TRUE)
+  # Any complement of the 84.57 per cent figure is this tracker's subtraction,
+  # not a published quantity, and the page must keep saying so.
+  expect_match(body, "this tracker's subtraction rather than a published quantity",
+               fixed = TRUE)
 })
 
 test_that("an instrument's caveats reach a page rather than sitting in the YAML", {
@@ -304,4 +305,40 @@ test_that("an instrument's caveats reach a page rather than sitting in the YAML"
   expect_null(policy_caveats_html(seed_policy[0, ]))
   bare <- seed_policy[seed_policy$id == "miit-2024-scenarios", ]
   if (nrow(bare) == 1) expect_null(policy_caveats_html(bare))
+})
+
+test_that("the national mix loads and is stated in the IEA's voice", {
+  n <- load_national_supply("../../data/energy.yml")
+  expect_false(is.null(n))
+  expect_equal(n$coal, 70)
+  expect_equal(n$claimant, "the IEA")
+
+  s <- national_supply_sentence(n)
+  # The claimant leads: a modelled projection is never printed as the tracker's
+  # own finding, which is the same rule the operator and press grades follow.
+  expect_match(s, "^the IEA puts", fixed = FALSE)
+  # Each figure keeps the hedge its source gave it. Dropping "about" would turn
+  # a modelled estimate into a measurement.
+  expect_match(s, "about 70% coal", fixed = TRUE)
+  expect_match(s, "nearly 20% renewables", fixed = TRUE)
+  expect_match(s, "close to 10% nuclear", fixed = TRUE)
+  # Gas has no figure in the report, so the sentence names it without one.
+  expect_match(s, "natural gas the remainder", fixed = TRUE)
+  expect_false(grepl("NA", s, fixed = TRUE))
+})
+
+test_that("the energy page sets the national mix against its own entries", {
+  # Every entry in the layer is wind and solar. Without the IEA figure beside
+  # them the page reads as a claim that Chinese AI runs on renewables, which is
+  # the opposite of what the evidence says.
+  body <- paste(readLines("../../energy.qmd", warn = FALSE), collapse = "\n")
+  expect_match(body, "national_supply_sentence", fixed = TRUE)
+  expect_match(body, "280 TWh by 2030", fixed = TRUE)
+  # Coal's share falls while coal burn rises; stating either alone misleads.
+  expect_match(body, "while coal \\*\\*burn\\*\\* rises")
+  # The 84.57 per cent cluster figure must be labelled an outlier, not left to
+  # stand as the national picture.
+  expect_match(body, "showcase numbers, not the norm", fixed = TRUE)
+  # The IEA counts electrons, not certificates, and the page has to say so.
+  expect_match(body, "a PPA moves the accounting, not the electrons", fixed = TRUE)
 })
