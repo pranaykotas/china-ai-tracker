@@ -264,6 +264,7 @@ layer_card <- function(out, kicker, name, subline, counts, right_panel) {
 }
 
 energy <- load_energy("data/energy.yml")
+hubs <- load_hubs("data/hubs.yml")
 applications <- load_applications("data/applications.yml")
 newest_release <- format(max(models$release_date, na.rm = TRUE), "%B %Y")
 operational <- sum(factories$status == "Operational", na.rm = TRUE)
@@ -285,14 +286,18 @@ layer_card("images/cards/labs.png", "Layer 4 · Models", "Labs",
            glue("{nrow(labs)} developers · {nrow(models)} releases"),
            function() draw_stack("Models"))
 layer_card("images/cards/energy.png", "Layer 1 · Energy", "Energy",
-           "National hub nodes and major AI power clusters",
-           glue("{nrow(energy)} hubs and clusters"),
+           "Generation built to run AI compute",
+           glue("{nrow(energy)} projects · {format_mw(energy_totals(energy)$built_mw)}"),
+           function() draw_stack("Energy"))
+layer_card("images/cards/hubs.png", "Supporting data", "Hub nodes",
+           "The 东数西算 hub nodes and the clusters inside them",
+           glue("{nrow(hubs)} hubs · {nrow(hub_cluster_points(hubs))} clusters"),
            function() draw_stack("Energy"))
 layer_card("images/cards/applications.png", "Layer 5 · Applications", "Applications",
            "Deployed uses and the MIIT scenario register",
            glue("{nrow(applications)} deployments"),
            function() draw_stack("Applications"))
-cat("Layer cards: 6 \n")
+cat("Layer cards: 7 \n")
 
 # ---- The hash list, sorted the same way on every machine ----
 paths <- sort(names(card_hashes), method = "radix")

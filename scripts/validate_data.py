@@ -49,18 +49,19 @@ PRECISION = {"FP64", "FP32", "FP16", "BF16", "FP8", "INT8", "INT4", "unspecified
 # What a map point is. A reader takes a dot over a city for the building, so the
 # entry has to say which of these it is, and `precision_note` has to say what the
 # sources gave and where the coordinate came from. One enum serves factories.yml,
-# labs.yml and the clusters in energy.yml, because a shared vocabulary three layers
+# labs.yml and the clusters in hubs.yml, because a shared vocabulary three layers
 # read differently would be worse than three separate ones.
 #
 # The first four run coarse to fine and answer "how closely does this point locate
-# the thing?". `partial` answers a different question, and was added for energy.yml:
+# the thing?". `partial` answers a different question, and was added for the hub
+# clusters (in data/energy.yml until January 2027, now data/hubs.yml):
 # an NDRC approval letter defines a data centre cluster's starting area as several
 # separate named places — 怀来县、张北县、宣化区 for Zhangjiakou, eighty kilometres
 # apart — and no single dot is the cluster. For such a point the headline caveat is
 # not how precise it is but how much of the object it leaves out, which none of the
 # four says. The note then records what the located feature is and which places the
 # letter names beside it. Nothing stops another layer using `partial`; today only
-# energy.yml does.
+# hubs.yml does.
 # Query: grep -c 'precision: "partial"' data/*.yml
 LOCATION_PRECISION = {"city", "district", "street", "facility", "partial"}
 HF_REPO = re.compile(r"[\w.-]+/[\w.-]+")
@@ -290,7 +291,7 @@ def _read_map_geometry(path: Path = MAP_GEOMETRY_PATH) -> dict:
                          ("web_mercator", "tile_size_px"),
                          ("web_mercator", "earth_circumference_m"),
                          ("marker_radius_px", "labs"),
-                         ("marker_radius_px", "energy"),
+                         ("marker_radius_px", "hubs"),
                          ("marker_radius_px", "landing"),
                          ("factory_marker_radius_px", "base"),
                          ("factory_marker_radius_px", "scale"),
@@ -389,9 +390,8 @@ def check_distinct_points(points: list, path: str,
                           radius_px: int | None = None) -> None:
     """The same rule over any list of (name, location) pairs.
 
-    energy.yml draws its map from the clusters nested inside its hub entries rather
-    than from the entries themselves, so the pins it stacks are not entries and the
-    entry-level check above cannot see them.
+Kept for the layers that still stack pins. The hub clusters it was written for
+    are no longer drawn, so today only factories.yml and labs.yml reach it.
     """
     if radius_px is None:
         radius_px = MARKER_RADIUS_PX.get(path, DEFAULT_RADIUS_PX)
@@ -564,10 +564,17 @@ GRADED_BLOCK_KEYS = {
     # applications.yml
     "claimed_effect": {"value", "as_of", "checkable_by"},
     "designated_total": {"value"},
-    # energy.yml
+    # hubs.yml
     "designation": {"value"},
     "role": {"value"},
     "targets": {"pue_max", "pue_qualifier", "rack_utilisation_min_pct"},
+    # energy.yml
+    "generation": {"total_mw", "wind_mw", "solar_mw", "hydro_mw", "nuclear_mw",
+                   "thermal_mw", "phase", "capacity_note"},
+    "storage": {"power_mw", "energy_mwh", "note"},
+    "supply_model": {"value"},
+    "emissions_avoided": {"co2_kt_per_year", "standard_coal_kt_per_year", "note"},
+    "milestone": {"date", "event_en", "note"},
     # policy.yml
     "summary": {"value"},
 }
@@ -580,7 +587,7 @@ GRADED_BLOCK_KEYS = {
 PLAIN_BLOCK_KEYS = {
     "distribution": {"channels", "downloads", "as_of"},
     "location": {"city", "province", "lat", "lon", "precision", "precision_note"},
-    # energy.yml: a hub's data centre clusters, as the approval letter sets them.
+    # hubs.yml: a hub's data centre clusters, as the approval letter sets them.
     # The cluster, not the hub, carries the coordinate: a hub node is a designation
     # over whole provinces and one dot for it would be a worse lie than no map.
     "clusters": {"name_en", "name_zh", "starting_area_en", "starting_area_zh",
@@ -1140,17 +1147,18 @@ def validate_models(path: str = "data/models.yml") -> int:
     return len(entries)
 
 
-# ---- energy.yml ----
+# ---- hubs.yml ----
 
-def validate_energy_entry(e: dict) -> None:
-    """Check one energy entry. Appends to the module-level errors/warnings.
+def validate_hub_entry(e: dict) -> None:
+    """Check one hub entry. Appends to the module-level errors/warnings.
 
     An entry is a national hub node or a cluster of them, never a power plant, so
     there is no single coordinate and no installed capacity to check. Spec section 6
     names no key facts for this dataset, so no entry grade is derived from it; every
-    claim-bearing block still carries its own grade.
+    claim-bearing block still carries its own grade. A hub is supporting data, not a
+    layer: the power serving these clusters lives in data/energy.yml.
     """
-    label = f"energy/{e.get('id')}"
+    label = f"hubs/{e.get('id')}"
 
     if not e.get("name_en"):
         err(label, "name_en is missing")
@@ -1215,16 +1223,185 @@ def validate_energy_entry(e: dict) -> None:
         warn(label, "narrative.significance is missing")
 
 
-def validate_energy(path: str = "data/energy.yml") -> int:
-    """Validate every energy entry; returns the entry count, as validate_factories does."""
-    entries = load_dataset(path, "energy")
+def validate_hubs(path: str = "data/hubs.yml") -> int:
+    """Validate every hub entry; returns the entry count, as validate_factories does."""
+    entries = load_dataset(path, "hubs")
     check_ids(entries, path)
     # Across hubs, not within one: two clusters of different hubs stack as readily
-    # as two of the same, and the pin underneath is unclickable either way.
+    # as two of the same, and the pin underneath is unclickable either way. This is
+    # still checked because hubs.qmd draws these points; what changed in January
+    # 2027 is that the landing map no longer does, so a cluster can no longer
+    # collide with a factory inside it.
     check_distinct_points(
         [(f"{e.get('id')}:{c.get('name_en')}", c.get("location"))
          for e in entries for c in (e.get("clusters") or []) if isinstance(c, dict)],
-        "energy", MARKER_RADIUS_PX["energy"])
+        "hubs", MARKER_RADIUS_PX["hubs"])
+    for e in entries:
+        validate_hub_entry(e)
+    return len(entries)
+
+
+
+# ---- energy.yml ----
+
+ENERGY_STATUS = {"operating", "partially_operating", "under_construction",
+                 "approved", "announced"}
+GENERATION_PHASE = {"phase_one", "phase_two", "phase_three", "all_phases"}
+
+
+def validate_energy_entry(e: dict) -> None:
+    """Check one energy entry. Appends to the module-level errors/warnings.
+
+    An entry is a generation project built to supply compute. It carries no
+    location on purpose: dispersed wind and solar has no honest point, so these
+    never reach a map and no coordinate is checked or accepted here.
+    """
+    label = f"energy/{e.get('id')}"
+
+    if not e.get("name_en"):
+        err(label, "name_en is missing")
+    if not e.get("name_zh"):
+        warn(label, "name_zh not yet verified")
+    if not e.get("developer_en"):
+        warn(label, "developer_en is missing — an entry is somebody's project")
+
+    # A coordinate here is always a mistake, never an omission to fill in. A single
+    # dot for generation spread across a county would be the lie this file exists to
+    # avoid, so the validator refuses one rather than drawing it.
+    if e.get("location") is not None:
+        err(label, "location is not allowed on an energy entry — generation is "
+                   "dispersed and carries no honest point; per-site figures belong "
+                   "on the factory entry's power block")
+
+    status = e.get("status")
+    if status not in ENERGY_STATUS:
+        err(label, f"status '{status}' is not one of {sorted(ENERGY_STATUS)}")
+
+    # The offtaker is what makes an entry an entry: a wind farm near compute is not
+    # in this file, a wind farm wired to it is. Something must name what it serves.
+    if not e.get("serves_hub") and not (e.get("serves_factories") or []):
+        err(label, "neither serves_hub nor serves_factories is set — an entry is "
+                   "generation built for a named offtaker, and an entry that serves "
+                   "nothing named is a power station, which this file does not track")
+
+    gen = e.get("generation")
+    if not isinstance(gen, dict):
+        err(label, "generation block is missing")
+    else:
+        check_evidence_grade(label, "generation", gen)
+        total = gen.get("total_mw")
+        if not isinstance(total, (int, float)) or total <= 0:
+            err(label, f"generation.total_mw '{total}' must be a positive number of MW")
+        parts = [gen.get(k) for k in ("wind_mw", "solar_mw", "hydro_mw", "nuclear_mw",
+                                      "thermal_mw") if gen.get(k) is not None]
+        for key in ("wind_mw", "solar_mw", "hydro_mw", "nuclear_mw", "thermal_mw"):
+            v = gen.get(key)
+            if v is not None and (not isinstance(v, (int, float)) or v <= 0):
+                err(label, f"generation.{key} '{v}' must be a positive number of MW")
+        # Chinese sources give capacity in 万千瓦, which is ten MW. A split that does
+        # not sum to its own total is the signature of that conversion going wrong
+        # somewhere, so it is worth catching even though a source may legitimately
+        # round.
+        if parts and isinstance(total, (int, float)):
+            if abs(sum(parts) - total) > max(1.0, total * 0.02):
+                err(label, f"generation: the parts sum to {sum(parts):g} MW but "
+                           f"total_mw is {total:g} MW")
+        if not gen.get("capacity_note"):
+            err(label, "generation.capacity_note is missing — it records the 万千瓦 "
+                       "conversion, and 万千瓦 read as MW is a tenfold error")
+        phase = gen.get("phase")
+        if phase is not None and phase not in GENERATION_PHASE:
+            err(label, f"generation.phase '{phase}' is not one of {sorted(GENERATION_PHASE)}")
+
+    planned = e.get("planned_total_mw")
+    if planned is not None:
+        if not isinstance(planned, (int, float)) or planned <= 0:
+            err(label, f"planned_total_mw '{planned}' must be a positive number of MW")
+        elif not e.get("planned_total_note"):
+            err(label, "planned_total_note is missing — a planned figure needs the "
+                       "wording that distinguishes it from what is built")
+        elif isinstance(gen, dict) and isinstance(gen.get("total_mw"), (int, float)) \
+                and planned < gen["total_mw"]:
+            err(label, f"planned_total_mw {planned:g} MW is below the built "
+                       f"generation.total_mw {gen['total_mw']:g} MW")
+
+    storage = e.get("storage")
+    if isinstance(storage, dict):
+        check_evidence_grade(label, "storage", storage)
+        power, energy_mwh = storage.get("power_mw"), storage.get("energy_mwh")
+        for key, v in (("power_mw", power), ("energy_mwh", energy_mwh)):
+            if v is not None and (not isinstance(v, (int, float)) or v <= 0):
+                err(label, f"storage.{key} '{v}' must be a positive number")
+        if (power is None) != (energy_mwh is None):
+            warn(label, "storage states one of power_mw and energy_mwh but not the "
+                        "other, so its duration cannot be read")
+        if power is None and energy_mwh is None and not storage.get("note"):
+            err(label, "storage states no figures and no note saying why")
+
+    for field in ("supply_model", "emissions_avoided"):
+        block = e.get(field)
+        if isinstance(block, dict):
+            check_evidence_grade(label, field, block)
+        elif block is not None:
+            err(label, f"{field} '{block}' must be a graded block")
+
+    # Generation and demand are different quantities and the sources mix them, so a
+    # figure for either must say which it is and never stand in for the other.
+    for key, note_key in (("annual_generation_gwh", "annual_generation_note"),
+                          ("demand_served_gwh", "demand_served_note")):
+        v = e.get(key)
+        if v is None:
+            continue
+        if not isinstance(v, (int, float)) or v <= 0:
+            err(label, f"{key} '{v}' must be a positive number of GWh")
+        if not e.get(note_key):
+            err(label, f"{note_key} is missing — {key} needs the source's own wording, "
+                       "because a demand figure and a generation figure read alike and "
+                       "are not the same quantity")
+
+    share = e.get("share_of_park_demand_pct")
+    if share is not None:
+        if not isinstance(share, (int, float)) or not 0 < share <= 100:
+            err(label, f"share_of_park_demand_pct '{share}' must be a percentage above zero")
+        if not e.get("share_of_park_demand_note"):
+            err(label, "share_of_park_demand_note is missing")
+
+    investment = e.get("investment")
+    if isinstance(investment, dict):
+        check_evidence_grade(label, "investment", investment)
+        if investment.get("basis") is not None:
+            check_enum(label, "investment.basis", investment["basis"], INVESTMENT_BASIS)
+        if investment.get("scope") is None:
+            err(label, "investment.scope is missing — it has no default, because "
+                       "defaulting either way would promote or drop a figure")
+        else:
+            check_enum(label, "investment.scope", investment["scope"], INVESTMENT_SCOPE)
+
+    for i, m in enumerate(e.get("milestones") or []):
+        m_label = f"{label}/milestones[{i}]"
+        if not isinstance(m, dict):
+            err(m_label, "must be a mapping")
+            continue
+        if not m.get("event_en"):
+            err(m_label, "event_en is missing")
+        check_evidence_grade(m_label, "milestone", m)
+        date = m.get("date")
+        # A milestone may be known only to the month: 2026-09 for a planned grid
+        # connection is what the source says, and padding it to a day would invent
+        # precision the source does not carry.
+        if not isinstance(date, str) or not re.fullmatch(r"\d{4}(-\d{2}){0,2}", date or ""):
+            err(m_label, f"date '{date}' must be YYYY, YYYY-MM or YYYY-MM-DD")
+
+    check_sources(label, e.get("sources"))
+    check_date(label, "last_verified", e.get("last_verified"))
+    if not (e.get("narrative") or {}).get("significance"):
+        warn(label, "narrative.significance is missing")
+
+
+def validate_energy(path: str = "data/energy.yml") -> int:
+    """Validate every energy entry; returns the entry count."""
+    entries = load_dataset(path, "energy")
+    check_ids(entries, path)
     for e in entries:
         validate_energy_entry(e)
     return len(entries)
@@ -1411,27 +1588,25 @@ def validate_policy(path: str = "data/policy.yml") -> int:
 # canvas; each layer's own validator already rejects a collision inside its file, and
 # nothing before this looked across files.
 # Query: see tests/test_validate_data.py::test_a_cross_layer_collision_warns
-MAPPED_LAYERS = ("factories", "labs", "energy")
+# energy.yml left this tuple in January 2027. Its entries are generation projects
+# and carry no coordinate; the clusters that used to supply its pins moved to
+# data/hubs.yml and are not drawn. The Gui'an pair this check was written for — a
+# cluster and a factory 0.25 m apart, being the same place described twice — cannot
+# recur, because only one of the two is now a map object.
+MAPPED_LAYERS = ("factories", "labs")
 
 
 def cross_layer_points(data: dict) -> list:
     """Every point the landing map draws, as (layer, name, lat, lon).
 
-    The three layers site their pins differently: factories and labs carry a
-    `location` on the entry, while energy.yml carries one on each cluster nested
-    inside a hub entry and none on the hub itself, because a hub node is a
-    designation over whole provinces.
+    Both layers carry a `location` on the entry itself. data/energy.yml supplies no
+    points at all: generation is dispersed and carries no honest coordinate.
     """
     points = []
     for entry in data.get("factories") or []:
         points.append(("factories", entry.get("id"), entry.get("location")))
     for entry in data.get("labs") or []:
         points.append(("labs", entry.get("id"), entry.get("location")))
-    for entry in data.get("energy") or []:
-        for cluster in entry.get("clusters") or []:
-            if isinstance(cluster, dict):
-                points.append(("energy", f"{entry.get('id')}:{cluster.get('name_en')}",
-                               cluster.get("location")))
     out = []
     for layer, name, loc in points:
         loc = loc or {}
@@ -1487,13 +1662,14 @@ def validate_internal_refs(data: dict) -> int:
 
     `data` maps dataset name to its entry list. A reference into a dataset that is
     not in the mapping is skipped rather than reported: labs.yml, models.yml and
-    energy.yml arrive in later work, and an absent file is not a dead link.
+    hubs.yml arrive in later work, and an absent file is not a dead link.
     """
     def ids_in(name: str) -> set | None:
         entries = data.get(name)
         return None if entries is None else {e.get("id") for e in entries}
 
-    accelerator_ids, lab_ids, energy_ids = ids_in("accelerators"), ids_in("labs"), ids_in("energy")
+    accelerator_ids, lab_ids = ids_in("accelerators"), ids_in("labs")
+    hub_ids, energy_ids = ids_in("hubs"), ids_in("energy")
     factory_ids = ids_in("factories")
     checked = 0
 
@@ -1551,10 +1727,26 @@ def validate_internal_refs(data: dict) -> int:
                     err(label, f"accelerators[{i}].sku_id '{a.get('sku_id')}' is not an id "
                                "in accelerators.yml")
         hub = f.get("hub")
-        if energy_ids is not None and hub is not None:
+        if hub_ids is not None and hub is not None:
             checked += 1
-            if hub not in energy_ids:
-                err(label, f"hub '{hub}' is not an id in energy.yml")
+            if hub not in hub_ids:
+                err(label, f"hub '{hub}' is not an id in hubs.yml")
+
+    # An energy entry says what it supplies. Both ends are checked, because an
+    # entry that serves nothing real is generation this tracker has mis-attributed,
+    # which is the one way this file can lie while every figure in it stays true.
+    for e in data.get("energy") or []:
+        label = f"energy/{e.get('id')}"
+        serves_hub = e.get("serves_hub")
+        if hub_ids is not None and serves_hub is not None:
+            checked += 1
+            if serves_hub not in hub_ids:
+                err(label, f"serves_hub '{serves_hub}' is not an id in hubs.yml")
+        if factory_ids is not None:
+            for i, fid in enumerate(e.get("serves_factories") or []):
+                checked += 1
+                if fid not in factory_ids:
+                    err(label, f"serves_factories[{i}] '{fid}' is not an id in factories.yml")
 
     return checked
 
@@ -1568,6 +1760,7 @@ DATASETS = [
     ("labs", "data/labs.yml", validate_labs, False),
     ("models", "data/models.yml", validate_models, False),
     ("energy", "data/energy.yml", validate_energy, False),
+    ("hubs", "data/hubs.yml", validate_hubs, False),
     ("applications", "data/applications.yml", validate_applications, False),
     ("policy", "data/policy.yml", validate_policy, False),
 ]

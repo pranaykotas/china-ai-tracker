@@ -33,7 +33,7 @@ A site under construction in the Gansu hub of the 东数西算 scheme, which mak
 | **Type** | Intelligent Computing Centre |
 | **Category** | State-Backed |
 | **Location** | Qingyang, Gansu<br/><span class="map-point-note">Map point: the site's own footprint. 陇东报 reported on 10 July 2025 that the project stands in the 国家数据中心集群（甘肃·庆阳）"东数西算"产业园区 on about 100 mu, and gives no street or number. The point is the centroid of OpenStreetMap's industrial area named 中国联通庆阳数据中心 (way 1552397193), inside that park. OpenStreetMap writes 数据中心 where this entry writes 智算中心, and reading the two as one campus is this tracker's identification: the park carries one China Unicom site in that database, not two.</span> |
-| **Hub node** | [Gansu national hub node](../energy.html) |
+| **Hub node** | [Gansu national hub node](../hubs.html) |
 | **Status** | 陇东报 reported: Under Construction <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | 陇东报 reported: 120,000 PFLOPS planned (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Investment (as reported)** | Not disclosed |

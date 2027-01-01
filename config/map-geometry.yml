@@ -37,7 +37,9 @@ web_mercator:
 # circles needs more metres between two correct coordinates.
 marker_radius_px:
   labs: 8      # labs.qmd: a fixed pin; nothing about a developer is sized
-  energy: 8    # energy.qmd: a fixed pin coloured by hub
+  hubs: 8      # hubs.qmd: a fixed pin coloured by hub. Not on the landing map:
+               #   a cluster is a zone containing factories, so its point lands on
+               #   the factories inside it, which is why the Gui'an pair collided.
   landing: 7   # index.qmd: a fixed pin encoding only which layer it belongs to
 
 # factories.qmd sizes its circles by claimed compute, so its radius is a scale

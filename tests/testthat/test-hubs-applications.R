@@ -1,34 +1,34 @@
-# Tests for the energy, applications and policy datasets and the two pages they feed
+# Tests for the hub, applications and policy datasets and the pages they feed
 source(testthat::test_path("../../R/helpers.R"))
 
-seed_energy <- load_energy(testthat::test_path("../../data/energy.yml"))
+seed_hubs <- load_hubs(testthat::test_path("../../data/hubs.yml"))
 seed_applications <- load_applications(testthat::test_path("../../data/applications.yml"))
 seed_policy <- load_policy(testthat::test_path("../../data/policy.yml"))
 seed_register <- load_miit_register(testthat::test_path("../../data/applications.yml"))
 seed_factories <- load_factories(testthat::test_path("../../data/factories.yml"))
 
 test_that("every hub node loads with its clusters and its graded blocks", {
-  expect_equal(nrow(seed_energy), 8)
+  expect_equal(nrow(seed_hubs), 8)
   expect_true(all(c("designation_grade", "designation_claimant", "designation_inference_note",
-                    "role_grade", "targets_grade") %in% names(seed_energy)))
+                    "role_grade", "targets_grade") %in% names(seed_hubs)))
   # A hub spans provinces, so it carries a list of them rather than one point
-  expect_true(all(lengths(seed_energy$provinces) >= 1))
-  expect_true(all(lengths(seed_energy$clusters) >= 1))
-  expect_equal(sum(lengths(seed_energy$clusters)), 10)
-  expect_true(all(seed_energy$designation_grade == "official"))
+  expect_true(all(lengths(seed_hubs$provinces) >= 1))
+  expect_true(all(lengths(seed_hubs$clusters) >= 1))
+  expect_equal(sum(lengths(seed_hubs$clusters)), 10)
+  expect_true(all(seed_hubs$designation_grade == "official"))
 })
 
 test_that("a hub's clusters render with both names and the starting area", {
-  mongolia <- seed_energy[seed_energy$id == "inner-mongolia-hub", ]
-  html <- energy_clusters_html(mongolia)
+  mongolia <- seed_hubs[seed_hubs$id == "inner-mongolia-hub", ]
+  html <- hub_clusters_html(mongolia)
   expect_true(grepl("和林格尔数据中心集群", html, fixed = TRUE))
   expect_true(grepl("Horinger New Area", html, fixed = TRUE))
 })
 
 test_that("the hub table counts the factories this tracker places in each hub", {
-  table_data <- energy_index_table(seed_energy, seed_factories)
+  table_data <- hub_index_table(seed_hubs, seed_factories)
   expect_equal(nrow(table_data), 8)
-  rows <- setNames(table_data$`Sites tracked`, seed_energy$id)
+  rows <- setNames(table_data$`Sites tracked`, seed_hubs$id)
   expect_equal(unname(rows[["inner-mongolia-hub"]]), 1)
   expect_equal(unname(rows[["ningxia-hub"]]), 1)
   # Two hubs still hold no site in this dataset: the Yangtze River Delta and
@@ -39,10 +39,10 @@ test_that("the hub table counts the factories this tracker places in each hub", 
   expect_true(all(grepl("evidence-official", table_data$Targets)))
 })
 
-test_that("every factory hub resolves to an energy entry", {
+test_that("every factory hub resolves to a hub entry", {
   named <- seed_factories$hub[!is.na(seed_factories$hub)]
   expect_true(length(named) > 0)
-  expect_true(all(named %in% seed_energy$id))
+  expect_true(all(named %in% seed_hubs$id))
 })
 
 test_that("applications load with the claimed effect and its grade columns", {
@@ -144,10 +144,10 @@ test_that("a government body reporting on itself is voiced, not asserted", {
 })
 
 test_that("a PUE target renders with the decimals its letter carries", {
-  mongolia <- seed_energy[seed_energy$id == "inner-mongolia-hub", ]
-  expect_match(energy_targets_html(mongolia), "PUE below 1.2[^0-9]")
-  delta <- seed_energy[seed_energy$id == "yangtze-delta-hub", ]
-  expect_match(energy_targets_html(delta), "PUE up to 1.25")
+  mongolia <- seed_hubs[seed_hubs$id == "inner-mongolia-hub", ]
+  expect_match(hub_targets_html(mongolia), "PUE below 1.2[^0-9]")
+  delta <- seed_hubs[seed_hubs$id == "yangtze-delta-hub", ]
+  expect_match(hub_targets_html(delta), "PUE up to 1.25")
 })
 
 test_that("a claimed effect says who could check it, outside the claimant's voice", {
@@ -204,24 +204,24 @@ test_that("the register note counts the recommending units it describes", {
 test_that("no hub carries a coordinate and every cluster does", {
   # A hub node is a designation over whole provinces. A single dot for one would be
   # a worse lie than no map, so load_energy has no lat/lon column at all.
-  expect_false(any(c("lat", "lon") %in% names(seed_energy)))
+  expect_false(any(c("lat", "lon") %in% names(seed_hubs)))
 
-  points <- energy_cluster_points(seed_energy)
+  points <- hub_cluster_points(seed_hubs)
   expect_equal(nrow(points), 10)
   expect_equal(sum(!is.na(points$lat) & !is.na(points$lon)), 10)
-  expect_setequal(unique(points$hub_id), seed_energy$id)
+  expect_setequal(unique(points$hub_id), seed_hubs$id)
 })
 
 test_that("every cluster point says what it is and no two share a coordinate", {
-  points <- energy_cluster_points(seed_energy)
+  points <- hub_cluster_points(seed_hubs)
   expect_true(all(points$location_precision %in% names(LOCATION_POINT_TEXT)))
   expect_true(all(nzchar(trimws(points$location_precision_note))))
   expect_equal(anyDuplicated(paste(points$lat, points$lon)), 0L)
 })
 
 test_that("a starting area of several places is marked partial, not district", {
-  # Query: table(energy_cluster_points(load_energy("data/energy.yml"))$location_precision)
-  points <- energy_cluster_points(seed_energy)
+  # Query: table(hub_cluster_points(load_energy("data/energy.yml"))$location_precision)
+  points <- hub_cluster_points(seed_hubs)
   multi <- grepl("、", points$starting_area_zh)
   expect_equal(points$location_precision[multi],
                rep("partial", sum(multi)))
@@ -229,24 +229,24 @@ test_that("a starting area of several places is marked partial, not district", {
 })
 
 test_that("a cluster with no location keeps its row with NA coordinates", {
-  bare <- seed_energy[1, ]
+  bare <- seed_hubs[1, ]
   bare$clusters <- list(list(list(name_en = "Unlocatable cluster")))
-  points <- energy_cluster_points(bare)
+  points <- hub_cluster_points(bare)
   expect_equal(nrow(points), 1)
   expect_true(is.na(points$lat))
   expect_true(is.na(points$location_precision))
 })
 
 test_that("each hub gets its own marker colour and an unknown id a grey", {
-  colours <- vapply(seed_energy$id, hub_color, character(1))
-  expect_equal(length(unique(colours)), nrow(seed_energy))
+  colours <- vapply(seed_hubs$id, hub_color, character(1))
+  expect_equal(length(unique(colours)), nrow(seed_hubs))
   expect_equal(hub_color("mars-hub"), "#757575")
   expect_equal(hub_color(NA_character_), "#757575")
 })
 
 test_that("energy_cluster_points returns the same columns for an empty dataset", {
-  full <- energy_cluster_points(seed_energy)
-  empty <- energy_cluster_points(seed_energy[0, ])
+  full <- hub_cluster_points(seed_hubs)
+  empty <- hub_cluster_points(seed_hubs[0, ])
   expect_equal(nrow(empty), 0)
   expect_equal(names(empty), names(full))
 })

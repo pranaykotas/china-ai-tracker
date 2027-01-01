@@ -1,0 +1,511 @@
+# Supporting data, not a layer. Entries are the eight national hub nodes of the
+# 全国一体化算力网络 and the data centre clusters inside them: state siting
+# designations, which say where compute may be built, not what powers it.
+#
+# This file was data/energy.yml until January 2027, where it stood as layer one
+# of the five-layer frame. It held no energy. Every figure in it is a siting
+# boundary or an efficiency target, because the approval letters state no
+# installed capacity and no generation mix; a layer named for power that
+# contained none is the one error the evidence grades cannot catch. The power
+# that serves these clusters now lives in data/energy.yml, which holds
+# generation projects. Hub nodes and clusters stayed here, unchanged.
+#
+# Clusters carry coordinates but are NOT drawn on any map. A cluster is a zone
+# that contains data centres, so its point sits on top of the factory points
+# inside it — the Gui'an cluster and guian-guizhou-hub-centre are 0.25 m apart,
+# being the same place described twice. factories.yml carries `hub`, which is
+# the join the maps and pages use. The coordinates are kept because they are
+# sourced work and the precision notes record what could and could not be found.
+#
+# Every figure here comes from the NDRC-led reply letter that approved the hub.
+# Those letters set the clusters, their starting-area boundaries and the
+# start-up targets; they state no installed capacity, so none is recorded.
+#
+# Coordinates: the CLUSTER carries the point, never the hub. A hub node is a
+#   designation over whole provinces — the Yangtze Delta node covers Shanghai,
+#   Jiangsu, Zhejiang and Anhui — and one dot for it would be a worse lie than no map
+#   at all, so no hub entry has a `location` and the map is drawn from the clusters.
+#   `location.precision` is the same enum as data/factories.yml and data/labs.yml, and
+#   the terms shared with those files mean exactly what they mean there: city (the
+#   centroid of the prefecture-level city or municipality), district (a zone, park or
+#   named area a source gives), street (a road a source names), facility (the site's
+#   own footprint). This file adds the fifth, `partial`: an approval letter usually
+#   defines a starting area as several separate named places, and then no single dot
+#   is the cluster. For those the point sits on the FIRST place the letter names — the
+#   letter's own ordering, not a pick — and the note names the others and how far off
+#   they are. `partial` is not a precision; it says how much of the object the dot
+#   leaves out, which is the caveat a reader needs first and which none of the other
+#   four states. No factory or lab uses it today.
+#   `location.precision_note` is required and states two things: the closest a cited
+#   source places the cluster, and where the coordinate itself came from. No approval
+#   letter publishes coordinates, so every point is taken from a named OpenStreetMap
+#   feature, cited by its node, way or relation id; OpenStreetMap data is under the
+#   ODbL. Where this tracker, and not the letter, identifies an OSM feature with a
+#   place the letter names, the note says so.
+#   A cluster whose starting area no opened source locates carries no `location` and
+#   is left off the map, with the failed search written into the note of the cluster
+#   that does carry one, or into the hub's narrative. Never nudge a point to separate
+#   two pins: two clusters may not share a coordinate and the validator enforces that,
+#   but the fix is a better-sourced point or a wider zoom.
+hubs:
+  - id: jingjinji-hub
+    name_en: "Beijing-Tianjin-Hebei national hub node"
+    name_zh: "京津冀枢纽"
+    name_pinyin: "Jīngjīnjì Shūniǔ"
+    provinces: ["Beijing", "Tianjin", "Hebei"]
+    designation:
+      value: >-
+        Approved on 7 February 2022 by the NDRC, the Cyberspace Administration of China,
+        MIIT and the National Energy Administration (发改高技〔2022〕212号)
+      evidence_grade: "official"
+    role:
+      value: >-
+        Takes on the real-time compute demand of Beijing and its neighbours, guides warm
+        and cold workloads westward, and is to become a real-time compute centre whose
+        reach covers north China, northeast China and the country beyond
+      evidence_grade: "official"
+    clusters:
+      - name_en: "Zhangjiakou data centre cluster"
+        name_zh: "张家口数据中心集群"
+        starting_area_en: "Huailai county, Zhangbei county and Xuanhua district, Zhangjiakou"
+        starting_area_zh: "张家口市怀来县、张北县、宣化区"
+        province: "Hebei"
+        location:
+          lat: 40.3446260
+          lon: 115.6400780
+          precision: "partial"
+          precision_note: >-
+            发改高技〔2022〕212号 sets this cluster's starting area at three separate places —
+            怀来县, 张北县 and 宣化区 — and publishes no coordinate. The point is OpenStreetMap
+            relation 3295552, the boundary of 怀来县, the first of the three the letter names.
+            The other two are relation 2990910 (张北县) and relation 5659835 (宣化区), and
+            neither is drawn. OpenStreetMap's points for the three lie up to 128 km apart, so
+            this dot is one county of the cluster rather than the cluster.
+    targets:
+      pue_max: 1.25
+      pue_qualifier: "up to"
+      rack_utilisation_min_pct: 65
+      evidence_grade: "official"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The hub that absorbs Beijing's overflow. Its one cluster sits in Zhangjiakou,
+        far enough from the capital to build at scale and close enough to serve work
+        that cannot tolerate delay. The approval letter sets targets for the starting
+        area and nothing about compute installed since, so this entry carries no
+        capacity figure.
+    sources:
+      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202202/t20220216_1315621.html"
+        title: "关于同意京津冀地区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2022〕212号）"
+        date: "2022-02-16"
+
+  - id: yangtze-delta-hub
+    name_en: "Yangtze River Delta national hub node"
+    name_zh: "长三角枢纽"
+    name_pinyin: "Chángsānjiǎo Shūniǔ"
+    provinces: ["Shanghai", "Jiangsu", "Zhejiang", "Anhui"]
+    designation:
+      value: >-
+        Approved on 7 February 2022 by the NDRC, the Cyberspace Administration of China,
+        MIIT and the National Energy Administration (发改高技〔2022〕211号)
+      evidence_grade: "official"
+    role:
+      value: >-
+        Takes on the real-time compute demand of the delta's central cities, guides warm
+        and cold workloads westward, and is to build a pattern in which the region's
+        compute is coordinated as one and reaches across the whole of it
+      evidence_grade: "official"
+    clusters:
+      - name_en: "Yangtze Delta ecological green integrated development demonstration zone cluster"
+        name_zh: "长三角生态绿色一体化发展示范区数据中心集群"
+        starting_area_en: "Qingpu district (Shanghai), Wujiang district of Suzhou (Jiangsu) and Jiashan county of Jiaxing (Zhejiang)"
+        starting_area_zh: "上海市青浦区、江苏省苏州市吴江区、浙江省嘉兴市嘉善县"
+        province: "Shanghai"
+        location:
+          lat: 31.1520314
+          lon: 121.1194575
+          precision: "partial"
+          precision_note: >-
+            发改高技〔2022〕211号 sets this cluster's starting area at three places in three
+            provincial-level jurisdictions — 上海市青浦区, 江苏省苏州市吴江区 and
+            浙江省嘉兴市嘉善县 — and publishes no coordinate. The point is OpenStreetMap
+            relation 3292760, the boundary of 青浦区, the first the letter names. The other
+            two are relation 4591879 (吴江区) and relation 4590587 (嘉善县), and neither is
+            drawn. OpenStreetMap's points for the three lie up to 46 km apart, so this dot is
+            one district of the cluster rather than the cluster.
+      - name_en: "Wuhu data centre cluster"
+        name_zh: "芜湖数据中心集群"
+        starting_area_en: "Jiujiang district, Yijiang district and Wuwei city, Wuhu"
+        starting_area_zh: "芜湖市鸠江区、弋江区、无为市"
+        province: "Anhui"
+        location:
+          lat: 31.3718147
+          lon: 118.3860456
+          precision: "partial"
+          precision_note: >-
+            发改高技〔2022〕211号 sets this cluster's starting area at three places in 芜湖市 —
+            鸠江区, 弋江区 and 无为市 — and publishes no coordinate. The point is OpenStreetMap
+            relation 3262030, the boundary of 鸠江区, the first the letter names. The other two
+            are relation 3262035 (弋江区) and relation 3262034 (无为市), and neither is drawn.
+            OpenStreetMap's points for the three lie up to 59 km apart, so this dot is one
+            district of the cluster rather than the cluster.
+    targets:
+      pue_max: 1.25
+      pue_qualifier: "up to"
+      rack_utilisation_min_pct: 65
+      evidence_grade: "official"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The only hub here whose cluster straddles three provincial-level boundaries: the
+        starting area runs across Shanghai, Jiangsu and Zhejiang, inside the delta's
+        integrated development demonstration zone. Wuhu, in Anhui, is its second cluster.
+    sources:
+      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202202/t20220216_1315623.html"
+        title: "关于同意长三角地区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2022〕211号）"
+        date: "2022-02-16"
+
+  - id: greater-bay-area-hub
+    name_en: "Guangdong-Hong Kong-Macau Greater Bay Area national hub node"
+    name_zh: "粤港澳大湾区枢纽"
+    name_pinyin: "Yuègǎng'ào Dàwānqū Shūniǔ"
+    provinces: ["Guangdong"]
+    designation:
+      value: >-
+        Approved on 7 February 2022 by the NDRC, the Cyberspace Administration of China,
+        MIIT and the National Energy Administration (发改高技〔2022〕66号)
+      evidence_grade: "official"
+    role:
+      value: >-
+        Takes on the real-time compute demand of Guangzhou and Shenzhen, guides warm and
+        cold workloads westward, and is to become a real-time compute centre whose reach
+        covers south China and the country beyond
+      evidence_grade: "official"
+    clusters:
+      - name_en: "Shaoguan data centre cluster"
+        name_zh: "韶关数据中心集群"
+        starting_area_en: "Shaoguan high-tech zone"
+        starting_area_zh: "韶关高新区"
+        province: "Guangdong"
+        location:
+          lat: 24.8309489
+          lon: 113.8155263
+          precision: "city"
+          precision_note: >-
+            发改高技〔2022〕66号 sets this cluster's starting area at 韶关高新区, one named zone,
+            and gives no district, street or coordinate. An Overpass query of OpenStreetMap on
+            30 December 2026 for any node, way or relation inside 韶关市 whose name contains
+            高新 returned four features — 韶关市华工高新技术产业研究院, the place node 乳源高新区,
+            and the industrial sites 广东德鑫翔远高新材料有限公司 and 凯瑞高新应用材料 — and none
+            named 韶关高新区, so the zone itself cannot be drawn from OpenStreetMap. The point
+            is relation 3203994, the boundary of 韶关市: it is the prefecture-level city, not
+            the zone.
+    targets:
+      pue_max: 1.25
+      pue_qualifier: "up to"
+      rack_utilisation_min_pct: 65
+      evidence_grade: "official"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        Its approval letter names one cluster, in Shaoguan rather than in Guangzhou or
+        Shenzhen, and sets its boundary at a single industrial zone. Real-time work stays
+        near the cities; the rest is to move west.
+    sources:
+      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202202/t20220216_1315627.html"
+        title: "关于同意粤港澳大湾区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2022〕66号）"
+        date: "2022-02-16"
+
+  - id: chengdu-chongqing-hub
+    name_en: "Chengdu-Chongqing national hub node"
+    name_zh: "成渝枢纽"
+    name_pinyin: "Chéngyú Shūniǔ"
+    provinces: ["Sichuan", "Chongqing"]
+    designation:
+      value: >-
+        Approved on 7 February 2022 by the NDRC, the Cyberspace Administration of China,
+        MIIT and the National Energy Administration (发改高技〔2022〕88号)
+      evidence_grade: "official"
+    role:
+      value: >-
+        Balances compute between the two cities and their surroundings, and connects that
+        placement to the 东数西算 scheme
+      evidence_grade: "official"
+    clusters:
+      - name_en: "Tianfu data centre cluster"
+        name_zh: "天府数据中心集群"
+        starting_area_en: "Shuangliu district, Pidu district and Jianyang city, Chengdu"
+        starting_area_zh: "成都市双流区、郫都区、简阳市"
+        province: "Sichuan"
+        location:
+          lat: 30.5775386
+          lon: 103.9212532
+          precision: "partial"
+          precision_note: >-
+            发改高技〔2022〕88号 sets this cluster's starting area at three places in 成都市 —
+            双流区, 郫都区 and 简阳市 — and publishes no coordinate. The point is OpenStreetMap
+            relation 2791690, the boundary of 双流区, the first the letter names. The other two
+            are relation 3581605 (郫都区) and relation 2788721 (简阳市), and neither is drawn.
+            OpenStreetMap's points for the three lie up to 77 km apart, so this dot is one
+            district of the cluster rather than the cluster.
+      - name_en: "Chongqing data centre cluster"
+        name_zh: "重庆数据中心集群"
+        starting_area_en: "Shuitu new city in Liangjiang New Area, the Bishan section of Western (Chongqing) Science City, and Chongqing Economic and Technological Development Zone"
+        starting_area_zh: "重庆市两江新区水土新城、西部（重庆）科学城璧山片区、重庆经济技术开发区"
+        province: "Chongqing"
+        location:
+          lat: 29.8149629
+          lon: 106.5174756
+          precision: "partial"
+          precision_note: >-
+            发改高技〔2022〕88号 sets this cluster's starting area at three places — 两江新区水土新城,
+            西部（重庆）科学城璧山片区 and 重庆经济技术开发区 — and publishes no coordinate. An
+            Overpass query of OpenStreetMap on 30 December 2026 across 重庆市 for features whose
+            name contains 水土 returned twelve, among them 水土街道 (relation 20190262), the
+            subdistrict boundary, and 水土新城大桥, a bridge, but no boundary for 水土新城 itself.
+            The point is relation 20190262; reading 水土新城 as lying inside 水土街道 is this
+            tracker's reading, not the letter's. Of the other two named places, 璧山片区 sits in
+            璧山区 (relation 2693396), 43 km from this point, and a Nominatim search for
+            重庆经济技术开发区 returned 万盛经济技术开发区 and 双桥经济技术开发区, neither of them
+            it. Neither is drawn, so this dot is one part of the cluster rather than the
+            cluster.
+    targets:
+      pue_max: 1.25
+      pue_qualifier: "up to"
+      rack_utilisation_min_pct: 65
+      evidence_grade: "official"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        Its two clusters sit in Chengdu and Chongqing themselves rather than at a distance
+        from the demand, though it is not alone in that: the Yangtze Delta's
+        demonstration-zone cluster starts in 上海市青浦区, a district of one of the central
+        cities its own letter names. What does set this letter apart is what it asks for.
+        It is the only one of the four approved in February 2022 that omits 引导温冷业务向西部迁移,
+        asking instead that the balance between the cities and their outskirts be managed
+        and that the result connect to 东数西算 — managed placement rather than work pushed
+        west.
+    sources:
+      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202202/t20220216_1315625.html"
+        title: "关于同意成渝地区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2022〕88号）"
+        date: "2022-02-16"
+
+  - id: inner-mongolia-hub
+    name_en: "Inner Mongolia national hub node"
+    name_zh: "内蒙古枢纽"
+    name_pinyin: "Nèiménggǔ Shūniǔ"
+    provinces: ["Inner Mongolia"]
+    designation:
+      value: >-
+        Approved on 20 December 2021 by the NDRC, the Cyberspace Administration of China,
+        MIIT and the National Energy Administration (发改高技〔2021〕1843号)
+      evidence_grade: "official"
+    role:
+      value: >-
+        Uses its position next to Beijing-Tianjin-Hebei to support that region's
+        high-real-time compute demand, and provides non-real-time compute for the Yangtze
+        River Delta and elsewhere
+      evidence_grade: "official"
+    clusters:
+      - name_en: "Horinger data centre cluster"
+        name_zh: "和林格尔数据中心集群"
+        starting_area_en: "Horinger New Area and the Jining big-data industrial park"
+        starting_area_zh: "和林格尔新区和集宁大数据产业园"
+        province: "Inner Mongolia"
+        location:
+          lat: 40.5635760
+          lon: 111.8074573
+          precision: "partial"
+          precision_note: >-
+            发改高技〔2021〕1843号 sets this cluster's starting area at two places —
+            和林格尔新区 and 集宁大数据产业园 — in two prefectures, and publishes no coordinate.
+            The point is OpenStreetMap node 9546671651, the place node named 和林格尔新区, the
+            first the letter names. A Nominatim search for 集宁大数据产业园 on 30 December 2026
+            returned two colleges in 合肥市 and no feature of that name; 集宁区, the district
+            that carries the park's name, is relation 2103640, 124 km east of this point. The
+            park is not drawn, so this dot is one half of the cluster rather than the cluster.
+    targets:
+      pue_max: 1.2
+      pue_qualifier: "below"
+      rack_utilisation_min_pct: 65
+      evidence_grade: "official"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The western hub closest to the eastern demand, and the only one of the four whose
+        approval letter asks it to support real-time work as well as the batch jobs sent
+        west.
+        Its cluster's starting area, Horinger New Area, holds the largest of the sites
+        this tracker's factory dataset records as operating, and the broadest
+        domestic-silicon claim among them, though not the most specific: the Shaoguan
+        site in the Greater Bay Area hub is the one whose source names a part and counts
+        it. Both Hohhot figures are claims as reported and neither is checked here: the
+        compute figure is 人民日报's, the domestic share is China Mobile's own, and the
+        figure carries no stated precision.
+    sources:
+      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310524.html"
+        title: "关于同意内蒙古自治区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1843号）"
+        date: "2021-12-29"
+
+  - id: guizhou-hub
+    name_en: "Guizhou national hub node"
+    name_zh: "贵州枢纽"
+    name_pinyin: "Guìzhōu Shūniǔ"
+    provinces: ["Guizhou"]
+    designation:
+      value: >-
+        Approved on 20 December 2021 by the NDRC, the Cyberspace Administration of China,
+        MIIT and the National Energy Administration (发改高技〔2021〕1842号)
+      evidence_grade: "official"
+    role:
+      value: >-
+        Moves quickly to optimise the capacity already built and raises how efficiently
+        its resources are used, and takes on compute demand from the east, principally the
+        Yangtze River Delta and the Greater Bay Area
+      evidence_grade: "official"
+    clusters:
+      - name_en: "Gui'an data centre cluster"
+        name_zh: "贵安数据中心集群"
+        starting_area_en: "Gui'an electronic information industrial park, Gui'an New Area"
+        starting_area_zh: "贵安新区贵安电子信息产业园"
+        province: "Guizhou"
+        location:
+          lat: 26.4687897
+          lon: 106.4830925
+          precision: "district"
+          precision_note: >-
+            发改高技〔2021〕1842号 sets this cluster's starting area at 贵安电子信息产业园, one
+            named park inside 贵安新区, and gives no coordinate. An Overpass query of
+            OpenStreetMap on 30 December 2026 for every landuse=industrial feature inside
+            贵安新区, and for any feature there whose name begins 贵安电子, returned nothing, so
+            the park itself cannot be drawn. A wider search for features named 电子信息产业园
+            returned parks in 池州市 and 肇庆市 and none in Guizhou. The point is node
+            8078950256, the place node named 贵安新区: it is the new area the letter names, not
+            the park inside it. The factory entry guian-guizhou-hub-centre takes its point from
+            the same node.
+    targets:
+      pue_max: 1.2
+      pue_qualifier: "below"
+      rack_utilisation_min_pct: 65
+      evidence_grade: "official"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        The only approval letter of the eight that asks its cluster to optimise, without
+        delay, the capacity already standing and raise how much of it is used.
+    sources:
+      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310520.html"
+        title: "关于同意贵州省启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1842号）"
+        date: "2021-12-29"
+
+  - id: gansu-hub
+    name_en: "Gansu national hub node"
+    name_zh: "甘肃枢纽"
+    name_pinyin: "Gānsù Shūniǔ"
+    provinces: ["Gansu"]
+    designation:
+      value: >-
+        Approved on 20 December 2021 by the NDRC, the Cyberspace Administration of China,
+        MIIT and the National Energy Administration (发改高技〔2021〕1844号)
+      evidence_grade: "official"
+    role:
+      value: >-
+        Builds a green, intensive and secure cluster serving compute demand from
+        Beijing-Tianjin-Hebei, the Yangtze River Delta and the Greater Bay Area
+      evidence_grade: "official"
+    clusters:
+      - name_en: "Qingyang data centre cluster"
+        name_zh: "庆阳数据中心集群"
+        starting_area_en: "Xifeng data and information industry agglomeration zone, Qingyang"
+        starting_area_zh: "庆阳西峰数据信息产业聚集区"
+        province: "Gansu"
+        location:
+          lat: 35.6630834
+          lon: 107.6720418
+          precision: "district"
+          precision_note: >-
+            发改高技〔2021〕1844号 sets this cluster's starting area at
+            庆阳西峰数据信息产业聚集区, one named zone, and gives no coordinate. An Overpass
+            query of OpenStreetMap on 30 December 2026 for any feature inside 庆阳市 whose name
+            contains 数据, 信息产业, 聚集区 or 算力 returned five industrial sites —
+            庆阳数据中心, 秦淮数据零碳数据中心产业基地, 中国能建庆阳大数据中心产业园,
+            中国移动(甘肃·庆阳)数据中心 and 中国联通庆阳数据中心 — and no feature carrying the
+            agglomeration zone's own name. The point is relation 2696688, the boundary of
+            西峰区, the district the zone's name carries: it is the district, not the zone.
+    targets:
+      pue_max: 1.2
+      pue_qualifier: "below"
+      rack_utilisation_min_pct: 65
+      evidence_grade: "official"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        Qingyang is the test of whether a hub approved on paper turns into installed
+        compute, and the answer the tracker can give is partial. Its approval letter asks
+        for market discipline and quality over speed. Three Qingyang sites are recorded in
+        the factory dataset: China Unicom's, still under construction, whose 120,000 PFLOPS
+        is a design target rather than capacity anyone has switched on, and China Energy
+        Engineering's park and China Mobile's data centre, both reported operating and
+        neither carrying a compute figure, because what has been published for each is the
+        compute its halls could carry rather than the compute installed in them.
+    sources:
+      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310522.html"
+        title: "关于同意甘肃省启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1844号）"
+        date: "2021-12-29"
+
+  - id: ningxia-hub
+    name_en: "Ningxia national hub node"
+    name_zh: "宁夏枢纽"
+    name_pinyin: "Níngxià Shūniǔ"
+    provinces: ["Ningxia"]
+    designation:
+      value: >-
+        Approved on 20 December 2021 by the NDRC, the Cyberspace Administration of China,
+        MIIT and the National Energy Administration (发改高技〔2021〕1841号)
+      evidence_grade: "official"
+    role:
+      value: >-
+        Uses the region's abundant renewable generation to take on compute demand from the
+        east, on an efficient, clean and circular pattern of development
+      evidence_grade: "official"
+    clusters:
+      - name_en: "Zhongwei data centre cluster"
+        name_zh: "中卫数据中心集群"
+        starting_area_en: "Western cloud base, Zhongwei industrial park"
+        starting_area_zh: "中卫工业园西部云基地"
+        province: "Ningxia"
+        location:
+          lat: 36.9850740
+          lon: 105.4965870
+          precision: "city"
+          precision_note: >-
+            发改高技〔2021〕1841号 sets this cluster's starting area at 中卫工业园西部云基地 and
+            gives no coordinate. An Overpass query of OpenStreetMap on 30 December 2026 for any
+            feature inside 中卫市 whose name contains 云基地, 云计算, 工业园 or 大数据 returned
+            three — two nodes named 石空工业园 and the government office 云计算大数据发展局 —
+            and neither the industrial park nor the cloud base the letter names. The point is
+            relation 2793622, the boundary of 中卫市: it is the prefecture-level city, not the
+            base.
+    targets:
+      pue_max: 1.2
+      pue_qualifier: "below"
+      rack_utilisation_min_pct: 65
+      evidence_grade: "official"
+    last_verified: "2026-12-30"
+    narrative:
+      significance: >-
+        Its approval letter makes renewable generation the reason for siting compute
+        there — 充分发挥区域可再生能源富集的优势 — and then asks the cluster to follow an
+        efficient, clean, intensive and circular path. That is not unique to it: the
+        Beijing-Tianjin-Hebei letter, 发改高技〔2022〕212号, asks the Zhangjiakou cluster to
+        make full use of its own abundant renewables in the same way, so two of the eight
+        letters rest the siting case on renewables and this is a shared argument rather
+        than a distinguishing one. Nothing separates the eight on the target either:
+        可再生能源使用率显著提升 appears in all eight, so a reader should not take it as a
+        western-hub commitment. What share of the electricity actually consumed in
+        Zhongwei is renewable is not stated in the letter, and no later figure is recorded
+        here.
+    sources:
+      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310526.html"
+        title: "关于同意宁夏回族自治区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1841号）"
+        date: "2021-12-29"

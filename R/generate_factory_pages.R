@@ -6,14 +6,14 @@ library(glue)
 
 factories <- load_factories("data/factories.yml")
 accelerators <- load_accelerators("data/accelerators.yml")
-energy <- load_energy("data/energy.yml")
+hubs <- load_hubs("data/hubs.yml")
 
 # ---- The 东数西算 hub node a site sits in, where its entry names one. A site with
 # no hub recorded is not a site outside every hub: nobody here has sourced it. ----
-hub_names <- setNames(energy$name_en, energy$id)
+hub_names <- setNames(hubs$name_en, hubs$id)
 hub_line <- function(hub) {
   if (is.na(hub)) return("Not recorded")
-  paste0("[", name_or(hub_names, hub), "](../energy.html)")
+  paste0("[", name_or(hub_names, hub), "](../hubs.html)")
 }
 
 if (!dir.exists("factories")) dir.create("factories")

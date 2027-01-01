@@ -351,7 +351,7 @@ def test_dead_internal_sku_reference_is_an_error():
 
 
 def test_dead_developer_and_hub_references_are_errors():
-    errs = validate_internal_refs({"labs": [{"id": "deepseek"}], "energy": [{"id": "gansu"}],
+    errs = validate_internal_refs({"labs": [{"id": "deepseek"}], "hubs": [{"id": "gansu"}],
                                    "models": [{"id": "m", "developer_id": "ghost-lab"}],
                                    "factories": [{"id": "f", "hub": "ghost-hub"}]})
     assert any("ghost-lab" in e for e in errs) and any("ghost-hub" in e for e in errs)
@@ -366,7 +366,7 @@ def test_dead_factory_sku_reference_is_an_error():
 
 def test_live_references_resolve_cleanly():
     errs = validate_internal_refs({"accelerators": [{"id": "ascend-910c"}],
-                                   "labs": [{"id": "deepseek"}], "energy": [{"id": "gansu"}],
+                                   "labs": [{"id": "deepseek"}], "hubs": [{"id": "gansu"}],
                                    "models": [{"id": "m", "developer_id": "deepseek",
                                                "trained_on": ["ascend-910c"]}],
                                    "factories": [{"id": "f", "hub": "gansu",
@@ -998,11 +998,11 @@ def validate_applications_data(entries: list[dict]) -> list[str]:
     return list(vd.errors)
 
 
-def validate_energy_data(entries: list[dict]) -> list[str]:
+def validate_hub_data(entries: list[dict]) -> list[str]:
     """Validate a list of energy entries as given; return the errors."""
     _reset()
     for e in entries:
-        vd.validate_energy_entry(e)
+        vd.validate_hub_entry(e)
     return list(vd.errors)
 
 
@@ -1038,24 +1038,24 @@ def test_an_application_with_no_effect_recorded_warns_rather_than_errors():
     assert any("claimed_effect" in w for w in vd.warnings)
 
 
-def test_energy_cluster_keys_are_checked():
-    errs = validate_energy_data([{"id": "h", "clusters": [{"name_en": "C", "stating_area_en": "x"}]}])
+def test_hub_cluster_keys_are_checked():
+    errs = validate_hub_data([{"id": "h", "clusters": [{"name_en": "C", "stating_area_en": "x"}]}])
     assert any("unknown key 'stating_area_en'" in e for e in errs), errs
 
 
-def test_energy_blocks_carry_grades():
-    errs = validate_energy_data([{"id": "h", "role": {"value": "takes eastern demand"}}])
+def test_hub_blocks_carry_grades():
+    errs = validate_hub_data([{"id": "h", "role": {"value": "takes eastern demand"}}])
     assert any("role.evidence_grade" in e for e in errs), errs
 
 
-def test_energy_pue_target_outside_the_plausible_range_is_rejected():
-    errs = validate_energy_data([{"id": "h", "targets": {"pue_max": 4.0,
+def test_hub_pue_target_outside_the_plausible_range_is_rejected():
+    errs = validate_hub_data([{"id": "h", "targets": {"pue_max": 4.0,
                                                          "evidence_grade": "official"}}])
     assert any("pue_max" in e for e in errs), errs
 
 
-def test_energy_entry_needs_at_least_one_province():
-    errs = validate_energy_data([{"id": "h", "name_en": "Hub",
+def test_hub_entry_needs_at_least_one_province():
+    errs = validate_hub_data([{"id": "h", "name_en": "Hub",
                                   "sources": [{"url": "https://e.x/a", "title": "t"}]}])
     assert any("provinces" in e for e in errs), errs
 
@@ -1085,8 +1085,8 @@ def test_a_register_direction_with_no_name_is_an_error():
     assert any("directions[0]" in e for e in vd.errors), vd.errors
 
 
-def test_factory_hub_must_resolve_to_an_energy_entry():
-    data = {"energy": [{"id": "gansu-hub"}],
+def test_factory_hub_must_resolve_to_a_hub_entry():
+    data = {"hubs": [{"id": "gansu-hub"}],
             "factories": [{"id": "f", "hub": "gansu-hub"},
                           {"id": "g", "hub": "mars-hub"}]}
     errs = refs_for(data)
@@ -1097,6 +1097,7 @@ def test_seed_energy_applications_and_policy_validate_clean():
     _reset()
     repo = Path(__file__).resolve().parents[1]
     vd.validate_energy(str(repo / "data" / "energy.yml"))
+    vd.validate_hubs(str(repo / "data" / "hubs.yml"))
     vd.validate_applications(str(repo / "data" / "applications.yml"))
     vd.validate_policy(str(repo / "data" / "policy.yml"))
     assert vd.errors == []
@@ -1106,7 +1107,7 @@ def test_every_shipped_factory_hub_resolves():
     _reset()
     repo = Path(__file__).resolve().parents[1]
     data = {name: vd.load_dataset(str(repo / "data" / f"{name}.yml"), name)
-            for name in ("factories", "energy")}
+            for name in ("factories", "hubs")}
     assert any(f.get("hub") for f in data["factories"])
     vd.validate_internal_refs(data)
     assert vd.errors == []
@@ -1305,25 +1306,25 @@ def _cluster(**location) -> dict:
 
 
 def test_a_cluster_coordinate_must_be_numeric_and_inside_the_mainland():
-    errs = validate_energy_data([_cluster(lon=115.64, precision="partial",
+    errs = validate_hub_data([_cluster(lon=115.64, precision="partial",
                                           precision_note="n")])
     assert any("lat/lon missing or not numeric" in e for e in errs), errs
-    errs = validate_energy_data([_cluster(lat=2.48, lon=113.81, precision="city",
+    errs = validate_hub_data([_cluster(lat=2.48, lon=113.81, precision="city",
                                           precision_note="n")])
     assert any("outside mainland China" in e for e in errs), errs
 
 
 def test_a_cluster_coordinate_inside_india_is_rejected():
-    errs = validate_energy_data([_cluster(lat=27.5, lon=92.0, precision="district",
+    errs = validate_hub_data([_cluster(lat=27.5, lon=92.0, precision="district",
                                           precision_note="n")])
     assert any("India's official boundary" in e for e in errs), errs
 
 
 def test_a_cluster_point_must_say_what_it_is_and_where_it_came_from():
-    errs = validate_energy_data([_cluster(lat=35.66, lon=107.67)])
+    errs = validate_hub_data([_cluster(lat=35.66, lon=107.67)])
     assert any("location.precision is missing" in e for e in errs), errs
     assert any("location.precision_note is missing" in e for e in errs), errs
-    errs = validate_energy_data([_cluster(lat=35.66, lon=107.67, precision="county",
+    errs = validate_hub_data([_cluster(lat=35.66, lon=107.67, precision="county",
                                           precision_note="n")])
     assert any("'county' not one of" in e for e in errs), errs
 
@@ -1333,7 +1334,7 @@ def test_partial_is_in_the_shared_precision_enum():
     # facility: the dot is one of several places the letter names, and the enum has
     # to be able to say so rather than have an entry pick the nearest wrong term.
     assert "partial" in vd.LOCATION_PRECISION
-    errs = validate_energy_data([_cluster(lat=40.3446260, lon=115.6400780,
+    errs = validate_hub_data([_cluster(lat=40.3446260, lon=115.6400780,
                                           precision="partial", precision_note="n")])
     assert errs == []
 
@@ -1342,12 +1343,12 @@ def test_a_cluster_with_no_location_is_allowed_and_goes_unmapped():
     hub = {"id": "h", "name_en": "Hub", "provinces": ["Gansu"],
            "clusters": [{"name_en": "C", "starting_area_en": "somewhere"}],
            "sources": [{"url": "https://e.x/a", "title": "t"}]}
-    errs = validate_energy_data([hub])
+    errs = validate_hub_data([hub])
     assert errs == []
 
 
 def test_an_undeclared_key_in_a_cluster_location_is_rejected():
-    errs = validate_energy_data([_cluster(lat=35.66, lon=107.67, precision="city",
+    errs = validate_hub_data([_cluster(lat=35.66, lon=107.67, precision="city",
                                           precision_note="n", nudge=0.01)])
     assert any("unknown key 'nudge'" in e for e in errs), errs
 
@@ -1357,20 +1358,20 @@ def test_two_clusters_of_different_hubs_may_not_share_a_point():
     vd.check_distinct_points(
         [("a-hub:North", {"lat": 31.3718147, "lon": 118.3860456}),
          ("b-hub:South", {"lat": 31.3718147, "lon": 118.3860456})],
-        "energy",
+        "hubs",
     )
     assert len(vd.errors) == 1
     assert "sits 0.00 m from 'a-hub:North'" in vd.errors[0]
     assert "unclickable" in vd.errors[0]
 
 
-def test_the_shipped_energy_file_puts_every_cluster_on_its_own_point():
+def test_the_shipped_hubs_file_puts_every_cluster_on_its_own_point():
     _reset()
-    entries = vd.load_dataset("data/energy.yml", "energy")
+    entries = vd.load_dataset("data/hubs.yml", "hubs")
     clusters = [c for e in entries for c in e["clusters"]]
     vd.check_distinct_points(
         [(f"{e['id']}:{c['name_en']}", c.get("location"))
-         for e in entries for c in e["clusters"]], "energy")
+         for e in entries for c in e["clusters"]], "hubs")
     assert vd.errors == []
     assert len(entries) == 8
     assert len(clusters) == 10
@@ -1381,7 +1382,7 @@ def test_no_hub_entry_carries_a_coordinate_of_its_own():
     # A hub node is a designation over whole provinces. One dot for it would place
     # an instrument on a point no instrument names, so the hub has no location and
     # the map is drawn from its clusters.
-    entries = vd.load_dataset("data/energy.yml", "energy")
+    entries = vd.load_dataset("data/hubs.yml", "hubs")
     assert all(e.get("location") is None for e in entries)
 
 
@@ -1391,36 +1392,47 @@ def test_no_hub_entry_carries_a_coordinate_of_its_own():
 # which draws all three on one canvas, a point used by two files hides one pin as
 # surely as two points inside one file do.
 
-def _three_layers(factory_point=None, lab_point=None, cluster_point=None):
-    """The smallest shape cross_layer_points reads: one entry per mapped layer."""
+def _two_layers(factory_point=None, lab_point=None):
+    """The smallest shape cross_layer_points reads: one entry per mapped layer.
+
+    There were three until January 2027. The hub clusters left the landing map with
+    the energy layer's rebuild: a cluster is a zone containing data centres, so its
+    point lands on the factories inside it, which is the collision this whole
+    section was written for.
+    """
     return {
         "factories": [{"id": "f", "location": factory_point}],
         "labs": [{"id": "l", "location": lab_point}],
-        "energy": [{"id": "h", "clusters": [{"name_en": "C", "location": cluster_point}]}],
     }
 
 
-def test_cross_layer_points_reads_entry_locations_and_nested_cluster_ones():
-    data = _three_layers({"lat": 1.0, "lon": 2.0}, {"lat": 3.0, "lon": 4.0},
-                         {"lat": 5.0, "lon": 6.0})
+def test_cross_layer_points_reads_entry_locations():
+    data = _two_layers({"lat": 1.0, "lon": 2.0}, {"lat": 3.0, "lon": 4.0})
     assert vd.cross_layer_points(data) == [
         ("factories", "f", 1.0, 2.0),
         ("labs", "l", 3.0, 4.0),
-        ("energy", "h:C", 5.0, 6.0),
     ]
 
 
+def test_an_energy_entry_never_reaches_the_landing_map():
+    # Generation is dispersed and carries no coordinate, so an energy entry cannot
+    # become a pin even if one were added to the file by mistake.
+    data = {"factories": [{"id": "f", "location": {"lat": 1.0, "lon": 2.0}}],
+            "energy": [{"id": "e", "location": {"lat": 5.0, "lon": 6.0}}]}
+    assert vd.cross_layer_points(data) == [("factories", "f", 1.0, 2.0)]
+
+
 def test_a_point_with_no_coordinate_is_not_a_landing_map_pin():
-    # The hub entries carry no coordinate on purpose, and a lab may have none yet
-    data = _three_layers(None, {}, {"lat": 5.0, "lon": 6.0})
-    assert vd.cross_layer_points(data) == [("energy", "h:C", 5.0, 6.0)]
+    # A lab may have no coordinate yet; it is counted, never drawn
+    data = _two_layers({"lat": 1.0, "lon": 2.0}, {})
+    assert vd.cross_layer_points(data) == [("factories", "f", 1.0, 2.0)]
 
 
 def test_a_cross_layer_collision_warns():
     _reset()
     shared = {"lat": 26.3744, "lon": 106.1271}
-    n = vd.check_cross_layer_points(_three_layers(shared, {"lat": 3.0, "lon": 4.0}, shared))
-    assert n == 3
+    n = vd.check_cross_layer_points(_two_layers(shared, shared))
+    assert n == 2
     assert vd.errors == []
     assert len(vd.warnings) == 1
     assert "sits 0.00 m from 'factories/f' in another layer" in vd.warnings[0]
@@ -1439,22 +1451,22 @@ def test_a_collision_inside_one_layer_is_left_to_that_layer_as_an_error():
     assert vd.errors == []
 
 
-def test_the_shipped_data_has_exactly_one_known_cross_layer_collision():
-    """The Gui'an pair, which exact equality passed and the geometric test catches.
+def test_the_shipped_data_has_no_cross_layer_collision():
+    """The Gui'an pair is gone, and not because a coordinate moved.
 
-    It warns rather than erroring, and the landing page resolves it by drawing the
-    cluster and naming the site beneath it. If a closer coordinate is ever sourced
-    for either, this test is the one that says so.
+    It was a cluster and a factory 0.25 m apart — the same place described twice,
+    once by an NDRC approval letter and once by the site built inside it. The
+    landing map drew both and could separate neither. The clusters left that map in
+    January 2027 when the energy layer was rebuilt around generation, so only one
+    of the two is now a map object and the pair cannot collide. Both coordinates
+    are unchanged in the data, and hubs.yml still records the 0.25 m.
     """
     _reset()
     loaded = {name: vd.load_dataset(f"data/{name}.yml", name) for name in vd.MAPPED_LAYERS}
     n = vd.check_cross_layer_points(loaded)
     assert vd.errors == []
-    assert n == 36   # 14 factories + 12 labs + 10 clusters
-    assert len(vd.warnings) == 1
-    assert "guian-guizhou-hub-centre" in vd.warnings[0]
-    assert "Gui'an data centre cluster" in vd.warnings[0]
-    assert "sits 0.25 m from" in vd.warnings[0]
+    assert n == 26   # 14 factories + 12 labs
+    assert vd.warnings == []
 
 
 # ---- Two pins collide when the map cannot separate them, not when the numbers match ----

@@ -46,9 +46,12 @@ for name in ("factories", "accelerators", "labs", "models"):
         for e in yaml.safe_load(f)[name]:
             want |= {f"{name}/{e['id']}.qmd", f"images/cards/{name}-{e['id']}.png"}
 want |= {"images/cards/site.png"}   # the front page's card: no entry to match
-# The six layer pages' cards: like the front page's, they match no entry
+# The seven section pages' cards: like the front page's, they match no entry.
+# "hubs" is not a layer — it is the 东数西算 siting data, which stood as the energy
+# layer until January 2027 — but it has a page, so it has a card.
 want |= {f"images/cards/{name}.png" for name in
-         ("factories", "accelerators", "labs", "models", "energy", "applications")}
+         ("factories", "accelerators", "labs", "models", "energy", "hubs",
+          "applications")}
 have = set(glob.glob("images/cards/*.png"))
 for name in ("factories", "accelerators", "labs", "models"):
     have |= set(glob.glob(f"{name}/*.qmd"))

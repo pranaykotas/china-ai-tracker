@@ -43,6 +43,7 @@ datasets <- list(
   labs = load_labs,
   models = load_models,
   energy = load_energy,
+  hubs = load_hubs,
   applications = load_applications,
   policy = load_policy
 )

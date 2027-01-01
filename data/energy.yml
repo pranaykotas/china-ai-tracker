@@ -1,497 +1,332 @@
-# Layer 1 of the five-layer frame: where the power and the approved siting for
-# China's AI compute sit. Entries are the eight national hub nodes of the
-# 全国一体化算力网络 and the data centre clusters inside them — never an
-# individual power plant. Per-site megawatts live on the factory entry.
+# Layer 1 of the five-layer frame: the electricity that runs China's AI compute.
 #
-# Every figure here comes from the NDRC-led reply letter that approved the hub.
-# Those letters set the clusters, their starting-area boundaries and the
-# start-up targets; they state no installed capacity, so none is recorded.
+# An entry is a GENERATION project built to supply a data centre cluster or a
+# named set of sites — a dedicated wind and solar build with a direct line, a
+# 源网荷储 (source-grid-load-storage) scheme, or a power purchase arrangement
+# written for compute. It is not a hub node, not a data centre, and not a
+# general-purpose power station that happens to sit in the same province.
 #
-# Coordinates: the CLUSTER carries the point, never the hub. A hub node is a
-#   designation over whole provinces — the Yangtze Delta node covers Shanghai,
-#   Jiangsu, Zhejiang and Anhui — and one dot for it would be a worse lie than no map
-#   at all, so no hub entry has a `location` and the map is drawn from the clusters.
-#   `location.precision` is the same enum as data/factories.yml and data/labs.yml, and
-#   the terms shared with those files mean exactly what they mean there: city (the
-#   centroid of the prefecture-level city or municipality), district (a zone, park or
-#   named area a source gives), street (a road a source names), facility (the site's
-#   own footprint). This file adds the fifth, `partial`: an approval letter usually
-#   defines a starting area as several separate named places, and then no single dot
-#   is the cluster. For those the point sits on the FIRST place the letter names — the
-#   letter's own ordering, not a pick — and the note names the others and how far off
-#   they are. `partial` is not a precision; it says how much of the object the dot
-#   leaves out, which is the caveat a reader needs first and which none of the other
-#   four states. No factory or lab uses it today.
-#   `location.precision_note` is required and states two things: the closest a cited
-#   source places the cluster, and where the coordinate itself came from. No approval
-#   letter publishes coordinates, so every point is taken from a named OpenStreetMap
-#   feature, cited by its node, way or relation id; OpenStreetMap data is under the
-#   ODbL. Where this tracker, and not the letter, identifies an OSM feature with a
-#   place the letter names, the note says so.
-#   A cluster whose starting area no opened source locates carries no `location` and
-#   is left off the map, with the failed search written into the note of the cluster
-#   that does carry one, or into the hub's narrative. Never nudge a point to separate
-#   two pins: two clusters may not share a coordinate and the validator enforces that,
-#   but the fix is a better-sourced point or a wider zoom.
+# The test for inclusion is the offtaker, not the fuel: a source must tie the
+# generation to compute demand. A wind farm in Inner Mongolia is not an entry;
+# a wind farm whose output runs to a data centre hall down a dedicated 41 km
+# line is. Where a source says only that a province has renewables and also has
+# data centres, that is provincial context, and it belongs in the narrative of
+# the entry it qualifies, never as a figure.
+#
+# Until January 2027 this file held the eight national hub nodes. Those were
+# siting designations and stated no capacity and no generation mix; they now
+# live in data/hubs.yml as supporting data. `serves_hub` joins an entry here to
+# a hub there, and `serves_factories` to specific sites in data/factories.yml.
+#
+# NO COORDINATES, BY DESIGN. Dispersed generation has no honest point: the
+# Zhongwei project's 1,500 MW of wind is spread across a county, and a single
+# dot for it would be a worse lie than no map at all — the same reasoning
+# data/hubs.yml applies to a hub node. These entries are therefore absent from
+# every map, and the energy page carries no map. A figure for one site's own
+# draw is a property of that site and lives on the factory entry's `power`
+# block, not here.
+#
+# Capacity is in MW. Chinese sources state capacity in 万千瓦 (10 MW): the
+# conversion is recorded in each entry's `capacity_note` so a reader can check
+# it, because 万千瓦 read as MW is a tenfold error and this file is full of
+# places to make it.
+#
+# `status`: operating | partially_operating | under_construction | approved |
+#   announced. `partially_operating` is for a project where a source says one
+#   tranche is connected and another is not, which is the usual state here.
 energy:
-  - id: jingjinji-hub
-    name_en: "Beijing-Tianjin-Hebei national hub node"
-    name_zh: "京津冀枢纽"
-    name_pinyin: "Jīngjīnjì Shūniǔ"
-    provinces: ["Beijing", "Tianjin", "Hebei"]
-    designation:
+  - id: zhongwei-datang-cloud-base-green-power
+    name_en: "Datang Zhongwei cloud base data centre green power supply project"
+    name_zh: "大唐中卫云基地数据中心绿电供应项目"
+    name_pinyin: "Dàtáng Zhōngwèi Yúnjīdì Shùjù Zhōngxīn Lǜdiàn Gōngyìng Xiàngmù"
+    developer_en: "China Datang, Ningxia branch"
+    developer_zh: "大唐宁夏分公司"
+    serves_hub: "ningxia-hub"
+    serves_cluster_en: "Zhongwei data centre cluster"
+    serves_factories: []
+    province: "Ningxia"
+    status: "partially_operating"
+    generation:
+      total_mw: 2000
+      wind_mw: 1500
+      solar_mw: 500
+      phase: "phase_one"
+      capacity_note: >-
+        一期总规模200万千瓦, of which 150万千瓦 wind and 50万千瓦 solar. At 10 MW to the
+        万千瓦 that is 2,000 MW, 1,500 MW and 500 MW. Both sources state these as phase
+        one figures and both give the same split.
+      evidence_grade: "press"
+      claimant: "中国新闻网"
+    planned_total_mw: 4600
+    planned_total_note: >-
+      全部建成后总规模将达460万千瓦 — 4,600 MW once phase two is built. No phase-two
+      capacity is stated separately; 2,600 MW is the arithmetic difference and is not
+      recorded as a sourced figure.
+    storage:
+      power_mw: null
+      energy_mwh: null
+      evidence_grade: "press"
+      note: >-
+        Both sources say storage is fitted — 配套储能设施存储余电 — and neither gives a
+        capacity or a duration. No figure is recorded.
+    supply_model:
       value: >-
-        Approved on 7 February 2022 by the NDRC, the Cyberspace Administration of China,
-        MIIT and the National Energy Administration (发改高技〔2022〕212号)
-      evidence_grade: "official"
-    role:
-      value: >-
-        Takes on the real-time compute demand of Beijing and its neighbours, guides warm
-        and cold workloads westward, and is to become a real-time compute centre whose
-        reach covers north China, northeast China and the country beyond
-      evidence_grade: "official"
-    clusters:
-      - name_en: "Zhangjiakou data centre cluster"
-        name_zh: "张家口数据中心集群"
-        starting_area_en: "Huailai county, Zhangbei county and Xuanhua district, Zhangjiakou"
-        starting_area_zh: "张家口市怀来县、张北县、宣化区"
-        province: "Hebei"
-        location:
-          lat: 40.3446260
-          lon: 115.6400780
-          precision: "partial"
-          precision_note: >-
-            发改高技〔2022〕212号 sets this cluster's starting area at three separate places —
-            怀来县, 张北县 and 宣化区 — and publishes no coordinate. The point is OpenStreetMap
-            relation 3295552, the boundary of 怀来县, the first of the three the letter names.
-            The other two are relation 2990910 (张北县) and relation 5659835 (宣化区), and
-            neither is drawn. OpenStreetMap's points for the three lie up to 128 km apart, so
-            this dot is one county of the cluster rather than the cluster.
-    targets:
-      pue_max: 1.25
-      pue_qualifier: "up to"
-      rack_utilisation_min_pct: 65
-      evidence_grade: "official"
-    last_verified: "2026-12-30"
+        A two-track scheme the developer calls 物理直供+双边交易. New data centre load is
+        fed down a dedicated transmission line that does not route through the main grid
+        (针对数据中心增量负荷架设专属输电线路), and existing load is supplied virtually
+        through bilateral trades on the electricity market (存量负荷依托电力市场双边交易实
+        现虚拟直供). Solar carries the daylight hours and wind covers the rest.
+      evidence_grade: "press"
+      claimant: "中国新闻网"
+    annual_generation_gwh: null
+    demand_served_gwh: 2290
+    demand_served_note: >-
+      每年可满足中卫云基地22.9亿千瓦时用电需求 — 2,290 GWh of demand the project can meet.
+      This is a demand figure, not a generation figure: neither source states 年发电量,
+      and the two are not the same quantity. Recorded in its own field so it cannot be
+      read as output.
+    investment:
+      total_rmb_100m: 87
+      basis: "committed"
+      scope: "phase"
+      evidence_grade: "press"
+      claimant: "中国新闻网"
+      note: >-
+        总投资87亿元 for phase one. Both sources also give 总投资近200亿元 for the full
+        4,600 MW build; that is a whole-project figure for work not yet done and is not
+        entered as the phase's investment.
+    milestones:
+      - date: "2026-02-05"
+        event_en: "Solar tranche begins direct green power supply to data centre firms"
+        evidence_grade: "press"
+        claimant: "新华社"
+      - date: "2026-09"
+        event_en: "1,500 MW wind tranche planned to reach full grid connection"
+        evidence_grade: "press"
+        claimant: "中国新闻网"
+    last_verified: "2027-01-01"
     narrative:
       significance: >-
-        The hub that absorbs Beijing's overflow. Its one cluster sits in Zhangjiakou,
-        far enough from the capital to build at scale and close enough to serve work
-        that cannot tolerate delay. The approval letter sets targets for the starting
-        area and nothing about compute installed since, so this entry carries no
-        capacity figure.
+        The largest generation project in this file, and the only one whose sources call
+        it a national first at scale — 中国首个大规模"算电协同"绿电供应项目. Its 500 MW of
+        solar is fully connected; the 1,500 MW of wind, three quarters of the phase, is
+        not. No data centre operator is named as the offtaker by either source, which is
+        why `serves_factories` is empty: the tracker's Zhongwei site, zhongwei-cmcc-dc,
+        sits in the same cluster but no opened source connects the two.
+      caveats: >-
+        The two sources date the solar differently. 新华网 gives 2026年2月5日 as the date
+        direct supply to data centre firms began; the 中国新闻网 text reposted by the NEA
+        Northwest regulatory bureau says the plant 正式投运 on 5月2日. These describe
+        different milestones and are recorded as such rather than reconciled.
     sources:
-      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202202/t20220216_1315621.html"
-        title: "关于同意京津冀地区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2022〕212号）"
-        date: "2022-02-16"
+      - url: "https://www.news.cn/digital/20260506/957be30d7eab439db130aa8d3c6400ee/c.html"
+        title: "大规模“算电协同”绿电供应项目落地宁夏中卫"
+        date: "2026-05-06"
+      - url: "https://xbj.nea.gov.cn/dtyw/hyxx/202605/t20260506_300641.html"
+        title: "中国首个大规模“算电协同”绿电供应项目落地宁夏中卫"
+        date: "2026-05-06"
+        note: >-
+          Published on the National Energy Administration Northwest regulatory bureau's
+          site, but the byline reads 来源：中国新闻网: it is a repost, not an NEA
+          statement, so the claim is graded press with China News Service as claimant and
+          not official. The masthead would have said otherwise.
 
-  - id: yangtze-delta-hub
-    name_en: "Yangtze River Delta national hub node"
-    name_zh: "长三角枢纽"
-    name_pinyin: "Chángsānjiǎo Shūniǔ"
-    provinces: ["Shanghai", "Jiangsu", "Zhejiang", "Anhui"]
-    designation:
+  - id: horinger-huadian-green-supply
+    name_en: "Horinger data centre cluster green energy supply demonstration project"
+    name_zh: "“全国一体化算力网络”内蒙古和林格尔数据中心集群绿色能源供给示范项目"
+    name_pinyin: "Hélíngé'ěr Shùjù Zhōngxīn Jíqún Lǜsè Néngyuán Gōngjǐ Shìfàn Xiàngmù"
+    developer_en: "Huadian Energy (Hohhot Horinger New Area), part of China Huadian"
+    developer_zh: "呼和浩特和林格尔新区华电能源有限公司"
+    serves_hub: "inner-mongolia-hub"
+    serves_cluster_en: "Horinger data centre cluster"
+    serves_factories: []
+    province: "Inner Mongolia"
+    status: "operating"
+    generation:
+      total_mw: 360
+      wind_mw: 300
+      solar_mw: 60
+      phase: "phase_one"
+      capacity_note: >-
+        装机容量36万千瓦（风电30万千瓦、光伏6万千瓦）— 360 MW, of which 300 MW wind and
+        60 MW solar, at 10 MW to the 万千瓦.
+      evidence_grade: "press"
+      claimant: "中新网内蒙古"
+    planned_total_mw: 860
+    planned_total_note: >-
+      中国电力报 quotes the operator's general manager: 一期36万千瓦风光电场，已并网发电；二期
+      20万千瓦、三期30万千瓦风光电场，计划2026年底完成建设 — phase two 200 MW and phase
+      three 300 MW, both targeted for the end of 2026, giving 860 MW across three phases.
+      Phases two and three are a plan stated by the operator, not built capacity.
+    storage:
+      power_mw: 64.8
+      energy_mwh: 259.2
+      evidence_grade: "press"
+      claimant: "中新网内蒙古"
+      note: >-
+        配建6.48万千瓦/25.92万千瓦时的储能系统 — 64.8 MW and 259.2 MWh, a four-hour
+        system. 6.48万千瓦 is 64.8 MW, not 648 MW; the 万千瓦 unit is the trap here.
+    supply_model:
       value: >-
-        Approved on 7 February 2022 by the NDRC, the Cyberspace Administration of China,
-        MIIT and the National Energy Administration (发改高技〔2022〕211号)
-      evidence_grade: "official"
-    role:
-      value: >-
-        Takes on the real-time compute demand of the delta's central cities, guides warm
-        and cold workloads westward, and is to build a pattern in which the region's
-        compute is coordinated as one and reaches across the whole of it
-      evidence_grade: "official"
-    clusters:
-      - name_en: "Yangtze Delta ecological green integrated development demonstration zone cluster"
-        name_zh: "长三角生态绿色一体化发展示范区数据中心集群"
-        starting_area_en: "Qingpu district (Shanghai), Wujiang district of Suzhou (Jiangsu) and Jiashan county of Jiaxing (Zhejiang)"
-        starting_area_zh: "上海市青浦区、江苏省苏州市吴江区、浙江省嘉兴市嘉善县"
-        province: "Shanghai"
-        location:
-          lat: 31.1520314
-          lon: 121.1194575
-          precision: "partial"
-          precision_note: >-
-            发改高技〔2022〕211号 sets this cluster's starting area at three places in three
-            provincial-level jurisdictions — 上海市青浦区, 江苏省苏州市吴江区 and
-            浙江省嘉兴市嘉善县 — and publishes no coordinate. The point is OpenStreetMap
-            relation 3292760, the boundary of 青浦区, the first the letter names. The other
-            two are relation 4591879 (吴江区) and relation 4590587 (嘉善县), and neither is
-            drawn. OpenStreetMap's points for the three lie up to 46 km apart, so this dot is
-            one district of the cluster rather than the cluster.
-      - name_en: "Wuhu data centre cluster"
-        name_zh: "芜湖数据中心集群"
-        starting_area_en: "Jiujiang district, Yijiang district and Wuwei city, Wuhu"
-        starting_area_zh: "芜湖市鸠江区、弋江区、无为市"
-        province: "Anhui"
-        location:
-          lat: 31.3718147
-          lon: 118.3860456
-          precision: "partial"
-          precision_note: >-
-            发改高技〔2022〕211号 sets this cluster's starting area at three places in 芜湖市 —
-            鸠江区, 弋江区 and 无为市 — and publishes no coordinate. The point is OpenStreetMap
-            relation 3262030, the boundary of 鸠江区, the first the letter names. The other two
-            are relation 3262035 (弋江区) and relation 3262034 (无为市), and neither is drawn.
-            OpenStreetMap's points for the three lie up to 59 km apart, so this dot is one
-            district of the cluster rather than the cluster.
-    targets:
-      pue_max: 1.25
-      pue_qualifier: "up to"
-      rack_utilisation_min_pct: 65
-      evidence_grade: "official"
-    last_verified: "2026-12-30"
+        Point-to-point direct supply: generation runs to the data centre halls down a
+        dedicated 41 km line rather than through the grid, and 中国电力报 describes the
+        commercial side as a PPA that fixes a long-term green power source and price.
+        The operator states that all output is absorbed by the data centres' new load
+        (所发电量全部由数据中心的新增负荷消纳).
+      evidence_grade: "press"
+      claimant: "中国电力报"
+    annual_generation_gwh: 760
+    annual_generation_note: >-
+      预计年发电量可达7.6亿千瓦时 once the load is fully commissioned — 760 GWh. This is a
+      generation figure, unlike the Zhongwei entry's, and the source states it as an
+      expectation rather than a measured output.
+    investment:
+      total_rmb_100m: 16.6
+      basis: "committed"
+      scope: "phase"
+      evidence_grade: "press"
+      claimant: "中新网内蒙古"
+      note: "总投资16.6亿元 for the 360 MW demonstration project."
+    emissions_avoided:
+      co2_kt_per_year: 640
+      standard_coal_kt_per_year: 210
+      evidence_grade: "press"
+      claimant: "中新网内蒙古"
+      note: >-
+        每年节约标准煤21万吨、减少二氧化碳排放64万吨. An avoided-emissions figure is a
+        counterfactual against an unstated baseline, so it is recorded as the claimant's
+        arithmetic and not as a measured quantity.
+    milestones:
+      - date: "2022-11"
+        event_en: "Listed in Inner Mongolia's first batch of industrial park green power supply projects"
+        evidence_grade: "press"
+        claimant: "中新网内蒙古"
+      - date: "2024-02-28"
+        event_en: "Construction begins"
+        evidence_grade: "press"
+        claimant: "中新网内蒙古"
+      - date: "2025-05"
+        event_en: "Phase one begins supplying green power"
+        evidence_grade: "press"
+        claimant: "中新网内蒙古"
+    last_verified: "2027-01-01"
     narrative:
       significance: >-
-        The only hub here whose cluster straddles three provincial-level boundaries: the
-        starting area runs across Shanghai, Jiangsu and Zhejiang, inside the delta's
-        integrated development demonstration zone. Wuhu, in Anhui, is its second cluster.
+        The clearest case in this file of generation built for compute rather than near
+        it: a 41 km dedicated line, output contracted to the data centres' new load, and
+        a stated goal of taking the cluster above 90 per cent green electricity. It is
+        also the only entry here whose figures a source attributes to a government body —
+        记者从内蒙古能源局获悉 — though the report is still a journalist's, so the grade is
+        press and not official.
+      caveats: >-
+        中国电力报 gives a composite PUE of 1.15 for the whole Horinger New Area and ties
+        the three phases to 4.8万P of compute. Neither is a property of this generation
+        project: the PUE belongs to the data centres and the compute figure to the
+        cluster, and both are left out rather than attached to the wrong object.
     sources:
-      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202202/t20220216_1315623.html"
-        title: "关于同意长三角地区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2022〕211号）"
-        date: "2022-02-16"
+      - url: "https://www.nmg.chinanews.com.cn/news/20250514/49929.html"
+        title: "和林格尔数据中心集群绿色能源供给示范项目投运"
+        date: "2025-05-14"
+      - url: "https://www.chd.com.cn/site/2/2026-04-23/dd96344e085d4d68a5d13d192e5fba08.html"
+        title: "“云谷”捕风光 “算力”披绿装 ——探访全国首个“点对点”数据中心集群绿电直供项目"
+        date: "2026-04-23"
+        note: >-
+          Carried on China Huadian's own site, but the byline reads 来源：中国电力报, so the
+          claimant is China Electric Power News and not the operator. Both pages are served
+          as GB18030 and render as mojibake if decoded as UTF-8.
 
-  - id: greater-bay-area-hub
-    name_en: "Guangdong-Hong Kong-Macau Greater Bay Area national hub node"
-    name_zh: "粤港澳大湾区枢纽"
-    name_pinyin: "Yuègǎng'ào Dàwānqū Shūniǔ"
-    provinces: ["Guangdong"]
-    designation:
+  - id: qingyang-gansu-ldt-aggregated-green-power
+    name_en: "Qingyang 东数西算 park aggregated green power direct supply pilot"
+    name_zh: "庆阳“东数西算”产业园区绿电聚合直供项目"
+    name_pinyin: "Qìngyáng Dōngshù-Xīsuàn Chǎnyè Yuánqū Lǜdiàn Jùhé Zhígōng Xiàngmù"
+    developer_en: "Gansu Electric Power Investment Group"
+    developer_zh: "甘肃电投集团"
+    serves_hub: "gansu-hub"
+    serves_cluster_en: "Qingyang data centre cluster"
+    serves_factories: []
+    province: "Gansu"
+    status: "under_construction"
+    generation:
+      total_mw: 1000
+      wind_mw: 750
+      solar_mw: 250
+      phase: "phase_one"
+      capacity_note: >-
+        一期工程包含75万千瓦风电和25万千瓦光伏 — 750 MW wind and 250 MW solar. The source
+        states no phase-one total; 1,000 MW is the sum of the two figures it gives.
+      evidence_grade: "press"
+      claimant: "人民网"
+    planned_total_mw: 2000
+    planned_total_note: >-
+      该项目总规划装机200万千瓦 — 2,000 MW planned in total. A 500万千瓦 figure circulates
+      in search summaries of this project; it does not appear in the opened source and is
+      not recorded.
+    storage:
+      power_mw: null
+      energy_mwh: null
+      evidence_grade: "press"
+      note: >-
+        The source describes a 源网荷储一体化 scheme, which implies storage, and gives no
+        storage capacity. No figure is recorded.
+    supply_model:
       value: >-
-        Approved on 7 February 2022 by the NDRC, the Cyberspace Administration of China,
-        MIIT and the National Energy Administration (发改高技〔2022〕66号)
-      evidence_grade: "official"
-    role:
-      value: >-
-        Takes on the real-time compute demand of Guangzhou and Shenzhen, guides warm and
-        cold workloads westward, and is to become a real-time compute centre whose reach
-        covers south China and the country beyond
-      evidence_grade: "official"
-    clusters:
-      - name_en: "Shaoguan data centre cluster"
-        name_zh: "韶关数据中心集群"
-        starting_area_en: "Shaoguan high-tech zone"
-        starting_area_zh: "韶关高新区"
-        province: "Guangdong"
-        location:
-          lat: 24.8309489
-          lon: 113.8155263
-          precision: "city"
-          precision_note: >-
-            发改高技〔2022〕66号 sets this cluster's starting area at 韶关高新区, one named zone,
-            and gives no district, street or coordinate. An Overpass query of OpenStreetMap on
-            30 December 2026 for any node, way or relation inside 韶关市 whose name contains
-            高新 returned four features — 韶关市华工高新技术产业研究院, the place node 乳源高新区,
-            and the industrial sites 广东德鑫翔远高新材料有限公司 and 凯瑞高新应用材料 — and none
-            named 韶关高新区, so the zone itself cannot be drawn from OpenStreetMap. The point
-            is relation 3203994, the boundary of 韶关市: it is the prefecture-level city, not
-            the zone.
-    targets:
-      pue_max: 1.25
-      pue_qualifier: "up to"
-      rack_utilisation_min_pct: 65
-      evidence_grade: "official"
-    last_verified: "2026-12-30"
+        The source describes the project as building 源网荷储一体化 — an integrated
+        source, grid, load and storage system — beside the cluster, which it likens to a
+        dedicated green power station next to the data centres (相当于在数据中心集群旁配套
+        建设一座“专属绿色电厂”). Output is to supply the park's data centres directly.
+      evidence_grade: "press"
+      claimant: "人民网"
+    annual_generation_gwh: 2000
+    annual_generation_note: >-
+      风电和光伏年发电量合计近20亿千瓦时 — close to 2,000 GWh a year combined, once built.
+      The source gives no split between wind and solar and no split by phase.
+    share_of_park_demand_pct: 55
+    share_of_park_demand_note: >-
+      园区约55%的用电可由绿电直接供应，剩余部分通过电力市场调节补充 — about 55 per cent of
+      the park's electricity, with the rest balanced through the market. Said by 王家学,
+      chairman of 甘肃电投酒汇公司, so it is one company officer's statement about a project
+      that is not yet generating.
+    tariff_rmb_per_kwh_max: 0.4
+    tariff_note: >-
+      到户电价不超过0.4元/千瓦时 — a delivered tariff cap of ¥0.40 per kWh. A target, not a
+      transacted price.
+    investment:
+      total_rmb_100m: 44.84
+      basis: "planned"
+      scope: "phase"
+      evidence_grade: "press"
+      claimant: "人民网"
+      note: >-
+        动态投资约44.84亿元 for phase one. 动态投资 is a whole-life cost including
+        financing and escalation, not money spent, so the basis is planned.
+    milestones:
+      - date: "2025-11"
+        event_en: "Target date for first grid connection"
+        evidence_grade: "press"
+        claimant: "人民网"
+        note: >-
+          力争在今年11月底前实现并网发电 — a target the October 2025 report states, not an
+          outcome. Whether it was met is not recorded here, because no opened source says.
+    last_verified: "2027-01-01"
     narrative:
       significance: >-
-        Its approval letter names one cluster, in Shaoguan rather than in Guangzhou or
-        Shenzhen, and sets its boundary at a single industrial zone. Real-time work stays
-        near the cities; the rest is to move west.
+        The only entry here that states what share of its cluster's demand it expects to
+        carry, and the figure is 55 per cent: the park stays on the market for the rest.
+        Qingyang is also the one cluster in this file where the tracker already holds
+        sited compute — three factory entries, two of them with megawatt figures — so it
+        is the closest thing to a full column from generation through to installed load.
+      caveats: >-
+        As of the October 2025 source the project was pouring turbine foundations and
+        building its substation, and grid connection was a target. Everything in this
+        entry is therefore planned or under construction; nothing here is generating.
+        No opened source ties the project to any of the three Qingyang factory entries
+        individually, so `serves_factories` is empty.
     sources:
-      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202202/t20220216_1315627.html"
-        title: "关于同意粤港澳大湾区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2022〕66号）"
-        date: "2022-02-16"
-
-  - id: chengdu-chongqing-hub
-    name_en: "Chengdu-Chongqing national hub node"
-    name_zh: "成渝枢纽"
-    name_pinyin: "Chéngyú Shūniǔ"
-    provinces: ["Sichuan", "Chongqing"]
-    designation:
-      value: >-
-        Approved on 7 February 2022 by the NDRC, the Cyberspace Administration of China,
-        MIIT and the National Energy Administration (发改高技〔2022〕88号)
-      evidence_grade: "official"
-    role:
-      value: >-
-        Balances compute between the two cities and their surroundings, and connects that
-        placement to the 东数西算 scheme
-      evidence_grade: "official"
-    clusters:
-      - name_en: "Tianfu data centre cluster"
-        name_zh: "天府数据中心集群"
-        starting_area_en: "Shuangliu district, Pidu district and Jianyang city, Chengdu"
-        starting_area_zh: "成都市双流区、郫都区、简阳市"
-        province: "Sichuan"
-        location:
-          lat: 30.5775386
-          lon: 103.9212532
-          precision: "partial"
-          precision_note: >-
-            发改高技〔2022〕88号 sets this cluster's starting area at three places in 成都市 —
-            双流区, 郫都区 and 简阳市 — and publishes no coordinate. The point is OpenStreetMap
-            relation 2791690, the boundary of 双流区, the first the letter names. The other two
-            are relation 3581605 (郫都区) and relation 2788721 (简阳市), and neither is drawn.
-            OpenStreetMap's points for the three lie up to 77 km apart, so this dot is one
-            district of the cluster rather than the cluster.
-      - name_en: "Chongqing data centre cluster"
-        name_zh: "重庆数据中心集群"
-        starting_area_en: "Shuitu new city in Liangjiang New Area, the Bishan section of Western (Chongqing) Science City, and Chongqing Economic and Technological Development Zone"
-        starting_area_zh: "重庆市两江新区水土新城、西部（重庆）科学城璧山片区、重庆经济技术开发区"
-        province: "Chongqing"
-        location:
-          lat: 29.8149629
-          lon: 106.5174756
-          precision: "partial"
-          precision_note: >-
-            发改高技〔2022〕88号 sets this cluster's starting area at three places — 两江新区水土新城,
-            西部（重庆）科学城璧山片区 and 重庆经济技术开发区 — and publishes no coordinate. An
-            Overpass query of OpenStreetMap on 30 December 2026 across 重庆市 for features whose
-            name contains 水土 returned twelve, among them 水土街道 (relation 20190262), the
-            subdistrict boundary, and 水土新城大桥, a bridge, but no boundary for 水土新城 itself.
-            The point is relation 20190262; reading 水土新城 as lying inside 水土街道 is this
-            tracker's reading, not the letter's. Of the other two named places, 璧山片区 sits in
-            璧山区 (relation 2693396), 43 km from this point, and a Nominatim search for
-            重庆经济技术开发区 returned 万盛经济技术开发区 and 双桥经济技术开发区, neither of them
-            it. Neither is drawn, so this dot is one part of the cluster rather than the
-            cluster.
-    targets:
-      pue_max: 1.25
-      pue_qualifier: "up to"
-      rack_utilisation_min_pct: 65
-      evidence_grade: "official"
-    last_verified: "2026-12-30"
-    narrative:
-      significance: >-
-        Its two clusters sit in Chengdu and Chongqing themselves rather than at a distance
-        from the demand, though it is not alone in that: the Yangtze Delta's
-        demonstration-zone cluster starts in 上海市青浦区, a district of one of the central
-        cities its own letter names. What does set this letter apart is what it asks for.
-        It is the only one of the four approved in February 2022 that omits 引导温冷业务向西部迁移,
-        asking instead that the balance between the cities and their outskirts be managed
-        and that the result connect to 东数西算 — managed placement rather than work pushed
-        west.
-    sources:
-      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202202/t20220216_1315625.html"
-        title: "关于同意成渝地区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2022〕88号）"
-        date: "2022-02-16"
-
-  - id: inner-mongolia-hub
-    name_en: "Inner Mongolia national hub node"
-    name_zh: "内蒙古枢纽"
-    name_pinyin: "Nèiménggǔ Shūniǔ"
-    provinces: ["Inner Mongolia"]
-    designation:
-      value: >-
-        Approved on 20 December 2021 by the NDRC, the Cyberspace Administration of China,
-        MIIT and the National Energy Administration (发改高技〔2021〕1843号)
-      evidence_grade: "official"
-    role:
-      value: >-
-        Uses its position next to Beijing-Tianjin-Hebei to support that region's
-        high-real-time compute demand, and provides non-real-time compute for the Yangtze
-        River Delta and elsewhere
-      evidence_grade: "official"
-    clusters:
-      - name_en: "Horinger data centre cluster"
-        name_zh: "和林格尔数据中心集群"
-        starting_area_en: "Horinger New Area and the Jining big-data industrial park"
-        starting_area_zh: "和林格尔新区和集宁大数据产业园"
-        province: "Inner Mongolia"
-        location:
-          lat: 40.5635760
-          lon: 111.8074573
-          precision: "partial"
-          precision_note: >-
-            发改高技〔2021〕1843号 sets this cluster's starting area at two places —
-            和林格尔新区 and 集宁大数据产业园 — in two prefectures, and publishes no coordinate.
-            The point is OpenStreetMap node 9546671651, the place node named 和林格尔新区, the
-            first the letter names. A Nominatim search for 集宁大数据产业园 on 30 December 2026
-            returned two colleges in 合肥市 and no feature of that name; 集宁区, the district
-            that carries the park's name, is relation 2103640, 124 km east of this point. The
-            park is not drawn, so this dot is one half of the cluster rather than the cluster.
-    targets:
-      pue_max: 1.2
-      pue_qualifier: "below"
-      rack_utilisation_min_pct: 65
-      evidence_grade: "official"
-    last_verified: "2026-12-30"
-    narrative:
-      significance: >-
-        The western hub closest to the eastern demand, and the only one of the four whose
-        approval letter asks it to support real-time work as well as the batch jobs sent
-        west.
-        Its cluster's starting area, Horinger New Area, holds the largest of the sites
-        this tracker's factory dataset records as operating, and the broadest
-        domestic-silicon claim among them, though not the most specific: the Shaoguan
-        site in the Greater Bay Area hub is the one whose source names a part and counts
-        it. Both Hohhot figures are claims as reported and neither is checked here: the
-        compute figure is 人民日报's, the domestic share is China Mobile's own, and the
-        figure carries no stated precision.
-    sources:
-      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310524.html"
-        title: "关于同意内蒙古自治区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1843号）"
-        date: "2021-12-29"
-
-  - id: guizhou-hub
-    name_en: "Guizhou national hub node"
-    name_zh: "贵州枢纽"
-    name_pinyin: "Guìzhōu Shūniǔ"
-    provinces: ["Guizhou"]
-    designation:
-      value: >-
-        Approved on 20 December 2021 by the NDRC, the Cyberspace Administration of China,
-        MIIT and the National Energy Administration (发改高技〔2021〕1842号)
-      evidence_grade: "official"
-    role:
-      value: >-
-        Moves quickly to optimise the capacity already built and raises how efficiently
-        its resources are used, and takes on compute demand from the east, principally the
-        Yangtze River Delta and the Greater Bay Area
-      evidence_grade: "official"
-    clusters:
-      - name_en: "Gui'an data centre cluster"
-        name_zh: "贵安数据中心集群"
-        starting_area_en: "Gui'an electronic information industrial park, Gui'an New Area"
-        starting_area_zh: "贵安新区贵安电子信息产业园"
-        province: "Guizhou"
-        location:
-          lat: 26.4687897
-          lon: 106.4830925
-          precision: "district"
-          precision_note: >-
-            发改高技〔2021〕1842号 sets this cluster's starting area at 贵安电子信息产业园, one
-            named park inside 贵安新区, and gives no coordinate. An Overpass query of
-            OpenStreetMap on 30 December 2026 for every landuse=industrial feature inside
-            贵安新区, and for any feature there whose name begins 贵安电子, returned nothing, so
-            the park itself cannot be drawn. A wider search for features named 电子信息产业园
-            returned parks in 池州市 and 肇庆市 and none in Guizhou. The point is node
-            8078950256, the place node named 贵安新区: it is the new area the letter names, not
-            the park inside it. The factory entry guian-guizhou-hub-centre takes its point from
-            the same node.
-    targets:
-      pue_max: 1.2
-      pue_qualifier: "below"
-      rack_utilisation_min_pct: 65
-      evidence_grade: "official"
-    last_verified: "2026-12-30"
-    narrative:
-      significance: >-
-        The only approval letter of the eight that asks its cluster to optimise, without
-        delay, the capacity already standing and raise how much of it is used.
-    sources:
-      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310520.html"
-        title: "关于同意贵州省启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1842号）"
-        date: "2021-12-29"
-
-  - id: gansu-hub
-    name_en: "Gansu national hub node"
-    name_zh: "甘肃枢纽"
-    name_pinyin: "Gānsù Shūniǔ"
-    provinces: ["Gansu"]
-    designation:
-      value: >-
-        Approved on 20 December 2021 by the NDRC, the Cyberspace Administration of China,
-        MIIT and the National Energy Administration (发改高技〔2021〕1844号)
-      evidence_grade: "official"
-    role:
-      value: >-
-        Builds a green, intensive and secure cluster serving compute demand from
-        Beijing-Tianjin-Hebei, the Yangtze River Delta and the Greater Bay Area
-      evidence_grade: "official"
-    clusters:
-      - name_en: "Qingyang data centre cluster"
-        name_zh: "庆阳数据中心集群"
-        starting_area_en: "Xifeng data and information industry agglomeration zone, Qingyang"
-        starting_area_zh: "庆阳西峰数据信息产业聚集区"
-        province: "Gansu"
-        location:
-          lat: 35.6630834
-          lon: 107.6720418
-          precision: "district"
-          precision_note: >-
-            发改高技〔2021〕1844号 sets this cluster's starting area at
-            庆阳西峰数据信息产业聚集区, one named zone, and gives no coordinate. An Overpass
-            query of OpenStreetMap on 30 December 2026 for any feature inside 庆阳市 whose name
-            contains 数据, 信息产业, 聚集区 or 算力 returned five industrial sites —
-            庆阳数据中心, 秦淮数据零碳数据中心产业基地, 中国能建庆阳大数据中心产业园,
-            中国移动(甘肃·庆阳)数据中心 and 中国联通庆阳数据中心 — and no feature carrying the
-            agglomeration zone's own name. The point is relation 2696688, the boundary of
-            西峰区, the district the zone's name carries: it is the district, not the zone.
-    targets:
-      pue_max: 1.2
-      pue_qualifier: "below"
-      rack_utilisation_min_pct: 65
-      evidence_grade: "official"
-    last_verified: "2026-12-30"
-    narrative:
-      significance: >-
-        Qingyang is the test of whether a hub approved on paper turns into installed
-        compute, and the answer the tracker can give is partial. Its approval letter asks
-        for market discipline and quality over speed. Three Qingyang sites are recorded in
-        the factory dataset: China Unicom's, still under construction, whose 120,000 PFLOPS
-        is a design target rather than capacity anyone has switched on, and China Energy
-        Engineering's park and China Mobile's data centre, both reported operating and
-        neither carrying a compute figure, because what has been published for each is the
-        compute its halls could carry rather than the compute installed in them.
-    sources:
-      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310522.html"
-        title: "关于同意甘肃省启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1844号）"
-        date: "2021-12-29"
-
-  - id: ningxia-hub
-    name_en: "Ningxia national hub node"
-    name_zh: "宁夏枢纽"
-    name_pinyin: "Níngxià Shūniǔ"
-    provinces: ["Ningxia"]
-    designation:
-      value: >-
-        Approved on 20 December 2021 by the NDRC, the Cyberspace Administration of China,
-        MIIT and the National Energy Administration (发改高技〔2021〕1841号)
-      evidence_grade: "official"
-    role:
-      value: >-
-        Uses the region's abundant renewable generation to take on compute demand from the
-        east, on an efficient, clean and circular pattern of development
-      evidence_grade: "official"
-    clusters:
-      - name_en: "Zhongwei data centre cluster"
-        name_zh: "中卫数据中心集群"
-        starting_area_en: "Western cloud base, Zhongwei industrial park"
-        starting_area_zh: "中卫工业园西部云基地"
-        province: "Ningxia"
-        location:
-          lat: 36.9850740
-          lon: 105.4965870
-          precision: "city"
-          precision_note: >-
-            发改高技〔2021〕1841号 sets this cluster's starting area at 中卫工业园西部云基地 and
-            gives no coordinate. An Overpass query of OpenStreetMap on 30 December 2026 for any
-            feature inside 中卫市 whose name contains 云基地, 云计算, 工业园 or 大数据 returned
-            three — two nodes named 石空工业园 and the government office 云计算大数据发展局 —
-            and neither the industrial park nor the cloud base the letter names. The point is
-            relation 2793622, the boundary of 中卫市: it is the prefecture-level city, not the
-            base.
-    targets:
-      pue_max: 1.2
-      pue_qualifier: "below"
-      rack_utilisation_min_pct: 65
-      evidence_grade: "official"
-    last_verified: "2026-12-30"
-    narrative:
-      significance: >-
-        Its approval letter makes renewable generation the reason for siting compute
-        there — 充分发挥区域可再生能源富集的优势 — and then asks the cluster to follow an
-        efficient, clean, intensive and circular path. That is not unique to it: the
-        Beijing-Tianjin-Hebei letter, 发改高技〔2022〕212号, asks the Zhangjiakou cluster to
-        make full use of its own abundant renewables in the same way, so two of the eight
-        letters rest the siting case on renewables and this is a shared argument rather
-        than a distinguishing one. Nothing separates the eight on the target either:
-        可再生能源使用率显著提升 appears in all eight, so a reader should not take it as a
-        western-hub commitment. What share of the electricity actually consumed in
-        Zhongwei is renewable is not stated in the letter, and no later figure is recorded
-        here.
-    sources:
-      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202112/t20211229_1310526.html"
-        title: "关于同意宁夏回族自治区启动建设全国一体化算力网络国家枢纽节点的复函（发改高技〔2021〕1841号）"
-        date: "2021-12-29"
+      - url: "http://gansu.gscn.com.cn/system/2025/10/14/013396893.shtml"
+        title: "全国首个绿电聚合直供数据中心项目在甘肃庆阳加速推进"
+        date: "2025-10-14"
+        note: >-
+          Carried by 中国甘肃网 under its 央媒看甘肃 section; the byline reads 来源：人民网,
+          so the claimant is People's Daily Online. The Qingyang municipal government page
+          on the same project (zgqingyang.gov.cn/zw/bmdt/content_341189) returns HTTP 403
+          and was not read, so nothing is cited to it.

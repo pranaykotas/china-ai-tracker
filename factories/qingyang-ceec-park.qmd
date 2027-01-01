@@ -33,7 +33,7 @@ The clearest case in this file of a number that reads like installed compute and
 | **Type** | Intelligent Computing Centre |
 | **Category** | State-Backed |
 | **Location** | Qingyang, Gansu<br/><span class="map-point-note">Map point: the site's own footprint. Neither 科技日报 nor 中国能源报 places the park closer than 庆阳市 and the 庆阳 cluster; neither gives a district, a township or a number. The point is the centroid of OpenStreetMap's industrial area named 中国能建庆阳大数据中心产业园 (way 1412509914), in 温泉镇, 西峰区, which carries the park's name exactly as this entry does.</span> |
-| **Hub node** | [Gansu national hub node](../energy.html) |
+| **Hub node** | [Gansu national hub node](../hubs.html) |
 | **Status** | 科技日报 reported: Operational <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Claimed compute** | No figure recorded as installed compute. What 中国能源报 publishes for the park is its 总算力峰值承载规模, the peak compute its halls are built to carry, and 科技日报's report of the buildings gives rack counts and an IT power rather than a compute figure. Neither is compute installed, so the ceiling is recorded as a carrying capacity instead. <strong>Carrying capacity, not installed compute:</strong> 中国能源报 reported: a carrying capacity of about 60,000 PFLOPS (precision unstated) <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> This is a ceiling on what the halls could hold, not a count of what is in them, and it enters no compute total. |
 | **Investment (as reported)** | Not disclosed |

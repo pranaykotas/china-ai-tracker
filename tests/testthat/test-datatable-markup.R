@@ -28,6 +28,7 @@ dt_accelerators <- load_accelerators(d("accelerators.yml"))
 dt_models       <- load_models(d("models.yml"))
 dt_labs         <- load_labs(d("labs.yml"))
 dt_energy       <- load_energy(d("energy.yml"))
+dt_hubs         <- load_hubs(d("hubs.yml"))
 dt_applications <- load_applications(d("applications.yml"))
 dt_policy       <- load_policy(d("policy.yml"))
 dt_register     <- load_miit_register(d("applications.yml"))
@@ -37,7 +38,8 @@ table_builders <- list(
   accelerator_index_table = function() accelerator_index_table(dt_accelerators),
   model_index_table       = function() model_index_table(dt_models, dt_accelerators, dt_labs),
   lab_index_table         = function() lab_index_table(dt_labs, dt_models),
-  energy_index_table      = function() energy_index_table(dt_energy, dt_factories),
+  energy_index_table      = function() energy_index_table(dt_energy, dt_hubs),
+  hub_index_table         = function() hub_index_table(dt_hubs, dt_factories),
   application_index_table = function() application_index_table(dt_applications),
   miit_scenario_table     = function() miit_scenario_table(dt_register),
   policy_index_table      = function() policy_index_table(dt_policy)

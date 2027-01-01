@@ -587,7 +587,7 @@ marker_radius <- function(flops, status) {
 # closely the point locates the thing; `partial` answers how much of the thing the
 # point leaves out, which is the first caveat a reader of a 东数西算 cluster needs:
 # an approval letter defines a starting area as several separate named places, and
-# the dot sits on one of them. Only data/energy.yml uses it today.
+# the dot sits on one of them. Only data/hubs.yml uses it today.
 # Query: grep -c 'precision: "partial"' data/*.yml
 LOCATION_POINT_TEXT <- c(
   city     = "the centroid of the city, not the site",
@@ -608,11 +608,13 @@ location_point_text <- function(precision) {
 # Maps: what four maps genuinely share
 # =============================================================================
 #
-# factories.qmd, labs.qmd and energy.qmd each draw a map, and their marks mean
+# factories.qmd, labs.qmd and hubs.qmd each draw a map, and their marks mean
 # different things: a factory circle encodes claimed compute in its radius and
 # reported status in its colour; a lab pin encodes neither, because nothing about a
 # developer is a quantity this tracker has for all twelve; a cluster pin encodes its
-# hub in its colour and nothing in its radius. Forcing one function over all three
+# hub in its colour and nothing in its radius. energy.qmd draws no map at all: its
+# entries are generation projects, and dispersed wind and solar has no honest point.
+# Forcing one function
 # would have to take the union of those arguments and would be read three ways.
 #
 # index.qmd now draws a fourth, which puts all three layers on one canvas, and it
@@ -666,7 +668,7 @@ read_map_geometry <- function(path = map_config_path()) {
   cfg <- yaml::read_yaml(path)
   need <- list(c("zoom", "min"), c("zoom", "max"),
                c("web_mercator", "tile_size_px"), c("web_mercator", "earth_circumference_m"),
-               c("marker_radius_px", "labs"), c("marker_radius_px", "energy"),
+               c("marker_radius_px", "labs"), c("marker_radius_px", "hubs"),
                c("marker_radius_px", "landing"),
                c("factory_marker_radius_px", "base"),
                c("factory_marker_radius_px", "scale"),
@@ -959,8 +961,7 @@ popup_profile_row <- function(href, label = "Full Profile →") {
 # its layer toggles use, so a reader matches the popup to the control. ----
 MAP_LAYER_LABELS <- c(
   factories = "AI factory",
-  labs      = "Model developer",
-  energy    = "Computing cluster"
+  labs      = "Model developer"
 )
 
 # ---- One colour per layer, for the landing map alone.
@@ -976,8 +977,7 @@ MAP_LAYER_LABELS <- c(
 #   grep -nE '"#[0-9A-Fa-f]{6}"' R/helpers.R
 MAP_LAYER_COLORS <- c(
   factories = "#1b5e8c",
-  labs      = "#b3541e",
-  energy    = "#4a2f6b"
+  labs      = "#b3541e"
 )
 
 map_layer_color <- function(layer) {
@@ -1017,7 +1017,10 @@ popup_layer_row <- function(layer) {
 # over layers, not a judgement about any pair, so the next such pair resolves the same
 # way without a hand edit.
 # Query: .venv/bin/python scripts/validate_data.py --offline | grep 'sits .* m from'
-LAYER_FOOTPRINT_ORDER <- c("energy", "factories", "labs")
+# energy left this order in January 2027 with the cluster pins. Two layers remain,
+# and no pair of them has yet collided: a lab is an office and a factory is a hall,
+# and nothing in the data puts one inside the other.
+LAYER_FOOTPRINT_ORDER <- c("factories", "labs")
 
 # Every pair of pins too close to be separately clickable, whichever layer each is
 # on. The landing page asserts this is empty over the pins it actually draws, so the
@@ -1086,8 +1089,7 @@ nearest_pin_pair <- function(pins, radius_px = LANDING_MARKER_RADIUS_PX) {
 # ---- What the landing map calls a layer whose pin it has had to leave out ----
 HIDDEN_LAYER_NOUN <- c(
   factories = "AI factory",
-  labs      = "model developer",
-  energy    = "computing cluster"
+  labs      = "model developer"
 )
 
 # =============================================================================
@@ -1714,11 +1716,12 @@ load_models <- function(path = "data/models.yml") {
   })
 }
 
-# Spec section 6 names no key facts for energy, so its entry_grade is always NA.
-# An entry is a national hub node, which spans provinces: it carries a list of them
-# and a list of its data centre clusters, not one coordinate.
-load_energy <- function(path = "data/energy.yml") {
-  load_dataset(path, "energy", function(e) {
+# Spec section 6 names no key facts for hubs, so entry_grade is always NA. An entry
+# is a national hub node, which spans provinces: it carries a list of them and a
+# list of its data centre clusters, not one coordinate. Supporting data, not a
+# layer — this was data/energy.yml until January 2027, and held no energy.
+load_hubs <- function(path = "data/hubs.yml") {
+  load_dataset(path, "hubs", function(e) {
     bind_cols(common_columns(e, character(0)), tibble(
       provinces   = list(as.character(unlist(e$provinces))),
       clusters    = list(e$clusters %||% list()),
@@ -1732,6 +1735,170 @@ load_energy <- function(path = "data/energy.yml") {
            role_note        = block_part(e$role, "note"),
            targets_note     = block_part(e$targets, "note")))
   })
+}
+
+# ---- energy.yml: generation built to supply compute.
+#
+# The key facts are the ones a reader of this layer came for: how much generation,
+# of what, and whether it is running. An entry carries no location, so none is read
+# here and no energy row ever reaches a map.
+ENERGY_KEY_FACTS <- c("generation", "supply_model", "investment")
+
+load_energy <- function(path = "data/energy.yml") {
+  load_dataset(path, "energy", function(e) {
+    gen <- e$generation %||% list()
+    sto <- e$storage %||% list()
+    bind_cols(common_columns(e, ENERGY_KEY_FACTS), tibble(
+      developer_en      = e$developer_en %||% NA_character_,
+      developer_zh      = e$developer_zh %||% NA_character_,
+      province          = e$province %||% NA_character_,
+      status            = e$status %||% NA_character_,
+      serves_hub        = e$serves_hub %||% NA_character_,
+      serves_cluster_en = e$serves_cluster_en %||% NA_character_,
+      serves_factories  = list(as.character(unlist(e$serves_factories %||% character(0)))),
+      total_mw          = as.numeric(gen$total_mw %||% NA),
+      wind_mw           = as.numeric(gen$wind_mw %||% NA),
+      solar_mw          = as.numeric(gen$solar_mw %||% NA),
+      generation_phase  = gen$phase %||% NA_character_,
+      capacity_note     = gen$capacity_note %||% NA_character_,
+      planned_total_mw  = as.numeric(e$planned_total_mw %||% NA),
+      planned_total_note = e$planned_total_note %||% NA_character_,
+      storage_power_mw  = as.numeric(sto$power_mw %||% NA),
+      storage_energy_mwh = as.numeric(sto$energy_mwh %||% NA),
+      storage_note      = sto$note %||% NA_character_,
+      supply_model      = field_value(e$supply_model) %||% NA_character_,
+      # Generation and demand are different quantities, and the sources mix them.
+      # They are separate columns so that no caller can total one with the other.
+      annual_generation_gwh = as.numeric(e$annual_generation_gwh %||% NA),
+      demand_served_gwh     = as.numeric(e$demand_served_gwh %||% NA),
+      share_of_park_demand_pct = as.numeric(e$share_of_park_demand_pct %||% NA),
+      investment_rmb_100m = as.numeric(e$investment$total_rmb_100m %||% NA),
+      investment_basis    = e$investment$basis %||% NA_character_,
+      investment_scope    = e$investment$scope %||% NA_character_,
+      milestones          = list(e$milestones %||% list()),
+      caveats             = e$narrative$caveats %||% ""
+    ), graded_columns(e, c("generation", "storage", "supply_model", "investment")))
+  })
+}
+
+# What a status means on the page, and the order a reader should meet them in:
+# what is running first, what is not yet built last.
+ENERGY_STATUS_LABELS <- c(
+  operating            = "Operating",
+  partially_operating  = "Partly operating",
+  under_construction   = "Under construction",
+  approved             = "Approved",
+  announced            = "Announced"
+)
+
+energy_status_label <- function(status) {
+  if (is.null(status) || is.na(status) || !status %in% names(ENERGY_STATUS_LABELS)) {
+    return(NA_character_)
+  }
+  unname(ENERGY_STATUS_LABELS[[status]])
+}
+
+# ---- The generation mix of one entry, as a sentence rather than a chart.
+#
+# Two or three numbers do not earn a chart, and a stacked bar over three entries
+# would imply a comparison the data cannot carry: one project is operating, one is
+# partly, and one has not generated a kilowatt-hour.
+energy_mix_html <- function(e) {
+  parts <- c()
+  if (!is.na(e$wind_mw))  parts <- c(parts, paste0(format_mw(e$wind_mw), " wind"))
+  if (!is.na(e$solar_mw)) parts <- c(parts, paste0(format_mw(e$solar_mw), " solar"))
+  if (length(parts) == 0) return(NA_character_)
+  paste(parts, collapse = " · ")
+}
+
+format_mw <- function(mw) {
+  if (is.null(mw) || is.na(mw)) return(NA_character_)
+  if (mw >= 1000) paste0(formatC(mw / 1000, format = "f", digits = 1), " GW")
+  else paste0(formatC(mw, format = "d", big.mark = ","), " MW")
+}
+
+# ---- Totals for the energy layer's cards.
+#
+# Built capacity and planned capacity are returned separately and never added: the
+# same discipline the investment totals use, for the same reason. `built_mw` is the
+# generation figure of every entry whatever its status, because a project under
+# construction has a stated phase-one capacity that is not yet generating, so the
+# count of what is actually running is reported beside it rather than folded in.
+energy_totals <- function(df) {
+  if (nrow(df) == 0) {
+    return(list(n = 0L, built_mw = 0, operating_mw = 0, planned_mw = 0,
+                wind_mw = 0, solar_mw = 0, n_operating = 0L))
+  }
+  running <- df$status %in% c("operating", "partially_operating")
+  list(
+    n            = nrow(df),
+    built_mw     = sum(df$total_mw, na.rm = TRUE),
+    operating_mw = sum(df$total_mw[running], na.rm = TRUE),
+    planned_mw   = sum(df$planned_total_mw, na.rm = TRUE),
+    wind_mw      = sum(df$wind_mw, na.rm = TRUE),
+    solar_mw     = sum(df$solar_mw, na.rm = TRUE),
+    n_operating  = sum(running)
+  )
+}
+
+# ---- Prints the energy layer's cards; call from a chunk with results="asis".
+#
+# Deliberately the same markup as factory_summary_cards rather than a shared
+# function: that one's cards each carry a basis line built from a set of entries,
+# and these carry a plain denominator, so folding them together would mean one
+# function with two shapes and a flag.
+energy_summary_cards <- function(tot) {
+  card <- function(value, label, text) {
+    cat(":::: {.g-col-12 .g-col-md-6}\n::: {.summary-card}\n",
+        "[", value, "]{.card-value}\n",
+        "[", label, "]{.card-label}\n\n",
+        text, "\n:::\n::::\n\n", sep = "")
+  }
+  cat("::::: {.grid}\n")
+  card(format_mw(tot$built_mw), "of generation built for compute",
+       paste0("Across ", tot$n, " projects, at the capacity each states for its ",
+              "current phase."))
+  card(format_mw(tot$operating_mw), "of that, at projects generating",
+       paste0(tot$n_operating, " of ", tot$n, " projects are operating or partly ",
+              "operating. The rest is built capacity at a project that has not ",
+              "yet generated."))
+  card(format_mw(tot$wind_mw), "wind",
+       "Current phase, every project in this layer.")
+  card(format_mw(tot$solar_mw), "solar",
+       "Current phase, every project in this layer.")
+  cat(":::::\n\n")
+}
+
+or_dash <- function(x) if (is.null(x) || length(x) == 0 || is.na(x)) "—" else x
+
+energy_index_table <- function(df, hubs_df) {
+  if (nrow(df) == 0) {
+    return(tibble(Project = character(0), Serves = character(0), Status = character(0),
+                  Capacity = character(0), Mix = character(0),
+                  `Entry grade` = character(0), total_mw = numeric(0),
+                  grade_rank = integer(0)))
+  }
+  rows <- lapply(seq_len(nrow(df)), function(i) {
+    e <- df[i, ]
+    hub_name <- hubs_df$name_en[match(e$serves_hub, hubs_df$id)]
+    serves <- if (!is.na(e$serves_cluster_en)) e$serves_cluster_en else hub_name
+    serves <- if (is.na(serves)) "—" else serves
+    tibble(
+      Project    = paste0("<strong>", e$name_en, "</strong>",
+                          if (is.na(e$developer_zh)) "" else
+                            paste0("<br><span class=\"tk-meta\">", e$developer_en, "</span>")),
+      Serves     = serves,
+      # `%||%` catches NULL, and every one of these returns NA_character_ when it
+      # has nothing, so the dash has to be chosen on is.na rather than on NULL.
+      Status     = or_dash(energy_status_label(e$status)),
+      Capacity   = or_dash(format_mw(e$total_mw)),
+      Mix        = or_dash(energy_mix_html(e)),
+      `Entry grade` = evidence_grade_badge_html(e$entry_grade),
+      total_mw   = e$total_mw,
+      grade_rank = match(e$entry_grade, GRADE_ORDER)
+    )
+  })
+  bind_rows(rows)
 }
 
 load_applications <- function(path = "data/applications.yml") {
@@ -1795,7 +1962,7 @@ load_miit_register <- function(path = "data/applications.yml") {
 # =============================================================================
 
 # ---- A hub's data centre clusters, as its approval letter set them ----
-energy_clusters_html <- function(e) {
+hub_clusters_html <- function(e) {
   clusters <- e$clusters[[1]]
   if (length(clusters) == 0) return("No cluster is recorded for this hub.")
   lines <- vapply(clusters, function(c) {
@@ -1804,13 +1971,15 @@ energy_clusters_html <- function(e) {
       paste0("starting area: ", c$starting_area_en,
              if (is.null(c$starting_area_zh)) "" else paste0(" (", c$starting_area_zh, ")"))
     }
-    # What the cluster's pin on the map is. The popup says this too; a reader who
-    # arrives at the hub section from the table has not seen the popup.
+    # No cluster is drawn on any map: a cluster is a zone containing data centres,
+    # so its point sits on top of the factory points inside it. What the recorded
+    # coordinate locates is still worth saying, because the precision note is the
+    # record of what could and could not be sourced.
     point <- location_point_text((c$location %||% list())$precision)
     point <- if (is.na(point)) {
-      " <span class=\"map-point-note\">Not on the map: no opened source locates the starting area.</span>"
+      " <span class=\"map-point-note\">No opened source locates the starting area.</span>"
     } else {
-      paste0(" <span class=\"map-point-note\">Map point: ", point, ".</span>")
+      paste0(" <span class=\"map-point-note\">Recorded point: ", point, ".</span>")
     }
     paste0("- <strong>", c$name_en, "</strong>", zh, " — ", area, point)
   }, character(1))
@@ -1819,15 +1988,16 @@ energy_clusters_html <- function(e) {
 
 # ---- One row per data centre cluster, with its hub beside it.
 #
-# The map's unit is the cluster, not the hub. A hub node is a designation over whole
-# provinces — the Yangtze Delta node covers Shanghai, Jiangsu, Zhejiang and Anhui —
-# and a single dot for it would place a designation on a point no instrument puts it
-# on. The clusters are what the approval letters site: each has a named starting
-# area, and that is a place. The hub becomes the pin's colour and its layer.
+# A hub node is a designation over whole provinces — the Yangtze Delta node covers
+# Shanghai, Jiangsu, Zhejiang and Anhui — so the hub carries no point and the
+# cluster carries one. These rows draw the map on hubs.qmd, and no longer appear on
+# the landing map: a cluster is a zone that contains data centres, so its point
+# lands on the factories inside it, which is why the Gui'an cluster and
+# guian-guizhou-hub-centre sat 0.25 m apart on a map that drew both.
 #
-# A cluster with no location is kept in the frame with NA coordinates, so a caller
-# can count what is unmapped instead of inferring it from a row that is not there.
-energy_cluster_points <- function(df) {
+# A cluster with no location is kept with NA coordinates, so a caller can count what
+# is unlocated instead of inferring it from a row that is not there.
+hub_cluster_points <- function(df) {
   empty <- tibble(hub_id = character(0), hub_name_en = character(0),
                   name_en = character(0), name_zh = character(0),
                   starting_area_en = character(0), starting_area_zh = character(0),
@@ -1877,7 +2047,7 @@ hub_color <- function(hub_id) {
 }
 
 # ---- The start-up targets the approval letter set, badged with its grade ----
-energy_targets_html <- function(e) {
+hub_targets_html <- function(e) {
   parts <- c()
   if (!is.na(e$pue_max)) {
     qualifier <- if (is.na(e$pue_qualifier)) "no more than" else e$pue_qualifier
@@ -1894,7 +2064,7 @@ energy_targets_html <- function(e) {
 
 # ---- Listing table. "Sites tracked" counts this tracker's factories, so it is a
 # count of what is recorded here, never of what the hub holds. ----
-energy_index_table <- function(df, factories_df) {
+hub_index_table <- function(df, factories_df) {
   hubs <- if (nrow(factories_df) == 0) character(0) else factories_df$hub
   rows <- lapply(seq_len(nrow(df)), function(i) {
     e <- df[i, ]
@@ -1906,7 +2076,7 @@ energy_index_table <- function(df, factories_df) {
       Provinces = paste(e$provinces[[1]], collapse = ", "),
       Clusters = if (length(cluster_names) == 0) "None recorded" else
         paste(cluster_names, collapse = "<br/>"),
-      Targets = energy_targets_html(e),
+      Targets = hub_targets_html(e),
       Sites = sum(hubs == e$id, na.rm = TRUE),
       Approved = if (is.na(e$latest_source_date)) "Not recorded" else
         format(e$latest_source_date, "%b %Y")

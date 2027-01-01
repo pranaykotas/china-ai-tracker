@@ -12,21 +12,19 @@ index_qmd <- readLines(testthat::test_path("../../index.qmd"))
 
 seed_factories <- load_factories(testthat::test_path("../../data/factories.yml"))
 seed_labs <- load_labs(testthat::test_path("../../data/labs.yml"))
-seed_clusters <- energy_cluster_points(load_energy(testthat::test_path("../../data/energy.yml")))
+seed_clusters <- hub_cluster_points(load_hubs(testthat::test_path("../../data/hubs.yml")))
 
 # Every located point, rebuilt from the same loaders the page uses
+# Two layers, not three. The 东数西算 clusters left this map in January 2027 with
+# the energy layer's rebuild; they keep their own map on hubs.qmd.
 located_pins <- function() {
   f <- seed_factories[!is.na(seed_factories$lat), ]
   l <- seed_labs[!is.na(seed_labs$lat), ]
-  c_ <- seed_clusters[!is.na(seed_clusters$lat), ]
   rbind(
     data.frame(layer = "factories", id = f$id, name_en = f$name_en,
                lat = f$lat, lon = f$lon, stringsAsFactors = FALSE),
     data.frame(layer = "labs", id = l$id, name_en = l$name_en,
-               lat = l$lat, lon = l$lon, stringsAsFactors = FALSE),
-    data.frame(layer = "energy", id = paste0(c_$hub_id, ":", c_$name_en),
-               name_en = c_$name_en, lat = c_$lat, lon = c_$lon,
-               stringsAsFactors = FALSE)
+               lat = l$lat, lon = l$lon, stringsAsFactors = FALSE)
   )
 }
 
@@ -38,10 +36,13 @@ landing_pins <- function() located_pins()
 
 # ---- What a mark on this map may say ----
 
-test_that("the three layers have their own colour and their own name", {
-  expect_equal(sort(names(MAP_LAYER_COLORS)), c("energy", "factories", "labs"))
-  expect_equal(sort(names(MAP_LAYER_LABELS)), c("energy", "factories", "labs"))
-  expect_equal(length(unique(MAP_LAYER_COLORS)), 3)
+test_that("the two layers have their own colour and their own name", {
+  # Three until January 2027. The 东数西算 clusters left this map when the energy
+  # layer was rebuilt around generation: a cluster is a zone that contains data
+  # centres, so its pin landed on the factories inside it.
+  expect_equal(sort(names(MAP_LAYER_COLORS)), c("factories", "labs"))
+  expect_equal(sort(names(MAP_LAYER_LABELS)), c("factories", "labs"))
+  expect_equal(length(unique(MAP_LAYER_COLORS)), 2)
   # No hue may carry two meanings across the four maps: a colour that means
   # "Operational" or "Independent Lab" on a layer map must not mean "AI factory" here
   within_layer <- unique(c(
@@ -69,9 +70,9 @@ test_that("a popup row names the layer its pin belongs to", {
 })
 
 test_that("nothing on the landing map is sized", {
-  # Size would otherwise mean claimed compute on 13 pins and nothing on the other 22
+  # Size would otherwise mean claimed compute on 14 pins and nothing on the other 12
   marks <- grep("radius = ", index_qmd, value = TRUE)
-  expect_equal(length(marks), 3)
+  expect_equal(length(marks), 2)
   # Every mark takes the one landing radius from config/map-geometry.yml, which is
   # the radius the validator holds these coordinates to. A literal here could drift
   # from that file without any test noticing.
@@ -80,8 +81,8 @@ test_that("nothing on the landing map is sized", {
   expect_equal(map_radius_px("landing"), LANDING_MARKER_RADIUS_PX)
 })
 
-test_that("each of the three popups says what its pin is and which layer it is on", {
-  for (builder in c("factory_popup", "lab_popup", "cluster_popup")) {
+test_that("each of the two popups says what its pin is and which layer it is on", {
+  for (builder in c("factory_popup", "lab_popup")) {
     start <- grep(paste0("^", builder, " <- function"), index_qmd)
     expect_equal(length(start), 1, info = builder)
     body <- index_qmd[start:(start + 20)]
@@ -291,16 +292,20 @@ test_that("two pins collide when the map cannot separate them, not when the numb
 })
 
 test_that("a collision keeps the enclosing layer's pin and withholds the one inside it", {
-  pins <- data.frame(layer = c("factories", "energy", "labs"),
-                     id = c("site", "hub:cluster", "lab"),
-                     name_en = c("A site", "A cluster", "A lab"),
-                     lat = c(26.3744, 26.37441, 39.98),
-                     lon = c(106.1271, 106.1271, 116.3), stringsAsFactors = FALSE)
+  # The function still resolves a pair by footprint, and no pair in the shipped
+  # data reaches it any more: the one that did was a cluster and the factory
+  # inside it, and clusters left this map in January 2027. The rule is kept
+  # because the next such pair must resolve without a hand edit.
+  pins <- data.frame(layer = c("labs", "factories"),
+                     id = c("lab", "site"),
+                     name_en = c("A lab", "A site"),
+                     lat = c(26.3744, 26.37441),
+                     lon = c(106.1271, 106.1271), stringsAsFactors = FALSE)
   hit <- cross_layer_collisions(pins)
   expect_equal(nrow(hit), 1)
-  # A cluster contains the sites inside it, so the cluster keeps the pin
-  expect_equal(hit$kept_layer, "energy")
-  expect_equal(hit$hidden_id, "site")
+  # A hall encloses an office, so the factory keeps the pin
+  expect_equal(hit$kept_layer, "factories")
+  expect_equal(hit$hidden_id, "lab")
   expect_lt(hit$gap_m, hit$needed_m)
   # Two pins of one layer too close together is that layer's own error, which the
   # validator refuses to let into the data; a softer report here would mislead
@@ -309,24 +314,21 @@ test_that("a collision keeps the enclosing layer's pin and withholds the one ins
                      lon = c(106.1271, 106.1271), stringsAsFactors = FALSE)
   expect_equal(nrow(cross_layer_collisions(same)), 0)
   expect_equal(nrow(pin_collisions(same)), 1)
-  expect_equal(nrow(cross_layer_collisions(pins[3, ])), 0)
+  expect_equal(nrow(cross_layer_collisions(pins[2, ])), 0)
   expect_equal(nrow(cross_layer_collisions(pins[0, ])), 0)
 })
 
-test_that("the shipped data still has the collision the fan now handles", {
+test_that("the shipped data no longer collides across layers", {
   located <- located_pins()
   # Query: .venv/bin/python scripts/validate_data.py --offline | grep 'map points'
-  expect_equal(nrow(located), 36)
-  expect_equal(as.integer(table(located$layer)[c("factories", "labs", "energy")]),
-               c(14L, 12L, 10L))
-  # cross_layer_collisions() still reports the pair, and the validator still warns
-  # on it, because two points a quarter of a metre apart remain worth knowing about.
-  # What changed is the remedy: the map draws both and fans them apart on click,
-  # instead of withholding one.
-  hit <- cross_layer_collisions(located)
-  expect_equal(nrow(hit), 1)
-  expect_equal(hit$hidden_id, "guian-guizhou-hub-centre")
-  expect_equal(nrow(landing_pins()), 36)
+  expect_equal(nrow(located), 26)
+  expect_equal(as.integer(table(located$layer)[c("factories", "labs")]), c(14L, 12L))
+  # The Gui'an pair is gone, and no coordinate moved to make it go. It was the
+  # cluster and the factory built inside it, 0.25 m apart because they are the same
+  # place described twice. Only one of the two is a map object now. Both points are
+  # still in the data, and data/hubs.yml still records the overlap.
+  expect_equal(nrow(cross_layer_collisions(located)), 0)
+  expect_equal(nrow(landing_pins()), 26)
 })
 
 test_that("the landing map withholds nothing", {
@@ -365,10 +367,10 @@ test_that("every pin in the rendered landing map can be clicked", {
   expect_equal(widget$x$options$maxZoom, 16)
 
   marks <- Filter(function(call) call$method == "addCircleMarkers", widget$x$calls)
-  expect_equal(length(marks), 3)
+  expect_equal(length(marks), 2)
   lat <- unlist(lapply(marks, function(m) m$args[[1]]))
   lon <- unlist(lapply(marks, function(m) m$args[[2]]))
-  expect_equal(length(lat), 36)
+  expect_equal(length(lat), 26)
   # Drawn exactly where the data records them: no pin is nudged to clear another
   expect_equal(sort(paste(lat, lon)), sort(with(landing_pins(), paste(lat, lon))))
   expect_equal(anyDuplicated(paste(lat, lon)), 0L)
@@ -377,12 +379,14 @@ test_that("every pin in the rendered landing map can be clicked", {
     Find(function(a) is.list(a) && length(a) > 0 && is.character(a[[1]]) &&
            grepl("facility-popup", a[[1]], fixed = TRUE), m$args)
   }))
-  expect_equal(length(popups), 36)
+  expect_equal(length(popups), 26)
   expect_true(all(grepl("Layer:", popups, fixed = TRUE)))
   expect_true(all(grepl("Map point:", popups, fixed = TRUE)))
   # Each layer's pins name their own layer, so a reader can match pin to legend
   layers <- sub('.*Layer:</span> ([^<]+)<.*', "\\1", popups)
-  expect_equal(sort(as.integer(table(trimws(layers)))), sort(c(10L, 12L, 14L)))
-  # The point that used to be withheld is drawn, and carries its own popup
+  expect_equal(sort(as.integer(table(trimws(layers)))), sort(c(12L, 14L)))
+  # The factory is drawn and carries its own popup. The cluster that used to sit
+  # 0.25 m from it is no longer a pin on this map at all.
   expect_true(any(grepl("guian-guizhou-hub-centre", popups, fixed = TRUE)))
+  expect_false(any(grepl("Gui&#39;an data centre cluster", popups, fixed = TRUE)))
 })

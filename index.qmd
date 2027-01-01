@@ -15,9 +15,10 @@ accelerators <- load_accelerators("data/accelerators.yml")
 labs <- load_labs("data/labs.yml")
 models <- load_models("data/models.yml")
 energy <- load_energy("data/energy.yml")
+hubs <- load_hubs("data/hubs.yml")
 applications <- load_applications("data/applications.yml")
 policy <- load_policy("data/policy.yml")
-clusters <- energy_cluster_points(energy)
+clusters <- hub_cluster_points(hubs)
 
 totals <- factory_totals(factories)
 sets <- factory_subsets(factories)
@@ -82,8 +83,11 @@ layer_card(2, "Chips", "https://fabs-china.pranaykotas.com", character(0),
            "fabs-china.pranaykotas.com \u2197", class = ".layer-sibling")
 
 layer_card(1, "Energy", "energy.qmd",
-           count(nrow(energy), "hub node", "hub nodes"),
-           "National hub nodes of the integrated computing network and the data centre clusters inside them.",
+           paste0(count(nrow(energy), "generation project", "generation projects"),
+                  " [", format_mw(energy_totals(energy)$built_mw), "]{.count-item}"),
+           paste0("Wind and solar built to run AI compute. The ", nrow(hubs),
+                  " [东数西算 hub nodes](hubs.qmd) that decide where it may be built ",
+                  "are supporting data, not a layer: they state no capacity."),
            "See the energy layer")
 cat(":::\n\n")
 ```
@@ -145,27 +149,14 @@ lab_popup <- function(l) {
   )
 }
 
-cluster_popup <- function(c) {
-  area <- if (is.na(c$starting_area_en)) "not recorded" else {
-    paste0(c$starting_area_en,
-           if (is.na(c$starting_area_zh)) "" else paste0(" · ", c$starting_area_zh))
-  }
-  paste0(
-    '<div class="facility-popup"><h4>', c$name_en, "</h4>",
-    if (is.na(c$name_zh)) "" else paste0('<span class="zh-name">', c$name_zh, "</span><br/>"),
-    popup_layer_row("energy"),
-    '<div class="popup-row"><span class="popup-label">Hub:</span> ', c$hub_name_en, "</div>",
-    '<div class="popup-row"><span class="popup-label">Starting area:</span> ', area, "</div>",
-    popup_point_row(c$location_precision),
-    popup_profile_row(paste0("energy.html#", c$hub_id), "What this hub was asked to do →"),
-    "</div>"
-  )
-}
 
 # An entry with no coordinate cannot be drawn and is counted, never dropped quietly.
 factory_located <- factories[!is.na(factories$lat) & !is.na(factories$lon), ]
 lab_located <- labs[!is.na(labs$lat) & !is.na(labs$lon), ]
-cluster_located <- clusters[!is.na(clusters$lat) & !is.na(clusters$lon), ]
+# Clusters are not drawn here. A cluster is a zone that contains data centres, so
+# its point lands on the factories inside it — the Gui'an cluster and
+# guian-guizhou-hub-centre are 0.25 m apart, being the same place described twice.
+# The clusters keep their own map on hubs.qmd, where nothing else is drawn.
 
 # Every located point. All of them are drawn: where two land on the same pixel the
 # map fans the stack out on click (R/helpers.R), so a pin under another is still
@@ -176,24 +167,16 @@ located_pins <- rbind(
              lat = factory_located$lat, lon = factory_located$lon,
              stringsAsFactors = FALSE),
   data.frame(layer = "labs", id = lab_located$id, name_en = lab_located$name_en,
-             lat = lab_located$lat, lon = lab_located$lon, stringsAsFactors = FALSE),
-  data.frame(layer = "energy",
-             id = paste0(cluster_located$hub_id, ":", cluster_located$name_en),
-             name_en = cluster_located$name_en,
-             lat = cluster_located$lat, lon = cluster_located$lon,
-             stringsAsFactors = FALSE)
+             lat = lab_located$lat, lon = lab_located$lon, stringsAsFactors = FALSE)
 )
 
 factory_pins <- factory_located
 lab_pins <- lab_located
-cluster_pins <- cluster_located
 
 factory_pins$popup <- vapply(seq_len(nrow(factory_pins)),
                              function(i) factory_popup(factory_pins[i, ]), character(1))
 lab_pins$popup <- vapply(seq_len(nrow(lab_pins)),
                          function(i) lab_popup(lab_pins[i, ]), character(1))
-cluster_pins$popup <- vapply(seq_len(nrow(cluster_pins)),
-                             function(i) cluster_popup(cluster_pins[i, ]), character(1))
 
 all_pins <- located_pins
 
@@ -202,22 +185,17 @@ all_pins <- located_pins
 # entries falsified it without touching the sentence.
 n_factory_pins <- nrow(factory_pins)
 n_lab_pins <- nrow(lab_pins)
-n_cluster_pins <- nrow(cluster_pins)
 n_pins <- nrow(all_pins)
 n_located <- nrow(located_pins)
 
-# The hubs are absent on purpose, not for want of a coordinate.
-n_hubs <- nrow(energy)
+n_hubs <- nrow(hubs)
 
 undrawn <- c(
   if (nrow(factories) > nrow(factory_located))
     paste0(nrow(factories) - nrow(factory_located), " of ", nrow(factories),
            " AI factories"),
   if (nrow(labs) > nrow(lab_located))
-    paste0(nrow(labs) - nrow(lab_located), " of ", nrow(labs), " model developers"),
-  if (nrow(clusters) > nrow(cluster_located))
-    paste0(nrow(clusters) - nrow(cluster_located), " of ", nrow(clusters),
-           " computing clusters")
+    paste0(nrow(labs) - nrow(lab_located), " of ", nrow(labs), " model developers")
 )
 # An entry with no coordinate is named, never dropped quietly: a reader counting pins
 # against the layer pages must be able to see where the difference went.
@@ -228,40 +206,24 @@ undrawn_sentence <- if (length(undrawn) == 0) {
          ", so they carry no pin; each says so on its own page.")
 }
 
-# The hubs are absent on purpose, not for want of a coordinate.
-# Query: grep -c 'location:' data/energy.yml compared with the cluster count
-n_hubs <- nrow(energy)
+n_clusters <- nrow(clusters)
 
 ```
 
-`r n_factory_pins` AI factories, `r n_lab_pins` model developers and `r n_cluster_pins` computing clusters inside the `r n_hubs` 东数西算 hub nodes. Colour shows the layer and nothing else: every pin is the same size, because sizing them would imply a comparison the sources do not support. Click a pin for what it is and a link onward. Use the control at the top right to show one layer at a time.
+`r n_factory_pins` AI factories and `r n_lab_pins` model developers. Colour shows the layer and nothing else: every pin is the same size, because sizing them would imply a comparison the sources do not support. Click a pin for what it is and a link onward. Use the control at the top right to show one layer at a time.
 
 Pins sit on top of each other at this zoom, because the sites really are a few hundred metres apart. `r FANNED_PINS_SENTENCE``r undrawn_sentence`
 
-Most of the tracker has no place on a map. A model is released rather than sited, a chip is sold rather than built into one spot, and a policy instrument acts on a layer rather than on a place, so `r nrow(applications)` applications, `r nrow(accelerators)` accelerators and `r nrow(policy)` policy instruments appear here only through whoever operates them. The hub nodes are not drawn either: a hub node is a designation over whole provinces, and a single dot would put it somewhere no document places it.
+Most of the tracker has no place on a map. A model is released rather than sited, a chip is sold rather than built into one spot, and a policy instrument acts on a layer rather than on a place, so `r nrow(applications)` applications, `r nrow(accelerators)` accelerators and `r nrow(policy)` policy instruments appear here only through whoever operates them. Generation is absent for a different reason: a wind farm is spread across a county, so the `r nrow(energy)` projects on the [energy](energy.qmd) layer carry no point at all. The `r n_hubs` hub nodes and the `r n_clusters` clusters inside them have [their own map](hubs.qmd), because a cluster is a zone that contains data centres and drawing it here would stack it on the factories inside it.
 
 ```{r map, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(all_pins) > 0}
 popup_opts <- tracker_popup_options()
-groups <- c("AI factories", "Model developers", "Computing clusters")
+groups <- c("AI factories", "Model developers")
 
 map <- tracker_map()
 
 # Clusters first: they are the largest objects on the map, so a site or a lab inside
 # one is drawn on top of it rather than under it.
-if (nrow(cluster_pins) > 0) {
-  map <- map %>% addCircleMarkers(
-    data = cluster_pins, lng = ~lon, lat = ~lat, radius = map_radius_px("landing"),
-    # Leaflet's default stroke opacity is 0.5, which on a dashed outline over a grey
-    # basemap is the faintest mark on the page and easy to miss on a phone. A pin
-    # that is clickable but hard to see fails the same reader a hidden pin does, so
-    # all three marks here draw a full-opacity outline and the cluster carries more
-    # fill than a hollow circle would.
-    color = map_layer_color("energy"), fillColor = map_layer_color("energy"),
-    fillOpacity = 0.3, weight = 2.5, opacity = 1, dashArray = "4,3",
-    popup = ~popup, popupOptions = popup_opts, label = ~name_en,
-    group = "Computing clusters"
-  )
-}
 if (nrow(factory_pins) > 0) {
   map <- map %>% addCircleMarkers(
     data = factory_pins, lng = ~lon, lat = ~lat, radius = map_radius_px("landing"),
@@ -286,15 +248,13 @@ map %>%
                    options = layersControlOptions(collapsed = FALSE)) %>%
   addLegend(
     position = "bottomright", title = "Layer",
-    colors = unname(vapply(c("factories", "labs", "energy"), map_layer_color,
-                           character(1))),
+    colors = unname(vapply(c("factories", "labs"), map_layer_color, character(1))),
     labels = c(paste0("AI factories (solid) · ", n_factory_pins),
-               paste0("Model developers (ring) · ", n_lab_pins),
-               paste0("Computing clusters (dashed) · ", n_cluster_pins))
+               paste0("Model developers (ring) · ", n_lab_pins))
   )
 ```
 
-A pin is not always the building. Some are a district or a street a source named, and each popup says which. The [AI factories](factories.qmd), [labs](labs.qmd) and [energy](energy.qmd) pages set out where every coordinate came from.
+A pin is not always the building. Some are a district or a street a source named, and each popup says which. The [AI factories](factories.qmd) and [labs](labs.qmd) pages set out where every coordinate came from.
 
 ## Compute and investment at AI factories
 

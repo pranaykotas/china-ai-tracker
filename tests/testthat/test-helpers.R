@@ -336,8 +336,11 @@ test_that("every map carries the spiderfier, and it reads what it needs to", {
 test_that("the sentence describing the fan is written once, not once per page", {
   # Four pages print this. The repo has shipped six sentences whose twin on
   # another page went stale, so the pages must read it rather than repeat it.
+  # energy.qmd left the list in January 2027: it draws no map, because its entries
+  # are generation projects and dispersed wind and solar has no honest point.
+  # hubs.qmd took its place, drawing the 东数西算 clusters.
   expect_match(FANNED_PINS_SENTENCE, "fans it out", fixed = TRUE)
-  pages <- c("index.qmd", "labs.qmd", "energy.qmd", "factories.qmd")
+  pages <- c("index.qmd", "labs.qmd", "hubs.qmd", "factories.qmd")
   for (page in pages) {
     body <- paste(readLines(file.path("../..", page), warn = FALSE), collapse = "\n")
     expect_match(body, "FANNED_PINS_SENTENCE", fixed = TRUE,

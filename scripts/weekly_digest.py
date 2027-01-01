@@ -64,6 +64,8 @@ QUERIES = [
 ]
 
 DATASETS = ["factories", "accelerators", "labs", "models", "energy", "applications"]
+# hubs.yml is deliberately absent: its entries are NDRC approval letters, which do
+# not change, so a staleness sweep over them would report a gap that is not one.
 
 # Datasets a backlog item can belong to. policy.yml is supporting data rather
 # than a sixth layer, but a new instrument belongs on the tracker's plate the
@@ -146,7 +148,7 @@ def build_auto_queries(data: dict[str, list]) -> list[tuple[str, str]]:
     queries = (build_factory_queries(data["factories"])
                + build_accelerator_queries(data["accelerators"])
                + build_lab_queries(data["labs"], data["models"])
-               + build_named_queries(data["energy"], "算力")
+               + build_named_queries(data["energy"], "绿电")
                + build_named_queries(data["applications"], "应用"))
     return list(dict.fromkeys(queries))
 
@@ -811,7 +813,7 @@ def build_source_quality(data: dict[str, list]) -> str:
                     pass
             # Cancelled projects are expected to have old sources. Policy entries and
             # hub nodes rest on an instrument dated when it was issued
-            if (dates and max(dates) < cutoff and dataset not in ("policy", "energy")
+            if (dates and max(dates) < cutoff and dataset not in ("policy", "hubs")
                     and _value(e.get("status")) != "Cancelled"):
                 stale.append(f"{label}: newest source {max(dates).isoformat()}")
     lines = ["### Source quality (automatic check)", ""]

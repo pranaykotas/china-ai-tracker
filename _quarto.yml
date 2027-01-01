@@ -52,6 +52,8 @@ website:
         href: labs.qmd
       - text: "Energy"
         href: energy.qmd
+      - text: "Hub Nodes"
+        href: hubs.qmd
       - text: "Applications"
         href: applications.qmd
       - text: "Evidence"

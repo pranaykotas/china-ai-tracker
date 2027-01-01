@@ -125,10 +125,18 @@ def test_source_quality_flags_weak_and_old_sources():
     report = wd.build_source_quality({
         "labs": [entry("weak", "https://zhuanlan.zhihu.com/p/1", today),
                  entry("old", "https://example.org/a", "2000-01-01")],
-        "energy": [entry("hub", "https://example.org/b", "2000-01-01")]})
+        # hubs.yml is exempt: an entry is an NDRC approval letter, and a letter
+        # issued in 2021 has a 2021 source because that is when it was issued, not
+        # because anybody stopped looking. This exemption was energy.yml's until
+        # January 2027, when that file was rebuilt around generation projects.
+        "hubs": [entry("hub", "https://example.org/b", "2000-01-01")],
+        # An energy entry is a live construction project, so it is swept like any
+        # other: a 2000 source on one means nobody has checked it lately.
+        "energy": [entry("farm", "https://example.org/c", "2000-01-01")]})
     assert "**Only weak sources** (Wikipedia, Baidu Baike, Zhihu, self-media reposts): 1" in report
     assert "old (`labs/old`): newest source 2000-01-01" in report
-    assert "energy/hub" not in report
+    assert "hubs/hub" not in report
+    assert "farm (`energy/farm`): newest source 2000-01-01" in report
 
 
 def test_prompt_asks_for_a_grade_on_every_change():

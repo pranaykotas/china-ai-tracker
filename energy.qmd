@@ -1,7 +1,7 @@
 ---
 title: "Energy"
-subtitle: "The eight national hub nodes, the clusters inside them, and the targets each was approved against"
-description: "The 东数西算 national hub nodes and their data centre clusters, with the approval instrument, the starting-area boundary and the efficiency targets set for each."
+subtitle: "The generation built to run China's AI compute"
+description: "Wind and solar projects built to supply China's AI data centre clusters, with capacity, generation mix, supply arrangement and the evidence behind every figure."
 format:
   html:
     open-graph:
@@ -12,91 +12,43 @@ format:
 
 ```{r setup, include=FALSE}
 source("R/helpers.R")
-library(leaflet)
 library(DT)
 
 energy <- load_energy("data/energy.yml")
-factories <- load_factories("data/factories.yml")
+hubs <- load_hubs("data/hubs.yml")
 policy <- load_policy("data/policy.yml")
 
-clusters <- energy_cluster_points(energy)
-# Counted, never asserted: every one of these numbers changes the moment a cluster
-# gains or loses a coordinate.
-# Query: nrow(energy_cluster_points(load_energy("data/energy.yml")))
-n_clusters <- nrow(clusters)
-mapped <- clusters[!is.na(clusters$lat) & !is.na(clusters$lon), ]
-n_mapped <- nrow(mapped)
-# Query: table(energy_cluster_points(load_energy("data/energy.yml"))$location_precision)
-n_partial <- sum(mapped$location_precision == "partial", na.rm = TRUE)
-unmapped_names <- clusters$name_en[is.na(clusters$lat) | is.na(clusters$lon)]
-
-unmapped_sentence <- if (n_mapped == n_clusters) {
-  paste0("All ", n_clusters, " clusters carry a point.")
-} else {
-  paste0(n_clusters - n_mapped, " of the ", n_clusters,
-         " clusters carry no point and are not drawn: ", and_list(unmapped_names),
-         ". No source opened for this file locates the starting area, and a dot ",
-         "nobody can stand behind is worse than a gap.")
-}
+# Counted, never asserted: every figure below moves the moment an entry is added.
+# Query: str(energy_totals(load_energy("data/energy.yml")))
+tot <- energy_totals(energy)
+n_hubs_served <- length(unique(energy$serves_hub[!is.na(energy$serves_hub)]))
 ```
 
-China decided where its computing would be built. 东数西算 — eastern data, western computing — sends the heavy processing to `r nrow(energy)` designated hub nodes in the west and north, where power is cheap and cooling is cold, and keeps latency-sensitive work near the eastern cities. This page holds those hub nodes and the data centre clusters inside them. It holds no power plants: the megawatts a particular site draws sit on its own page in the [AI factories](factories.qmd) layer, usually inferred.
+Data centres are built where the power is. This page holds the generation China has built, or is building, to run its AI compute: `r tot$n` projects, `r format_mw(tot$built_mw)` of wind and solar in their current phase, wired to `r n_hubs_served` of the eight [东数西算 hub nodes](hubs.qmd).
 
-Each hub was approved by a reply letter from the NDRC, the Cyberspace Administration of China, MIIT and the National Energy Administration. Those letters are the source for everything here: they set the clusters, draw the starting-area boundary, and fix two targets — a cap on power usage effectiveness and a floor on how full the racks must be. The four hubs approved in December 2021 carry a PUE target below 1.2; the four approved in February 2022, up to 1.25. **The letters state no installed capacity and no generation mix, so none is recorded here.**
+An entry here is generation with a named offtaker. A wind farm in Inner Mongolia is not an entry; a wind farm whose output runs to a data centre hall down a dedicated 41 km line is. The test is whether a source ties the electricity to the compute.
 
-## Map
+::: {.callout-important}
+## This layer is thin, and the thinness is the finding
 
-**The points are the clusters, not the hubs.** A national hub node is a designation over whole provinces — the Yangtze River Delta node covers Shanghai, Jiangsu, Zhejiang and Anhui — so a single dot for one would put an instrument on a spot no instrument names. What the approval letters actually site is the data centre cluster, each with a named starting area. Colour shows which hub a cluster belongs to. Click a point for its starting area and its hub's targets. `r FANNED_PINS_SENTENCE`
+Until January 2027 this page held the eight national hub nodes and no electricity at all: siting designations, starting-area boundaries and efficiency targets, because the approval letters state no installed capacity and no generation mix. A layer named for energy that contained none is the one error an evidence grade cannot catch, so the hubs moved to [their own page](hubs.qmd) and this one was rebuilt from generation.
 
-::: {.callout-note collapse="true"}
-## How coarse these points are
-
-`r unmapped_sentence` A point is an approximation of a cluster, and often a coarse one: `r n_partial` of the `r n_mapped` drawn sit on **one of the several places** their approval letter names, because a letter typically sets a starting area at three separate counties or districts. Those pins say so, and each cluster's `precision_note` in `data/energy.yml` names the places left undrawn and how far off they are.
+What is here now is `r tot$n` projects. That is not a census of the electricity running Chinese AI and should not be read as one: it is the set of projects for which an opened source ties specific generation to specific compute. Every other data centre in this tracker draws from the grid, and what it draws is recorded, where a source gives it, on [its own entry](factories.qmd).
 :::
 
-```{r map, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(mapped) > 0}
-popup <- function(c) {
-  area <- if (is.na(c$starting_area_en)) "not recorded" else {
-    paste0(c$starting_area_en,
-           if (is.na(c$starting_area_zh)) "" else paste0(" · ", c$starting_area_zh))
-  }
-  paste0(
-    '<div class="facility-popup"><h4>', c$name_en, "</h4>",
-    if (is.na(c$name_zh)) "" else paste0('<span class="zh-name">', c$name_zh, "</span><br/>"),
-    '<div class="popup-row"><span class="popup-label">Hub:</span> ', c$hub_name_en, "</div>",
-    '<div class="popup-row"><span class="popup-label">Starting area:</span> ', area, "</div>",
-    popup_point_row(c$location_precision),
-    # The hub sections below carry an explicit id, so this anchor cannot drift with
-    # a heading that holds a Chinese name
-    popup_profile_row(paste0("#", c$hub_id), "What this hub was asked to do →"), "</div>"
-  )
-}
-mapped$popup <- vapply(seq_len(nrow(mapped)), function(i) popup(mapped[i, ]), character(1))
-mapped$color <- unname(vapply(mapped$hub_id, hub_color, character(1), USE.NAMES = FALSE))
+## What has been built
 
-hubs_drawn <- energy[energy$id %in% mapped$hub_id, ]
-tracker_map() %>%
-  addCircleMarkers(
-    data = mapped, lng = ~lon, lat = ~lat, radius = map_radius_px("energy"),
-    color = ~color, fillColor = ~color, fillOpacity = 0.8, weight = 1.5,
-    popup = ~popup, popupOptions = tracker_popup_options(), label = ~name_en
-  ) %>%
-  addLegend(
-    # Eight entries, every one of them ending in the same three words, made a box
-    # wide enough to cover the southeast of the map and swallow the clicks of the
-    # markers beneath it. The suffix moves into the title, where it is stated once,
-    # and the box moves to the corner the fitted China bounds leave empty at every
-    # viewport width: bottomright is Guangdong, bottomleft is open water.
-    position = "bottomleft", title = "National hub node",
-    colors = unname(vapply(hubs_drawn$id, hub_color, character(1))),
-    labels = sub(" national hub node$", "", hubs_drawn$name_en)
-  )
+```{r cards, echo=FALSE, results="asis", eval=nrow(energy) > 0}
+energy_summary_cards(tot)
 ```
 
-Nothing on this map is sized: a cluster has no installed compute of its own, and the approval letters state none. The sites that have been built inside these clusters, with the compute each discloses, are on the [AI factories](factories.qmd) map.
+`r format_mw(tot$planned_mw)` is planned across the same `r tot$n` projects once every stated phase is built. It is reported separately and never added to the figures above, for the reason the investment totals are split the same way: a number a developer has announced is not a number anyone has built.
+
+There is no map on this page. A 1,500 MW wind farm is spread across a county, and one dot for it would be a worse lie than no map at all — the same reason a hub node carries no point. Where this generation meets geography is the [AI factories](factories.qmd) map, which draws the halls the electricity runs to.
 
 ```{r table, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(energy) > 0}
-table_data <- energy_index_table(energy, factories)
+table_data <- energy_index_table(energy, hubs)
+col <- function(name) match(name, names(table_data)) - 1  # DataTables counts from 0
 
 datatable(
   table_data,
@@ -106,32 +58,94 @@ datatable(
   # Responsive collapses the columns that will not fit into a row the
   # reader can open, instead of making a phone scroll a table sideways
   extensions = "Responsive",
-  options = list(pageLength = 10, dom = "ft")
+  options = list(
+    pageLength = 10, dom = "t",
+    columnDefs = list(
+      list(targets = col("Project"), responsivePriority = 1),
+      list(targets = col("Capacity"), responsivePriority = 2),
+      list(targets = col("Status"), responsivePriority = 3),
+      list(targets = col("Capacity"), orderData = col("total_mw")),
+      list(targets = col("Entry grade"), orderData = col("grade_rank")),
+      list(targets = c(col("total_mw"), col("grade_rank")),
+           visible = FALSE, searchable = FALSE)
+    )
+  )
 )
 ```
 
-"Sites tracked" counts the AI factories recorded in *this* tracker that name the hub, not the data centres the hub holds. A hub showing zero is a gap in this dataset, not an empty hub.
+## The projects
 
-## What Each Hub Was Asked To Do
-
-```{r roles, echo=FALSE, results="asis", eval=nrow(energy) > 0}
+```{r projects, echo=FALSE, results="asis", eval=nrow(energy) > 0}
 for (i in seq_len(nrow(energy))) {
   e <- energy[i, ]
-  # The explicit id is what the map popups anchor to; a heading holding a Chinese
-  # name would otherwise get an id nobody can predict from the data.
-  cat("### ", e$name_en, " · ", e$name_zh, " {#", e$id, "}\n\n", sep = "")
-  cat(graded_claim_html(e$role, e$role_grade, e$role_claimant, e$role_inference_note),
+  cat("### ", e$name_en, " {#", e$id, "}\n\n", sep = "")
+  if (!is.na(e$name_zh)) cat('<span class="zh-name">', e$name_zh, "</span>\n\n", sep = "")
+
+  cat("**", or_dash(energy_status_label(e$status)), "** · ",
+      or_dash(format_mw(e$total_mw)), " · ", or_dash(energy_mix_html(e)),
+      if (!is.na(e$developer_en)) paste0(" · ", e$developer_en) else "", "\n\n", sep = "")
+
+  # The conversion, in the open. 万千瓦 read as MW is a tenfold error and this
+  # layer is full of places to make it, so the arithmetic is shown, not trusted.
+  cat(graded_claim_html(e$capacity_note, e$generation_grade, e$generation_claimant),
       "\n\n", sep = "")
-  cat("**Designated:** ",
-      graded_claim_html(e$designation, e$designation_grade, e$designation_claimant,
-                        e$designation_inference_note), "\n\n", sep = "")
-  cat(energy_clusters_html(e), "\n\n", sep = "")
+
+  if (!is.na(e$supply_model)) {
+    cat("**How it is supplied.** ",
+        graded_claim_html(e$supply_model, e$supply_model_grade, e$supply_model_claimant),
+        "\n\n", sep = "")
+  }
+
+  if (!is.na(e$storage_power_mw)) {
+    cat("**Storage.** ", format_mw(e$storage_power_mw), " / ",
+        formatC(e$storage_energy_mwh, format = "f", digits = 1), " MWh",
+        if (!is.na(e$storage_note)) paste0(" — ", e$storage_note) else "",
+        "\n\n", sep = "")
+  } else if (!is.na(e$storage_note)) {
+    cat("**Storage.** ", e$storage_note, "\n\n", sep = "")
+  }
+
+  # Generation and demand are not the same quantity and the sources mix them, so
+  # each prints under its own wording rather than as one "annual figure".
+  if (!is.na(e$annual_generation_gwh)) {
+    cat("**Annual generation.** ",
+        formatC(e$annual_generation_gwh, format = "d", big.mark = ","), " GWh. ",
+        e$annual_generation_note, "\n\n", sep = "")
+  }
+  if (!is.na(e$demand_served_gwh)) {
+    cat("**Demand it can meet.** ",
+        formatC(e$demand_served_gwh, format = "d", big.mark = ","), " GWh. ",
+        e$demand_served_note, "\n\n", sep = "")
+  }
+  if (!is.na(e$share_of_park_demand_pct)) {
+    cat("**Share of the cluster's demand.** ", e$share_of_park_demand_pct,
+        " per cent. ", e$share_of_park_demand_note, "\n\n", sep = "")
+  }
+  if (!is.na(e$planned_total_mw)) {
+    cat("**Planned in total.** ", format_mw(e$planned_total_mw), ". ",
+        e$planned_total_note, "\n\n", sep = "")
+  }
+
+  milestones <- e$milestones[[1]]
+  if (length(milestones) > 0) {
+    cat("**What has happened, and when.**\n\n")
+    for (m in milestones) {
+      cat("- ", m$date, " — ", m$event_en,
+          if (!is.null(m$note)) paste0(" ", m$note) else "", "\n", sep = "")
+    }
+    cat("\n")
+  }
+
   cat(e$significance, "\n\n", sep = "")
+  if (nzchar(e$caveats)) {
+    cat("::: {.callout-note collapse=\"true\"}\n## What this entry does not say\n\n",
+        e$caveats, "\n:::\n\n", sep = "")
+  }
   cat(source_lines(e$sources[[1]]), "\n\n", sep = "")
 }
 ```
 
-## Instruments That Act On This Layer
+## Instruments that act on this layer
 
 ```{r policy, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(policy) > 0}
 on_energy <- policy[vapply(policy$layers, function(l) "energy" %in% l, logical(1)), ]

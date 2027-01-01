@@ -15,11 +15,13 @@ The site is organised around Jensen Huang's "five-layer cake": energy, chips, in
 
 | Layer | What is tracked | Where |
 |---|---|---|
-| 1. Energy | Power provisioning for AI-factory clusters | [Energy](energy.qmd) |
+| 1. Energy | Generation built to supply AI data centre clusters | [Energy](energy.qmd) |
 | 2. Chips | **Not tracked here.** Fabs and chip design firms live in the sibling tracker | [China Semiconductor Tracker](https://fabs-china.pranaykotas.com) |
 | 3. Infrastructure | Intelligent computing centres (智算中心) and AI data centres | [AI Factories](factories.qmd) |
 | 4. Models | Model developers and model releases | [Labs](labs.qmd), [Models](models.qmd) |
 | 5. Applications | Deployed uses | [Applications](applications.qmd) |
+
+Alongside these sit two sets of supporting data: the eight [东数西算 hub nodes](hubs.qmd), which are state siting designations rather than a layer of the stack, and the [policy instruments](energy.qmd#instruments-that-act-on-this-layer) that act across layers. The hub nodes stood as layer one until January 2027, when the energy layer was rebuilt around generation: an approval letter states where compute may be built and says nothing about what powers it.
 
 Alongside these sits a list of [accelerator chips](accelerators.qmd), one entry per product. It links a data centre to the chip it runs, and the chip to its maker. Foreign products relevant to China, from Nvidia and AMD, including ones under US export controls, are listed beside the domestic ones, because the shift between the two is the export-control story.
 
@@ -59,14 +61,15 @@ One row per entry, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0
 | Accelerators | [accelerators.csv](downloads/accelerators.csv) | [accelerators.json](downloads/accelerators.json) |
 | Labs | [labs.csv](downloads/labs.csv) | [labs.json](downloads/labs.json) |
 | Models | [models.csv](downloads/models.csv) | [models.json](downloads/models.json) |
-| Energy hubs | [energy.csv](downloads/energy.csv) | [energy.json](downloads/energy.json) |
+| Energy | [energy.csv](downloads/energy.csv) | [energy.json](downloads/energy.json) |
+| Hub nodes | [hubs.csv](downloads/hubs.csv) | [hubs.json](downloads/hubs.json) |
 | Applications (deployments) | [applications.csv](downloads/applications.csv) | [applications.json](downloads/applications.json) |
 | Policy instruments | [policy.csv](downloads/policy.csv) | [policy.json](downloads/policy.json) |
 | MIIT register of application cases | [miit-register.csv](downloads/miit-register.csv) | [miit-register.json](downloads/miit-register.json) |
 
 How to read them:
 
-- `entry_grade` is the weakest [evidence grade](evidence.qmd) among the entry's key facts. Energy hubs and policy instruments have no key facts defined, so theirs is empty.
+- `entry_grade` is the weakest [evidence grade](evidence.qmd) among the entry's key facts. Hub nodes and policy instruments have no key facts defined, so theirs is empty.
 - Each claim keeps its own grade and claimant in neighbouring columns, such as `compute_evidence_grade` and `compute_claimant`. A figure graded `operator` or `press` is that claimant's claim, so keep the two together.
 - A figure that is not recorded is `NA` in the CSV files and `null` in the JSON files. It does not mean zero.
 - Where a `*_value` column is empty, its `*_evidence_grade` and `*_claimant` columns are empty too, so that no row can be composed into "<claimant> reported <value>" over a value nobody stated. The `*_note` column beside it usually says what the sources give in place of one.
@@ -94,7 +97,7 @@ Changes made: the rows are filtered to Chinese organisations and selected column
 
 The download counts are Hugging Face's own figures, taken from its public model API. This tracker does not license them.
 
-Every coordinate in `data/factories.yml` and `data/labs.yml`, and every cluster coordinate in `data/energy.yml`, is taken from a named [OpenStreetMap](https://www.openstreetmap.org/copyright) feature, cited by node, way or relation id in the entry's `location.precision_note`. OpenStreetMap data is © OpenStreetMap contributors, under the [ODbL](https://opendatacommons.org/licenses/odbl/). No source read for any of the three files publishes coordinates of its own; where the feature cited is a boundary or a place node rather than the thing itself, the point is a zone, a road or a city centroid, and the entry says so. The hub nodes in `data/energy.yml` carry no coordinate at all: a hub is a designation over whole provinces, and no point is it.
+Every coordinate in `data/factories.yml` and `data/labs.yml`, and every cluster coordinate in `data/hubs.yml`, is taken from a named [OpenStreetMap](https://www.openstreetmap.org/copyright) feature, cited by node, way or relation id in the entry's `location.precision_note`. OpenStreetMap data is © OpenStreetMap contributors, under the [ODbL](https://opendatacommons.org/licenses/odbl/). No source read for any of the three files publishes coordinates of its own; where the feature cited is a boundary or a place node rather than the thing itself, the point is a zone, a road or a city centroid, and the entry says so. Two kinds of entry carry no coordinate at all, both on purpose: a hub node in `data/hubs.yml`, because it is a designation over whole provinces, and a generation project in `data/energy.yml`, because dispersed wind and solar has no honest point.
 
 ## Have an update?
 

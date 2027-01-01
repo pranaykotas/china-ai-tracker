@@ -99,7 +99,7 @@ live <- pins[pins$status != "Cancelled", ]
 popup_opts <- tracker_popup_options()
 
 # The base map, the popup options and the "Map point" row are shared with labs.qmd
-# and energy.qmd (see R/helpers.R): the zoom ceiling that made two correct
+# and hubs.qmd (see R/helpers.R): the zoom ceiling that made two correct
 # coordinates render as one dot was wrong on this map and would have been wrong on
 # the other two. What stays here is what only this map means — a radius that encodes
 # claimed compute and a colour that encodes reported status.

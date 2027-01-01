@@ -259,9 +259,9 @@ test_that("the Qingyang figure is marked as the site's own, not the cluster's", 
 test_that("a factory page links to its hub node, and says so when none is recorded", {
   pages <- generate_pages()
   expect_match(pages[["hohhot-cmcc-aidc"]],
-               "[Inner Mongolia national hub node](../energy.html)", fixed = TRUE)
+               "[Inner Mongolia national hub node](../hubs.html)", fixed = TRUE)
   expect_match(pages[["qingyang-unicom-aidc"]],
-               "[Gansu national hub node](../energy.html)", fixed = TRUE)
+               "[Gansu national hub node](../hubs.html)", fixed = TRUE)
   # A site with no hub sourced is not a site outside every hub
   expect_match(pages[["wuhan-aicc"]], "**Hub node** | Not recorded", fixed = TRUE)
 })
