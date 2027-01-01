@@ -82,6 +82,7 @@ No model in this tracker is recorded as trained on this part.
 
 - [MetaX C500 (official product page)](https://www.metax-tech.com/en/goods/prod.html?cid=107&id=21)
 - [Milestones — About METAX (official page)](https://www.metax-tech.com/en/about/milestone.html)
+- [全国产GPU量产 二季度单季盈利 沐曦股份商业化拐点初现 (经济参考报, read on 证券时报网)](https://stcn.com/article/detail/4192439.html) (21 Sep 2026)
 
 ---
 

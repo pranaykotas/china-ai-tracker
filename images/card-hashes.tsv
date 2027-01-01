@@ -4,6 +4,7 @@ images/cards/accelerators-ascend-910c.png	7bd1f14f7d102df2e38476a605fcd924
 images/cards/accelerators-ascend-950dt.png	3e75e8e91aae695ad4c5351759ece5de
 images/cards/accelerators-biren-br100.png	d4b32df659f60bb365bee6629443b093
 images/cards/accelerators-biren-br104.png	57a5ab4adc8dbd66a0dda239bcf0a05c
+images/cards/accelerators-biren-br166.png	e5cc2ad32ea2959aa432545a5574e052
 images/cards/accelerators-hanguang-800.png	1e7ceb8e394662c378dcaadea8375933
 images/cards/accelerators-kunlunxin-p800.png	23ac84c634053e6e6899e17f1d331dda
 images/cards/accelerators-metax-c500.png	deb02fc18cab65af46aadaa14aff3e70
@@ -12,7 +13,7 @@ images/cards/accelerators-mtt-s4000.png	1ad1217467572135370b89fc88d163ab
 images/cards/accelerators-nvidia-h20.png	641b21ad7f67c674d938b1142dc56526
 images/cards/accelerators-nvidia-h800.png	a2c2af6969b34538ee730adb024922ae
 images/cards/accelerators-siyuan-590.png	02721248e6f08bef7799e626eafa45cd
-images/cards/accelerators.png	36d16294392a13c0788fb3531de8e022
+images/cards/accelerators.png	bbddffcb8a0c1d92878041da2b313ded
 images/cards/applications.png	9a4b2f620924acad5665c58414780b83
 images/cards/energy.png	889c987f9838af9e7bfc7c930aaf75d8
 images/cards/factories-guian-guizhou-hub-centre.png	3138a0efe019c5c29bed14bdbc38baeb
@@ -80,4 +81,4 @@ images/cards/models-telechat3-105b.png	63ea44ff6fd0dae2ec4d879b0ff2d9b7
 images/cards/models-xing4-1-flash.png	05967693c92095f25bc36847bc2bcdb4
 images/cards/models-xing4-1-preview.png	31df9684682b864a84c7dfbfbe0aa6bf
 images/cards/models.png	0fe0f0454d3a2325b9fd5c2e56837c76
-images/cards/site.png	3dd30ed1748ab66cbeae816741be68b7
+images/cards/site.png	720ebcdff189266990d65b1fd4fc57c8

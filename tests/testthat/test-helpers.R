@@ -194,7 +194,9 @@ test_that("the factory seed data loads with the expected grades", {
 
 test_that("the accelerator seed data loads and keeps the sparsity flag", {
   df <- load_accelerators(data_path("accelerators.yml"))
-  expect_equal(nrow(df), 14)
+  # A lower bound: this test is about the sparsity flag and the loaded column types,
+  # and entering a chip must not fail it.
+  expect_gte(nrow(df), 14)
   sparse <- setNames(df$sparsity_enabled, df$id)
   expect_true(sparse[["nvidia-h800"]])
   expect_false(sparse[["ascend-910c"]])

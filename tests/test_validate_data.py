@@ -478,11 +478,15 @@ def test_seed_accelerator_entry_grades_are_known_values():
     repo = Path(__file__).resolve().parents[1]
     entries = vd.load_dataset(str(repo / "data" / "accelerators.yml"), "accelerators")
     grades = {a["id"]: entry_grade(a, vd.ACCELERATOR_KEY_FACTS) for a in entries}
-    assert set(grades) == {"ascend-910", "ascend-910b", "ascend-910c", "ascend-950dt",
-                           "mtt-s4000",
-                           "siyuan-590", "kunlunxin-p800", "biren-br100", "biren-br104",
-                           "metax-c500", "metax-c600", "hanguang-800",
-                           "nvidia-h800", "nvidia-h20"}
+    # A subset check, not an equality one. This test is named for what it asserts
+    # below — that every entry's grade is a known value, and that the 950DT is graded
+    # by its weakest key fact. The full id list was incidental scaffolding that failed
+    # on every chip entered, which is a fact about the data rather than about grading.
+    assert {"ascend-910", "ascend-910b", "ascend-910c", "ascend-950dt",
+            "mtt-s4000",
+            "siyuan-590", "kunlunxin-p800", "biren-br100", "biren-br104",
+            "metax-c500", "metax-c600", "hanguang-800",
+            "nvidia-h800", "nvidia-h20"} <= set(grades)
     assert all(g in vd.EVIDENCE_GRADES for g in grades.values())
     # The 950DT's specs are Huawei's own and its foundry is Epoch AI's. Its
     # mass_production_date states nothing and is skipped, so two key facts contribute

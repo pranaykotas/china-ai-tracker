@@ -1,7 +1,7 @@
 ---
 title: "MetaX C600 · 曦云C600"
 subtitle: "MetaX Integrated Circuits | Domestic accelerator"
-description: "MetaX's OAM generation, and so far a part described rather than specified."
+description: "MetaX's OAM generation, and so far a part in mass production by its maker's own account but still not specified."
 format:
   html:
     open-graph:
@@ -19,7 +19,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-MetaX's OAM generation, and so far a part described rather than specified. Its product page states a 1,000 W board power, OAM 2.0 compliance and support for 128-GPU supernodes, and states no memory capacity and no compute figure at any precision. It is also the one entry here whose maker says the part is built on a domestic process, a claim MetaX does not make for the C500 and the kind of claim the Ascend entries' foundry disputes turn on.
+MetaX's OAM generation, and so far a part in mass production by its maker's own account but still not specified. Its product page states a 1,000 W board power, OAM 2.0 compliance and support for 128-GPU supernodes, and states no memory capacity and no compute figure at any precision. It is also the one entry here whose maker says the part is built on a domestic process, a claim MetaX does not make for the C500 and the kind of claim the Ascend entries' foundry disputes turn on. MetaX said in September 2026 that the part reached mass production in May 2026, which would make it the first entry in this file with a maker-stated production date, and the figure that would matter most about it — what it computes, at what precision — is still unpublished. MetaX is listed on the STAR Market as 688802.SH, so its periodic reports are the place a specification would become filing-grade.
 :::
 
 **Chinese name:** 曦云C600 (Xīyún C600)
@@ -35,7 +35,7 @@ MetaX's OAM generation, and so far a part described rather than specified. Its p
 | **Generation** | Xiyun (曦云) C-series, OAM 2.0 module |
 | **Workload** | Both |
 | **Announced** | Not recorded |
-| **Last verified** | 29 Dec 2026 |
+| **Last verified** | 02 Jan 2027 |
 
 **Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> — the entry is only as well evidenced as its weakest core fact (specifications, fabrication, mass production date). Unstated facts are skipped, not treated as weak.
 
@@ -60,7 +60,7 @@ No foundry or process node is recorded for this part.
 
 No date recorded.
 
-<strong>Tracker's note:</strong> MetaX's own milestones page records the C600 tape out in October 2024 and its bring up in July 2025, and records no mass-production milestone for it, where it records one for the C500. No production date is therefore given.
+<strong>Tracker's note:</strong> MetaX has now said the part is in mass production, and its own milestones page still does not. Both statements are MetaX's and they are recorded together because neither cancels the other. 经济参考报 reported on 21 September 2026 that at a results briefing the company said its first fully-domestic-process GPU chip, the 曦云C600, 已于2026年5月实现量产, entered mass production in May 2026, and that development of the next part, the 曦云C700, was close to complete. That is month precision, so no date is entered here: this file enters no day-precise date a source does not give, because a fabricated day would read as a filing-grade fact. MetaX's own milestones page, checked again on 2 January 2027, still records only the C600 tape out in October 2024 and its bring up in July 2025, and carries no mass-production milestone for it, where it carries one for the C500. The briefing statement is the later and the more specific of the two, and the milestones page has simply not been updated; nothing published says which the company would stand behind if asked.
 
 ## Export Control
 
@@ -82,6 +82,7 @@ No model in this tracker is recorded as trained on this part.
 
 - [MetaX C600 (official product page)](https://www.metax-tech.com/en/goods/prod.html?cid=107&id=68)
 - [Milestones — About METAX (official page)](https://www.metax-tech.com/en/about/milestone.html)
+- [全国产GPU量产 二季度单季盈利 沐曦股份商业化拐点初现 (经济参考报, read on 证券时报网)](https://stcn.com/article/detail/4192439.html) (21 Sep 2026)
 
 ---
 

@@ -19,7 +19,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The PCIe sibling of the BR100, and the entry that shows where a maker's own disclosure stopped. Biren presented the BR100's full specification table at Hot Chips 34 and put the BR104 on the same product-line slide without a figure beside it, so everything recorded here comes from trade coverage of the launch instead and is graded accordingly. The same Entity List action covers both parts.
+The PCIe sibling of the BR100, and the entry that shows where a maker's own disclosure stopped. Biren presented the BR100's full specification table at Hot Chips 34 and put the BR104 on the same product-line slide without a figure beside it, so everything recorded here comes from trade coverage of the launch instead and is graded accordingly. The same Entity List action covers every Biren part in this file, this one, the BR100 and the later BR166, because it names companies rather than products.
 :::
 
 **Chinese name:** 壁砺104 (Bìlì 104)

@@ -853,7 +853,9 @@ accelerators:
         disclosure stopped. Biren presented the BR100's full specification table at Hot
         Chips 34 and put the BR104 on the same product-line slide without a figure beside
         it, so everything recorded here comes from trade coverage of the launch instead and
-        is graded accordingly. The same Entity List action covers both parts.
+        is graded accordingly. The same Entity List action covers every Biren part in
+        this file, this one, the BR100 and the later BR166, because it names companies
+        rather than products.
     sources:
       - url: "https://www.tomshardware.com/news/chinese-biren-rolls-out-new-gpus-with-77-billion-transistors-2-pflops-of-ai-performance"
         title: "Chinese Biren's New GPUs Have 77 Billion Transistors, 2 PFLOPS of AI Performance"
@@ -861,6 +863,102 @@ accelerators:
       - url: "https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf"
         title: "壁仞 BR100 GPGPU: Accelerating Datacenter Scale AI Computing (Hot Chips 34)"
         date: "2022-08-22"
+      - url: "https://www.govinfo.gov/content/pkg/FR-2023-10-19/html/2023-23048.htm"
+        title: "Entity List Additions"
+        date: "2023-10-19"
+
+  - id: biren-br166
+    name_en: "BR166"
+    name_zh: "壁砺166"
+    name_pinyin: "Bìlì 166"
+    maker_id: biren-technology
+    maker_external: null
+    maker_name_en: "Biren Technology"
+    origin: "Domestic"
+    generation: "Biren's chiplet generation, two BR106 dies in one package; OAM and PCIe"
+    announced_date: null
+    mass_production_date:
+      value: null
+      evidence_grade: "filing"
+      note: >-
+        Biren's listing document states the dates and states them by card model rather
+        than by chip: "Our BILI 166L and BILI 166M entered mass production in August
+        2025, and our BILI 166C entered mass production in December 2025." Both are
+        month precision, so no date is entered here, and the two are a quarter apart in
+        any case, so a single chip-level date would be wrong as well as invented. All
+        three models are marked "Commercially launched" in the document's own product
+        table. The same document dates the predecessor: "We achieved mass production of
+        BR106 in January 2023".
+    specs:
+      peak_flops_p: null
+      precision: "unspecified"
+      sparsity_enabled: false
+      memory_gb: null
+      memory_type: null
+      interconnect: >-
+        576 GB/s bidirectional on both OAM models and 512 GB/s on the PCIe card; die-to-die
+        up to 896 GB/s between the two BR106 dies
+      power_w: 600
+      evidence_grade: "filing"
+      claimant: "Biren Technology"
+      note: >-
+        A prospectus that publishes thermal design power and interconnect bandwidth for
+        every model and no compute figure at any precision. There is no FLOPS or TFLOPS
+        figure anywhere in the document, so none is entered, and the part's performance
+        is given only in relative terms: "BR166 doubles the performance of BR106 in terms
+        of peak computing power, memory, video encoding and decoding, and interconnects".
+        Doubling an unpublished figure leaves an unpublished figure.
+        The power recorded is the liquid-cooled OAM model's. The document's product table
+        gives three TDPs, one per model: BILI 166L 600 W, BILI 166M 550 W and BILI 166C
+        450 W. Their interconnect bandwidths are 576 GB/s, 576 GB/s and 512 GB/s, and the
+        encoder/decoder figure of 64-channel and 512-channel is given once for the OAM
+        pair. No memory capacity or type appears for any of them, though the chip is
+        described as integrating "two BR106 dies and four DRAM into a single package".
+        Target markets differ by model: cloud training and inference, especially for
+        large-scale models, for the two OAM cards, and cloud inference for the PCIe card.
+    fabrication:
+      foundry: "unknown"
+      node: null
+      evidence_grade: "filing"
+      note: >-
+        The listing document names no foundry and no process node for any Biren part.
+        Its only nanometre figures belong to the export-control rules it is describing,
+        not to its own chips. The 7nm TSMC attribution this file carries for the BR100
+        and BR104 came from trade coverage in 2022 and is not repeated here: those parts
+        predate the October 2023 Entity List action, this one does not, and nothing in
+        the document says where it is made.
+    workload: "Both"
+    export_control_status:
+      value: >-
+        Seven Biren entities, among them Shanghai Biren Intelligent Technology Co., Ltd.
+        (listed with the aliases Biren and Biren Technology), were added to the Entity List
+        effective 17 October 2023, with a licence requirement for all items subject to the
+        EAR and a licence review policy of presumption of denial.
+      evidence_grade: "filing"
+      note: >-
+        From the Bureau of Industry and Security rule "Entity List Additions", published in
+        the Federal Register of 19 October 2023 and effective 17 October 2023. The rule
+        names companies, not products, so it reaches this part as it reaches the earlier
+        ones. Biren's own listing document records the same action: "Effective October 17,
+        2023, the BIS added certain entities of our Group to the Entity List".
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        The first Biren part in this file newer than 2022, and the one that shows what a
+        listing document will and will not say. Biren went public in Hong Kong and
+        published a product table giving form factor, encoder and decoder channels,
+        interconnect bandwidth, thermal design power, target market and commercial status
+        for every model it sells, and no compute figure for any of them. The two entries
+        above this one rest on trade coverage from a 2022 launch precisely because Biren
+        published figures then; the filing that replaced that coverage is stronger
+        evidence about weaker facts.
+        It is also a chiplet part rather than a new die: two BR106 dies and four DRAM in
+        one package. The BR106 it doubles is not in this file either, so the comparison
+        the maker offers cannot be resolved here.
+    sources:
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1222/2025122200019.pdf"
+        title: "Biren Technology listing document (HKEXnews)"
+        date: "2025-12-22"
       - url: "https://www.govinfo.gov/content/pkg/FR-2023-10-19/html/2023-23048.htm"
         title: "Entity List Additions"
         date: "2023-10-19"
@@ -926,6 +1024,9 @@ accelerators:
       - url: "https://www.metax-tech.com/en/about/milestone.html"
         title: "Milestones — About METAX (official page)"
         date: null
+      - url: "https://stcn.com/article/detail/4192439.html"
+        title: "全国产GPU量产 二季度单季盈利 沐曦股份商业化拐点初现 (经济参考报, read on 证券时报网)"
+        date: "2026-09-21"
 
   - id: metax-c600
     name_en: "MetaX C600"
@@ -941,9 +1042,21 @@ accelerators:
       value: null
       evidence_grade: "operator"
       note: >-
-        MetaX's own milestones page records the C600 tape out in October 2024 and its bring
-        up in July 2025, and records no mass-production milestone for it, where it records
-        one for the C500. No production date is therefore given.
+        MetaX has now said the part is in mass production, and its own milestones page
+        still does not. Both statements are MetaX's and they are recorded together
+        because neither cancels the other.
+        经济参考报 reported on 21 September 2026 that at a results briefing the company
+        said its first fully-domestic-process GPU chip, the 曦云C600, 已于2026年5月实现量产,
+        entered mass production in May 2026, and that development of the next part, the
+        曦云C700, was close to complete. That is month precision, so no date is entered
+        here: this file enters no day-precise date a source does not give, because a
+        fabricated day would read as a filing-grade fact.
+        MetaX's own milestones page, checked again on 2 January 2027, still records only
+        the C600 tape out in October 2024 and its bring up in July 2025, and carries no
+        mass-production milestone for it, where it carries one for the C500. The
+        briefing statement is the later and the more specific of the two, and the
+        milestones page has simply not been updated; nothing published says which the
+        company would stand behind if asked.
     specs:
       peak_flops_p: null
       precision: "unspecified"
@@ -964,15 +1077,21 @@ accelerators:
         precision either, so neither a capacity, a memory type nor a compute figure is
         entered.
     workload: "Both"
-    last_verified: "2026-12-29"
+    last_verified: "2027-01-02"
     narrative:
       significance: >-
-        MetaX's OAM generation, and so far a part described rather than specified. Its
+        MetaX's OAM generation, and so far a part in mass production by its maker's own
+        account but still not specified. Its
         product page states a 1,000 W board power, OAM 2.0 compliance and support for
         128-GPU supernodes, and states no memory capacity and no compute figure at any
         precision. It is also the one entry here whose maker says the part is built on a
         domestic process, a claim MetaX does not make for the C500 and the kind of claim
-        the Ascend entries' foundry disputes turn on.
+        the Ascend entries' foundry disputes turn on. MetaX said in September 2026 that
+        the part reached mass production in May 2026, which would make it the first
+        entry in this file with a maker-stated production date, and the figure that
+        would matter most about it — what it computes, at what precision — is still
+        unpublished. MetaX is listed on the STAR Market as 688802.SH, so its periodic
+        reports are the place a specification would become filing-grade.
       fabrication_note: >-
         No foundry or process node is recorded. MetaX names neither, but it does say the
         C600 is "engineered on its proprietary GPGPU architecture and domestic advanced
@@ -987,6 +1106,9 @@ accelerators:
       - url: "https://www.metax-tech.com/en/about/milestone.html"
         title: "Milestones — About METAX (official page)"
         date: null
+      - url: "https://stcn.com/article/detail/4192439.html"
+        title: "全国产GPU量产 二季度单季盈利 沐曦股份商业化拐点初现 (经济参考报, read on 证券时报网)"
+        date: "2026-09-21"
 
   - id: hanguang-800
     name_en: "Hanguang 800"
