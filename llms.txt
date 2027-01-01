@@ -1,0 +1,29 @@
+# China AI Tracker
+
+> A sourced, evidence-graded reference map of China's AI sector above the silicon layer: AI factories (intelligent computing centres), accelerator chips, model releases, the labs behind them, energy hubs and deployed applications. Maintained by Pranay Kotasthane at the Takshashila Institution. Every claim carries a source and an evidence grade — filing, official, operator, press or inferred — and operator and press claims are stated in their claimant's voice, never as verified facts. Benchmark scores are the claimant's claims; this tracker runs none. The tracker's own data is CC BY 4.0.
+
+Site:
+
+- [Home](https://ai-china.pranaykotas.com/): the landing map, with every layer's entries as pins
+- [AI factories](https://ai-china.pranaykotas.com/factories.html): intelligent computing centres and AI data centres, with status, claimed compute and investment
+- [Accelerators](https://ai-china.pranaykotas.com/accelerators.html): domestic and foreign AI accelerator products
+- [Models](https://ai-china.pranaykotas.com/models.html): model releases, with weights, parameters, release dates and the silicon each was trained on where disclosed
+- [Labs](https://ai-china.pranaykotas.com/labs.html): the model developers
+- [Energy](https://ai-china.pranaykotas.com/energy.html): the 东数西算 national hub nodes and their data centre clusters
+- [Applications](https://ai-china.pranaykotas.com/applications.html): the MIIT-designated register and individually recorded deployments
+- [Evidence grades](https://ai-china.pranaykotas.com/evidence.html): what the grades mean, and what they never claim
+- [What changed](https://ai-china.pranaykotas.com/changes.html): every change to the data, newest first, linked to its commit
+- [About](https://ai-china.pranaykotas.com/about.html)
+
+Data downloads (CC BY 4.0, regenerated on every deploy; every figure keeps its evidence grade and claimant beside it, and each JSON file carries a licence header):
+
+- [factories.json](https://ai-china.pranaykotas.com/downloads/factories.json) · [CSV](https://ai-china.pranaykotas.com/downloads/factories.csv)
+- [accelerators.json](https://ai-china.pranaykotas.com/downloads/accelerators.json) · [CSV](https://ai-china.pranaykotas.com/downloads/accelerators.csv)
+- [models.json](https://ai-china.pranaykotas.com/downloads/models.json) · [CSV](https://ai-china.pranaykotas.com/downloads/models.csv)
+- [labs.json](https://ai-china.pranaykotas.com/downloads/labs.json) · [CSV](https://ai-china.pranaykotas.com/downloads/labs.csv)
+- [energy.json](https://ai-china.pranaykotas.com/downloads/energy.json) · [CSV](https://ai-china.pranaykotas.com/downloads/energy.csv)
+- [applications.json](https://ai-china.pranaykotas.com/downloads/applications.json) · [CSV](https://ai-china.pranaykotas.com/downloads/applications.csv)
+- [policy.json](https://ai-china.pranaykotas.com/downloads/policy.json) · [CSV](https://ai-china.pranaykotas.com/downloads/policy.csv)
+- [miit-register.json](https://ai-china.pranaykotas.com/downloads/miit-register.json) · [CSV](https://ai-china.pranaykotas.com/downloads/miit-register.csv)
+
+Profile pages exist for every factory, accelerator, lab and model. Epoch AI's figures on model pages are Epoch AI's, under CC BY 4.0; Hugging Face download counts are the platform's own figures.

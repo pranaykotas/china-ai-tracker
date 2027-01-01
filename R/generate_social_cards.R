@@ -248,6 +248,52 @@ if (!hashes_only) {
   cat("Site card: 1 \n")
 }
 
+# ---- One card per layer page. The layer pages are the URL a reader shares
+# when they share a dataset, and until now they all showed the site's card.
+# Counts come from the data, so a card cannot claim more entries than the
+# site holds. No entry grade, because a layer is not an entry. ----
+layer_card <- function(out, kicker, name, subline, counts, right_panel) {
+  written <<- c(written, out)
+  card_hashes[[out]] <<- text_hash(c(kicker, name, subline, counts))
+  if (hashes_only) return(invisible())
+  agg_png(out, W, H, units = "px", res = 96)
+  canvas_setup()
+  draw_text_panel(kicker, name, subline, counts, "", "")
+  right_panel()
+  invisible(dev.off())
+}
+
+energy <- load_energy("data/energy.yml")
+applications <- load_applications("data/applications.yml")
+newest_release <- format(max(models$release_date, na.rm = TRUE), "%B %Y")
+operational <- sum(factories$status == "Operational", na.rm = TRUE)
+
+layer_card("images/cards/factories.png", "Layer 3 · Infrastructure", "AI factories",
+           "Intelligent computing centres and AI data centres",
+           glue("{nrow(factories)} sites · {operational} operational"),
+           function() draw_map(all_pts))
+layer_card("images/cards/accelerators.png", "Between chips and models", "Accelerators",
+           "Domestic and foreign AI accelerator products",
+           glue("{nrow(accelerators)} SKUs tracked"),
+           function() draw_stack("Accelerators"))
+layer_card("images/cards/models.png", "Layer 4 · Models", "Model releases",
+           "Weights, parameters and release dates, each graded",
+           glue("{nrow(models)} releases · newest {newest_release}"),
+           function() draw_stack("Models"))
+layer_card("images/cards/labs.png", "Layer 4 · Models", "Labs",
+           "The developers behind the releases",
+           glue("{nrow(labs)} developers · {nrow(models)} releases"),
+           function() draw_stack("Models"))
+layer_card("images/cards/energy.png", "Layer 1 · Energy", "Energy",
+           "National hub nodes and major AI power clusters",
+           glue("{nrow(energy)} hubs and clusters"),
+           function() draw_stack("Energy"))
+layer_card("images/cards/applications.png", "Layer 5 · Applications", "Applications",
+           "Deployed uses and the MIIT scenario register",
+           glue("{nrow(applications)} deployments"),
+           function() draw_stack("Applications"))
+cat("Layer cards: 6 \n")
+
 # ---- The hash list, sorted the same way on every machine ----
 paths <- sort(names(card_hashes), method = "radix")
 writeLines(paste(paths, unname(card_hashes[paths]), sep = "\t"),

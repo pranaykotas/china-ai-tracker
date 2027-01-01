@@ -2,6 +2,12 @@
 title: "Labs"
 subtitle: "The developers that ship China's models, and what each has disclosed"
 description: "A directory of Chinese model developers, with category, parent organisation, releases tracked here, and the strength of the evidence behind each entry."
+format:
+  html:
+    open-graph:
+      image: "images/cards/labs.png"
+    twitter-card:
+      image: "images/cards/labs.png"
 ---
 
 ```{r setup, include=FALSE}

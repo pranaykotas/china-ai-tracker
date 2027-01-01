@@ -2,6 +2,12 @@
 title: "Applications"
 subtitle: "The register of cases MIIT has designated, and the deployments this tracker records with their claimed effects"
 description: "The counted register of MIIT-designated AI application cases, followed by individual deployments with the effect each claims, its claimant and the strength of the evidence."
+format:
+  html:
+    open-graph:
+      image: "images/cards/applications.png"
+    twitter-card:
+      image: "images/cards/applications.png"
 ---
 
 ```{r setup, include=FALSE}

@@ -2,6 +2,12 @@
 title: "Accelerators"
 subtitle: "AI chips, domestic and foreign, tracked against China's models and data centres"
 description: "A sortable table of domestic and foreign AI accelerators, with maker, peak compute, memory and the strength of the evidence behind each."
+format:
+  html:
+    open-graph:
+      image: "images/cards/accelerators.png"
+    twitter-card:
+      image: "images/cards/accelerators.png"
 ---
 
 ```{r setup, include=FALSE}

@@ -2,6 +2,12 @@
 title: "AI Factories"
 subtitle: "Intelligent computing centres and AI data centres in mainland China"
 description: "A map and table of China's AI computing sites, with status, claimed compute, investment and the strength of the evidence behind each."
+format:
+  html:
+    open-graph:
+      image: "images/cards/factories.png"
+    twitter-card:
+      image: "images/cards/factories.png"
 ---
 
 ```{r setup, include=FALSE}

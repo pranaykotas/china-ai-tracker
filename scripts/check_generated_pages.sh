@@ -46,6 +46,9 @@ for name in ("factories", "accelerators", "labs", "models"):
         for e in yaml.safe_load(f)[name]:
             want |= {f"{name}/{e['id']}.qmd", f"images/cards/{name}-{e['id']}.png"}
 want |= {"images/cards/site.png"}   # the front page's card: no entry to match
+# The six layer pages' cards: like the front page's, they match no entry
+want |= {f"images/cards/{name}.png" for name in
+         ("factories", "accelerators", "labs", "models", "energy", "applications")}
 have = set(glob.glob("images/cards/*.png"))
 for name in ("factories", "accelerators", "labs", "models"):
     have |= set(glob.glob(f"{name}/*.qmd"))

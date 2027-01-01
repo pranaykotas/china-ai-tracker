@@ -2,6 +2,12 @@
 title: "Energy"
 subtitle: "The eight national hub nodes, the clusters inside them, and the targets each was approved against"
 description: "The 东数西算 national hub nodes and their data centre clusters, with the approval instrument, the starting-area boundary and the efficiency targets set for each."
+format:
+  html:
+    open-graph:
+      image: "images/cards/energy.png"
+    twitter-card:
+      image: "images/cards/energy.png"
 ---
 
 ```{r setup, include=FALSE}

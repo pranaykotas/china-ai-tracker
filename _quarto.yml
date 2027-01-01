@@ -9,11 +9,13 @@ project:
     - "labs/*.qmd"
     - "!CLAUDE.md"
   # CSV/JSON downloads, boundary files and social cards are written by later
-  # build steps and must ship to _site. A pattern that matches nothing is ignored.
+  # build steps and must ship to _site, and so does llms.txt. A pattern that
+  # matches nothing is ignored.
   resources:
     - "downloads/*"
     - "data/boundaries/*"
     - "images/cards/*"
+    - "llms.txt"
   # Stamp the footer with the date the data last changed (writes _variables.yml)
   pre-render: Rscript R/write_data_date.R
 
@@ -24,8 +26,11 @@ website:
   # absolute image paths in the cards below; it matches SITE_URL in R/helpers.R,
   # which the profile-page generators use for their own card images.
   site-url: "https://ai-china.pranaykotas.com"
-  # The default card for the front page and the layer pages. Profile pages set
-  # their own in their front matter (R/generate_*_pages.R) and keep it.
+  # The maroon map-pin mark drawn by scripts/make_favicon.R
+  favicon: images/favicon.png
+  # The default card for the front page and the pages that set none of their
+  # own. The layer pages set their own in their front matter; profile pages set
+  # theirs in their generated front matter (R/generate_*_pages.R).
   image: images/cards/site.png
   open-graph: true
   twitter-card:

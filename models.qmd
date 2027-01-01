@@ -2,6 +2,12 @@
 title: "Models"
 subtitle: "Releases by Chinese labs, and what each one disclosed about the silicon it was trained on"
 description: "A release timeline and sortable table of Chinese model releases, with weights, parameters, the accelerator each was trained on where disclosed, and the strength of the evidence behind each."
+format:
+  html:
+    open-graph:
+      image: "images/cards/models.png"
+    twitter-card:
+      image: "images/cards/models.png"
 ---
 
 ```{r setup, include=FALSE}
