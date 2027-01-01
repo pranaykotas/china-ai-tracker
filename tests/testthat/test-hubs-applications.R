@@ -104,13 +104,13 @@ test_that("a heading count is shown with the grade on it, never as a bare number
 })
 
 test_that("policy instruments load with the layers each one touches", {
-  expect_equal(nrow(seed_policy), 6)
+  expect_equal(nrow(seed_policy), 8)
   expect_true(all(lengths(seed_policy$layers) >= 1))
   expect_true(all(unlist(seed_policy$layers) %in%
                     c("energy", "accelerators", "factories", "models", "applications")))
   expect_true(all(seed_policy$summary_grade %in% c("official", "filing")))
   table_data <- policy_index_table(seed_policy)
-  expect_equal(nrow(table_data), 6)
+  expect_equal(nrow(table_data), 8)
   expect_true(any(grepl("Applications", table_data$Layers)))
 })
 
@@ -249,4 +249,59 @@ test_that("energy_cluster_points returns the same columns for an empty dataset",
   empty <- hub_cluster_points(seed_hubs[0, ])
   expect_equal(nrow(empty), 0)
   expect_equal(names(empty), names(full))
+})
+
+test_that("the two green direct-connection notices are recorded, with the coal paraphrase corrected", {
+  # Both are the instruments the energy layer's projects are built under, and both
+  # are cited from the energy page's "What powers everything else" section.
+  direct <- seed_policy[seed_policy$id %in%
+                          c("ndrc-2025-650-green-direct-connection",
+                            "ndrc-2026-688-multi-user-green-direct-connection"), ]
+  expect_equal(nrow(direct), 2)
+  expect_true(all(direct$summary_grade == "official"))
+  expect_true(all(vapply(direct$layers, function(l) "energy" %in% l, logical(1))))
+
+  # The 30 per cent floor is the reason a green direct connection does not make a
+  # data centre green, and the page rests an argument on it.
+  notice <- seed_policy[seed_policy$id == "ndrc-2025-650-green-direct-connection", ]
+  expect_match(notice$summary, "30 per cent of the user's total consumption", fixed = TRUE)
+
+  # Secondary sources paraphrase 650号 as banning coal captive units. The official
+  # text contains no 严禁 at all and instead permits a direct connection where those
+  # plants have paid the renewables fund. The correction is recorded so that the
+  # next person to meet the paraphrase finds it checked rather than repeated.
+  expect_match(notice$caveats, "严禁借直连变相新增燃煤自备机组", fixed = TRUE)
+  expect_match(notice$caveats, "not in the official text", fixed = TRUE)
+  expect_match(notice$caveats, "压减自备电厂出力", fixed = TRUE)
+})
+
+test_that("the energy page states what it does not cover", {
+  # Every entry in the layer is wind and solar, which is a fact about what gets
+  # published rather than about what runs Chinese AI. The page has to say so, or
+  # its silence reads as a finding it has not earned.
+  body <- paste(readLines("../../energy.qmd", warn = FALSE), collapse = "\n")
+  expect_match(body, "What powers everything else", fixed = TRUE)
+  expect_match(body, "84.57", fixed = TRUE)
+  expect_match(body, "nuclear_mw", fixed = TRUE)
+  # The residual is this tracker's subtraction, not a published figure, and the
+  # page must keep saying so.
+  expect_match(body, "residual this tracker computed by subtraction", fixed = TRUE)
+})
+
+test_that("an instrument's caveats reach a page rather than sitting in the YAML", {
+  # The correction to the coal paraphrase is the reason the 650号 entry exists.
+  # Recording it where no reader meets it would repeat the error this layer was
+  # rebuilt to fix: data that is true, present, and invisible.
+  on_energy <- seed_policy[vapply(seed_policy$layers,
+                                  function(l) "energy" %in% l, logical(1)), ]
+  html <- as.character(policy_caveats_html(on_energy))
+  expect_match(html, "What these instruments do not say", fixed = TRUE)
+  expect_match(html, "not in the official text", fixed = TRUE)
+  expect_match(html, "发改能源〔2025〕650号", fixed = TRUE)
+
+  # An instrument with no caveats contributes no list item, and a set with none
+  # renders nothing at all rather than an empty callout.
+  expect_null(policy_caveats_html(seed_policy[0, ]))
+  bare <- seed_policy[seed_policy$id == "miit-2024-scenarios", ]
+  if (nrow(bare) == 1) expect_null(policy_caveats_html(bare))
 })

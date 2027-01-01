@@ -1012,6 +1012,53 @@ def _graded_value(block):
     return block.get("value") if isinstance(block, dict) else block
 
 
+CJK = r"[\u4e00-\u9fff\u3400-\u4dbf]"
+
+
+def check_folded_cjk_wraps(path: str) -> None:
+    """A folded scalar (>-) must not wrap between two Han characters.
+
+    YAML joins a folded block's wrapped lines with a space. For English that is
+    invisible, because English wraps at spaces anyway. For Chinese it inserts a
+    space that was never in the text, silently altering a quotation that a page
+    then prints. It corrupted a quotation of 严禁借直连变相新增燃煤自备机组 before
+    this check existed.
+
+    The test is structural, not textual: it reads the raw file and looks only at
+    the wrap points of folded blocks. Checking values instead would be wrong,
+    because Chinese prose legitimately carries spaces — bylines (记者 张沛), two
+    issuing bodies (国家发展改革委 国家能源局), and the parallel clauses of a
+    headline (建设数智新城 做强算力经济) all use one. Nine such spaces are in this
+    repo's source titles and every one is correct.
+
+    The fix for a real hit is to re-wrap the block so the break falls at a space
+    that is already in the text, or to use a literal block (|-) on one line.
+    """
+    with open(path, encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    han_end, han_start = re.compile(CJK + r"$"), re.compile(r"^" + CJK)
+    i = 0
+    while i < len(lines):
+        m = re.match(r"^(\s*)(?:- )?[\w\-]+:\s*>-?\s*$", lines[i])
+        if not m:
+            i += 1
+            continue
+        base, j = len(m.group(1)), i + 1
+        body = []
+        while j < len(lines) and lines[j].strip() and \
+                len(lines[j]) - len(lines[j].lstrip()) > base:
+            body.append(lines[j].strip())
+            j += 1
+        for k in range(len(body) - 1):
+            if han_end.search(body[k]) and han_start.match(body[k + 1]):
+                err(f"{path}:{i + 2 + k}",
+                    f"a folded block wraps between two Chinese characters "
+                    f"({body[k][-1]!r} / {body[k + 1][0]!r}), which inserts a "
+                    f"space that is not in the text — re-wrap the block so the "
+                    f"break falls at a space, or use a literal block (|-)")
+        i = max(j, i + 1)
+
+
 def check_not_future(label: str, field: str, value) -> None:
     """A model cannot be released after today. Spec section 9 asks for this by name."""
     if value is None:
@@ -1790,6 +1837,8 @@ def main(argv: list[str] | None = None) -> None:
         else:
             counts[name] = validator(path)
         loaded[name] = load_dataset(path, name)
+        # Raw-source check: the damage is at the wrap point, not in any one field.
+        check_folded_cjk_wraps(path)
     validate_internal_refs(loaded)
     n_points = check_cross_layer_points(loaded)
     if counts:

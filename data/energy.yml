@@ -71,11 +71,11 @@ energy:
         capacity or a duration. No figure is recorded.
     supply_model:
       value: >-
-        A two-track scheme the developer calls 物理直供+双边交易. New data centre load is
-        fed down a dedicated transmission line that does not route through the main grid
-        (针对数据中心增量负荷架设专属输电线路), and existing load is supplied virtually
-        through bilateral trades on the electricity market (存量负荷依托电力市场双边交易实
-        现虚拟直供). Solar carries the daylight hours and wind covers the rest.
+        A two-track scheme the developer calls 物理直供+双边交易. New data centre load is fed down a
+        dedicated transmission line that does not route through the main grid
+        (针对数据中心增量负荷架设专属输电线路), and existing load is supplied virtually through bilateral
+        trades on the electricity market (存量负荷依托电力市场双边交易实现虚拟直供). Solar carries the daylight
+        hours and wind covers the rest.
       evidence_grade: "press"
       claimant: "中国新闻网"
     annual_generation_gwh: null
@@ -270,10 +270,10 @@ energy:
         storage capacity. No figure is recorded.
     supply_model:
       value: >-
-        The source describes the project as building 源网荷储一体化 — an integrated
-        source, grid, load and storage system — beside the cluster, which it likens to a
-        dedicated green power station next to the data centres (相当于在数据中心集群旁配套
-        建设一座“专属绿色电厂”). Output is to supply the park's data centres directly.
+        The source describes the project as building 源网荷储一体化 — an integrated source, grid,
+        load and storage system — beside the cluster, which it likens to a dedicated green
+        power station next to the data centres (相当于在数据中心集群旁配套建设一座“专属绿色电厂”). Output is to
+        supply the park's data centres directly.
       evidence_grade: "press"
       claimant: "人民网"
     annual_generation_gwh: 2000

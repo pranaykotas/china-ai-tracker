@@ -215,3 +215,95 @@ policy:
       - url: "https://www.govinfo.gov/content/pkg/FR-2023-10-19/html/2023-23048.htm"
         title: "Entity List Additions (88 FR 71991)"
         date: "2023-10-19"
+
+  - id: ndrc-2025-650-green-direct-connection
+    name_en: "Notice on orderly promotion of green power direct connection"
+    name_zh: "关于有序推动绿电直连发展有关事项的通知"
+    name_pinyin: "Guānyú Yǒuxù Tuīdòng Lǜdiàn Zhílián Fāzhǎn Yǒuguān Shìxiàng de Tōngzhī"
+    instrument: "发改能源〔2025〕650号"
+    issuer_en: "NDRC and the National Energy Administration"
+    issuer_zh: "国家发展改革委、国家能源局"
+    issued: "2025-05-21"
+    layers: ["energy", "factories"]
+    summary:
+      value: >-
+        The rule that makes a dedicated line from a generator to one consumer a
+        recognised arrangement. It defines 绿电直连 as wind, solar, biomass and other new
+        energy that does not connect to the public grid, supplying a single user down a
+        直连线路 — a dedicated line between generator and user — so the electricity can be
+        physically traced. It sets two floors the project must meet each year: its
+        self-consumed output must be at least 60 per cent of its total available
+        generation, and at least 30 per cent of the user's total consumption, rising to
+        35 per cent before 2030. Feed-in to the public grid is capped, as a rule at
+        20 per cent of available generation, set province by province. Grid-connected
+        projects are told to fit storage and use demand flexibility, with no ratio given.
+      evidence_grade: "official"
+    last_verified: "2027-01-01"
+    narrative:
+      significance: >-
+        This is the instrument the Zhongwei, Horinger and Qingyang projects in this
+        tracker's energy layer are built under, and its two floors are the reason a
+        direct-connection project does not make a data centre green. The floor on the
+        user's side is 30 per cent, rising to 35 before 2030: a compliant project may
+        supply under a third of what its data centre consumes, and the rest comes off a
+        provincial grid whose mix this tracker does not record.
+      # Literal block (|-), not folded (>-): a folded scalar wraps on spaces, and
+      # Chinese has none, so 严禁借直连变相新增燃煤自备机组 came back with a space
+      # inserted mid-phrase. Any caveats text carrying a Chinese quotation must
+      # use |- for the same reason.
+      caveats: |-
+        Secondary sources widely paraphrase this notice as banning coal:
+        严禁借直连变相新增燃煤自备机组, "strictly forbids using direct connection to add coal-fired captive
+        units by disguised means". That sentence is not in the official text, which
+        contains no 严禁 at all. What section 二(三) actually does is permit existing load
+        to take a direct connection where its 燃煤燃气自备电厂 — coal and gas captive
+        plants — have fully paid the renewable energy development fund, and requires
+        clean substitution by cutting those plants' output (压减自备电厂出力). It treats
+        captive coal as something to displace, not something to prohibit, and the
+        paraphrase inverts that. Checked against the NDRC and State Council copies,
+        which agree word for word.
+    sources:
+      - url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202505/t20250530_1398138.html"
+        title: "关于有序推动绿电直连发展有关事项的通知（发改能源〔2025〕650号）"
+        date: "2025-05-30"
+      - url: "https://www.gov.cn/zhengce/zhengceku/202506/content_7026087.htm"
+        title: "关于有序推动绿电直连发展有关事项的通知"
+        date: "2025-06-01"
+
+  - id: ndrc-2026-688-multi-user-green-direct-connection
+    name_en: "Notice on orderly promotion of multi-user green power direct connection"
+    name_zh: "关于有序推动多用户绿电直连发展有关事项的通知"
+    name_pinyin: "Guānyú Yǒuxù Tuīdòng Duōyònghù Lǜdiàn Zhílián Fāzhǎn Yǒuguān Shìxiàng de Tōngzhī"
+    instrument: "发改能源〔2026〕688号"
+    issuer_en: "NDRC and the National Energy Administration"
+    issuer_zh: "国家发展改革委、国家能源局"
+    issued: "2026-05-14"
+    layers: ["energy", "factories"]
+    summary:
+      value: >-
+        Extends the 2025 notice, on whose basis it is issued, from one consumer to
+        several: new energy supplying multiple users down dedicated lines and substation
+        plant, with the electricity traceable and allocable between them. Multiple users
+        means separate legal entities, and excludes households and agriculture. It
+        repeats the 60 per cent, 30 per cent and 35 per cent thresholds unchanged, and
+        the 20 per cent feed-in cap. It states that 算力设施 — computing facilities —
+        are among the industries given priority for green direct connection, alongside
+        green hydrogen, ammonia and methanol.
+      evidence_grade: "official"
+    last_verified: "2027-01-01"
+    narrative:
+      significance: >-
+        The first of these two instruments to name compute as a priority use, which is
+        what makes a data centre cluster rather than a single operator the unit a
+        dedicated line may serve. A cluster holds several firms, so the single-user rule
+        of 650号 fitted it badly.
+      caveats: >-
+        Neither this notice nor 650号 mentions nuclear power. Both name only 风电、太阳能发电、生物质发电
+        followed by 等新能源, and 650号 says other green sources are under study
+        (加强对其他绿色电源开展直连的研究). Nuclear is therefore neither admitted nor excluded by name: the
+        texts are silent, and a reader should not take reports of nuclear-powered data
+        centres as operating under these rules.
+    sources:
+      - url: "https://www.gov.cn/zhengce/zhengceku/202605/content_7069765.htm"
+        title: "国家发展改革委 国家能源局关于有序推动多用户绿电直连发展有关事项的通知"
+        date: "2026-05-20"

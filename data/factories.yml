@@ -216,24 +216,23 @@ factories:
       lon: 114.5344425
       precision: "district"
       precision_note: >-
-        人民网湖北频道 places the centre 在武汉光谷未来科技城 and 长江日报
-        位于光谷武汉未来科技城; the 2023 launch report adds that it stands inside 湖北移动's
-        东湖高新数据中心. None of them names a street or a number. The point is the centre
-        of the multipolygon OpenStreetMap publishes for 未来科技城 / Future Technologies
-        City (relation 13710242, tagged amenity=research_institute and landuse=forest), so
-        it is the park and not the building, and the park is several square kilometres.
-        The identification of that feature with this entry is this tracker's, from the
-        park's name, not any source's. An Overpass query of OpenStreetMap on 31 December
-        2026 for a feature named 智算, 算力, 数据中心, 超算 or 未来科技城 between
-        30.30–30.70 N and 114.30–114.80 E returned fourteen rows — the 未来科技城 features
-        used here, a library, a clinic, two bus stops and 中国建设银行武汉数据中心 (way
+        人民网湖北频道 places the centre 在武汉光谷未来科技城 and 长江日报位于光谷武汉未来科技城; the 2023 launch report
+        adds that it stands inside 湖北移动's 东湖高新数据中心. None of them names a street or a number.
+        The point is the centre of the multipolygon OpenStreetMap publishes for 未来科技城 /
+        Future Technologies City (relation 13710242, tagged amenity=research_institute and
+        landuse=forest), so it is the park and not the building, and the park is several
+        square kilometres. The identification of that feature with this entry is this
+        tracker's, from the park's name, not any source's. An Overpass query of
+        OpenStreetMap on 31 December 2026 for a feature named 智算, 算力, 数据中心, 超算 or 未来科技城
+        between 30.30–30.70 N and 114.30–114.80 E returned fourteen rows — the 未来科技城
+        features used here, a library, a clinic, two bus stops and 中国建设银行武汉数据中心 (way
         1158482154) — and no feature carrying this centre's name; a second query over the
-        Optics Valley for 中国电信, 中国移动, building=data_center or telecom=data_center
-        returned six rows, among them a China Mobile building on 南湖大道 (way 563798387),
-        and nothing inside this park. 中国电信中部智算中心 stands in the same park on the
-        same sources' wording and is deliberately not in this file yet: nothing read
-        separates the two to finer than 未来科技城, so a second entry would take this
-        point or a nudged copy of it, and a nudge is the one repair this file refuses.
+        Optics Valley for 中国电信, 中国移动, building=data_center or telecom=data_center returned
+        six rows, among them a China Mobile building on 南湖大道 (way 563798387), and nothing
+        inside this park. 中国电信中部智算中心 stands in the same park on the same sources' wording
+        and is deliberately not in this file yet: nothing read separates the two to finer
+        than 未来科技城, so a second entry would take this point or a nudged copy of it, and a
+        nudge is the one repair this file refuses.
     type: "Intelligent Computing Centre"
     category: "State-Backed"
     hub: null
@@ -271,18 +270,17 @@ factories:
     narrative:
       significance: >-
         China Mobile's first regional node to open, and the larger of the two Wuhan sites
-        this file records as operating: 2,876 P against 武汉人工智能计算中心's 400 P, the
-        third Wuhan entry being the cancelled Guanggu build. 极目新闻
-        reported on 24 March 2026 that it is 中国移动全国首个落地运营的区域中心节点, the first
-        of China Mobile's regional centre nodes to land and operate. 人民网湖北频道
-        reported on 5 February 2026, in a piece by its own reporters 张沛 and 周恬 written
-        from inside the halls over the spring festival, that it is 华中地区规模最大、安全
-        等级最高的智算中枢 and that it runs a 7×24 duty roster, and 人民网湖北频道 reported
-        on 11 August 2026 that 8 machine halls and more than 700 racks run round the
-        clock. No investment figure has been published for this node and the entry carries
-        none: the ¥1.2 billion 长江日报 reported in April 2024 is for a second China Mobile
-        node at 车谷, not for this one, and putting it here would attach another site's
-        money to this entry.
+        this file records as operating: 2,876 P against 武汉人工智能计算中心's 400 P, the third Wuhan
+        entry being the cancelled Guanggu build. 极目新闻 reported on 24 March 2026 that it is
+        中国移动全国首个落地运营的区域中心节点, the first of China Mobile's regional centre nodes to land and
+        operate. 人民网湖北频道 reported on 5 February 2026, in a piece by its own reporters 张沛 and
+        周恬 written from inside the halls over the spring festival, that it is
+        华中地区规模最大、安全等级最高的智算中枢 and that it runs a 7×24 duty roster, and 人民网湖北频道 reported on 11
+        August 2026 that 8 machine halls and more than 700 racks run round the clock. No
+        investment figure has been published for this node and the entry carries none: the
+        ¥1.2 billion 长江日报 reported in April 2024 is for a second China Mobile node at 车谷,
+        not for this one, and putting it here would attach another site's money to this
+        entry.
       what_it_runs: >-
         人民网湖北频道 reported on 11 August 2026 that the centre's racked compute had
         reached 2,876 PFLOPS and that it is linked to 湖北移动's 27 data centres and 42
@@ -1322,19 +1320,19 @@ factories:
         Shenzhen is inside the Greater Bay Area hub's territory but outside its one
         designated cluster, which the approval letter places in Shaoguan.
       what_it_runs: >-
-        科技日报 reported that the device uses a 首创的国产智算超节点架构, a domestic
-        intelligent-computing supernode architecture it calls the first of its kind, and
-        that it supports domestic large-model training and research on a science-intelligence
-        network. It names no chip, so no accelerator is linked. 深圳特区报 reported in
-        August 2025 that it is the only large scientific device in Shenzhen on the national
-        list of major science and technology infrastructure for the 14th Five-Year Plan, and
-        that it was then still procuring equipment. 科技日报 reported separately on 8 July
-        2026 that the 鹏城云脑 超大规模国产智能算力系统及产业化工程 won a first prize in the
-        2025 national science and technology progress awards, with 鹏城实验室 as first
-        completing unit alongside Huawei, Peking University and Tsinghua University; that
-        award is for the programme that produced 鹏城云脑Ⅱ, and it is the only source read
-        here that attaches 鹏城实验室 to the 鹏城云脑 devices by name. The operator field
-        rests on that attribution: no source read names an operator for Ⅲ specifically.
+        科技日报 reported that the device uses a 首创的国产智算超节点架构, a domestic intelligent-computing
+        supernode architecture it calls the first of its kind, and that it supports domestic
+        large-model training and research on a science-intelligence network. It names no
+        chip, so no accelerator is linked. 深圳特区报 reported in August 2025 that it is the only
+        large scientific device in Shenzhen on the national list of major science and
+        technology infrastructure for the 14th Five-Year Plan, and that it was then still
+        procuring equipment. 科技日报 reported separately on 8 July 2026 that the
+        鹏城云脑超大规模国产智能算力系统及产业化工程 won a first prize in the 2025 national science and technology
+        progress awards, with 鹏城实验室 as first completing unit alongside Huawei, Peking
+        University and Tsinghua University; that award is for the programme that produced
+        鹏城云脑Ⅱ, and it is the only source read here that attaches 鹏城实验室 to the 鹏城云脑 devices
+        by name. The operator field rests on that attribution: no source read names an
+        operator for Ⅲ specifically.
     sources:
       - url: "https://www.stdaily.com/web/gdxw/2026-10/16/content_597583.html"
         title: "2026世界算力网大会在深圳举办（科技日报）"

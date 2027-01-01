@@ -145,4 +145,5 @@ datatable(
   extensions = "Responsive",
   options = list(pageLength = 10, dom = "t")
 )
+policy_caveats_html(on_energy)
 ```

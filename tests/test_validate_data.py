@@ -1,3 +1,4 @@
+import glob
 """Tests for the data validator.
 
 The validator keeps its errors and warnings in two module-level lists, so each
@@ -1574,3 +1575,65 @@ def test_an_unusable_config_stops_the_validator_rather_than_defaulting(tmp_path,
     assert path.exists() is (contents is not None)
     with pytest.raises(SystemExit):
         vd._read_map_geometry(path)
+
+
+def test_a_folded_block_may_not_wrap_between_two_chinese_characters(tmp_path):
+    """The bug: YAML joins a folded block's lines with a space, and Chinese has no
+    word spaces, so the wrap point silently enters the quotation."""
+    f = tmp_path / "policy.yml"
+    f.write_text(
+        "policy:\n"
+        "  - id: x\n"
+        "    narrative:\n"
+        "      caveats: >-\n"
+        "        Sources paraphrase it as 严禁借直连变相新增\n"
+        "        燃煤自备机组, which the official text does not say.\n",
+        encoding="utf-8")
+    vd.errors.clear()
+    vd.check_folded_cjk_wraps(str(f))
+    assert len(vd.errors) == 1
+    assert "wraps between two Chinese characters" in vd.errors[0]
+    assert "'增' / '燃'" in vd.errors[0]
+
+
+def test_a_literal_block_keeps_the_chinese_phrase_whole(tmp_path):
+    f = tmp_path / "policy.yml"
+    f.write_text(
+        "policy:\n"
+        "  - id: x\n"
+        "    narrative:\n"
+        "      caveats: |-\n"
+        "        Sources paraphrase it as 严禁借直连变相新增燃煤自备机组,\n"
+        "        which the official text does not say.\n",
+        encoding="utf-8")
+    vd.errors.clear()
+    vd.check_folded_cjk_wraps(str(f))
+    assert vd.errors == []
+
+
+def test_spaces_chinese_prose_really_uses_are_not_reported(tmp_path):
+    """Chinese has no word spaces, but bylines, paired issuing bodies and the
+    parallel clauses of a headline all use one. Nine such spaces are in this
+    repo's source titles and every one is correct, so the check reads wrap
+    points in the raw file rather than searching values for a space."""
+    f = tmp_path / "policy.yml"
+    f.write_text(
+        "policy:\n"
+        "  - id: x\n"
+        "    sources:\n"
+        "      - title: \"国家发展改革委 国家能源局关于有序推动绿电直连发展有关事项的通知\"\n"
+        "    narrative:\n"
+        "      caveats: >-\n"
+        "        The notice was reported by 人民网湖北频道，图/文 王政 and says\n"
+        "        nothing about nuclear power.\n",
+        encoding="utf-8")
+    vd.errors.clear()
+    vd.check_folded_cjk_wraps(str(f))
+    assert vd.errors == []
+
+
+def test_the_shipped_data_has_no_folded_chinese_wraps():
+    vd.errors.clear()
+    for path in sorted(glob.glob("data/*.yml")):
+        vd.check_folded_cjk_wraps(path)
+    assert vd.errors == []

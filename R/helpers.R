@@ -1926,7 +1926,11 @@ load_policy <- function(path = "data/policy.yml") {
       issuer_zh  = p$issuer_zh %||% NA_character_,
       issued     = as.Date(p$issued %||% NA),
       layers     = list(as.character(unlist(p$layers))),
-      summary    = field_value(p$summary) %||% NA_character_
+      summary    = field_value(p$summary) %||% NA_character_,
+      # What the instrument does not say, and what secondary sources say it says.
+      # Read here rather than left in the YAML because the corrections are the
+      # reason some of these entries exist at all.
+      caveats    = p$narrative$caveats %||% ""
     ), graded_columns(p, "summary"),
     tibble(summary_note = block_part(p$summary, "note")))
   })
@@ -2537,4 +2541,27 @@ factory_summary_cards <- function(totals, sets) {
               partial_investment_note(totals)),
        total_basis_html(sets$planned_investment_rmb_100m, "investment_rmb_100m", "investment"))
   cat(":::::\n")
+}
+
+# ---- What an instrument does not say ----
+# Several instruments in policy.yml are recorded because the secondary reading of
+# them is wrong, not because the instrument itself is surprising. That correction
+# is the entry's whole value, and it is useless sitting in the YAML: this renders
+# it under the policy table so a reader who arrives at the instrument meets the
+# correction at the same time as the summary.
+policy_caveats_html <- function(df) {
+  if (nrow(df) == 0) return(NULL)
+  has <- nzchar(trimws(df$caveats %||% ""))
+  if (!any(has)) return(NULL)
+  df <- df[has, ]
+  items <- vapply(seq_len(nrow(df)), function(i) {
+    paste0("<li><strong>", htmltools::htmlEscape(df$name_en[i]), "</strong> ",
+           "(", htmltools::htmlEscape(or_dash(df$instrument[i])), "): ",
+           htmltools::htmlEscape(df$caveats[i]), "</li>")
+  }, character(1))
+  htmltools::HTML(paste0(
+    "<div class=\"callout callout-note\"><div class=\"callout-body\">",
+    "<p><strong>What these instruments do not say.</strong> Read against the ",
+    "official text, not a paraphrase of it.</p><ul>",
+    paste(items, collapse = ""), "</ul></div></div>"))
 }
