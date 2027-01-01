@@ -81,6 +81,7 @@ AI News reported in April 2025 that sources said the chip "performs comparably t
 ## Models Trained on This Part
 
 - Xingchen AGI Lab says: [Xing4.1-Preview](../models/xing4-1-preview.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+- Xingchen AGI Lab says: [Xing4.1-Flash](../models/xing4-1-flash.html) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Sources
 

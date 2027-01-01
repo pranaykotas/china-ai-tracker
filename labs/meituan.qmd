@@ -1,6 +1,6 @@
 ---
 title: "Meituan LongCat · 美团"
-subtitle: "Tech-Giant Programme | 1 release tracked"
+subtitle: "Tech-Giant Programme | 2 releases tracked"
 description: "The food-delivery company became a frontier model developer, and then made the largest domestic-silicon claim in this file while declining to say whose sil…"
 format:
   html:
@@ -37,7 +37,7 @@ The food-delivery company became a frontier model developer, and then made the l
 
 ## What It Builds
 
-The LongCat series, from the 560-billion-parameter LongCat-Flash to the 1.6-trillion-parameter LongCat-2.0, released with downloadable weights.
+The LongCat series, from the 560-billion-parameter LongCat-Flash to the 1.6-trillion-parameter LongCat-2.0 and the natively multimodal LongCat-2.5 at the same stated total, released with downloadable weights.
 
 ## Money
 
@@ -55,6 +55,8 @@ Reuters reported: Meituan says LongCat-2.0 was trained from scratch and is serve
 ## Releases Tracked Here
 
 - [LongCat-2.0](../models/longcat-2-0.html), 30 Jun 2026
+    - Trained on: Not disclosed
+- [LongCat-2.5](../models/longcat-2-5.html), 04 Nov 2026
     - Trained on: Not disclosed
 
 ## Sources

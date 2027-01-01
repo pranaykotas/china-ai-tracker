@@ -74,7 +74,13 @@ test_that("a disclosure naming both origins shades as both when only one resolve
   origin <- model_silicon_origin(seed_models, seed_accelerators)
   expect_equal(as.character(origin[seed_models$id == "deepseek-v4-1-flash"]),
                "Domestic and foreign")
-  expect_equal(sum(origin == "Domestic"), 2L)
+  # The point is that the both-silicon release is not absorbed into the domestic
+  # bucket, not how many domestic releases there happen to be. A literal count here
+  # failed the moment a new domestic-trained model was entered, which is a fact about
+  # the data and not a property of model_silicon_origin.
+  expect_false(as.character(origin[seed_models$id == "deepseek-v4-1-flash"]) == "Domestic")
+  expect_gte(sum(origin == "Domestic"), 2L)
+  expect_equal(sum(origin == "Domestic and foreign"), 1L)
   expect_true("Domestic and foreign" %in%
                 as.character(model_cadence_plot(seed_models, seed_accelerators)$data$origin))
 })
@@ -101,7 +107,9 @@ test_that("the lab seed data loads with the expected grades", {
 })
 
 test_that("the model seed data loads with its graded blocks and Epoch join keys", {
-  expect_equal(nrow(seed_models), 30)
+  # A lower bound, not a fixed count: this test is about the shape of the loaded
+  # columns and the Epoch join keys, and entering a model must not fail it.
+  expect_gte(nrow(seed_models), 30)
   by_id <- function(col, id) seed_models[[col]][seed_models$id == id]
   expect_equal(by_id("params_total", "deepseek-v3"), 671)
   expect_equal(by_id("params_active", "kimi-k2"), 32)

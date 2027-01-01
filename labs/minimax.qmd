@@ -1,6 +1,6 @@
 ---
 title: "MiniMax · 稀宇科技"
-subtitle: "Independent Lab | 1 release tracked"
+subtitle: "Independent Lab | 2 releases tracked"
 description: "MiniMax attributes the benchmark figures on its model card to outside leaderboards and datasets rather than to its own harness, which is rarer in this file…"
 format:
   html:
@@ -37,7 +37,7 @@ MiniMax attributes the benchmark figures on its model card to outside leaderboar
 
 ## What It Builds
 
-The MiniMax M series of mixture-of-experts models, most recently the natively multimodal MiniMax-M3.
+The MiniMax M series of mixture-of-experts models, most recently the natively multimodal MiniMax-M3.1-Flash.
 
 ## Money
 
@@ -53,6 +53,8 @@ This lab has disclosed nothing about the silicon it trains on that this tracker 
 ## Releases Tracked Here
 
 - [MiniMax-M3](../models/minimax-m3.html), 01 Jun 2026
+    - Trained on: Not disclosed
+- [MiniMax-M3.1-Flash](../models/minimax-m3-1-flash.html), 17 Oct 2026
     - Trained on: Not disclosed
 
 ## Sources

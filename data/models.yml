@@ -2911,3 +2911,290 @@ models:
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
         date: "2027-01-01"
+
+  - id: minimax-m3-1-flash
+    name_en: "MiniMax-M3.1-Flash"
+    developer_id: minimax
+    release_date:
+      value: "2026-10-17"
+      evidence_grade: "operator"
+      claimant: "Hugging Face"
+      note: >-
+        The card states no release date. The Hugging Face API gives the repository a
+        createdAt of 2026-10-17T06:37:50Z, so the date recorded here is when the weights
+        were published rather than when MiniMax announced anything. Epoch AI's dataset,
+        downloaded in full on 2 January 2027, carries a row for MiniMax-M3 and none for
+        this release.
+    weights:
+      value: "Open"
+      licence: "Other"
+      evidence_grade: "operator"
+      claimant: "MiniMax"
+      note: >-
+        The Hugging Face metadata declares the licence as "other" rather than naming a
+        standard one, so no licence name is recorded here.
+    params_total:
+      value: 428
+      evidence_grade: "operator"
+      claimant: "MiniMax"
+      note: >-
+        The card says "Approximately 428B total; 23B activated per token". The
+        approximation is MiniMax's and is kept.
+    params_active:
+      value: 23
+      evidence_grade: "operator"
+      claimant: "MiniMax"
+    architecture: "MoE"
+    modality: "Vision-Language"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The card names no training hardware. What it does describe is a serving
+        optimisation rather than a cluster: the routed MoE experts and the attention
+        paths are quantised during training, which the card says reduces the memory
+        footprint. No part, maker or chip count appears, so this list is empty.
+    epoch_model_name: null
+    sources:
+      - url: "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
+        title: "MiniMaxAI/MiniMax-M3.1-Flash · Hugging Face"
+        date: "2026-10-17"
+    narrative:
+      significance: >-
+        A natively multimodal model taking text, image and video with a context window
+        the card puts at up to 1,000,000 tokens, aimed at coding, agentic workflows,
+        computer use and cybersecurity. The benchmark setup notes are unusually candid
+        about their own conditions, naming the harness and context length used for each
+        run and recording that two inconsistent tasks in NL2Repo-Bench were corrected
+        before scoring.
+
+  - id: xing4-1-flash
+    name_en: "Xing4.1-Flash"
+    developer_id: xingchen-agi-lab
+    release_date:
+      value: "2026-12-30"
+      evidence_grade: "operator"
+      claimant: "Hugging Face"
+      note: >-
+        The Hugging Face API gives the repository a createdAt of 2026-12-30T07:27:12Z and
+        the card itself carries the dates 2026-12-30 and 2026-12-31. The date recorded is
+        when the weights were published. Epoch AI's dataset, downloaded in full on 2
+        January 2027, carries no row for any Xing 4 release.
+    weights:
+      value: "Open"
+      licence: "Apache-2.0"
+      evidence_grade: "operator"
+      claimant: "Xingchen AGI Lab"
+    params_total:
+      value: 285
+      evidence_grade: "operator"
+      claimant: "Xingchen AGI Lab"
+      note: >-
+        The card states "285B total parameters / 17B activated parameters per token" and
+        repeats the total when estimating that BF16 weights alone need about 570 GB.
+    params_active:
+      value: 17
+      evidence_grade: "operator"
+      claimant: "Xingchen AGI Lab"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value:
+        - ascend-910c
+      evidence_grade: "operator"
+      claimant: "Xingchen AGI Lab"
+      note: >-
+        One of the few entries in this file where a developer names both the part and the
+        count. The card's summary line reads "8,192 Ascend 910C chips + MindSpore
+        training framework", and the body repeats it as training "on 8,192 Ascend 910C
+        chips with the domestic training framework MindSpore". The card goes further than
+        most and claims the architecture was co-designed for the part rather than merely
+        run on it.
+    epoch_model_name: null
+    sources:
+      - url: "https://huggingface.co/XingChen-AGI/Xing4.1-Flash"
+        title: "XingChen-AGI/Xing4.1-Flash · Hugging Face"
+        date: "2026-12-30"
+    narrative:
+      significance: >-
+        The second China Telecom release in this file to name Ascend 910C and a chip
+        count, and the same 8,192-card cluster its Xing4.1-Preview sibling reports. A
+        sparse mixture-of-experts model combining multi-head latent attention with what
+        the card calls DSA dynamic sparse attention and IndexShare cross-layer index
+        sharing, for a native one-million-token context, built for agentic coding and
+        long-horizon agent tasks.
+
+  - id: longcat-2-5
+    name_en: "LongCat-2.5"
+    developer_id: meituan
+    release_date:
+      value: "2026-11-04"
+      evidence_grade: "operator"
+      claimant: "Hugging Face"
+      note: >-
+        The card states no release date. The Hugging Face API gives the repository a
+        createdAt of 2026-11-04T11:48:50Z, so the date recorded here is when the weights
+        were published. Epoch AI's dataset, downloaded in full on 2 January 2027, carries
+        rows for LongCat-2.0 and LongCat-Flash and none for this release.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "Meituan"
+    params_total:
+      value: 1600
+      evidence_grade: "operator"
+      claimant: "Meituan"
+      note: >-
+        The card says "1.6 trillion total parameters", the same total Meituan states for
+        LongCat-2.0. Whether the two releases share a backbone is not something either
+        card says.
+    params_active:
+      value: 48
+      evidence_grade: "operator"
+      claimant: "Meituan"
+      note: >-
+        The card says "approximately 48 billion activated per token". The approximation
+        is Meituan's and is kept.
+    architecture: "MoE"
+    modality: "Vision-Language"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The card names no part and no maker. Its training section describes
+        supernode-aware parallelism, sharding and communication-computation overlap, and
+        claims 86 per cent higher per-device throughput, but attaches none of that to a
+        named chip. Meituan's claim for LongCat-2.0, that it was trained on more than
+        50,000 AI ASICs without naming the maker, is not repeated here and is not carried
+        over: this list is empty because this card is silent, not because the earlier
+        claim was withdrawn.
+    epoch_model_name: null
+    sources:
+      - url: "https://huggingface.co/meituan-longcat/LongCat-2.5"
+        title: "meituan-longcat/LongCat-2.5 · Hugging Face"
+        date: "2026-11-04"
+    narrative:
+      significance: >-
+        Meituan's second trillion-parameter release in five months, and now natively
+        multimodal where LongCat-2.0 was text. It is the equal-largest model in this file
+        by stated total parameters, tied with its own predecessor.
+
+  - id: minicpm5-15b-a2-5b
+    name_en: "MiniCPM5-15B-A2.5B"
+    developer_id: modelbest
+    release_date:
+      value: "2026-11-18"
+      evidence_grade: "operator"
+      claimant: "Hugging Face"
+      note: >-
+        The card states no release date of its own. The Hugging Face API gives the
+        repository a createdAt of 2026-11-18T12:49:58Z. The MiniCPM GitHub README heads a
+        changelog line 2026.12.03 announcing the release, which is two weeks later than
+        the repository; the earlier date is recorded as when the weights appeared. Epoch
+        AI's dataset, downloaded in full on 2 January 2027, carries a row for
+        MiniCPM-4-8B and none for the MiniCPM5 series.
+    weights:
+      value: "Open"
+      licence: "Apache-2.0"
+      evidence_grade: "operator"
+      claimant: "ModelBest"
+    params_total:
+      value: 15
+      evidence_grade: "operator"
+      claimant: "ModelBest"
+      note: >-
+        Stated in the model's own name rather than in a specification line: 15B total
+        with 2.5B activated, which the card describes as a sparse mixture of experts for
+        on-device agents.
+    params_active:
+      value: 2.5
+      evidence_grade: "operator"
+      claimant: "ModelBest"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The card names no training hardware. Its hardware figures are all about inference
+        on consumer devices rather than training: it claims a decoding speed of 52 tokens
+        a second on an iPhone 18 Pro Max with no memory constraints.
+    epoch_model_name: null
+    sources:
+      - url: "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+        title: "openbmb/MiniCPM5-15B-A2.5B · Hugging Face"
+        date: "2026-11-18"
+      - url: "https://github.com/OpenBMB/MiniCPM"
+        title: "OpenBMB/MiniCPM GitHub README changelog"
+        date: "2026-12-03"
+    narrative:
+      significance: >-
+        The most downloaded release in this file at the time of entry, with the Hugging
+        Face API reporting over 230,000 downloads, and a reminder that the small end of
+        this market is not the quiet end. ModelBest sits at the opposite pole from the
+        trillion-parameter labs and this model is built to run on a phone.
+        Its headline claim carries no benchmark row here because it has no score:
+        the card calls it "The top-performing LLM under 20B" and says it outperforms
+        Qwen3.6-35B-A3B in overall capability with less than half the total parameters.
+        That is a comparison against an aggregate the developer has defined itself, with
+        no single number attached, so it is recorded as the claim it is rather than as a
+        benchmark result.
+
+  - id: minicpm-o-5-5
+    name_en: "MiniCPM-o 5.5"
+    developer_id: modelbest
+    release_date:
+      value: "2026-12-28"
+      evidence_grade: "operator"
+      claimant: "Hugging Face"
+      note: >-
+        The card states no release date. The Hugging Face API gives the repository a
+        createdAt of 2026-12-28T07:14:29Z. Epoch AI's dataset, downloaded in full on 2
+        January 2027, carries rows for MiniCPM-4-8B, MiniCPM3.0 and MiniCPM-V 2.6, and
+        none for this release.
+    weights:
+      value: "Open"
+      licence: "Apache-2.0"
+      evidence_grade: "operator"
+      claimant: "ModelBest"
+    params_total:
+      value: 35
+      evidence_grade: "operator"
+      claimant: "ModelBest"
+      note: >-
+        The card describes a "35B-A3B MoE" architecture, which is 35 billion total with
+        3 billion activated per token.
+    params_active:
+      value: 3
+      evidence_grade: "operator"
+      claimant: "ModelBest"
+    architecture: "MoE"
+    modality: "Omni-modal"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The card names no training hardware. Its engineering claims concern inference on
+        end devices, including a scheduler it calls Lookahead Expert Scheduling 2.0 that
+        extends cross-layer lookahead from decoding into the prefill stage.
+    epoch_model_name: null
+    benchmark_claims:
+      - benchmark: "Omni-StreamingEval"
+        score: 76.6
+        evidence_grade: "operator"
+        claimant: "ModelBest"
+        note: >-
+          Run and published by the developer. The card presents it alongside a claim to
+          be state of the art among omni-modal models under 100 billion parameters, a
+          bound the developer has chosen itself.
+    sources:
+      - url: "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+        title: "openbmb/MiniCPM-o-5_5 · Hugging Face"
+        date: "2026-12-28"
+    narrative:
+      significance: >-
+        ModelBest's claim here is a first rather than a size: the card calls it "the
+        world's first native full-duplex omni-modal agent model", meaning it is built to
+        listen and speak at the same time rather than taking turns. That is the
+        developer's framing and nobody independent has tested the priority claim.

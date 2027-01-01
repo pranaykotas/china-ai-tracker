@@ -487,7 +487,8 @@ labs:
         omission means no page here can show which accelerator carried it.
       what_it_builds: >-
         The LongCat series, from the 560-billion-parameter LongCat-Flash to the
-        1.6-trillion-parameter LongCat-2.0, released with downloadable weights.
+        1.6-trillion-parameter LongCat-2.0 and the natively multimodal LongCat-2.5 at the
+        same stated total, released with downloadable weights.
     sources:
       - url: "https://huggingface.co/meituan-longcat/LongCat-2.0"
         title: "meituan-longcat/LongCat-2.0 · Hugging Face"
@@ -725,7 +726,7 @@ labs:
         file.
       what_it_builds: >-
         The MiniMax M series of mixture-of-experts models, most recently the natively
-        multimodal MiniMax-M3.
+        multimodal MiniMax-M3.1-Flash.
     sources:
       - url: "https://huggingface.co/MiniMaxAI/MiniMax-M3"
         title: "MiniMaxAI/MiniMax-M3 · Hugging Face"
