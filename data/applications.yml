@@ -669,3 +669,393 @@ applications:
       - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0911/2026091100554.pdf"
         title: "China Telecom Corporation Limited 2026 Interim Report"
         date: "2026-09-11"
+
+  - id: iflytek-adaptive-teaching
+    name_en: "Regional adaptive teaching programmes"
+    name_zh: "区域因材施教解决方案"
+    name_pinyin: "Qūyù Yīncáishījiào Jiějué Fāng'àn"
+    sector: "Education"
+    deployed_by_en: "Municipal and county education authorities, and the schools under them"
+    deployed_by_zh: "市区（县）教育主管部门及所属学校"
+    supplier_en: "iFlytek (002230.SZ)"
+    supplier_zh: "科大讯飞股份有限公司"
+    claimed_effect:
+      value: >-
+        Normalised service in more than 100 city districts and counties, and
+        participation in building 13 of the 20 national smart-education
+        demonstration zones, a 65 per cent share. The company's own tracking data
+        puts courseware preparation about 60 per cent faster, the teacher marking
+        burden down by more than 90 per cent, single-class single-subject learning
+        analysis cut from half an hour to under a minute, and students' mastery of
+        previously wrong questions up by more than 20 per cent
+      as_of: "2025-12-31"
+      evidence_grade: "filing"
+      note: >-
+        Two different clocks run in this entry and the report does not align them.
+        The segment revenue is for the year to 31 December 2025. The coverage
+        sentence is dated 截至目前, as of now, in a document published on 28 April
+        2026, so the "more than 100 districts and counties" is a figure of that
+        later date and cannot be differenced against any year-end.
+        The four effect figures are the weakest part. The report introduces them
+        with 数据跟踪显示, tracking data shows, and names no study, no sample, no
+        comparison group and no period. They are the company's telemetry of its own
+        product described in a sentence, not a measured result, and a marking burden
+        "down more than 90 per cent" is a claim about work the software took over
+        rather than about anything that happened to a student. The fifth figure,
+        mastery of wrong questions up more than 20 per cent, is the only one that
+        points at learning, and it is the one with no baseline at all.
+        Two growth rates in the same section belong to sales and not to outcomes:
+        education large-screen sales up 84 per cent year on year, and the private
+        school business up about 350 per cent for the year.
+        Coverage counts elsewhere in the report are stated on different bases and
+        should not be combined with these: products are described as applied across
+        all 33 provincial-level administrative units and in Japan and Singapore.
+      checkable_by: >-
+        Partly settleable from outside, unusually for this register. The
+        demonstration zones are a government designation: the Ministry of Education
+        designated the 20 national smart-education demonstration zones and publishes
+        which they are, so "13 of 20" is checkable by anyone against that list,
+        though which of the 13 iFlytek led and which it merely joined is not, because
+        the report's own verb is 参与建设, participated in building.
+        Nothing else here is. The 100-plus districts rest on contracts held by the
+        company and its municipal customers. The four effect figures rest on the
+        company's telemetry, which no outside party receives, and an education
+        authority that wanted to test them would need the classroom records of its
+        own schools before and after installation, which nobody has published for
+        any district.
+    last_verified: "2027-01-01"
+    narrative:
+      significance: >-
+        The largest Chinese AI deployment in this register by money: the smart
+        education segment booked 8,967,359,795.13 yuan in 2025, 33.08 per cent of
+        iFlytek's revenue and up 24.04 per cent on the 7,229,265,407.18 yuan of 2024.
+        It is the company's biggest segment, ahead of the open platform, smart
+        hardware, digital government, smart cars and smart healthcare.
+        Note the corporate relationship before reading this beside the healthcare
+        entry in this register. That entry belongs to iFlytek Healthcare
+        (讯飞医疗科技股份有限公司), separately listed in Hong Kong; this one belongs to
+        the Shenzhen-listed parent, iFlytek (科大讯飞股份有限公司, 002230.SZ). They are
+        different filings by different issuers and neither figure is inside the other.
+      what_it_does: >-
+        Three customer types, and the report is explicit that they are sold
+        differently. To local education authorities (the G end), region-wide systems
+        covering administration, teaching research, classroom teaching and diagnosis
+        of what a cohort has understood. To schools (the B end), smart blackboards,
+        smart classrooms, precision teaching built on assessment data, English
+        listening and speaking, digital homework. To parents buying directly (the C
+        end), AI learning devices and personalised exercise books.
+        The thing iFlytek calls 因材施教, teaching according to aptitude, is the
+        region-wide version: an intelligent teaching assistant that marks work and
+        prepares lessons, and a learner profile built from what each student gets
+        wrong. The report's stated aim for it is 减负增效, reducing burden while
+        raising efficiency, and every effect figure it publishes measures the burden
+        half rather than the learning half.
+    sources:
+      - url: "https://pdf.dfcfw.com/pdf/H2_AN202604281821687442_1.pdf"
+        title: "iFlytek Co., Ltd. 2025 Annual Report (科大讯飞股份有限公司 2025年年度报告)"
+        date: "2026-04-28"
+
+  - id: sgcc-uav-line-inspection
+    name_en: "Defect recognition on transmission-line drone imagery"
+    name_zh: "输电线路无人机巡检图像智能识别"
+    name_pinyin: "Shūdiàn Xiànlù Wúrénjī Xúnjiǎn Túxiàng Zhìnéng Shíbié"
+    sector: "Energy"
+    deployed_by_en: "State Grid Corporation of China, at 27 of its provincial power companies"
+    deployed_by_zh: "国家电网有限公司所属27家省级电力公司"
+    supplier_en: "State Grid (in-house, on its Guangming electric power large model platform)"
+    supplier_zh: "国家电网（自研，依托光明电力大模型平台）"
+    claimed_effect:
+      value: >-
+        Running at scale in 27 of State Grid's provincial power companies,
+        recognising more than 100 million drone inspection images a year on average,
+        with a discovery rate above 90 per cent for some key defect types and the
+        discovery rate for severe and critical defects improved by three to five
+        times, against a defect sample library of 1.35 million images covering 45
+        classes of key transmission-line defect
+      as_of: "2025-12-17"
+      evidence_grade: "operator"
+      claimant: "亮报"
+      note: >-
+        Read the verbs. The national figure is 发现率, a discovery rate, not 准确率,
+        an accuracy rate, and the two answer different questions: how many of the
+        defects out there the system finds, against how often what it flags is really
+        a defect. The page gives no false-positive rate anywhere, and a system that
+        flagged everything would score a perfect discovery rate.
+        "Three to five times" carries no baseline. The text does not say three to five
+        times what, and manual inspection of the same lines is the only plausible
+        comparison but is never stated as one.
+        "Some key defect types" is doing real work in the 90 per cent: the claim is
+        scoped to an unnamed subset of the 45 classes, not to all of them.
+        Two further sets of figures on the same page are provincial and are not the
+        national system, so they are recorded here but never added to it. State Grid
+        Jiangsu reports an overall defect recognition rate steady at 85 per cent,
+        accuracy above 89 per cent on small fittings, detection more than five times
+        faster, more than 100,000 km of line inspected a year and a cumulative saving
+        of over 10 million yuan in manual assessment cost. At the 500 kV Lanting
+        substation in Shaoxing, Zhejiang, a combined drone, quadruped robot and fixed
+        camera system is credited with integrated inspection efficiency up about 60
+        per cent and a defect recognition rate of 95 per cent, against a manual
+        baseline the page does give for once: two people and more than four hours per
+        substation. That last figure is a substation, not a line, and belongs to a
+        different system.
+        On the claimant: 亮报 is State Grid's own newspaper, which is why this is
+        graded as the operator speaking about itself rather than as press. The page
+        was read on the site of a power industry conference organiser, which
+        republished it; the spread it reproduces is dated 17 December 2025.
+      checkable_by: >-
+        Nobody outside, on what has been published. State Grid is not listed and
+        files no prospectus, the images and the defect library are its own, and the
+        27 provincial companies report to it rather than to a regulator that
+        publishes this. The nearest thing to an external check is indirect and does
+        not test the percentages: the National Energy Administration publishes grid
+        reliability statistics, so a sustained fall in transmission-line fault rates
+        across the 27 provinces would be consistent with the claim, and would equally
+        be consistent with a dozen other things State Grid did in the same years.
+    last_verified: "2027-01-01"
+    narrative:
+      significance: >-
+        The largest deployment in this register by unit count, and the one furthest
+        from a large language model. More than 100 million images a year is computer
+        vision at a scale no other entry here approaches, and it predates the
+        generative wave: the defect library and the recognition algorithm are
+        ordinary supervised learning, and the Guangming large model arrives on top of
+        that rather than in place of it.
+        It also sits at a boundary this tracker draws deliberately. The energy layer
+        of this site records power generation for AI. This is the reverse, AI for
+        power, which is why it is an application and not a hub node.
+      what_it_does: >-
+        Drones fly the transmission lines and photograph the towers, fittings and
+        conductors. The system reads those images and flags defects automatically,
+        across 45 classes, where the work was previously done by people walking the
+        line or reading the photographs afterwards.
+        The case State Grid makes for it is not mainly accuracy but terrain: the lines
+        cross high-altitude mountains and country where manual inspection is slow,
+        costly and dangerous. Hubei is the example the page develops, with 18,900 km
+        of ultra-high and extra-high voltage line, and wind and ice damage on top.
+        Above the recognition algorithm sits the Guangming electric power large model
+        (光明电力大模型), which State Grid says is deployed across the whole network.
+        The page attaches no figure to the model itself. The numbers near it belong to
+        systems built on it: an ultra-high-voltage converter transformer assessment
+        system at the ±800 kV Guanggu converter station in Shandong, which the page
+        says cuts health assessment of 24 converter transformers from seven days to
+        minutes across 8 categories of monitoring data and 154 measurement points.
+    sources:
+      - url: "https://www.cpem.cn/list/3/17946.html"
+        title: "国家电网“人工智能+”应用场景上新 (来源：亮报, 2025年12月17日《亮报》4~5版)"
+        date: "2026-01-26"
+
+  - id: dji-agriculture-operating-area
+    name_en: "Agricultural drone spraying and field operations"
+    name_zh: "大疆农业无人机作业"
+    name_pinyin: "Dàjiāng Nóngyè Wúrénjī Zuòyè"
+    sector: "Agriculture"
+    deployed_by_en: "Crop protection operators, service teams and farms across China"
+    deployed_by_zh: "全国植保作业者、服务队与农场"
+    supplier_en: "DJI Agriculture"
+    supplier_zh: "大疆农业"
+    claimed_effect:
+      value: >-
+        440,000 annually active machines as of October 2026, and single-year
+        operating volume in 2026 passing 4.2 billion mu-times (亩次), up 30 per cent
+        on the same period a year earlier
+      as_of: "2026-10-28"
+      evidence_grade: "operator"
+      claimant: "DJI Agriculture"
+      note: >-
+        The unit is the thing to get right, and it is not an area. A 亩次, mu-time, is
+        one mu treated once, so a field sprayed four times in a season counts four
+        times. 4.2 billion mu-times is therefore not 4.2 billion mu of farmland, and
+        China has roughly 1.9 billion mu of arable land in total. Nothing published
+        says how many passes the average field receives, so the figure cannot be
+        converted into an area covered, and any reading of it as a share of China's
+        farmland is wrong.
+        "Annually active" is DJI's own category and it is not a fleet size. It counts
+        machines that flew at least once in the year, by DJI's telemetry, on a
+        threshold the company has not published.
+        This is a trade-show announcement, which is the weakest kind of operator
+        claim: no filing stands behind it, DJI is unlisted and files none, and the
+        figures were stated from a stand rather than audited.
+        Separate cumulative claims circulating from the same event are not carried
+        here. A global cumulative sales figure of more than 700,000 units appears in
+        secondary write-ups and was not in the wire copy read for this entry.
+      checkable_by: >-
+        Nobody outside, and the telemetry is the reason. Both figures are computed by
+        DJI from machines reporting to DJI, and there is no registry of agricultural
+        drone flights in China that an outsider could count against. The Ministry of
+        Agriculture and Rural Affairs publishes agricultural mechanisation rates,
+        which would move with large-scale adoption but are not a count of DJI
+        machines and include every other kind of equipment. The Civil Aviation
+        Administration of China registers drone operators and airframes, which would
+        bound the fleet but says nothing about how much work each one did.
+    last_verified: "2027-01-01"
+    narrative:
+      significance: >-
+        The widest deployment in this register and the one with the least to show for
+        itself on paper. 440,000 machines is two orders of magnitude more endpoints
+        than any other entry here, and it rests on a single wire paragraph.
+        It is also the clearest case in this register of autonomy without a language
+        model. The flying, the terrain following and the spray control are perception
+        and control problems solved before the generative wave, deployed at national
+        scale while the entries above it were still pilots.
+      what_it_does: >-
+        Agricultural drones fly fields on planned routes and spray, spread and carry.
+        The machine holds a height above a crop canopy that is not flat, avoids
+        obstacles and meters its own output, so one operator supervises the flight
+        rather than walking the field with a backpack sprayer.
+        The 2026 show exhibits were the T100S, T70S and T55 agricultural drones and
+        the FC200 transport drone, and DJI's stated range of work now runs past crop
+        protection into feeding and lifting.
+        The training number is the one worth noticing beside the fleet, because the
+        constraint on this deployment is licensed pilots rather than airframes: DJI
+        says it trained and certified 230,000 people during the year through more
+        than 1,400 training centres nationwide. That figure is given variously as
+        人次 (person-times) and as 人 (people) in the same copy, so it is recorded here
+        as the company's own and not treated as a headcount.
+    sources:
+      - url: "http://news.10jqka.com.cn/20261028/c681204594.shtml"
+        title: "大疆农业：年活跃设备达44万台 (人民财讯10月28日电, 来源：证券时报网)"
+        date: "2026-10-28"
+      - url: "https://24h.jrj.com.cn/2026/10/28202858916289.shtml"
+        title: "大疆农业：年活跃设备达44万台 (金融界7*24小时)"
+        date: "2026-10-28"
+
+  - id: meituan-drone-delivery
+    name_en: "Urban low-altitude drone delivery"
+    name_zh: "美团无人机低空配送"
+    name_pinyin: "Měituán Wúrénjī Dīkōng Pèisòng"
+    sector: "Retail and logistics"
+    deployed_by_en: "Meituan (3690.HK)"
+    deployed_by_zh: "美团"
+    supplier_en: "Meituan (in-house drone programme)"
+    supplier_zh: "美团（自研无人机）"
+    claimed_effect:
+      value: >-
+        70 routes operating in cities including Shenzhen and Shanghai by the end of
+        2025, completing more than 780,000 orders
+      as_of: "2025-12-31"
+      evidence_grade: "filing"
+      note: >-
+        Both figures are cumulative since the service began in 2017, not annual, so
+        they are a total for eight years of operation and average under 100,000
+        orders a year. Against Meituan's own order volume across the group this is
+        a rounding error, and the annual report does not place it beside that total.
+        The social-value claims in the same section carry no numbers at all. The
+        report says average fulfilment time in some scenarios is reduced to the
+        "minute level", without saying which scenarios or against what, and claims
+        reduced courier workload, less ground traffic and lower carbon emissions
+        without quantifying any of the three.
+        A later and larger figure exists and is not used for the claim above, because
+        it is not in a filing: press reporting in July 2026 put cumulative orders past
+        one million by the end of June 2026, with more than 810,000 of those being
+        medical test samples and drugs. On that reading the medical share is the
+        majority of the lifetime total, which the annual report does not say. Reports
+        of around 1.3 million commercial orders for 2026 as a whole circulated at the
+        end of the year; the FY2026 annual report was not yet published when this
+        entry was written and would be the place to settle it.
+      checkable_by: >-
+        Partly, and by an aviation regulator rather than a market one. The Civil
+        Aviation Administration of China issued the operating certificate this
+        service runs under and licenses the routes, so the route count is in
+        principle checkable against what the CAAC has approved. The order count is
+        not: it is Meituan's own operational data, and the company reports no drone
+        segment, so no auditor signs off on that number separately from group
+        revenue it is too small to move.
+    last_verified: "2027-01-01"
+    narrative:
+      significance: >-
+        The entry where the regulator did more than the technology. In April 2025 the
+        fourth-generation drone received what Meituan describes as China's first
+        nationwide low-altitude logistics operating certificate from the Civil
+        Aviation Administration of China, and that approval, rather than any
+        capability gain, is what distinguishes this deployment from the pilots that
+        preceded it.
+        It is also the clearest case in this register of a deployment that is real,
+        certified, audited and small. Eight years and 780,000 orders is a working
+        service and a marginal one, and keeping both halves of that in view is the
+        point of recording it.
+      what_it_does: >-
+        Drones fly fixed routes between automated ground stations, carrying food and
+        parcels over dense city terrain that ground couriers cross slowly. Meituan
+        positions them as a layer above its existing delivery network rather than a
+        replacement for it, calling the combination ground-air synergy.
+        The fourth-generation M-Drone 4L, launched in December 2025, is quad-axis and
+        eight-propeller with redundancy in all key systems, carries a ten-sensor
+        omnidirectional perception suite with custom solid-state LiDAR fused with
+        vision and satellite navigation, and ships with a millisecond-response
+        automatic parachute. The report says it operates in heavy rain, moderate snow,
+        at high altitude and at night. The visual navigation system behind it won a
+        navigation paper award at ICRA 2022.
+    sources:
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400179.pdf"
+        title: "Meituan 2025 Annual Report"
+        date: "2026-04-24"
+
+  - id: kuaishou-kling-video
+    name_en: "Kling AI video generation"
+    name_zh: "可灵AI"
+    name_pinyin: "Kělíng AI"
+    sector: "Content and media"
+    deployed_by_en: "Kuaishou Technology (01024.HK), selling to creators and businesses"
+    deployed_by_zh: "快手科技"
+    supplier_en: "Kuaishou (in-house)"
+    supplier_zh: "快手（自研）"
+    claimed_effect:
+      value: >-
+        Revenue of over 850 million yuan in the second quarter of 2026, growth of
+        more than 200.0 per cent year on year, and revenue up nearly 250.0 per cent
+        year on year across the first half of 2026
+      as_of: "2026-06-30"
+      evidence_grade: "filing"
+      note: >-
+        This is the one entry in this register whose effect is money rather than work
+        done, and the limitation is worth stating plainly: revenue measures what
+        buyers paid, not what the tool did to their output. No figure here says how
+        many videos were made, by whom, or whether anything shipped.
+        The absolute number is given for the quarter only. For the first half the
+        report gives a growth rate and no absolute figure, so the half-year total
+        cannot be read off it, and the two percentages are not comparable to each
+        other because they cover different periods.
+        "Over 850 million" and "nearly 250.0 per cent" are the report's own hedges and
+        are kept.
+        Kling sits inside the "other services" revenue line together with e-commerce
+        and is not a reported segment, so it has no separately audited revenue,
+        cost or margin. The interim report read for this entry gives no user count,
+        no paying-subscriber count and no enterprise-customer count, and no annualised
+        run rate.
+      checkable_by: >-
+        An auditor, but only of the line above it. Kuaishou's accounts are audited and
+        filed with the Hong Kong exchange, so the "other services" revenue they sit
+        inside is checkable; the Kling figure itself is a company statement carved out
+        of that line in narrative text, and no outside party can separate it.
+        Whether any of this displaced production work is not checkable by anybody,
+        because the spending sits in the budgets of the agencies and studios that
+        bought it and none of them publishes it.
+    last_verified: "2027-01-01"
+    narrative:
+      significance: >-
+        The commercial counter-example in this register. Every other entry here is a
+        cost the deployer absorbed in the hope of saving more later; this one is
+        revenue a supplier booked, and Kuaishou's management calls it the company's
+        second growth curve.
+        It also shows what the money is not doing. Group revenue rose 1.4 per cent
+        year on year in the quarter to 35.5 billion yuan while Kling tripled, and
+        third-quarter research and development spending rose 41.9 per cent to 5.2
+        billion yuan, which the company attributed primarily to increased investment
+        in Kling. A business growing at 200 per cent inside a group growing at 1.4 per
+        cent is still too small to move the group, and is consuming the research
+        budget to get there.
+      what_it_does: >-
+        Text-to-video and image-to-video generation, sold to creators and businesses
+        rather than given away. The Kling 3.0 series added native 4K output, which the
+        company calls an industry first for a video generation model, and a 3.0 Turbo
+        variant. Kling MCP and Kling CLI let AI agents drive batch generation without
+        a person at the interface.
+        The professional-use evidence is awards rather than adoption figures: work
+        made with Kling took one Silver Lion and two Bronze Lions at Cannes, and
+        several Kling-made films screened at the Beijing International Film Festival.
+        Awards are not a deployment figure, which is why they are here and not in the
+        claim above.
+    sources:
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0903/2026090300642.pdf"
+        title: "Kuaishou Technology 2026 Interim Report"
+        date: "2026-09-03"

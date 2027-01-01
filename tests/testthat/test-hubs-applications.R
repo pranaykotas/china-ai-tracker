@@ -417,16 +417,21 @@ test_that("domain coverage counts the empty domains rather than dropping them", 
   s <- load_sectors("../../data/applications.yml")
   cov <- application_domain_coverage(apps, s)
 
-  # Every domain keeps a row. The empty ones are the reason the strip exists.
+  # Every domain keeps a row, whether or not anything was sourced for it.
   expect_equal(nrow(cov), nrow(s))
   expect_equal(sum(cov$n), nrow(apps))
-  expect_true(any(cov$n == 0))
 
   # Occupied domains sort first, so the page does not open on empty headings.
+  # This must hold when no domain is empty and the sort is a no-op.
   expect_false(is.unsorted(cov$n == 0))
 
   # Supplier names come from the entries, so an empty domain names nobody and
-  # no firm appears on the page without a cited entry behind it.
+  # no firm appears on the page without a cited entry behind it. Written as
+  # two implications rather than as "some domain is empty": every domain
+  # carrying a deployment is currently filled, and that is a fact about the
+  # data on a given day, not something the function should require. The empty
+  # path is exercised against a synthetic sector list below, so closing the
+  # last gap cannot quietly stop testing it.
   expect_true(all(cov$suppliers[cov$n == 0] == ""))
   expect_true(all(nzchar(cov$suppliers[cov$n > 0])))
 
@@ -445,11 +450,11 @@ test_that("the coverage strip links to headings that exist", {
   html <- as.character(domain_coverage_html(cov))
 
   expect_match(html, "domain-grid", fixed = TRUE)
-  expect_match(html, "none sourced", fixed = TRUE)
   # An occupied domain links to the heading applications.qmd writes with the same
-  # function; an empty one is plain text, because it has no heading to reach.
+  # function. Every domain is occupied at present, so the unlinked case is
+  # checked against a synthetic sector list in its own test below.
   expect_match(html, paste0("href=\"#", domain_anchor("Healthcare"), "\""), fixed = TRUE)
-  expect_false(grepl(domain_anchor("Agriculture"), html, fixed = TRUE))
+  expect_true(all(cov$n > 0))
 
   # Quarto slugs a heading from its whole text, so "Healthcare · 医疗健康" becomes
   # "healthcare-医疗健康". The prefix keeps this id off that collision course.
@@ -496,4 +501,35 @@ test_that("robotics carries a sourced deployment, not a shipment total", {
   expect_match(r$claimed_effect_note, "about 15 seconds", fixed = TRUE)
   expect_match(r$significance, "921", fixed = TRUE)
   expect_true(length(r$sources[[1]]) >= 2)
+})
+
+test_that("an unsourced domain keeps its row, names nobody and gets no link", {
+  # Every real domain now carries a deployment, so this path is exercised
+  # against a synthetic sector list. It is the behaviour the coverage strip
+  # exists for: a gap has to stay visible and must not become a dead link to
+  # a heading applications.qmd never wrote.
+  apps <- load_applications("../../data/applications.yml")
+  s <- rbind(
+    load_sectors("../../data/applications.yml")[0, ],
+    data.frame(name_en = "Healthcare", name_zh = "医疗健康",
+               note = NA_character_, stringsAsFactors = FALSE),
+    data.frame(name_en = "Deep sea mining", name_zh = "深海采矿",
+               note = NA_character_, stringsAsFactors = FALSE)
+  )
+  cov <- application_domain_coverage(apps, s)
+
+  gap <- cov[cov$name_en == "Deep sea mining", ]
+  expect_equal(gap$n, 0L)
+  expect_equal(gap$suppliers, "")
+
+  # Occupied domains still sort ahead of the gap.
+  expect_equal(cov$name_en[1], "Healthcare")
+
+  html <- as.character(domain_coverage_html(cov))
+  expect_match(html, "none sourced", fixed = TRUE)
+  expect_match(html, paste0("href=\"#", domain_anchor("Healthcare"), "\""), fixed = TRUE)
+  # The gap is named but not linked.
+  expect_match(html, "Deep sea mining", fixed = TRUE)
+  expect_false(grepl(paste0("href=\"#", domain_anchor("Deep sea mining"), "\""),
+                     html, fixed = TRUE))
 })

@@ -27,16 +27,28 @@ n_empty <- sum(coverage$n == 0)
 empty_names <- coverage$name_en[coverage$n == 0]
 ```
 
-What China's AI is actually used for. This is the thinnest layer in the tracker. Almost everything published about AI in use in China comes from the organisation that built it or bought it, which is why the page keeps two kinds of material apart: an official count of what the state has designated, then individual deployments, each with the effect claimed for it and who claimed it.
+What China's AI is actually used for. This is the layer with the weakest evidence behind it: almost everything published about AI in use in China comes from the organisation that built it or bought it, and no independent party measures any of it. That is why the page keeps two kinds of material apart: an official count of what the state has designated, then individual deployments, each with the effect claimed for it and who claimed it.
 
 A deployment earns an entry when a named source gives a figure that would change if the system were switched off. Coverage figures, throughput, money saved, a task that now takes a week instead of a day. A product launch is not a deployment, and nor is a supplier's valuation or order book.
 
 ## Coverage by domain
 
 ```{r coverage, echo=FALSE, results="asis"}
-cat("This tracker records deployments in ", n_filled, " of ", nrow(coverage),
-    " domains. The empty ones are not claims that nothing is happening there: ",
-    "they are domains for which nothing has been sourced to the standard above.\n\n", sep = "")
+# Branches on the data: the "empty ones" clause described a state the register
+# has since left, and a page that kept it would be telling the reader to look
+# for gaps the strip below no longer shows.
+if (n_empty > 0) {
+  cat("This tracker records deployments in ", n_filled, " of ", nrow(coverage),
+      " domains. The empty ones are not claims that nothing is happening there: ",
+      "they are domains for which nothing has been sourced to the standard above.\n\n",
+      sep = "")
+} else {
+  cat("This tracker now records at least one deployment in each of the ",
+      nrow(coverage), " domains. That is a floor and not a survey: one sourced ",
+      "deployment is what a domain needs to appear here, and several of these ",
+      "rest on a single figure from the organisation that published it.\n\n",
+      sep = "")
+}
 # results="asis" writes the chunk's output straight into the document, so the
 # HTML has to arrive as a character vector; printing the htmltools object here
 # escapes it and the reader sees the markup.
