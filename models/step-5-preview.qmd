@@ -35,7 +35,7 @@ StepFun publishes its headline comparison as a chart image rather than a table, 
 | **Trained on** | Not disclosed |
 | **Last verified** | 29 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** Epoch AI's dataset gives 18 September 2026. The model card carries no release date; the evaluation results on it are marked as of 20 September 2026.
 

@@ -37,7 +37,7 @@ The Ascend generation AI News reported Huawei was moving to large-scale shipment
 | **Announced** | Not recorded |
 | **Last verified** | 28 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among specifications, fabrication and mass production date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (specifications, fabrication, mass production date). Unstated facts are skipped, not treated as weak.
 
 ## Specifications
 

@@ -47,7 +47,7 @@ format:
 | **Headcount** | {headcount} |
 | **Last verified** | {last_verified} |
 
-**Entry grade:** {entry_badge} The weakest grade among funding, valuation and disclosed compute. A fact that is not recorded does not count towards it.
+**Entry grade:** {entry_badge} — the entry is only as well evidenced as its weakest core fact (funding, valuation, disclosed compute). Unstated facts are skipped, not treated as weak.
 
 ## What It Builds
 

@@ -35,7 +35,7 @@ The release that fills the first half of the gap between GLM-5 and GLM-5.3, and 
 | **Trained on** | Not disclosed |
 | **Last verified** | 30 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** Z.ai's API release-notes page dates GLM-5.1 to 7 April 2026 and that is what is recorded. The Hugging Face repository was created four days earlier, on 3 April 2026: the weights were staged, then announced, as with GLM-4.6 and GLM-5. The model card states no date. Epoch AI's dataset gives 7 April and agrees with the release-notes page.
 

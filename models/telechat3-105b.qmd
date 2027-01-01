@@ -35,7 +35,7 @@ The release this tracker could not record until the accelerator register grew: t
 | **Trained on** | RCR Wireless reported: <a href="../accelerators/ascend-910b.html">Ascend 910B</a> <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> |
 | **Last verified** | 29 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** The repository's news section records the open-sourcing on 2025.12.23. The companion training report reached arXiv a week later, on 30 December 2025. Epoch AI's dataset carries no row for TeleChat3; its most recent China Telecom row is Telechat2-115B from September 2024.
 

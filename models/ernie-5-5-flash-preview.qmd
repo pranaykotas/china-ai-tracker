@@ -35,7 +35,7 @@ The join this tracker ought to be able to make and cannot. Baidu designs its own
 | **Trained on** | Not disclosed |
 | **Last verified** | 29 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** TechNode reported on 12 November 2026 that "Baidu released ERNIE 5.5 Flash Preview on Wednesday and opened API access through its Qianfan platform", which puts the release on 11 November. The model card carries no release date and no news section, and Epoch AI's dataset carries no row for any ERNIE release after March 2025.
 

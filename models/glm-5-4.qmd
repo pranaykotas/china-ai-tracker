@@ -35,7 +35,7 @@ The one release in this register that buys capability with depth rather than wit
 | **Trained on** | Not disclosed |
 | **Last verified** | 29 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-onhold evidence-inferred" title="Derived by this tracker from other figures">inferred</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** Announcement, weights and API are three different dates and are not averaged here. Z.ai's own post is dated 23 November 2026 and that is the date recorded. On that day the post listed the API as "Coming Soon" and said the weights would be open-sourced "after completing necessary safety hardening"; the Hugging Face repositories were created on 1 December 2026, which is when the weights appeared. Z.ai's API release-notes page still stops at 26 August 2026 and does not list GLM-5.4 at all, while its GLM-5.4 model page describes the API and the Coding Plan as live, so no dated operator source for the API opening exists and none is recorded. Epoch AI's row gives 23 November and still records accessibility as "API access": that row was written before the weights were published.
 

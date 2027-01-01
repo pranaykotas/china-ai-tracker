@@ -35,7 +35,7 @@ Hy4.1 flash's larger sibling in the same generation, dated by Epoch seven weeks 
 | **Trained on** | Not disclosed |
 | **Last verified** | 01 Jan 2027 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** The card's News section announces the open-sourcing of Hy4, Hy4-FP8 and the pre-trained Hy4 base weights and dates none of it. Epoch AI's dataset dates the release 2026-11-04, and that is the date recorded here.
 

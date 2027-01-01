@@ -42,7 +42,7 @@ An audited exchange filing and a company's launch-day boast should not look alik
 
 ## Entry grade
 
-Each entry also gets an **entry grade**: the *weakest* grade among its key facts. It is shown as a badge on the entry's profile page and can be sorted in listing tables. Taking the weakest, rather than an average, stops one unsupported headline claim from hiding behind well-sourced detail.
+Each entry also gets an **entry grade**: the *weakest* grade among its key facts. It is shown as a badge on the entry's profile page and can be sorted in listing tables. Taking the weakest, rather than an average, stops one unsupported headline claim from hiding behind well-sourced detail. A key fact may state nothing at all — most models never name what trained them — and an unstated fact is skipped, not counted as weak: an entry is never graded below the evidence that actually exists.
 
 | Dataset | Key facts |
 |---|---|

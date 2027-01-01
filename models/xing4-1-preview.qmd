@@ -35,7 +35,7 @@ The one release in this dataset that a developer says was pre-trained on a named
 | **Trained on** | Xingchen AGI Lab says: <a href="../accelerators/ascend-910c.html">Ascend 910C</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Last verified** | 28 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** The repository README gives 2026-11-23 as the open-source date. The repository is published by China Telecom Artificial Intelligence Technology (Beijing) Co., Ltd.
 

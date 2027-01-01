@@ -35,7 +35,7 @@ Within one lab's own reporting, the hardware disclosure stopped. Moonshot's K2 r
 | **Trained on** | Not disclosed |
 | **Last verified** | 29 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** Epoch AI's dataset gives 16 July 2026. The model card carries no release date; its benchmark citations are dated 9, 16 and 23 July 2026, and Artificial Analysis published its own evaluation of the model on 21 July 2026. The downloadable weights followed the launch by some days, and no source opened here fixes that second date, so only the launch date is recorded.
 

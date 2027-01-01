@@ -35,7 +35,7 @@ The release Epoch AI skipped, and the base every later GLM-5 total is reasoned f
 | **Trained on** | Not disclosed |
 | **Last verified** | 30 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** Z.ai's API release-notes page dates GLM-5.2 to 16 June 2026 and the Hugging Face repository was created the same day, as it was for GLM-4.7. The model card states no date. Epoch AI carries no row for GLM-5.2 at all, so it contributes no third date: in the copy of its notable-models dataset read on 30 December 2026 the Z.ai rows from GLM-4.5 onwards are GLM-4.5, GLM-4.6, GLM-4.7, GLM-5, GLM-5.1, GLM-5.3, GLM-5.3-Flash and GLM-5.4, and GLM-5.2 appears only inside the GLM-5.3 row's parameters note.
 

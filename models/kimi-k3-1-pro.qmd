@@ -35,7 +35,7 @@ Post-trained from Kimi K3 with "large-scale joint reinforcement learning across 
 | **Trained on** | Not disclosed |
 | **Last verified** | 01 Jan 2027 |
 
-**Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** The card states no release date. The Hugging Face API gives the repository a createdAt of 2026-11-02, so the date recorded here is when the weights were published. Epoch AI carries no row for this release.
 

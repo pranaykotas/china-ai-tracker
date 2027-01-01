@@ -35,7 +35,7 @@ The first open release of the Qwen4 generation: the card frames it as built on t
 | **Trained on** | Not disclosed |
 | **Last verified** | 01 Jan 2027 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** The card states no release date; the one dated line in it is an update note of 2026/12/07 saying the multi-token-prediction module was revised "to improve generation speed" with the main weights unchanged. Epoch AI's dataset dates the release 2026-12-04, and the Hugging Face API gives the repository a createdAt of 2026-12-03.
 

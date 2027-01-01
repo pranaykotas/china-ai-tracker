@@ -35,7 +35,7 @@ R1 was built on the V3 base, but DeepSeek published no training hardware for it,
 | **Trained on** | Not disclosed |
 | **Last verified** | 28 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** Epoch AI's notable-models dataset gives 20 January 2025. The model card gives no release date for the weights; the companion paper is shown on that page as published on 22 January 2025.
 

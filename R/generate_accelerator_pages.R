@@ -50,7 +50,7 @@ format:
 | **Announced** | {announced} |
 | **Last verified** | {last_verified} |
 
-**Entry grade:** {entry_badge} The weakest grade among specifications, fabrication and mass production date. A fact that is not recorded does not count towards it.
+**Entry grade:** {entry_badge} — the entry is only as well evidenced as its weakest core fact (specifications, fabrication, mass production date). Unstated facts are skipped, not treated as weak.
 
 ## Specifications
 

@@ -60,7 +60,7 @@ format:
 | **Investment (as reported)** | {investment} |
 | **Last verified** | {last_verified} |
 
-**Entry grade:** {entry_badge} The weakest grade among status, compute, accelerators and investment. A fact that is not disclosed does not count towards it. Power and utilisation are graded separately below.
+**Entry grade:** {entry_badge} — the entry is only as well evidenced as its weakest core fact (status, compute, accelerators, investment). Unstated facts are skipped, not treated as weak. Power and utilisation are graded separately below.
 
 ## What It Runs
 

@@ -35,7 +35,7 @@ The largest domestic training run any developer has claimed in this dataset, and
 | **Trained on** | Not disclosed |
 | **Last verified** | 29 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** Reuters reported from Beijing on 30 June 2026 that Meituan "said on Tuesday it had released and would open-source its next-generation LongCat large language model". Epoch AI's dataset gives 29 June 2026, and a chart file in the repository is named for that date; neither the model card nor the GitHub README states a release date at all.
 

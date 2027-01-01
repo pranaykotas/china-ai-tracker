@@ -35,7 +35,7 @@ A release with no parameter count of its own. Z.ai states that every gain over G
 | **Trained on** | Not disclosed |
 | **Last verified** | 29 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** Three dates, deliberately not averaged. Z.ai's launch post is dated 14 August 2026 and that is what is recorded here; its own API release-notes page dates the GLM-5.3 API to 18 August; the Hugging Face repository holding the weights was created on 25 August. The model card states no date. Epoch AI's dataset gives 14 August and agrees with the post.
 

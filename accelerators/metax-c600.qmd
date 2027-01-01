@@ -37,7 +37,7 @@ MetaX's OAM generation, and so far a part described rather than specified. Its p
 | **Announced** | Not recorded |
 | **Last verified** | 29 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> The weakest grade among specifications, fabrication and mass production date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> — the entry is only as well evidenced as its weakest core fact (specifications, fabrication, mass production date). Unstated facts are skipped, not treated as weak.
 
 ## Specifications
 

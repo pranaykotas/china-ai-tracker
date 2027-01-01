@@ -39,7 +39,7 @@ On the figures reported for them, the largest of the sites this dataset records 
 | **Investment (as reported)** | 内蒙古日报 reported: ¥27亿元 under one contract for part of the site, not the site <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> It enters no investment total. |
 | **Last verified** | 30 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among status, compute, accelerators and investment. A fact that is not disclosed does not count towards it. Power and utilisation are graded separately below.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (status, compute, accelerators, investment). Unstated facts are skipped, not treated as weak. Power and utilisation are graded separately below.
 
 ## What It Runs
 

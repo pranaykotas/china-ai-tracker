@@ -35,7 +35,7 @@ The last GLM-4 release before GLM-5, and the only entry in Z.ai's line whose thr
 | **Trained on** | Not disclosed |
 | **Last verified** | 30 Dec 2026 |
 
-**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 **Tracker's note on the release date:** Three sources and no disagreement, which is unusual on this line. Z.ai's API release-notes page dates GLM-4.7 to 22 December 2025, the Hugging Face repository was created on the same day, and Epoch AI's dataset gives the same date. The model card itself states none.
 

@@ -49,7 +49,7 @@ format:
 | **Trained on** | {trained_on} |
 | **Last verified** | {last_verified} |
 
-**Entry grade:** {entry_badge} The weakest grade among weights, total parameters, training hardware and release date. A fact that is not recorded does not count towards it.
+**Entry grade:** {entry_badge} — the entry is only as well evidenced as its weakest core fact (weights, total parameters, training hardware, release date). Unstated facts are skipped, not treated as weak.
 
 {fact_notes}
 
