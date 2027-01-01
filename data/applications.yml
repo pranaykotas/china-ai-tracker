@@ -1024,9 +1024,11 @@ applications:
       as_of: "2026-06-30"
       evidence_grade: "filing"
       note: >-
-        This is the one entry in this register whose effect is money rather than work
+        One of the two entries in this register whose effect is money rather than work
         done, and the limitation is worth stating plainly: revenue measures what
-        buyers paid, not what the tool did to their output. No figure here says how
+        buyers paid, not what the tool did to their output. The other, China
+        Literature's AI translation, states a share of revenue rather than an amount,
+        which gives it a denominator this one does not have. No figure here says how
         many videos were made, by whom, or whether anything shipped.
         The absolute number is given for the quarter only. For the first half the
         report gives a growth rate and no absolute figure, so the half-year total
@@ -1050,10 +1052,11 @@ applications:
     last_verified: "2027-01-01"
     narrative:
       significance: >-
-        The commercial counter-example in this register. Every other entry here is a
-        cost the deployer absorbed in the hope of saving more later; this one is
-        revenue a supplier booked, and Kuaishou's management calls it the company's
-        second growth curve.
+        The supplier side of the commercial counter-example in this register. Most
+        entries here are a cost the deployer absorbed in the hope of saving more later;
+        this one is revenue a supplier booked for selling a model, and Kuaishou's
+        management calls it the company's second growth curve. China Literature's entry
+        is the other side of the same coin, revenue a publisher booked for using one.
         It also shows what the money is not doing. Group revenue rose 1.4 per cent
         year on year in the quarter to 35.5 billion yuan while Kling tripled, and
         third-quarter research and development spending rose 41.9 per cent to 5.2
@@ -1076,3 +1079,186 @@ applications:
       - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0903/2026090300642.pdf"
         title: "Kuaishou Technology 2026 Interim Report"
         date: "2026-09-03"
+
+  - id: china-literature-webnovel-translation
+    name_en: "WebNovel AI translation"
+    name_zh: "閱文集團 WebNovel AI翻譯"
+    name_pinyin: "Yuèwén jítuán WebNovel AI fānyì"
+    sector: "Content and media"
+    deployed_by_en: "China Literature Limited (00772.HK), on its WebNovel platform"
+    deployed_by_zh: "閱文集團"
+    supplier_en: "China Literature (in-house)"
+    supplier_zh: "閱文集團（自研）"
+    claimed_effect:
+      value: >-
+        More than 30,000 AI-translated works cumulatively on the WebNovel platform as at
+        30 June 2026, contributing 40 per cent of that platform's novel revenue in the
+        first half of 2026
+      as_of: "2026-06-30"
+      evidence_grade: "filing"
+      note: >-
+        The strongest effect claim in this register, and the reason is the shape of the
+        number rather than its size. Every other filing-grade entry here reports an input
+        the deployer spent or an hour it believes it saved; this one reports a share of
+        revenue, a figure with a denominator the company's auditors already sign off.
+        The two halves of the claim are on different clocks and the report states both:
+        the 30,000 is cumulative to the period end and the 40 per cent covers the half
+        year alone.
+        What the report does not give: how many of the 30,000 are read at all, what the
+        other 60 per cent of novel revenue came from, any per-work revenue, any quality
+        or reader-satisfaction measure, and any comparison with the human-translated
+        catalogue that preceded it. The share could rise because AI translation earns
+        more or because human translation earns less, and nothing published separates
+        the two.
+        Scope: the claim is about WebNovel, the overseas platform, and about novel
+        revenue on it. It is not a claim about the group.
+      checkable_by: >-
+        An auditor, in part. China Literature's accounts are audited and filed with the
+        Hong Kong exchange, so the revenue base the 40 per cent is a share of is
+        checkable. The split between AI-translated and other works inside that base is
+        the company's own attribution, stated in narrative text and not a reported
+        segment, so no outside party can reproduce it. The 30,000 count is checkable in
+        principle by anyone who can enumerate the platform's catalogue, and the company
+        publishes no list.
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        Machine translation is the oldest commercial language-model application and the
+        least discussed in the current round, and this is the clearest published figure
+        in China on what it earns. It also marks a boundary worth keeping straight in
+        this register: the Kling entry above records revenue a supplier booked from
+        selling a model, while this one records revenue a publisher booked from using
+        one on its own catalogue. The second is the harder claim to make and the easier
+        one to check.
+      what_it_does: >-
+        Translates Chinese web novels into English and other languages for WebNovel, the
+        group's overseas reading platform, at a volume the company says human
+        translation could not reach. The report frames it as market expansion rather
+        than cost saving: AI translation 繼續為我們拓展海外市場, continuing to expand our
+        overseas markets. The company's own framing of the limitation is in the same
+        passage, that this does not weaken the role of human creators.
+    sources:
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600257_c.pdf"
+        title: "閱文集團 2026 Interim Report (China Literature Limited)"
+        date: "2026-09-16"
+
+  - id: cmb-model-work-hours
+    name_en: "China Merchants Bank large-model deployment"
+    name_zh: "招商銀行大模型應用"
+    name_pinyin: "Zhāoshāng yínháng dàmóxíng yìngyòng"
+    sector: "Finance"
+    deployed_by_en: "China Merchants Bank (600036.SH, 03968.HK)"
+    deployed_by_zh: "招商銀行股份有限公司"
+    supplier_en: "China Merchants Bank (in-house), on open-source foundations"
+    supplier_zh: "招商銀行（自研）"
+    claimed_effect:
+      value: >-
+        13.88 million hours of equivalent manual working time contributed by AI in
+        efficiency gains during the reporting period, across 1,386 intelligent scenarios
+      as_of: "2026-06-30"
+      evidence_grade: "filing"
+      note: >-
+        An audited filing carrying an unauditable number. The figure is
+        1,388萬小時的等效人工工時貢獻, equivalent manual working hours contributed,
+        and the word doing the work is 等效, equivalent. The report states no method: no baseline for how long
+        each task took before, no list of which of the 1,386 scenarios contribute what,
+        no statement of whether the hours are measured, sampled or modelled, and no
+        headcount consequence. A bank with this figure and no reduction in staff has
+        saved hours that were spent on something else, and the report does not say what.
+        This is the same metric family as the ICBC and Midea claims circulating in the
+        same reporting season, and none of them publishes a method either, so they are
+        not comparable to each other even though they share a unit.
+        The surrounding figures are firmer because they are counts rather than
+        conversions: 1,386 intelligent scenarios, up 62 per cent on the end of the prior
+        year, and 256 domain models, up 40 per cent. Daily token throughput rose more
+        than 78 per cent year on year, which measures how much the models were used and
+        not what the use achieved.
+      checkable_by: >-
+        Nobody outside the bank. The scenario and model counts are internal inventories
+        the bank could be asked to produce for a regulator; the hours figure is a
+        conversion the bank performed on its own activity data using a method it has not
+        published, so it cannot be reproduced, audited against a standard, or compared
+        with any other institution's version of the same unit.
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        The largest labour-equivalent claim in this register, and the clearest example of
+        why this layer is graded the way it is. The filing grade attaches to the document,
+        not to the method: an interim report audited to Hong Kong standards can carry a
+        number no auditor examined, because the number is management commentary rather
+        than an accounting line. An entry can be sourced to the strongest document
+        available and still rest on a claim nobody can check.
+        It is the second Finance entry here, alongside Ping An's service representatives,
+        and the two make the point between them: Chinese banks publish AI effect figures
+        readily and publish their derivation almost never.
+      what_it_does: >-
+        Domain models applied across retail banking, wholesale banking, risk control,
+        operations and office work. The bank reports building its own large-model
+        infrastructure rather than buying a platform, and describes itself as founder,
+        maintainer and core contributor to mainstream open-source projects, with more
+        than 200 core technical contributions.
+    sources:
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0923/2026092300321_c.pdf"
+        title: "招商銀行股份有限公司 2026年中期報告（H股）"
+        date: "2026-09-23"
+
+  - id: china-mobile-henan-base-station-power
+    name_en: "China Mobile Henan base-station energy-saving agent"
+    name_zh: "中國移動河南基站節能智能體"
+    name_pinyin: "Zhōngguó yídòng Hénán jīzhàn jiénéng zhìnéngtǐ"
+    sector: "Telecoms"
+    deployed_by_en: "China Mobile (00941.HK), Henan operations"
+    deployed_by_zh: "中國移動有限公司"
+    supplier_en: "China Mobile (in-house)"
+    supplier_zh: "中國移動（自研）"
+    claimed_effect:
+      value: >-
+        400 million kilowatt-hours of electricity saved by the project against 2024, with
+        total electricity saving up 30 per cent
+      as_of: "2025-12-31"
+      evidence_grade: "filing"
+      note: >-
+        A physical quantity rather than a converted one, which makes this the most
+        checkable effect claim in this register. Electricity is metered, the operator
+        pays for it, and the saving is stated against a named prior year rather than
+        against an unstated counterfactual.
+        What the report does not separate is how much of the saving the AI did. The
+        project is described as base stations put into 智能休眠，按需服務, intelligent
+        sleep and service on demand, and the 節能智能體 is the control layer over that.
+        A base station asleep at four in the morning saves power whether a model or a
+        fixed schedule decided it; the report states the technology and the outcome and
+        not the increment over a simpler rule, which is the number that would say what
+        the model contributed.
+        Scope, which is easy to lose: this is Henan province, not the group. The same
+        report gives group-wide figures of 15 billion kWh saved across 2025 and 46.3
+        billion kWh cumulative over 2021 to 2025, and the 400 million here is not a
+        subset to be read against either without the report saying so. Those group
+        figures cover every energy measure the company runs, and are not AI claims.
+      checkable_by: >-
+        The provincial grid operator and the company's own metering, in principle: this
+        is billed electricity, so the consumption side is recorded by a third party that
+        sells it. What no outside party can check is the attribution — how much of the
+        reduction came from the control model rather than from equipment replacement,
+        network changes or traffic patterns, all of which the same report describes the
+        company doing in the same period.
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        The one entry here whose claimed effect is a metered physical quantity, and worth
+        keeping for that alone in a register where most effects are hours someone
+        converted. It also sits across this tracker's own seam: AI is usually counted
+        here as a consumer of electricity, in the factories and energy layers, and this is
+        the register's only record of it reducing consumption somewhere else.
+        It is the second Telecoms entry, after China Telecom's digital employees, and the
+        contrast is in what gets measured: one counts staff-equivalents, this one counts
+        kilowatt-hours.
+      what_it_does: >-
+        Controls when radio base stations across Henan power down and wake, using what the
+        company calls an energy-saving agent built on big data and AI, with the stated
+        constraint of maintaining user service. The company describes the same programme
+        group-wide as the largest-scale intelligent energy-management system on any
+        wireless network.
+    sources:
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042301524_c.pdf"
+        title: "中國移動有限公司 2025 Annual Report"
+        date: "2026-04-23"
