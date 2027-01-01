@@ -1,0 +1,26 @@
+# China AI Tracker — intake backlog
+#
+# Entries the fortnightly digest saw in the news but that no data/*.yml tracks
+# yet. NOT SITE DATA: nothing in this file has been read past its headline, so
+# every figure, date and grade below is provisional, and nothing here is
+# rendered, exported or licensed with the tracker's data. The whole file is
+# rewritten on the next digest (this header from a constant in
+# scripts/weekly_digest.py); comments on items do not survive it.
+#
+# How an item moves:
+#   the digest names an untracked thing    -> an item appears, status: open
+#   the digest names it again              -> last_seen moves, the source joins
+#                                              sources[]
+#   you verify it into data/*.yml          -> the next digest drops it (matched
+#                                              on dataset and either name)
+#   you decide it is not worth tracking    -> set status: closed, say why in
+#                                              closed_reason. Do not delete it:
+#                                              a deleted item returns with the
+#                                              next digest that names it.
+#
+# why and evidence_grade are the first sighting's and are never rewritten.
+# first_seen / last_seen are digest dates, not publication dates. sources[] is
+# every headline that named the item, newest last. A lead whose name differs
+# from the eventual entry's name will not match mechanically: close it by hand
+# once you have entered the entry.
+candidates: []

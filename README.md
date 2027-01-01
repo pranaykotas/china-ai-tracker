@@ -10,6 +10,10 @@ Maintained by [Pranay Kotasthane](https://pranaykotas.com) at the [Takshashila I
 
 Evidence about China's AI buildout is scattered across provincial notices, NDRC announcements, MIIT plans, exchange filings, model release pages and the Chinese industry press. Much of it is in Chinese, often contradicted and rarely corrected once published. This tracker sets out the facts, with a source and an evidence grade for each, so that arguments about China's AI, export controls and India's compute policy have something to stand on.
 
+## How entries enter the data
+
+A fortnightly digest scans the news against the tracked data and files what it finds into [`candidates.yml`](candidates.yml), a committed backlog of entries seen in the news but not yet verified. Every item in it is a lead, not a fact: nothing there has been read past its headline. Working an item — opening its source, grading the evidence, entering it in `data/*.yml` — is how the tracker grows, and a good place to start a contribution.
+
 ## The five layers
 
 The site follows Jensen Huang's ["five-layer cake"](https://blogs.nvidia.com/blog/ai-5-layer-cake) (NVIDIA, March 2026). It is a chip vendor's map of a market it sells into: useful, not endorsed.

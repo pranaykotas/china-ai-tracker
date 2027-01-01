@@ -8,6 +8,10 @@ Corrections and new entries are welcome from researchers, industry analysts and 
 
 Chips, fabs and chip design firms belong to the [China Semiconductor Tracker](https://github.com/pranaykotas/china-semiconductor-tracker). This tracker lists AI accelerator products only.
 
+## Working the intake backlog
+
+[`candidates.yml`](candidates.yml) lists entries the fortnightly digest saw in the news but that the data does not track yet. Every item is an unverified lead: no source there has been opened, and every figure and grade in it is provisional. To turn one into an entry, open the source, grade it against the tables below, and add it to the right `data/*.yml` — the next digest drops the lead automatically once the dataset carries its name. If you decide a lead is not worth tracking, set `status: closed` with a `closed_reason` in the file rather than deleting it; a deleted lead comes back with the next digest that names it.
+
 ## Evidence grades
 
 State a grade for each claim you submit.

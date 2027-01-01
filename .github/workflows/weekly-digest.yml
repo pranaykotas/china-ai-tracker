@@ -1,6 +1,7 @@
 name: Fortnightly China AI digest
-# One job, two tasks: refresh data/model_stats.yml (Epoch AI, Hugging Face) and
-# commit it, then email the news digest.
+# One job, three tasks: refresh data/model_stats.yml (Epoch AI, Hugging Face)
+# and commit it, email the news digest, and file the digest's new-entry leads
+# into candidates.yml (the intake backlog) as a third, independent commit.
 #
 # Requires repo secrets for the digest and email (Settings → Secrets):
 # ANTHROPIC_API_KEY, SMTP_SERVER, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD,
@@ -172,6 +173,25 @@ jobs:
           to: ${{ secrets.NOTIFICATION_EMAIL }}
           from: ${{ secrets.SMTP_USERNAME }}
           html_body: file://data/digest.html
+
+      # The digest writes candidates.yml alongside the email files. Committed
+      # separately from the statistics: a failure on either side must not take
+      # the other down. Runs whenever the digest step ran, because a digest
+      # that hit the token limit can still carry a complete block; when the
+      # digest wrote no block the file is unchanged and nothing is committed.
+      - name: Commit the intake backlog
+        if: ${{ !cancelled() && steps.digest.outcome != 'skipped' }}
+        run: |
+          git add candidates.yml
+          if git diff --cached --quiet; then
+            echo "No change to the intake backlog."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: file the digest's new-entry leads in the intake backlog"
+          git pull --rebase
+          git push
 
       - name: Report a failed statistics refresh
         if: ${{ !cancelled() && steps.fetch.outputs.status != '' && steps.fetch.outputs.status != '0' }}

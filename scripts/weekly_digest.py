@@ -7,6 +7,10 @@ Same structure as china-semicon's scripts/weekly_digest.py:
   2. Claude compares them with the live data/*.yml and writes a digest, with an
      evidence grade on every suggested change (no search tools: cheap, bounded)
   3. The output is written as HTML for the workflow to email
+  4. The digest's new-entry section is also filed, as YAML, into candidates.yml —
+     the intake backlog, deduplicated against the live data and committed by the
+     workflow. The email asks for the work once; the backlog keeps asking until
+     the work is done.
 
 Two sections are computed here without Claude: where a hand-entered value and
 Epoch AI's differ, and which entries rest on weak or old sources. The workflow
@@ -60,6 +64,17 @@ QUERIES = [
 ]
 
 DATASETS = ["factories", "accelerators", "labs", "models", "energy", "applications"]
+
+# Datasets a backlog item can belong to. policy.yml is supporting data rather
+# than a sixth layer, but a new instrument belongs on the tracker's plate the
+# same as a new factory does.
+CANDIDATE_DATASETS = DATASETS + ["policy"]
+
+# Where the intake backlog lives. Repo root, deliberately not data/: data/ is
+# the site's own sourced record, and commits under data/*.yml are listed on the
+# "What Changed" page — backlog churn is not a data change. Nothing in Quarto,
+# the validator or the exporters reads this file.
+CANDIDATES_PATH = "candidates.yml"
 
 
 def load_yaml(path: str) -> dict:
@@ -213,10 +228,34 @@ in no section above. Write "None." if no query failed.
 
 The ids of tracked entries that appear in no section above.
 
+### The intake backlog block
+
+After the "No news" section, outside every section, append one final block
+between the marker lines <<<CANDIDATES and CANDIDATES>>>, and nothing after
+it. It is machine-read as the tracker's intake backlog and removed from the
+emailed digest. In it, list as YAML every item from "New entries not yet
+tracked" and every new policy instrument from "Policy and export controls"
+that is absent from the current YAML, one item per lead:
+
+<<<CANDIDATES
+candidates:
+  - dataset: factories
+    name_zh: "..."
+    name_en: "..."
+    why: "one line, in the headline's words"
+    evidence_grade: press
+    source: "the URL the digest cites for it"
+CANDIDATES>>>
+
 ---
 
 Rules:
 - Every suggested change carries an evidence grade. No exceptions.
+- The CANDIDATES block carries only items the search results named and the
+  current YAML does not track: an update to a tracked entry is not a lead.
+  Write "candidates: []" when there are none.
+- dataset in the block is one of: factories, accelerators, labs, models,
+  energy, applications, policy.
 - Every claim cites a URL from the search results. No invented sources or figures.
 - A figure goes into a YAML edit only if it appears verbatim in the headline you
   cite. Otherwise leave that field null.
@@ -527,6 +566,180 @@ def resolve_digest_links(text: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Intake backlog (candidates.yml)
+# ---------------------------------------------------------------------------
+# The digest is an email, and emails are forgotten: a lead seen this fortnight
+# and not acted on is gone by the next one. So the digest's new-entry section
+# is also written as YAML, stripped from the email, and merged into
+# candidates.yml: a backlog a researcher works down, item by item, into real
+# entries. The merge trusts nothing the model wrote beyond its shape — the
+# data is the judge: a name the data now tracks drops the lead (promotion),
+# a repeated lead only moves last_seen and joins its source, and a lead a
+# human closed is never reopened by the digest that keeps proposing it.
+
+CANDIDATES_BLOCK = re.compile(r"<<<CANDIDATES\n(.*?)\n?CANDIDATES>>>", re.DOTALL)
+EVIDENCE_GRADE_WORDS = ("filing", "official", "operator", "press", "inferred")
+
+
+def _norm_name(name) -> str:
+    """Case-folded, whitespace-collapsed: the form two names are matched on."""
+    return re.sub(r"\s+", " ", str(name or "").strip()).casefold()
+
+
+def _candidate_names(item) -> set:
+    """Both spellings of an item's name, normalised; an item with none matches nothing."""
+    return {n for k in ("name_zh", "name_en") for n in [_norm_name(item.get(k))] if n} \
+        if isinstance(item, dict) else set()
+
+
+def _valid_candidate(item) -> bool:
+    """A lead the merge will accept: a real dataset, a name, a URL, a grade."""
+    return (isinstance(item, dict)
+            and item.get("dataset") in CANDIDATE_DATASETS
+            and _candidate_names(item)
+            and str(item.get("source") or "").startswith("http")
+            and item.get("evidence_grade") in EVIDENCE_GRADE_WORDS)
+
+
+def split_candidates(digest: str) -> tuple[str, list, bool]:
+    """
+    Take the intake-backlog block out of the digest. Returns (email text,
+    leads, block present). Incomplete leads — no dataset, no name, no URL, no
+    grade — are counted and dropped here, so the merge below only ever sees
+    whole ones. A block that is not valid YAML still leaves the email: it is
+    machine data wherever it came from, and the email goes out regardless.
+    """
+    m = CANDIDATES_BLOCK.search(digest)
+    if not m:
+        return digest, [], False
+    # The block is stripped wherever it stood; the text around it is the email
+    email = re.sub(r"\n{3,}", "\n\n", digest[:m.start()] + digest[m.end():]).rstrip() + "\n"
+    try:
+        parsed = yaml.safe_load(m.group(1))
+    except yaml.YAMLError:
+        print("WARNING: the candidates block is not valid YAML; the backlog was not updated.")
+        return email, [], True
+    items = parsed.get("candidates") if isinstance(parsed, dict) else None
+    items = items if isinstance(items, list) else []
+    leads = [i for i in items if _valid_candidate(i)]
+    if len(leads) < len(items):
+        print(f"  {len(items) - len(leads)} lead(s) in the block were incomplete "
+              "(dataset, name, source or grade) and were dropped.")
+    return email, leads, True
+
+
+def tracked_candidate_names(data: dict) -> dict:
+    """{dataset: the normalised names of every tracked entry} — the promotion test."""
+    out = {}
+    for dataset, entries in data.items():
+        for e in entries or []:
+            out.setdefault(dataset, set()).update(_candidate_names(e))
+    return out
+
+
+def _copy_candidate(item: dict) -> dict:
+    """A copy safe to mutate: its sources list is copied too."""
+    out = dict(item)
+    if not isinstance(out.get("sources"), list):
+        out["sources"] = []
+    else:
+        out["sources"] = list(out["sources"])
+    return out
+
+
+def merge_candidates(backlog: list, leads: list, data: dict, today: str) -> list:
+    """
+    Fold one digest's leads into the backlog and return the new file's items
+    (the inputs are never mutated). The data decides, not the model: a backlog
+    item the data now tracks under either name is promoted away, and a lead
+    naming a tracked entry is refused — the digest's update section is that
+    entry's place. A repeated lead moves last_seen and joins its source, and
+    keeps its first sighting's why and grade, so the queue does not churn
+    under re-wording. A closed item stays closed however often the digest
+    re-proposes it.
+    """
+    tracked = tracked_candidate_names(data)
+    kept = []
+    for item in backlog:
+        if not isinstance(item, dict):
+            print(f"  WARNING: a backlog item is not a mapping; it was dropped: {item!r}")
+            continue
+        if _candidate_names(item) & tracked.get(item.get("dataset"), set()):
+            name = item.get("name_en") or item.get("name_zh")
+            print(f"  Promoted: {item.get('dataset')}/{name} is now tracked; the lead is dropped.")
+            continue
+        kept.append(_copy_candidate(item))
+    for lead in leads:
+        names = _candidate_names(lead)
+        if names & tracked.get(lead.get("dataset"), set()):
+            continue
+        match = next((i for i in kept if i.get("dataset") == lead.get("dataset")
+                      and _candidate_names(i) & names), None)
+        if match:
+            match["last_seen"] = today
+            if lead.get("source") and lead["source"] not in match["sources"]:
+                match["sources"].append(lead["source"])
+        else:
+            kept.append({
+                "dataset": lead["dataset"],
+                "name_zh": lead.get("name_zh"),
+                "name_en": lead.get("name_en"),
+                "why": lead.get("why"),
+                "evidence_grade": lead.get("evidence_grade"),
+                "first_seen": today,
+                "last_seen": today,
+                "sources": [lead["source"]] if lead.get("source") else [],
+                "status": "open",
+            })
+
+    def rank(item):
+        dataset = item.get("dataset")
+        index = (CANDIDATE_DATASETS.index(dataset) if dataset in CANDIDATE_DATASETS
+                 else len(CANDIDATE_DATASETS))
+        return index, str(item.get("first_seen")), _norm_name(item.get("name_en") or item.get("name_zh"))
+
+    kept.sort(key=rank)
+    return kept
+
+
+CANDIDATES_HEADER = """\
+# China AI Tracker — intake backlog
+#
+# Entries the fortnightly digest saw in the news but that no data/*.yml tracks
+# yet. NOT SITE DATA: nothing in this file has been read past its headline, so
+# every figure, date and grade below is provisional, and nothing here is
+# rendered, exported or licensed with the tracker's data. The whole file is
+# rewritten on the next digest (this header from a constant in
+# scripts/weekly_digest.py); comments on items do not survive it.
+#
+# How an item moves:
+#   the digest names an untracked thing    -> an item appears, status: open
+#   the digest names it again              -> last_seen moves, the source joins
+#                                              sources[]
+#   you verify it into data/*.yml          -> the next digest drops it (matched
+#                                              on dataset and either name)
+#   you decide it is not worth tracking    -> set status: closed, say why in
+#                                              closed_reason. Do not delete it:
+#                                              a deleted item returns with the
+#                                              next digest that names it.
+#
+# why and evidence_grade are the first sighting's and are never rewritten.
+# first_seen / last_seen are digest dates, not publication dates. sources[] is
+# every headline that named the item, newest last. A lead whose name differs
+# from the eventual entry's name will not match mechanically: close it by hand
+# once you have entered the entry.
+"""
+
+
+def write_candidates(backlog: list) -> None:
+    """Rewrite the whole backlog: this header (kept in step with the merge) plus the items."""
+    body = yaml.safe_dump({"candidates": backlog}, allow_unicode=True,
+                          sort_keys=False, default_flow_style=False)
+    with open(CANDIDATES_PATH, "w", encoding="utf-8") as f:
+        f.write(CANDIDATES_HEADER + body)
+
+
+# ---------------------------------------------------------------------------
 # Deterministic sections (no LLM)
 # ---------------------------------------------------------------------------
 def build_stats_section(data: dict[str, list]) -> str:
@@ -624,11 +837,36 @@ def main():
     print(f"Generating the digest for {today}...")
     digest, problem = generate_digest(data, today)
     digest = resolve_digest_links(digest)
+
+    # File the digest's new-entry leads into the intake backlog (candidates.yml).
+    # Best-effort: the email is the primary product, and a backlog that fails
+    # this fortnight simply re-merges the next.
+    present, leads = False, []
+    try:
+        digest, leads, present = split_candidates(digest)
+        if present:
+            backlog = []
+            if os.path.exists(CANDIDATES_PATH):
+                backlog = (load_yaml(CANDIDATES_PATH) or {}).get("candidates") or []
+            merged = merge_candidates(backlog, leads, data, today)
+            if merged != backlog:
+                write_candidates(merged)
+                print(f"  Intake backlog written: {len(merged)} item(s).")
+            else:
+                print("  Intake backlog unchanged.")
+    except Exception as e:
+        print(f"WARNING: the intake backlog was not updated: {e}")
+
     if problem:
         digest = f"**WARNING: {problem}**\n\n{digest}"
         subject += " (FAILED)"
     digest += "\n\n---\n\n" + build_stats_section(data)
     digest += "\n\n---\n\n" + build_source_quality(data)
+    if present:
+        n = len(leads)
+        digest += (f"\n\n*New-entry leads from this digest are filed in `candidates.yml` "
+                   f"({n} new lead{'s' if n != 1 else ''} this fortnight) and stay there "
+                   "until they are verified into the data or closed.*")
 
     # Plain text file: subject on line 1 (workflow extracts it for email header)
     with open("data/digest.txt", "w", encoding="utf-8") as f:
