@@ -355,8 +355,11 @@ test_that("the energy page sets the national mix against its own entries", {
   # The 84.57 per cent cluster figure must be labelled an outlier, not left to
   # stand as the national picture.
   expect_match(body, "showcase numbers, not the norm", fixed = TRUE)
-  # The IEA counts electrons, not certificates, and the page has to say so.
-  expect_match(body, "a PPA moves the accounting, not the electrons", fixed = TRUE)
+  # The IEA counts electricity consumed, not certificates bought, and the page
+  # has to say so: without it an operator's green PPA claim looks like a
+  # contradiction of the national figure rather than a different measurement.
+  expect_match(body, "A dedicated line changes what a hall actually draws", fixed = TRUE)
+  expect_match(body, "changes the paperwork", fixed = TRUE)
 })
 
 test_that("the factories page carries the national mix from the same record", {

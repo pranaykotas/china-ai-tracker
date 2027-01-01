@@ -42,11 +42,11 @@ unmapped_sentence <- if (n_mapped == n_clusters) {
 
 China decided where its computing would be built. 东数西算 — eastern data, western computing — sends the heavy processing to `r nrow(hubs)` designated hub nodes in the west and north, where power is cheap and cooling is cold, and keeps latency-sensitive work near the eastern cities. This page holds those hub nodes and the data centre clusters inside them. It holds no power plants: the megawatts a particular site draws sit on its own page in the [AI factories](factories.qmd) layer, usually inferred.
 
-Each hub was approved by a reply letter from the NDRC, the Cyberspace Administration of China, MIIT and the National Energy Administration. Those letters are the source for everything here: they set the clusters, draw the starting-area boundary, and fix two targets — a cap on power usage effectiveness and a floor on how full the racks must be. The four hubs approved in December 2021 carry a PUE target below 1.2; the four approved in February 2022, up to 1.25. **The letters state no installed capacity and no generation mix, so none is recorded here.**
+Each hub was approved by a reply letter from the NDRC, the Cyberspace Administration of China, MIIT and the National Energy Administration. Those letters are the source for everything here. They set the clusters, draw the starting-area boundary, and fix two targets: a cap on power usage effectiveness and a floor on how full the racks must be. The four hubs approved in December 2021 carry a PUE target below 1.2; the four approved in February 2022, up to 1.25. **The letters state no installed capacity and no generation mix, so none is recorded here.**
 
 ## Map
 
-**The points are the clusters, not the hubs.** A national hub node is a designation over whole provinces — the Yangtze River Delta node covers Shanghai, Jiangsu, Zhejiang and Anhui — so a single dot for one would put an instrument on a spot no instrument names. What the approval letters actually site is the data centre cluster, each with a named starting area. Colour shows which hub a cluster belongs to. Click a point for its starting area and its hub's targets. `r FANNED_PINS_SENTENCE`
+**The points are the clusters, not the hubs.** A national hub node is a designation over whole provinces. The Yangtze River Delta node covers Shanghai, Jiangsu, Zhejiang and Anhui, so a single dot would place it somewhere the approval letter never names. What the approval letters actually site is the data centre cluster, each with a named starting area. Colour shows which hub a cluster belongs to. Click a point for its starting area and its hub's targets. `r FANNED_PINS_SENTENCE`
 
 ::: {.callout-note collapse="true"}
 ## How coarse these points are
@@ -93,7 +93,7 @@ tracker_map() %>%
   )
 ```
 
-Nothing on this map is sized: a cluster has no installed compute of its own, and the approval letters state none. The sites that have been built inside these clusters, with the compute each discloses, are on the [AI factories](factories.qmd) map.
+Nothing on this map is sized. A cluster has no installed compute of its own, and the approval letters state none. The sites that have been built inside these clusters, with the compute each discloses, are on the [AI factories](factories.qmd) map.
 
 ```{r table, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(hubs) > 0}
 table_data <- hub_index_table(hubs, factories)
@@ -110,7 +110,7 @@ datatable(
 )
 ```
 
-"Sites tracked" counts the AI factories recorded in *this* tracker that name the hub, not the data centres the hub holds. A hub showing zero is a gap in this dataset, not an empty hub.
+"Sites tracked" counts the AI factories recorded in *this* tracker that name the hub. It is not a count of the data centres the hub holds, so a hub showing zero means this dataset has yet to reach it.
 
 ## What Each Hub Was Asked To Do
 

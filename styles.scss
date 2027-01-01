@@ -118,6 +118,29 @@ main {
 .navbar-title {
   font-family: 'Inter', -apple-system, system-ui, sans-serif !important;
   font-weight: 600;
+  /* The title is the home link and has to read as one. Quarto's default
+     truncation turned it into "China AI Trac…" whenever the items squeezed it. */
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* A two-word item that breaks across two lines doubles the height of the whole
+   bar for one label. Items keep to one line; the bar scrolls before it wraps. */
+.navbar-nav .nav-link {
+  white-space: nowrap;
+}
+
+/* Between roughly tablet and small-laptop width the six items plus the menu are
+   wider than the bar. Tightening the gaps and the type buys the room without
+   dropping anything behind a hamburger. */
+@media (min-width: 992px) and (max-width: 1299.98px) {
+  .navbar-nav .nav-link {
+    font-size: 0.94rem;
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+  }
+  .navbar-title { font-size: 1.05rem; }
 }
 
 /* Mobile: Quarto truncates the title with "…" when the search and menu

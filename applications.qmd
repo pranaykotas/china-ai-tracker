@@ -19,7 +19,7 @@ register <- load_miit_register("data/applications.yml")
 policy <- load_policy("data/policy.yml")
 ```
 
-What China's AI is actually used for. This is the thinnest layer in the tracker, and the reason is worth stating plainly: almost everything published about AI in use in China is published by the organisation that built it or bought it. The page keeps two kinds of material apart — an official count of what the state has designated, then individual deployments, each with the effect claimed for it and who claimed it.
+What China's AI is actually used for. This is the thinnest layer in the tracker. Almost everything published about AI in use in China comes from the organisation that built it or bought it, which is why the page keeps two kinds of material apart: an official count of what the state has designated, then individual deployments, each with the effect claimed for it and who claimed it.
 
 ## The MIIT Register
 
@@ -79,7 +79,7 @@ datatable(
 )
 ```
 
-An entry's grade is the grade on the effect it claims, which is the one key fact for this layer. A claim graded `operator` or `press` is printed as its claimant's claim, because that is what it is: this tracker has measured nothing on this page and verified nothing.
+An entry's grade is the grade on the effect it claims, which is the one key fact for this layer. A claim graded `operator` or `press` is printed in its claimant's voice. This tracker has measured nothing on this page and verified nothing.
 
 ```{r profiles, echo=FALSE, results="asis", eval=nrow(applications) > 0}
 for (i in seq_len(nrow(applications))) {

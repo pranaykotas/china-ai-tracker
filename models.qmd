@@ -22,9 +22,9 @@ accelerators <- load_accelerators("data/accelerators.yml")
 
 Every model release this tracker has on record: `r nrow(models)` of them, with what each developer disclosed about weights, parameters and the hardware it was trained on. Most name no hardware at all.
 
-There is no map here and there will not be one: a model is released, not sited, and putting one on a map would invent a geography the data does not hold. The [labs map](labs.qmd#map) is where releases meet geography.
+There is no map here and there will not be one. A release happens everywhere and nowhere, so pinning it would invent a geography the data does not hold. Releases meet the ground on the [labs map](labs.qmd#map), through whoever trained them.
 
-**Read the grey points as missing evidence, not as a finding.** A release with no disclosed training hardware tells you nothing about what trained it. The chart shades those points explicitly rather than leaving them out, because a timeline that showed only the disclosed runs would imply the rest were Nvidia.
+**The grey points are gaps in the evidence.** A release that discloses no training hardware tells you nothing about what trained it. The chart shades those releases and keeps them in, because a timeline built only from the disclosed runs would leave a reader to assume the rest were Nvidia.
 
 ```{r shade-counts, echo=FALSE, results="asis", eval=nrow(models) > 0}
 origin <- model_silicon_origin(models, accelerators)

@@ -39,10 +39,13 @@ website:
   navbar:
     background: "#620d3c"
     foreground: "#ffffff"
+    # Eleven top-level items wrapped onto two lines at desktop width and pushed
+    # the site title into an ellipsis. The six layer pages stay in the bar,
+    # because they are what the tracker is; everything else is supporting
+    # material and sits behind one menu. Home went with them: the title is the
+    # home link, as it is on most sites.
     left:
-      - text: "Home"
-        href: index.qmd
-      - text: "AI Factories"
+      - text: "Factories"
         href: factories.qmd
       - text: "Accelerators"
         href: accelerators.qmd
@@ -52,17 +55,21 @@ website:
         href: labs.qmd
       - text: "Energy"
         href: energy.qmd
-      - text: "Hub Nodes"
-        href: hubs.qmd
       - text: "Applications"
         href: applications.qmd
-      - text: "Evidence"
-        href: evidence.qmd
-      - text: "What Changed"
-        href: changes.qmd
-      - text: "About"
-        href: about.qmd
     right:
+      - text: "More"
+        menu:
+          - text: "Hub nodes"
+            href: hubs.qmd
+          - text: "How the evidence is graded"
+            href: evidence.qmd
+          - text: "What changed"
+            href: changes.qmd
+          - text: "Download the data"
+            href: about.qmd#downloads
+          - text: "About this tracker"
+            href: about.qmd
       - text: "Takshashila"
         href: https://takshashila.org.in
         aria-label: "Takshashila Institution"

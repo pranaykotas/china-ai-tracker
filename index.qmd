@@ -50,9 +50,9 @@ layer_card <- function(number, name, href, counts, description, link_text, class
 }
 ```
 
-China's AI build-out stacks: power and land at the bottom, then chips, the data centres that house them, the models trained there, and the uses they are put to. Each layer rests on the one beneath. The framing is Jensen Huang's, set out on the [About](about.qmd#the-five-layers) page.
+China's AI build-out stacks. Power and land sit at the bottom, then chips, then the data centres that house them, then the models trained there, and at the top the uses they are put to. Each layer depends on the one below it. The framing is Jensen Huang's, set out on the [About](about.qmd#the-five-layers) page.
 
-This tracker covers four of the five. Every figure names its source and carries a [grade](evidence.qmd), so a company's own announcement never reads like a filing, and where the evidence is thin the page says so rather than estimating. All of it is [free to download](about.qmd#downloads).
+This tracker covers four of the five. Every figure names its source and carries a [grade](evidence.qmd), so a company's own announcement never reads like a filing. Where the evidence is thin the page says so, and nothing is estimated to fill the gap. All of it is [free to download](about.qmd#downloads).
 
 ```{r stack, echo=FALSE, results="asis"}
 cat("::: {.layer-stack}\n\n")
@@ -210,11 +210,11 @@ n_clusters <- nrow(clusters)
 
 ```
 
-`r n_factory_pins` AI factories and `r n_lab_pins` model developers. Colour shows the layer and nothing else: every pin is the same size, because sizing them would imply a comparison the sources do not support. Click a pin for what it is and a link onward. Use the control at the top right to show one layer at a time.
+`r n_factory_pins` AI factories and `r n_lab_pins` model developers. Colour shows which layer a pin belongs to. Every pin is the same size, because sizing them would imply a comparison the sources do not support. Click a pin for what it is and a link onward, or use the control at the top right to show one layer at a time.
 
 Pins sit on top of each other at this zoom, because the sites really are a few hundred metres apart. `r FANNED_PINS_SENTENCE``r undrawn_sentence`
 
-Most of the tracker has no place on a map. A model is released rather than sited, a chip is sold rather than built into one spot, and a policy instrument acts on a layer rather than on a place, so `r nrow(applications)` applications, `r nrow(accelerators)` accelerators and `r nrow(policy)` policy instruments appear here only through whoever operates them. Generation is absent for a different reason: a wind farm is spread across a county, so the `r nrow(energy)` projects on the [energy](energy.qmd) layer carry no point at all. The `r n_hubs` hub nodes and the `r n_clusters` clusters inside them have [their own map](hubs.qmd), because a cluster is a zone that contains data centres and drawing it here would stack it on the factories inside it.
+Most of the tracker has no place on a map. A model is released, a chip is sold, a policy instrument acts across a whole layer, and none of the three happens at a single address, so `r nrow(applications)` applications, `r nrow(accelerators)` accelerators and `r nrow(policy)` policy instruments appear here only through whoever operates them. Generation is absent for a different reason. A wind farm is spread across a county, so the `r nrow(energy)` projects on the [energy](energy.qmd) layer carry no point at all. The `r n_hubs` hub nodes and the `r n_clusters` clusters inside them have [their own map](hubs.qmd): a cluster is a zone that contains data centres, and drawing it here would stack it on the factories inside it.
 
 ```{r map, echo=FALSE, warning=FALSE, message=FALSE, eval=nrow(all_pins) > 0}
 popup_opts <- tracker_popup_options()
@@ -254,17 +254,17 @@ map %>%
   )
 ```
 
-A pin is not always the building. Some are a district or a street a source named, and each popup says which. The [AI factories](factories.qmd) and [labs](labs.qmd) pages set out where every coordinate came from.
+A pin marks the building where a source gives an address, and a district or a street where it does not. Each popup says which. The [AI factories](factories.qmd) and [labs](labs.qmd) pages set out where every coordinate came from.
 
 ## Compute and investment at AI factories
 
-These cover the `r totals$count` of `r nrow(factories)` AI factories that are live, and add only the sites that disclose each figure. None is an estimate for China, and this tracker audits none of them: they are what operators and the press have claimed, added up. Each card itemises the sites inside it.
+These cover the `r totals$count` of `r nrow(factories)` AI factories that are live, and add only the sites that disclose each figure. Nothing here is an estimate for China, and nothing is audited: these are the claims operators and the press have made, added up. Each card itemises the sites inside it.
 
 ```{r totals, echo=FALSE, results="asis"}
 factory_summary_cards(totals, sets)
 ```
 
-Compute figures rarely state their own precision, and a site's carrying capacity is not compute installed, so the three compute cards are kept apart rather than summed. The [AI factories](factories.qmd) page sets out the method.
+Compute figures rarely state their own precision, and carrying capacity measures what a site's halls are built to hold, which is a different quantity from what is installed in them. So the three compute cards are kept apart and never summed. The [AI factories](factories.qmd) page sets out the method.
 
 ## Model releases
 
@@ -272,4 +272,4 @@ Compute figures rarely state their own precision, and a site's carrying capacity
 model_cadence_plot(models, accelerators, labs)
 ```
 
-Grey points are releases that disclose no training hardware. That is missing evidence, not a finding about the chips used.
+Grey points are releases that disclose no training hardware. That is a gap in the evidence and says nothing about which chips they used.

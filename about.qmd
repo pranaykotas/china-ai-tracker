@@ -27,14 +27,14 @@ Alongside these sits a list of [accelerator chips](accelerators.qmd), one entry 
 
 ## Scope
 
-- **A reference map, not a news feed.** Entries are durable objects, not events.
-- **Not a benchmark leaderboard.** Benchmark scores are recorded as claims by whoever made them, never as this tracker's assessment of capability.
-- **Not a forecast.** There are no projections of when China catches up.
-- **Not a chip tracker.** The chips layer is a link to the sibling site.
+- **A reference map.** Entries are durable objects: a data centre, a chip, a model release, a lab. News events change an entry; they do not become one.
+- **Benchmark scores are claims.** Each is recorded with the name of whoever ran it. This tracker runs none and rates no model's capability.
+- **No forecasts.** You will find no projection here of when China catches up, on any measure.
+- **Chips live next door.** The chips layer is a link to the sibling China Semiconductor Tracker, which owns fabs and design firms.
 
 ## Method
 
-Each entry describes one real thing, each claim has a source, and each claim carries an [evidence grade](evidence.qmd). The grade says who is making the claim: a filing, a government body, the operator, a journalist, or this tracker's own inference. A page full of `operator` claims is a page about what a company says, not about what is true.
+Each entry describes one real thing, each claim has a source, and each claim carries an [evidence grade](evidence.qmd). The grade says who is making the claim: a filing, a government body, the operator, a journalist, or this tracker's own inference. Where a page is mostly `operator` claims, what it records is a set of corporate statements about their authors.
 
 Entries show the date they were last verified. An old date is shown plainly rather than hidden. Changes to the data are recorded on the [What Changed](changes.qmd) page.
 

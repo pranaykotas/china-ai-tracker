@@ -59,11 +59,11 @@ factory_summary_cards(totals, sets)
 `r usd_sentence`
 
 ::: {.callout-note collapse="true"}
-## How these totals are built, and what they are not
+## How these totals are built
 
 Cancelled (`r n_cancelled`) and idle (`r n_idle`) projects stay on record but are excluded, because compute that was never installed or is reported unused is not capacity. Operational figures are never added to announced or planned ones. None of these figures is audited by this tracker: they are what operators and the press have claimed.
 
-The two compute totals add PFLOPS figures whose precision their sources almost never state, and figures at different precisions do not add — the same machine counted at FP16, BF16 and FP8 gives three different numbers. Dropping every figure with no stated precision would empty the totals rather than improve them, so each total itemises below it every figure that went into it, by site, with the precision its source stated or the fact that none did. Read the composition line, not only the number.
+The two compute totals add PFLOPS figures whose precision their sources almost never state. Figures at different precisions do not add: the same machine counted at FP16, BF16 and FP8 gives three different numbers. Dropping every figure with no stated precision would empty the totals and improve nothing, so each total itemises below it every figure that went into it, by site, with the precision its source stated or the fact that none did. The composition line carries as much information as the number.
 
 Carrying capacity is a different kind of figure: a ceiling on what a site's halls are built to hold, where a source publishes one. Nobody has installed it, so it is never added to the two totals above and it sizes no circle on the map. Money works the same way: only a figure covering a whole site enters an investment total, and a figure for one build phase or one contractor's award is labelled on its entry and counted in neither.
 :::
@@ -194,6 +194,6 @@ datatable(
 )
 ```
 
-Sorting the compute column sorts on installed compute, so a site whose only published figure is a carrying ceiling sorts with the sites that disclose nothing. A ceiling is not compute, and ranking one among installed figures would be the error the field exists to prevent; the carrying card above lists those sites and their ceilings.
+Sorting the compute column sorts on installed compute, so a site whose only published figure is a carrying ceiling sorts with the sites that disclose nothing. Ranking a ceiling among installed figures is precisely the confusion the field was added to prevent. The carrying card above lists those sites and their ceilings.
 
 The entry grade is the weakest grade among an entry's status, compute, accelerators and investment. The ladder, strongest first, is filing, official, operator, press, inferred.
