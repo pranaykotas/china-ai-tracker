@@ -23,4 +23,142 @@
 # every headline that named the item, newest last. A lead whose name differs
 # from the eventual entry's name will not match mechanically: close it by hand
 # once you have entered the entry.
-candidates: []
+candidates:
+- dataset: factories
+  name_zh: 中国移动（铜川）智算中心
+  name_en: China Mobile (Tongchuan) Intelligent Computing Centre
+  why: Construction started 2026-12-25 per 凤凰网 and QQ News headlines. Would be the
+    fifth China Mobile site in the register; needs the article opened for location,
+    investment and capacity. Source link is an unresolved Google News redirect.
+  evidence_grade: press
+  first_seen: '2027-01-01'
+  last_seen: '2027-01-01'
+  sources:
+  - https://news.google.com/rss/articles/CBMiTEFVX3lxTE56Z0xsNV9TY0NGQ0pPQ1RDNVpZbEo3MHpqS3pERElkZHNZeFN0ejdDWGRNT3dVbjRTd1NodDVDZ0VwMmNnWi1idUoxcGQ
+  status: open
+- dataset: factories
+  name_zh: 贺州千卡智算集群
+  name_en: Hezhou thousand-card compute cluster
+  why: Guangxi's first 1,000-card intelligent-compute cluster had its equipment delivered
+    in Hezhou, China Daily reported 2026-12-31. Needs the article opened for the operator,
+    location and accelerator type. Source link is an unresolved Google News redirect.
+  evidence_grade: press
+  first_seen: '2027-01-01'
+  last_seen: '2027-01-01'
+  sources:
+  - https://news.google.com/rss/articles/CBMifEFBVV95cUxTE5fTE9oalROOElHRGZzZHRibUI3M3ZYREVQTU5BeVNzaG9wZkFxbFZ0SkJCaTBrdFZrYWJkdlg5dHpJMF8tYTJrV1hEMWN3RmpTU3VKZUhCTlFTdEtNYVlCUWVaSC1TWVhHOG9uaVpNZkRCMHpCY0FKUldFbWg
+  status: open
+- dataset: factories
+  name_zh: 江西人工智能计算中心
+  name_en: Jiangxi AI Computing Centre
+  why: Announced online at the same 2026-12-27 Nanchang summit, government-coordinated,
+    offering 普惠 (subsidised) intelligent compute. Whether it is a new site or the
+    re-launch of an older centre needs checking before entry.
+  evidence_grade: official
+  first_seen: '2027-01-01'
+  last_seen: '2027-01-01'
+  sources:
+  - https://www.smartcity.team/news/jiangxiai/
+  status: open
+- dataset: factories
+  name_zh: 江西数字集团算力中心
+  name_en: Jiangxi Digital Group Compute Centre
+  why: 'Went online 2026-12-27: 100 PFLOPS of domestic intelligent compute added at
+    the 赣鄱数据湖 data centre, built on Huawei Ascend 910C and operated by 江西算力科技, per
+    江西国资. The claim is well sourced but no location precise enough to coordinate was
+    stated; a located site source is needed before entry.'
+  evidence_grade: official
+  first_seen: '2027-01-01'
+  last_seen: '2027-01-01'
+  sources:
+  - https://www.smartcity.team/news/jiangxiai/
+  status: open
+- dataset: factories
+  name_zh: 摩尔线程千卡级智算中心
+  name_en: Moore Threads 1,000-card intelligent computing centre
+  why: 中国经营网 reported 2026-12-28 that another Moore Threads 1,000-card intelligent
+    computing centre entered operation ('又一'). Which site, and where, is not in the
+    headline; the article must be opened (cb.com.cn refused a fetch today).
+  evidence_grade: press
+  first_seen: '2027-01-01'
+  last_seen: '2027-01-01'
+  sources:
+  - http://www.cb.com.cn/index/show/gs1/cv/cv12550733133
+  status: open
+- dataset: factories
+  name_zh: 青海海南州智算中心
+  name_en: Qinghai Hainan prefecture intelligent computing centre
+  why: 见道网 headline of 2026-12-22 calls a new intelligent-compute landmark in Qinghai's
+    Hainan (Tibetan) Autonomous Prefecture. Weak source; a better one is needed. Source
+    link is an unresolved Google News redirect.
+  evidence_grade: press
+  first_seen: '2027-01-01'
+  last_seen: '2027-01-01'
+  sources:
+  - https://news.google.com/rss/articles/CBMiVEFVX3lxTE1OODgzc3lTclAxbXBTV1NaSm8tS0UxazBxVkFFMXk5WUU4MmVwaVNpcGc3U1lOS203ck0wcXlpYV96eWk1WUhnMHc0OGIzdk1SSEhlSA
+  status: open
+- dataset: accelerators
+  name_zh: 摩尔线程MTT S6000
+  name_en: MTT S6000
+  why: Moore Threads announced the MTT S6000 at its MDC 2026 event, with a Sohu report
+    of a planned 100,000-card cluster with JD. China-semicon's design-firm register
+    carries Moore Threads, so the maker_id would resolve; specs need a primary source
+    opened.
+  evidence_grade: press
+  first_seen: '2027-01-01'
+  last_seen: '2027-01-01'
+  sources:
+  - https://www.sohu.com/a/1122625747_122434216
+  status: open
+- dataset: models
+  name_zh: null
+  name_en: Kimi K3.2 Flash
+  why: 'Moonshot''s first release after the December 2026 US export-control law, per
+    Bloomberg: built for speed and affordability, covering documents, research and
+    video editing. No weights repository found on Hugging Face at verification, so
+    the card has not been read.'
+  evidence_grade: press
+  first_seen: '2027-01-01'
+  last_seen: '2027-01-01'
+  sources:
+  - https://finance.yahoo.com/technology/ai/articles/moonshot-unveils-ai-model-focus-022130728.html
+  status: open
+- dataset: models
+  name_zh: null
+  name_en: Qwen3.8-Flash-Next
+  why: Released 2026-08-24, between the two tracked Qwen entries; the Qwen4-35B-A3B
+    card credits it with introducing the Qwen4 architecture to the community. Whether
+    it is a release in its own right or a companion of Qwen3.8-2.4T-A95B is a call
+    for a researcher reading its card.
+  evidence_grade: operator
+  first_seen: '2027-01-01'
+  last_seen: '2027-01-01'
+  sources:
+  - https://huggingface.co/Qwen/Qwen3.8-Flash-Next
+  status: open
+- dataset: models
+  name_zh: null
+  name_en: Qwen4-Max
+  why: The closed flagship of the Qwen4 series, named on the Qwen4-35B-A3B card and
+    dated 2026-11-16 by Epoch AI. Entering it needs Qwen's blog opened and a source
+    stating its weights are closed — an absence this register will not assert from
+    a link alone.
+  evidence_grade: press
+  first_seen: '2027-01-01'
+  last_seen: '2027-01-01'
+  sources:
+  - https://qwen.ai/blog?id=qwen4-max
+  status: open
+- dataset: policy
+  name_zh: null
+  name_en: Export Controls Modernization Act
+  why: 'Congress passed, and the President allowed to become law in late December
+    2026, a bill codifying AI-chip export controls on China (Reuters, Bloomberg, Quartz
+    headlines). No primary source opened yet: congress.gov refuses automated reading,
+    so the govinfo text is the filing-grade source to open.'
+  evidence_grade: press
+  first_seen: '2027-01-01'
+  last_seen: '2027-01-01'
+  sources:
+  - https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/
+  status: open
