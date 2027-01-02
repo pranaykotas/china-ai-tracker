@@ -217,38 +217,104 @@ labs:
         building, so the coordinate is way 33460500, the Tsinghua Science Park polygon the
         yard forms part of; reading the yard as part of that polygon is this tracker's,
         not the company's.
-    valuation:
-      usd_million: 7100
-      as_of: "2026-01-08"
-      evidence_grade: "press"
-      claimant: "Caixin"
+    funding:
       value: >-
-        Zhipu AI's shares rose in their Hong Kong trading debut on 8 January 2026, trading
-        8.43% above the HK$116.20 offering price at HK$126 in the morning session and
-        valuing the company at about HK$55.5 billion, or $7.1 billion.
+        Z.ai raised about US$5.0 billion in September 2026 in two simultaneous
+        transactions: a placing of 21,965,000 new H Shares at HK$714.00 each, completed
+        on 16 September, for gross proceeds of approximately HK$15,683.01 million; and
+        RMB20.14 billion of US dollar settled zero coupon convertible bonds due 2027,
+        completed on 18 September, for gross proceeds of approximately US$3,015.64
+        million.
+      usd_million: 5016
+      round: "Placing of new H Shares and convertible bond issue, September 2026"
+      as_of: "2026-09-18"
+      evidence_grade: "filing"
+      claimant: "Z.ai"
       note: >-
-        A first-morning market capitalisation is a price, not an audited figure. Two other
-        labs here now carry one: MiniMax, which listed in Hong Kong the day after Z.ai,
-        and DeepSeek, whose first external round surfaced in a listed investor's filing in
-        July 2026. Nine of the twelve carry no valuation at all.
+        From the company's own completion announcement to the Hong Kong exchange, so
+        these are transacted figures rather than reported ones.
+        The two legs are added here because they closed two days apart under the same
+        general mandate and were announced together; they are different instruments and
+        the value field keeps them apart. Net proceeds were approximately HK$15,664.13
+        million and US$3,010.77 million respectively. The placing went to not fewer than
+        six placees, each an Independent Third Party, none of whom became a substantial
+        shareholder. The bonds are listed on the Vienna MTF, not in Hong Kong.
+        The dollar total uses the rate implied by the announcement itself, which gives
+        the bond proceeds as both US$3,015.64 million and HK$23,648.44 million, a rate of
+        7.8419; on that rate the placing is almost exactly US$2,000 million.
+        The convertible leg is debt until it converts, so reading the whole US$5.0 billion
+        as equity raised would be wrong.
+    valuation:
+      value: null
+      usd_million: null
+      rmb_100m: null
+      as_of: null
+      evidence_grade: "press"
+      note: >-
+        No current valuation is recorded, and the reason is that the one this entry used
+        to carry had gone badly stale while no replacement was published.
+        What it carried was the first-morning market capitalisation on 8 January 2026:
+        Caixin reported the shares trading 8.43% above a HK$116.20 offering price, at
+        HK$126, valuing the company at about HK$55.5 billion or US$7.1 billion. Z.ai then
+        placed new H Shares at HK$714.00 in September 2026, about six times the January
+        offering price, so that figure had stopped describing anything and is not left
+        standing here as though it did.
+        The September placing implies an equity value of very roughly US$44 billion —
+        21,965,000 shares said to be approximately 4.50% of the enlarged count puts that
+        count near 488 million, and HK$714.00 against it gives about HK$348 billion. That
+        arithmetic is this tracker's, not anyone's published figure, and the word
+        approximately in front of 4.50% moves the answer by about a billion dollars
+        either way, so it is stated here and not entered as a value. A placing price and
+        a first-morning price are both prices in any case, not audited figures.
+        Two other labs here carry a valuation: MiniMax, which listed in Hong Kong the day
+        after Z.ai, and DeepSeek, whose first external round surfaced in a listed
+        investor's filing in July 2026. Nine of the twelve carry none at all.
     compute_disclosed:
       value: >-
-        GLM-Image was trained end to end on Ascend Atlas 800T A2 hardware using the
-        MindSpore AI framework.
+        Z.ai reports running inference at scale on domestic silicon: "It has achieved
+        large-scale, low-cost inference across a cluster of over 100,000 domestic chips,
+        with unit Token inference costs declining by 80% from the beginning of the year."
+        Separately, GLM-Image was trained end to end on Ascend Atlas 800T A2 hardware
+        using the MindSpore AI framework.
       accelerators: []
-      evidence_grade: "press"
-      claimant: "Global Times"
+      evidence_grade: "filing"
+      claimant: "Z.ai"
       note: >-
-        Atlas 800T A2 is a Huawei training server, not an accelerator SKU. This file joins
-        on SKUs, and neither the report nor Z.ai's model card names the part inside those
-        servers, so no accelerator id is linked.
-    last_verified: "2026-12-30"
+        The cluster figure is from Z.ai's 2026 interim report, which makes it the
+        strongest compute disclosure in this file: every other entry here rests on a
+        technical report, a model card or trade coverage, and this one is in an audited
+        interim filing. It is also the largest, and it is an inference cluster rather
+        than a training one, which is the distinction to hold on to. The report describes
+        an All-in-Infra strategy running since the beginning of 2026 and domestic chips
+        as "a primary inference compute resource".
+        No part is named, anywhere. The report says "domestic chips" throughout and names
+        no vendor, no SKU and no mix, so no accelerator id is linked and the 100,000 is
+        not attributable to any entry in accelerators.yml. What it does name is the
+        constraint: "The main technical constraint is the memory capacity and bandwidth
+        of domestic chips, making 1M context support particularly challenging", addressed
+        with a dedicated inference engine on SGLang and a production-grade
+        Encode-Prefill-Decode disaggregated architecture. On the same hardware the
+        company reports end-to-end service performance up 300% against its own initial
+        baseline, and says that in coding the per-Token cost on domestic chips now
+        compares with mainstream imported GPUs.
+        The GLM-Image line is kept because it is the one disclosure that names hardware
+        at all, and it names a server rather than a chip: Atlas 800T A2 is a Huawei
+        training server, not an accelerator SKU. This file joins on SKUs, and neither
+        that report nor Z.ai's model card names the part inside those servers.
+    last_verified: "2027-01-02"
     narrative:
       significance: >-
         Z.ai is the one developer in this file whose money can be read off a market price
-        rather than a briefing, because it listed in Hong Kong in January 2026. It has also
-        said in public that a flagship release was trained on Huawei hardware, without
-        naming the part, which is where this tracker's silicon join runs out. With ten
+        rather than a briefing, because it listed in Hong Kong in January 2026, and the
+        best documented in this file on compute, because it files. Its interim report
+        puts inference on a cluster of more than 100,000 domestic chips, the largest
+        compute figure any developer here discloses and the only one in an audited
+        filing rather than a technical report or a briefing. It names no part, which is
+        exactly where this tracker's silicon join runs out: the register can say that a
+        hundred thousand Chinese accelerators are serving a frontier model and cannot say
+        whose. The same report says the binding constraint is their memory capacity and
+        bandwidth, which is the most specific public statement here on what domestic
+        silicon cannot yet do. With ten
         releases recorded here it is also the most heavily represented developer in the
         register, ahead of DeepSeek's four, which makes its licensing easy to read and
         easy to read wrongly. The terms did not tighten steadily. Eight of the ten are
@@ -272,6 +338,12 @@ labs:
         date: "2025-08-08"
       - url: "https://huggingface.co/zai-org/GLM-4.5"
         title: "zai-org/GLM-4.5 model card, Hugging Face"
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0924/2026092401583.pdf"
+        title: "Z.AI 2026 Interim Report (2513.HK)"
+        date: "2026-09-24"
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0918/2026091800399.pdf"
+        title: "Z.AI completion of placing of new H Shares and issue of convertible bonds"
+        date: "2026-09-18"
       - url: "https://www.caixinglobal.com/2026-01-08/chinas-zhipu-ai-jumps-in-hong-kong-debut-102401610.html"
         title: "China's Zhipu AI Jumps in Hong Kong Debut"
         date: "2026-01-08"
@@ -471,8 +543,10 @@ labs:
         the largest domestic training cluster any developer in this file has claimed, and
         nothing in it can be linked: a part has to be named before it can be joined to
         accelerators.yml, and an ASIC is not a SKU. Two labs here make a domestic-silicon
-        claim that links to nothing, this one and Z.ai's, whose Atlas 800T A2 is a server
-        rather than a part. DeepSeek's Ascend 950DT disclosure is no longer a third:
+        claim that links to nothing, this one and Z.ai's — and Z.ai's now fails to link
+        twice over, once for the Atlas 800T A2, which is a server rather than a part, and
+        again for the 100,000-chip inference cluster in its interim report, which says
+        only "domestic chips". DeepSeek's Ascend 950DT disclosure is no longer a third:
         it named a part, the register grew to carry it, and it joins.
         The difference between them is not the register. It is that DeepSeek said which
         chip and Meituan has not.
@@ -480,9 +554,13 @@ labs:
     narrative:
       significance: >-
         The food-delivery company became a frontier model developer, and then made the
-        largest domestic-silicon claim in this file while declining to say whose silicon
-        it was. It is the largest and not the strongest: DeepSeek named its part and
-        Meituan did not, which is what decides whether a claim can be checked. Both halves of that matter: the claim moves the argument about whether
+        largest domestic-silicon training claim in this file while declining to say whose
+        silicon it was. The qualifier matters: Z.ai's interim report discloses inference
+        across more than 100,000 domestic chips, twice this cluster, but training a
+        trillion-parameter model from scratch and serving one are different claims about
+        what Chinese accelerators can do, and this is the harder of the two. It is the
+        largest training claim and not the strongest: DeepSeek named its part and Meituan
+        did not, which is what decides whether a claim can be checked. Both halves of that matter: the claim moves the argument about whether
         Chinese accelerators can carry a trillion-parameter pre-training run, and the
         omission means no page here can show which accelerator carried it.
       what_it_builds: >-

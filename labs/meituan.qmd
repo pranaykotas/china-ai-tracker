@@ -1,7 +1,7 @@
 ---
 title: "Meituan LongCat · 美团"
 subtitle: "Tech-Giant Programme | 2 releases tracked"
-description: "The food-delivery company became a frontier model developer, and then made the largest domestic-silicon claim in this file while declining to say whose sil…"
+description: "The food-delivery company became a frontier model developer, and then made the largest domestic-silicon training claim in this file while declining to say …"
 format:
   html:
     open-graph:
@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The food-delivery company became a frontier model developer, and then made the largest domestic-silicon claim in this file while declining to say whose silicon it was. It is the largest and not the strongest: DeepSeek named its part and Meituan did not, which is what decides whether a claim can be checked. Both halves of that matter: the claim moves the argument about whether Chinese accelerators can carry a trillion-parameter pre-training run, and the omission means no page here can show which accelerator carried it.
+The food-delivery company became a frontier model developer, and then made the largest domestic-silicon training claim in this file while declining to say whose silicon it was. The qualifier matters: Z.ai's interim report discloses inference across more than 100,000 domestic chips, twice this cluster, but training a trillion-parameter model from scratch and serving one are different claims about what Chinese accelerators can do, and this is the harder of the two. It is the largest training claim and not the strongest: DeepSeek named its part and Meituan did not, which is what decides whether a claim can be checked. Both halves of that matter: the claim moves the argument about whether Chinese accelerators can carry a trillion-parameter pre-training run, and the omission means no page here can show which accelerator carried it.
 :::
 
 **Chinese name:** 美团 (Měituán)
@@ -50,7 +50,7 @@ Reuters reported: Meituan says LongCat-2.0 was trained from scratch and is serve
 
 - **Accelerators named:** none this tracker can resolve to a SKU.
 
-<strong>Tracker's note:</strong> Reuters wrote that Meituan made the claim "without naming the chipmaker". This is the largest domestic training cluster any developer in this file has claimed, and nothing in it can be linked: a part has to be named before it can be joined to accelerators.yml, and an ASIC is not a SKU. Two labs here make a domestic-silicon claim that links to nothing, this one and Z.ai's, whose Atlas 800T A2 is a server rather than a part. DeepSeek's Ascend 950DT disclosure is no longer a third: it named a part, the register grew to carry it, and it joins. The difference between them is not the register. It is that DeepSeek said which chip and Meituan has not.
+<strong>Tracker's note:</strong> Reuters wrote that Meituan made the claim "without naming the chipmaker". This is the largest domestic training cluster any developer in this file has claimed, and nothing in it can be linked: a part has to be named before it can be joined to accelerators.yml, and an ASIC is not a SKU. Two labs here make a domestic-silicon claim that links to nothing, this one and Z.ai's — and Z.ai's now fails to link twice over, once for the Atlas 800T A2, which is a server rather than a part, and again for the 100,000-chip inference cluster in its interim report, which says only "domestic chips". DeepSeek's Ascend 950DT disclosure is no longer a third: it named a part, the register grew to carry it, and it joins. The difference between them is not the register. It is that DeepSeek said which chip and Meituan has not.
 
 ## Releases Tracked Here
 

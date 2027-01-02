@@ -98,7 +98,14 @@ test_that("the lab seed data loads with the expected grades", {
   # sourced the entry graded `operator` off the same compute disclosure, so this line
   # moving from "operator" to "press" on new evidence is the rule working.
   expect_equal(grades[["deepseek"]], "press")
-  expect_equal(grades[["zai"]], "press")
+  # Z.ai is the file's only filing-graded lab, and it got there by losing a figure
+  # rather than gaining one. Its funding and compute_disclosed both come from HKEX
+  # filings; its valuation block states no value, because the January debut price went
+  # stale and nobody published a replacement. A block that states nothing is skipped
+  # when the entry grade is computed, so two filing-grade key facts decide it. Had the
+  # implied ~US$44bn been entered as an `inferred` value instead, this entry would grade
+  # `inferred` — weaker than before, on strictly better evidence.
+  expect_equal(grades[["zai"]], "filing")
   # Nothing is sourced for these two, so neither is graded — never defaulted upward
   expect_true(is.na(grades[["alibaba-qwen"]]))
   expect_true(is.na(grades[["modelbest"]]))
@@ -358,7 +365,11 @@ test_that("generated lab pages link releases and say when nothing is sourced", {
                fixed = TRUE)
   expect_match(pages[["xingchen-agi-lab"]],
                "[Ascend 910C](../accelerators/ascend-910c.html)", fixed = TRUE)
-  expect_match(pages[["zai"]], "Caixin reported:", fixed = TRUE)
+  # No "<claimant> reported:" line over a null valuation. The block keeps its grade to
+  # mark how strong the evidence on the question is, and carries no claimant, so the
+  # page must not compose an attribution out of an absence.
+  expect_false(grepl("Caixin reported:", pages[["zai"]], fixed = TRUE))
+  expect_match(pages[["zai"]], "No current valuation is recorded", fixed = TRUE)
   expect_match(pages[["zai"]], "none this tracker can resolve to a SKU", fixed = TRUE)
   expect_match(pages[["alibaba-qwen"]], "Nobody has sourced this", fixed = TRUE)
   expect_match(pages[["alibaba-qwen"]], "disclosed nothing about the silicon", fixed = TRUE)
