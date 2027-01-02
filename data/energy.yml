@@ -391,7 +391,7 @@ energy:
     serves_cluster_en: "Qingyang data centre cluster"
     serves_factories: []
     province: "Gansu"
-    status: "under_construction"
+    status: "partially_operating"
     generation:
       total_mw: 1000
       wind_mw: 750
@@ -430,8 +430,11 @@ energy:
     share_of_park_demand_note: >-
       园区约55%的用电可由绿电直接供应，剩余部分通过电力市场调节补充 — about 55 per cent of
       the park's electricity, with the rest balanced through the market. Said by 王家学,
-      chairman of 甘肃电投酒汇公司, so it is one company officer's statement about a project
-      that is not yet generating.
+      chairman of 甘肃电投酒汇公司, so it is one company officer's statement, and it is a
+      figure for the project fully built: only the first batch of phase-one units was
+      generating as of the January 2026 connection, so nothing yet tests it. A later
+      report puts the park's green share above 80 per cent, which is a different measure
+      on a different basis and is not recorded here.
     tariff_rmb_per_kwh_max: 0.4
     tariff_note: >-
       到户电价不超过0.4元/千瓦时 — a delivered tariff cap of ¥0.40 per kWh. A target, not a
@@ -452,8 +455,27 @@ energy:
         claimant: "人民网"
         note: >-
           力争在今年11月底前实现并网发电 — a target the October 2025 report states, not an
-          outcome. Whether it was met is not recorded here, because no opened source says.
-    last_verified: "2027-01-01"
+          outcome. It was missed by about two months: the first units connected on
+          30 January 2026, per the milestone below. The target is kept on the record
+          rather than deleted, because a missed date is information about a project and
+          a deleted one is not.
+      - date: "2026-01-30"
+        event_en: "First batch of phase-one units connected to the grid"
+        evidence_grade: "press"
+        claimant: "庆阳市融媒体中心"
+        note: >-
+          1月30日，随着国网甘肃省电力公司调度指令下达，甘肃庆阳“东数西算”产业园区绿电聚合试点项目首批机组正式并网
+          — on 30 January the first batch of units formally connected, on a dispatch
+          instruction from State Grid Gansu.
+          首批机组 is the first batch of units, not the whole of phase one. No opened
+          source gives that batch's capacity, so no megawatt figure is recorded for what
+          is now generating, and generation.total_mw below remains the phase-one figure
+          rather than an operating one.
+          The report describes the project as 全面落地并稳定运行, fully implemented and
+          running stably, and also calls it 全国首个百万千瓦级专供数据中心集群的绿电聚合项目.
+          Power reaches the cluster via the 750 kV 曲子 substation and the 330 kV 曲志双回
+          lines.
+    last_verified: "2027-01-02"
     narrative:
       significance: >-
         The only entry here that states what share of its cluster's demand it expects to
@@ -462,12 +484,25 @@ energy:
         sited compute — three factory entries, two of them with megawatt figures — so it
         is the closest thing to a full column from generation through to installed load.
       caveats: >-
-        As of the October 2025 source the project was pouring turbine foundations and
-        building its substation, and grid connection was a target. Everything in this
-        entry is therefore planned or under construction; nothing here is generating.
+        The first batch of phase-one units connected on 30 January 2026, so this entry is
+        no longer wholly prospective — but almost all of its figures still are. The
+        capacity, annual generation, tariff and demand-share numbers all describe the
+        project built out, and no opened source says how much of it is generating now or
+        what it has produced. Read every figure below as the plan unless its own note
+        says otherwise.
         No opened source ties the project to any of the three Qingyang factory entries
         individually, so `serves_factories` is empty.
     sources:
+      - url: "http://gs.news.cn/20260210/9c5442314ebe4ea4aa43fbf28f2def58/c.html"
+        title: "庆阳数据中心集群实现绿电直供"
+        date: "2026-02-10"
+        note: >-
+          Carried by 新华网甘肃频道, but the byline reads 来源：庆阳市融媒体中心, so the
+          claimant is the Qingyang municipal media centre and not Xinhua. Reported by
+          闫慧 with 陈高凤. The same report states that the connection pushed the Qingyang
+          grid's total installed capacity past 10 GW with more than 8 GW of it new
+          energy; that is the provincial grid around the project, not this project, and
+          is not recorded as a figure of it.
       - url: "http://gansu.gscn.com.cn/system/2025/10/14/013396893.shtml"
         title: "全国首个绿电聚合直供数据中心项目在甘肃庆阳加速推进"
         date: "2025-10-14"
