@@ -104,7 +104,14 @@ money_section <- function(l) {
 # disclosure resolves to. A disclosure that names no SKU resolves to nothing. ----
 compute_section <- function(l) {
   if (is.na(l$compute_disclosed)) {
-    return("This lab has disclosed nothing about the silicon it trains on that this tracker could source.")
+    # A block that states no value still carries a note, and that note is often the
+    # substance: why nothing is disclosed, and what the sources say in its place. The
+    # money section has always appended its notes whether or not a figure was parsed;
+    # this one used to return early and drop them, so a sourced absence rendered as the
+    # same canned line as an unexamined one.
+    return(paragraphs(
+      "This lab has disclosed nothing about the silicon it trains on that this tracker could source.",
+      tracker_note(l$compute_disclosed_note)))
   }
   stated <- graded_claim_html(l$compute_disclosed, l$compute_disclosed_grade,
                               l$compute_disclosed_claimant, l$compute_disclosed_inference_note)

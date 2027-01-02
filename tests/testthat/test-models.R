@@ -377,6 +377,14 @@ test_that("generated lab pages link releases and say when nothing is sourced", {
   expect_match(pages[["zai"]], "none this tracker can resolve to a SKU", fixed = TRUE)
   expect_match(pages[["alibaba-qwen"]], "Nobody has sourced this", fixed = TRUE)
   expect_match(pages[["alibaba-qwen"]], "disclosed nothing about the silicon", fixed = TRUE)
+  # A compute block that states no value still carries its note, and the note is usually
+  # the substance. Qwen has no note and gets the canned line alone; MiniMax's filing
+  # explains the absence, and that explanation must reach the page. compute_section()
+  # used to return early on a null value, so a sourced absence and an unexamined one
+  # rendered identically.
+  expect_false(grepl("Tracker's note", pages[["alibaba-qwen"]], fixed = TRUE))
+  expect_match(pages[["minimax"]], "disclosed nothing about the silicon", fixed = TRUE)
+  expect_match(pages[["minimax"]], "cloud services expenses", fixed = TRUE)
   expect_false(grepl("\\bNA\\b", paste(unlist(pages), collapse = "\n")))
 })
 
