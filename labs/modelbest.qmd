@@ -31,9 +31,9 @@ ModelBest builds for the device rather than the data centre, which puts it at th
 | **Listing status** | Not recorded |
 | **Based in** | Beijing<br/><span class="map-point-note">Map point: the site's own footprint. ModelBest's own site gives its address as 北京市海淀区清华科技园科建大厦3F, floor 3 of the Kejian Building in the Tsinghua Science Park, Haidian District, under the name 北京面壁智能科技股份有限公司. The coordinate is OpenStreetMap way 84733862, the building named 科建大厦 in Haidian; identifying that building with the one the company names is this tracker's, not the company's.</span> |
 | **Headcount** | Not recorded |
-| **Last verified** | 30 Dec 2026 |
+| **Last verified** | 02 Jan 2027 |
 
-**Entry grade:** <span class="status-badge evidence-none" title="No key fact carries an evidence grade">Not graded</span> — the entry is only as well evidenced as its weakest core fact (funding, valuation, disclosed compute). Unstated facts are skipped, not treated as weak.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (funding, valuation, disclosed compute). Unstated facts are skipped, not treated as weak.
 
 ## What It Builds
 
@@ -41,8 +41,12 @@ The MiniCPM series of small models intended to run on end devices.
 
 ## Money
 
-- **Funding:** Nobody has sourced this. The field is left out of the entry rather than written as a zero.
-- **Valuation:** Nobody has sourced this. The field is left out of the entry rather than written as a zero.
+- **Funding:** 投资界 reported: 投资界 reported on 15 July 2026 that ModelBest had closed a further round and that its cumulative funding across the first half of 2026 exceeded 5 billion yuan, at a valuation above 20 billion yuan. It named the investors only by type: national-level funds, centrally owned state enterprises, carmakers and other industrial investors, and well-known financial investors. <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> As of 15 July 2026.
+- **Valuation:** 投资界 reported: 投资界 reported a post-money valuation above 20 billion yuan in July 2026, which it called the largest publicly known valuation of any on-device intelligence company in China. <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> As of 15 July 2026.
+
+<strong>Tracker's note:</strong> Both figures carry 超, more than, and are entered as the floors they are. The report attributes them to 知情人士, people familiar with the matter, and names no investor and no individual round, so nothing here can be checked against a document. ModelBest is unlisted and has announced none of it. A cumulative half-year figure is not a round. It is recorded because it is what the source gives, and it cannot be compared with a single-round figure such as StepFun's B+ without that difference in mind.
+
+<strong>Tracker's note:</strong> The superlative is the publication's and rests on publicly known valuations only, which is a thin base in a sector where most valuations are unpublished. It is recorded as the claim it is. No dollar equivalent is given in the source and none is computed here.
 
 ## Compute It Has Disclosed
 

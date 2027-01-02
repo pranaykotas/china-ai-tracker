@@ -31,9 +31,9 @@ StepFun publishes the headline comparison for its flagship as a chart image rath
 | **Listing status** | Not recorded |
 | **Based in** | Shanghai<br/><span class="map-point-note">Map point: the centroid of the city, not the site. 21世纪经济报道 writes of "StepFun, headquartered in Shanghai" (总部位于上海的阶跃星辰) and names no district. Its App Store listing gives the unified social credit code 91310104MACE0YX639 for 上海阶跃星辰智能科技股份有限公司, whose 310104 segment is the registering authority in Xuhui District, but a registering authority is not an address and nothing read here places the office. The coordinate is therefore OpenStreetMap relation 913067, the Shanghai municipal centroid. MiniMax, the other Shanghai lab here, carries a district point because 人民日报 states its district; no source read for StepFun does.</span> |
 | **Headcount** | Not recorded |
-| **Last verified** | 30 Dec 2026 |
+| **Last verified** | 02 Jan 2027 |
 
-**Entry grade:** <span class="status-badge evidence-none" title="No key fact carries an evidence grade">Not graded</span> — the entry is only as well evidenced as its weakest core fact (funding, valuation, disclosed compute). Unstated facts are skipped, not treated as weak.
+**Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (funding, valuation, disclosed compute). Unstated facts are skipped, not treated as weak.
 
 ## What It Builds
 
@@ -41,8 +41,12 @@ The Step series, most recently the 600-billion-parameter Step-5-Preview released
 
 ## Money
 
-- **Funding:** Nobody has sourced this. The field is left out of the entry rather than written as a zero.
+- **Funding:** 观察者网 reported: 观察者网 reported on 26 January 2026 that StepFun had completed a B+ round of more than 5 billion yuan, which it called the largest single round in China's large-model sector in the preceding twelve months. Named participants were 上国投先导基金, 国寿股权, 浦东创投, 徐汇资本, 无锡梁溪基金, 厦门国贸 and 华勤技术, with existing shareholders Tencent, 启明创投 and 五源资本 following on. <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> As of 26 January 2026.
 - **Valuation:** Nobody has sourced this. The field is left out of the entry rather than written as a zero.
+
+<strong>Tracker's note:</strong> 超50亿元, more than 5 billion yuan, so the figure is a floor. Unlike most money in this file the investors are named, which is what makes the round checkable in principle; StepFun is unlisted and no filing carries it. State capital dominates the list. 上国投先导基金 is a wholly owned subsidiary of Shanghai State-Owned Capital Investment, whose integrated-circuit, biomedicine and artificial-intelligence funds of funds were set up in July 2024 with 89.003 billion yuan committed over a fifteen-year term; 国寿股权 is China Life's private equity arm. Shanghai, Wuxi and Xiamen state vehicles all appear.
+
+<strong>Tracker's note:</strong> StepFun has published no valuation and the report naming its B+ investors gives none. Figures of 20 to 30 billion yuan circulate as other publications' arithmetic on the round rather than as disclosure, so none is entered.
 
 ## Compute It Has Disclosed
 

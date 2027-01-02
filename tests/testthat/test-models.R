@@ -106,9 +106,13 @@ test_that("the lab seed data loads with the expected grades", {
   # implied ~US$44bn been entered as an `inferred` value instead, this entry would grade
   # `inferred` — weaker than before, on strictly better evidence.
   expect_equal(grades[["zai"]], "filing")
-  # Nothing is sourced for these two, so neither is graded — never defaulted upward
+  # Nothing is sourced for Alibaba's Qwen, so it is not graded — never defaulted upward.
+  # The assertion is about the absence of a default, not about which labs happen to be
+  # unsourced: ModelBest sat here until its funding and valuation were sourced, at which
+  # point it started grading `press`, which is the same rule working in the other
+  # direction.
   expect_true(is.na(grades[["alibaba-qwen"]]))
-  expect_true(is.na(grades[["modelbest"]]))
+  expect_equal(grades[["modelbest"]], "press")
   expect_equal(seed_labs$compute_accelerators[[which(seed_labs$id == "xingchen-agi-lab")]],
                "ascend-910c")
 })

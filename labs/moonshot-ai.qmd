@@ -31,7 +31,7 @@ Moonshot publishes a technical report with each major Kimi release, and the K2 r
 | **Listing status** | Not recorded |
 | **Based in** | Beijing<br/><span class="map-point-note">Map point: a street named in a source, not the building. 经济日报, republished by 新华网, places Moonshot in "a building on Zhichun Road in Beijing's Haidian District" (走进北京海淀区知春路的一座大厦) and names neither the building nor a number. The coordinate is OpenStreetMap way 144929509, the segment of 知春路 in Haidian's 花园路街道; the road runs some two kilometres, so the point is the road the paper names, not the office.</span> |
 | **Headcount** | Not recorded |
-| **Last verified** | 30 Dec 2026 |
+| **Last verified** | 02 Jan 2027 |
 
 **Entry grade:** <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> — the entry is only as well evidenced as its weakest core fact (funding, valuation, disclosed compute). Unstated facts are skipped, not treated as weak.
 
@@ -43,6 +43,10 @@ The Kimi series, from the trillion-parameter K2 mixture-of-experts model to K3.1
 
 - **Funding:** Nobody has sourced this. The field is left out of the entry rather than written as a zero.
 - **Valuation:** Nobody has sourced this. The field is left out of the entry rather than written as a zero.
+
+<strong>Tracker's note:</strong> Nothing is entered, and this block exists to say that the absence was investigated rather than overlooked. Moonshot is unlisted, has announced no round, and appears in no filing this tracker can open. What can be read is a headline. Bloomberg's of 29 July 2026 is "Moonshot AI Surpasses Funding Goal to Hit $35 Billion Value"; the article itself is paywalled and returned no body, so the amount raised, the investors and the terms were not read. A headline is not a source this file enters a figure from. Beyond it, the figures in circulation come from venture-data aggregators of the kind this repo's sourcing standard says to replace when found, and they disagree with each other by more than twofold, which is its own reason not to pick one. This matters more for Moonshot than for most entries here, because funding and valuation are two of the three key facts that set a lab's entry grade. This entry is graded on its compute disclosure alone.
+
+<strong>Tracker's note:</strong> See the funding block: the same paywalled Bloomberg headline carries the only valuation figure that comes from a news organisation rather than an aggregator, and a headline is where the reading stopped.
 
 ## Compute It Has Disclosed
 

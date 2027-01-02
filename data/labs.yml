@@ -210,6 +210,37 @@ labs:
         building nor a number. The coordinate is OpenStreetMap way 144929509, the segment
         of 知春路 in Haidian's 花园路街道; the road runs some two kilometres, so the point is
         the road the paper names, not the office.
+    funding:
+      value: null
+      usd_million: null
+      rmb_100m: null
+      round: null
+      as_of: null
+      evidence_grade: "press"
+      note: >-
+        Nothing is entered, and this block exists to say that the absence was
+        investigated rather than overlooked. Moonshot is unlisted, has announced no
+        round, and appears in no filing this tracker can open.
+        What can be read is a headline. Bloomberg's of 29 July 2026 is "Moonshot AI
+        Surpasses Funding Goal to Hit $35 Billion Value"; the article itself is
+        paywalled and returned no body, so the amount raised, the investors and the
+        terms were not read. A headline is not a source this file enters a figure from.
+        Beyond it, the figures in circulation come from venture-data aggregators of the
+        kind this repo's sourcing standard says to replace when found, and they disagree
+        with each other by more than twofold, which is its own reason not to pick one.
+        This matters more for Moonshot than for most entries here, because funding and
+        valuation are two of the three key facts that set a lab's entry grade. This
+        entry is graded on its compute disclosure alone.
+    valuation:
+      value: null
+      usd_million: null
+      rmb_100m: null
+      as_of: null
+      evidence_grade: "press"
+      note: >-
+        See the funding block: the same paywalled Bloomberg headline carries the only
+        valuation figure that comes from a news organisation rather than an aggregator,
+        and a headline is where the reading stopped.
     compute_disclosed:
       value: >-
         Kimi K2 was trained on a cluster equipped with NVIDIA H800 GPUs, each node holding
@@ -222,7 +253,7 @@ labs:
         Moonshot's Kimi K2 report names the GPU model but no total GPU count, so the size of
         the cluster is not recorded here. It says training can run on any number of nodes
         that is a multiple of 32, which bounds nothing.
-    last_verified: "2026-12-30"
+    last_verified: "2027-01-02"
     narrative:
       significance: >-
         Moonshot publishes a technical report with each major Kimi release, and the K2
@@ -309,11 +340,14 @@ labs:
         approximately in front of 4.50% moves the answer by about a billion dollars
         either way, so it is stated here and not entered as a value. A placing price and
         a first-morning price are both prices in any case, not audited figures.
-        Two labs here carry a valuation, and this is no longer one of them: MiniMax, which
-        listed in Hong Kong the day after Z.ai, and DeepSeek, which is unlisted and whose
-        rounds are known only from reporting. Ten of the twelve carry none
-        at all, this entry included — which is the honest position for a company whose
-        last published mark is a year old and six times out of date.
+        Three labs here carry a valuation and this is no longer one of them: MiniMax,
+        which listed in Hong Kong the day after Z.ai; DeepSeek, unlisted, known only from
+        reporting; and ModelBest, on one publication's figure from people familiar with
+        its round. Most of this file carries none at all, this entry included — which is
+        the honest position for a company whose last published mark is a year old and six
+        times out of date. Being listed is no guarantee of a current valuation, and being
+        unlisted is no bar to one: what decides it is whether anyone published a number
+        recently enough to mean something.
     compute_disclosed:
       value: >-
         Z.ai reports running inference at scale on domestic silicon: "It has achieved
@@ -476,7 +510,42 @@ labs:
         北京面壁智能科技股份有限公司. The coordinate is OpenStreetMap way 84733862, the building
         named 科建大厦 in Haidian; identifying that building with the one the company names
         is this tracker's, not the company's.
-    last_verified: "2026-12-30"
+    funding:
+      value: >-
+        投资界 reported on 15 July 2026 that ModelBest had closed a further round and
+        that its cumulative funding across the first half of 2026 exceeded 5 billion
+        yuan, at a valuation above 20 billion yuan. It named the investors only by type:
+        national-level funds, centrally owned state enterprises, carmakers and other
+        industrial investors, and well-known financial investors.
+      rmb_100m: 50
+      round: "Cumulative, first half of 2026"
+      as_of: "2026-07-15"
+      evidence_grade: "press"
+      claimant: "投资界"
+      note: >-
+        Both figures carry 超, more than, and are entered as the floors they are.
+        The report attributes them to 知情人士, people familiar with the matter, and
+        names no investor and no individual round, so nothing here can be checked
+        against a document. ModelBest is unlisted and has announced none of it.
+        A cumulative half-year figure is not a round. It is recorded because it is what
+        the source gives, and it cannot be compared with a single-round figure such as
+        StepFun's B+ without that difference in mind.
+    valuation:
+      value: >-
+        投资界 reported a post-money valuation above 20 billion yuan in July 2026, which
+        it called the largest publicly known valuation of any on-device intelligence
+        company in China.
+      rmb_100m: 200
+      usd_million: null
+      as_of: "2026-07-15"
+      evidence_grade: "press"
+      claimant: "投资界"
+      note: >-
+        The superlative is the publication's and rests on publicly known valuations
+        only, which is a thin base in a sector where most valuations are unpublished.
+        It is recorded as the claim it is. No dollar equivalent is given in the source
+        and none is computed here.
+    last_verified: "2027-01-02"
     narrative:
       significance: >-
         ModelBest builds for the device rather than the data centre, which puts it at the
@@ -784,7 +853,38 @@ labs:
         OpenStreetMap relation 913067, the Shanghai municipal centroid. MiniMax, the other
         Shanghai lab here, carries a district point because 人民日报 states its district;
         no source read for StepFun does.
-    last_verified: "2026-12-30"
+    funding:
+      value: >-
+        观察者网 reported on 26 January 2026 that StepFun had completed a B+ round of
+        more than 5 billion yuan, which it called the largest single round in China's
+        large-model sector in the preceding twelve months. Named participants were
+        上国投先导基金, 国寿股权, 浦东创投, 徐汇资本, 无锡梁溪基金, 厦门国贸 and 华勤技术,
+        with existing shareholders Tencent, 启明创投 and 五源资本 following on.
+      rmb_100m: 50
+      round: "B+"
+      as_of: "2026-01-26"
+      evidence_grade: "press"
+      claimant: "观察者网"
+      note: >-
+        超50亿元, more than 5 billion yuan, so the figure is a floor. Unlike most money
+        in this file the investors are named, which is what makes the round checkable in
+        principle; StepFun is unlisted and no filing carries it.
+        State capital dominates the list. 上国投先导基金 is a wholly owned subsidiary of
+        Shanghai State-Owned Capital Investment, whose integrated-circuit, biomedicine
+        and artificial-intelligence funds of funds were set up in July 2024 with 89.003
+        billion yuan committed over a fifteen-year term; 国寿股权 is China Life's private
+        equity arm. Shanghai, Wuxi and Xiamen state vehicles all appear.
+    valuation:
+      value: null
+      usd_million: null
+      rmb_100m: null
+      as_of: null
+      evidence_grade: "press"
+      note: >-
+        StepFun has published no valuation and the report naming its B+ investors gives
+        none. Figures of 20 to 30 billion yuan circulate as other publications'
+        arithmetic on the round rather than as disclosure, so none is entered.
+    last_verified: "2027-01-02"
     narrative:
       significance: >-
         StepFun publishes the headline comparison for its flagship as a chart image rather
