@@ -19,7 +19,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The part that turns DeepSeek's December 2026 disclosure into a join. It is also the clearest case in this register of a chip attested in use before anything like a datasheet exists for it: every number here comes from one keynote of September 2025, while the evidence that the part is doing work comes from a customer. DeepSeek's change log of 14 December 2026 says DeepSeek-V4.1-Flash "was jointly trained on NVIDIA and Ascend 950DT GPUs", which is a frontier developer saying it ran a training job on domestic silicon and naming the SKU. Read the entry that way: the specifications are a roadmap, the use is attested, and the two should not be collapsed. Huawei dated the part to the fourth quarter of 2026 and said in June 2026 that it would reach Huawei Cloud in August; no Huawei statement read here announces volume production. Because the 950DT and the 950PR share one compute die, the compute figure recorded here is a figure for the 950 die rather than anything measured on a 950DT.
+The part that turns DeepSeek's December 2026 disclosure into a join. DeepSeek's change log of 14 December 2026 says DeepSeek-V4.1-Flash "was jointly trained on NVIDIA and Ascend 950DT GPUs", a frontier developer naming the domestic SKU behind a training run. Huawei's architecture whitepaper now gives three 950DT variants and their precision-by-precision maxima, replacing the roadmap-only specification this entry originally carried. The whitepaper still does not say which variant DeepSeek used, and no Huawei statement read here gives a day-precise volume-production date. The use is attested by the customer; the configuration is not.
 :::
 
 **Chinese name:** 昇腾950DT (Shēngténg 950DT)
@@ -35,7 +35,7 @@ The part that turns DeepSeek's December 2026 disclosure into a join. It is also 
 | **Generation** | Ascend 950 series, decode-and-training variant; shares the Ascend 950 die with the 950PR |
 | **Workload** | Both |
 | **Announced** | 18 Sep 2025 |
-| **Last verified** | 30 Dec 2026 |
+| **Last verified** | 02 Jan 2027 |
 
 **Entry grade:** <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span> — the entry is only as well evidenced as its weakest core fact (specifications, fabrication, mass production date). Unstated facts are skipped, not treated as weak.
 
@@ -43,19 +43,19 @@ The part that turns DeepSeek's December 2026 disclosure into a join. It is also 
 
 | | |
 |---|---|
-| **Peak compute** | Huawei says: 1 PFLOPS (FP8), as announced <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
-| **Memory** | Huawei says: up to 144 GB of HiZQ 2.0 HBM, as announced <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
-| **Interconnect** | Huawei says: 2 TB/s total interconnect bandwidth, as announced <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
+| **Peak compute** | Huawei says: up to 1.034 PFLOPS (FP8) <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
+| **Memory** | Huawei says: up to 144 GB of HiZQ 2.0 HBM <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
+| **Interconnect** | Huawei says: UnifiedBus 2.0, up to 2 TB/s total interconnect bandwidth <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span> |
 | **Maximum power** | Not recorded |
 
-<strong>Tracker's note:</strong> Huawei's own figures, from Eric Xu's keynote at Huawei Connect 2025 on 18 September 2025. Huawei says the 950PR and the 950DT "will use the same Ascend 950 Die" and that they "will be able to deliver 1 PFLOPS in FP8, MXFP8, and HiF8, and 2 PFLOPS in MXFP4"; the FP8 figure is the one recorded, because this field holds one precision, and the MXFP4 figure is in this note rather than lost. What separates the 950DT from the 950PR is the memory packaged beside that shared die: "That's where our HiZQ 2.0 HBM comes in, delivering 144 GB of memory and 4 TB/s memory access bandwidth", against the lower-cost HiBL 1.0 on the 950PR. Huawei also says "[t]he chip's total interconnect bandwidth will reach 2 TB/s", a figure it puts at "2.5 times higher than the Ascend 910C". The 4 TB/s is memory access bandwidth and there is no field for it here, so it stays in this note rather than being folded into the interconnect string. The keynote states no sparsity counting and no power figure; the compute figure is recorded as dense, as the other Ascend parts here are, and no power is given. Huawei was dating the part to a future quarter when it said all of this, and most of what is quoted above is in the future tense: "will use", "will be able to deliver", "will reach". The memory sentence is the exception, written in the present, and it was no more shipped for that. Every figure in this block therefore reaches the page labelled "as announced", so that a table cell cannot be read as a datasheet line. None of these numbers is a measurement. The capacity carries a hedge for a separate reason. Huawei lists two 950DT memory configurations, 144 GB and 96 GB: Epoch AI wrote on 4 September 2026 that its own estimates "assume that the 950DT chips shipping in 2026 use the 96 GB configuration rather than the 144 GB version", and said of the two that both are listed by Huawei at the same 4 TB/s of memory bandwidth. 144 GB is the capacity Huawei's keynote published and it is the figure recorded, qualified "up to" because the smaller configuration exists and a card in the field may be it. A reader may want to carry that across to this entry's strongest claim, since DeepSeek's attested run is a 2026 run, but Epoch states a modelling assumption about chips shipping in 2026 and says nothing at all about DeepSeek. Which configuration DeepSeek trained on is not established by any source here.
+<strong>Tracker's note:</strong> Maxima from Huawei's Ascend 950 NPU architecture whitepaper. Its table gives three 950DT configurations: 2,007, 1,784 or 1,561 TFLOPS MXFP4; 1,034, 919 or 804 TFLOPS HiF8/MXFP8/FP8; 547, 486 or 425 TFLOPS BF16/FP16; and 144 or 96 GB of memory at 4 TB/s. The FP8-family maximum is recorded because this field holds one precision family, and no structural-sparsity counting is stated. Huawei's September 2025 keynote had given the shared 950 die as 1 PFLOPS FP8 and 2 PFLOPS MXFP4. The whitepaper now supplies more precise variant maxima. The 144 GB capacity stays qualified "up to" because the 96 GB configuration exists. Epoch AI's model assumes the smaller configuration for 2026 shipments but says nothing about which configuration DeepSeek used; that remains unresolved. The specification table is now current vendor documentation rather than a roadmap. The whitepaper gives no processor power figure.
 
 ## Fabrication
 
 - **Foundry:** Epoch AI reported: SMIC <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 - **Process node:** Epoch AI reported: N+3 <span class="status-badge badge-announced evidence-press" title="Credible journalism, not traceable to a primary document">press</span>
 
-<strong>Tracker's note:</strong> Epoch AI wrote in a report published on 4 September 2026 and updated on the 24th that "[t]he compute dies in the 950 and 960 are fabricated on SMIC's N+3 process", which it describes as a 5-7 nm-equivalent DUV process, and that the 950 generation is expected to lean far more heavily on SMIC than the 910C did, whose packages were found to contain TSMC die. Huawei's Connect 2025 keynote, the only Huawei material read for this entry, gives the memory, the interconnect, the data formats and the availability quarter, and goes no further than the die into how the part is made. The foundry and node recorded here are therefore an analyst's statement about Huawei's supply chain, not the maker's own.
+<strong>Tracker's note:</strong> Epoch AI wrote in a report published on 4 September 2026 and updated on the 24th that "[t]he compute dies in the 950 and 960 are fabricated on SMIC's N+3 process", which it describes as a 5-7 nm-equivalent DUV process, and that the 950 generation is expected to lean far more heavily on SMIC than the 910C did, whose packages were found to contain TSMC die. Huawei's architecture whitepaper and Connect 2025 keynote give the memory, interconnect, data formats and variants, and go no further than the die into how the part is made. The foundry and node recorded here are therefore an analyst's statement about Huawei's supply chain, not the maker's own.
 
 ## Mass Production
 
@@ -81,6 +81,7 @@ No cited source ties this part to a site in this tracker.
 
 ## Sources
 
+- [昇腾950 NPU架构白皮书](https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%B6%E6%9E%84%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf) (27 Nov 2026)
 - [Groundbreaking SuperPoD Interconnect: Leading a New Paradigm for AI Infrastructure (Eric Xu keynote, Huawei Connect 2025)](https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech) (18 Sep 2025)
 - [华为云陈林：昇腾950DT 8月上线，一年一代、算力翻倍](https://www.tmtpost.com/nictation/8017336.html) (05 Jun 2026)
 - [Will Huawei catch up to Nvidia by 2030?](https://epoch.ai/publications/huaweis-roadmap-to-2031) (04 Sep 2026)

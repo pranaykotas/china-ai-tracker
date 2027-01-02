@@ -373,49 +373,30 @@ accelerators:
         sources carrying a date later than Huawei's own roadmap are a trade publication
         and an analyst.
     specs:
-      peak_flops_p: 1
+      peak_flops_p: 1.034
       precision: "FP8"
+      qualifier: "up to"
       sparsity_enabled: false
       memory_gb: 144
       memory_qualifier: "up to"
       memory_type: "HiZQ 2.0 HBM"
-      interconnect: "2 TB/s total interconnect bandwidth"
+      interconnect: "UnifiedBus 2.0, up to 2 TB/s total interconnect bandwidth"
       power_w: null
-      as_announced: true
       evidence_grade: "operator"
       claimant: "Huawei"
       note: >-
-        Huawei's own figures, from Eric Xu's keynote at Huawei Connect 2025 on 18 September
-        2025. Huawei says the 950PR and the 950DT "will use the same Ascend 950 Die" and
-        that they "will be able to deliver 1 PFLOPS in FP8, MXFP8, and HiF8, and 2 PFLOPS
-        in MXFP4"; the FP8 figure is the one recorded, because this field holds one
-        precision, and the MXFP4 figure is in this note rather than lost. What separates
-        the 950DT from the 950PR is the memory packaged beside that shared die: "That's
-        where our HiZQ 2.0 HBM comes in, delivering 144 GB of memory and 4 TB/s memory
-        access bandwidth", against the lower-cost HiBL 1.0 on the 950PR. Huawei also says
-        "[t]he chip's total interconnect bandwidth will reach 2 TB/s", a figure it puts at
-        "2.5 times higher than the Ascend 910C". The 4 TB/s is memory access bandwidth and
-        there is no field for it here, so it stays in this note rather than being folded
-        into the interconnect string. The keynote states no sparsity counting and no power
-        figure; the compute figure is recorded as dense, as the other Ascend parts here
-        are, and no power is given. Huawei was dating the part to a future quarter when
-        it said all of this, and most of what is quoted above is in the future tense:
-        "will use", "will be able to deliver", "will reach". The memory sentence is the
-        exception, written in the present, and it was no more shipped for that. Every
-        figure in this block therefore reaches the page labelled "as announced", so that
-        a table cell cannot be read as a datasheet line. None of these numbers is a
-        measurement.
-        The capacity carries a hedge for a separate reason. Huawei lists two 950DT memory
-        configurations, 144 GB and 96 GB: Epoch AI wrote on 4 September 2026 that its own
-        estimates "assume that the 950DT chips shipping in 2026 use the 96 GB
-        configuration rather than the 144 GB version", and said of the two that both are
-        listed by Huawei at the same 4 TB/s of memory bandwidth. 144 GB is the capacity
-        Huawei's keynote published and it is the figure recorded, qualified "up to"
-        because the smaller configuration exists and a card in the field may be it. A
-        reader may want to carry that across to this entry's strongest claim, since
-        DeepSeek's attested run is a 2026 run, but Epoch states a modelling assumption
-        about chips shipping in 2026 and says nothing at all about DeepSeek. Which
-        configuration DeepSeek trained on is not established by any source here.
+        Maxima from Huawei's Ascend 950 NPU architecture whitepaper. Its table gives three
+        950DT configurations: 2,007, 1,784 or 1,561 TFLOPS MXFP4; 1,034, 919 or 804
+        TFLOPS HiF8/MXFP8/FP8; 547, 486 or 425 TFLOPS BF16/FP16; and 144 or 96 GB of
+        memory at 4 TB/s. The FP8-family maximum is recorded because this field holds one
+        precision family, and no structural-sparsity counting is stated.
+        Huawei's September 2025 keynote had given the shared 950 die as 1 PFLOPS FP8 and
+        2 PFLOPS MXFP4. The whitepaper now supplies more precise variant maxima. The 144 GB
+        capacity stays qualified "up to" because the 96 GB configuration exists. Epoch
+        AI's model assumes the smaller configuration for 2026 shipments but says nothing
+        about which configuration DeepSeek used; that remains unresolved. The specification
+        table is now current vendor documentation rather than a roadmap. The whitepaper
+        gives no processor power figure.
     fabrication:
       foundry: "SMIC"
       node: "N+3"
@@ -425,28 +406,23 @@ accelerators:
         Epoch AI wrote in a report published on 4 September 2026 and updated on the 24th
         that "[t]he compute dies in the 950 and 960 are fabricated on SMIC's N+3 process", which it describes as a 5-7 nm-equivalent DUV
         process, and that the 950 generation is expected to lean far more heavily on SMIC
-        than the 910C did, whose packages were found to contain TSMC die. Huawei's Connect
-        2025 keynote, the only Huawei material read for this entry, gives the memory, the
-        interconnect, the data formats and the availability quarter, and goes no further
-        than the die into how the part is made. The foundry and node recorded here are
+        than the 910C did, whose packages were found to contain TSMC die. Huawei's
+        architecture whitepaper and Connect 2025 keynote give the memory, interconnect,
+        data formats and variants, and go no further than the die into how the part is made.
+        The foundry and node recorded here are
         therefore an analyst's statement about Huawei's supply chain, not the maker's own.
     workload: "Both"
-    last_verified: "2026-12-30"
+    last_verified: "2027-01-02"
     narrative:
       significance: >-
-        The part that turns DeepSeek's December 2026 disclosure into a join. It is also the
-        clearest case in this register of a chip attested in use before anything like a
-        datasheet exists for it: every number here comes from one keynote of September
-        2025, while the evidence that the part is doing work comes from a customer.
-        DeepSeek's change log of 14 December 2026 says DeepSeek-V4.1-Flash "was jointly
-        trained on NVIDIA and Ascend 950DT GPUs", which is a frontier developer saying it
-        ran a training job on domestic silicon and naming the SKU. Read the entry that way:
-        the specifications are a roadmap, the use is attested, and the two should not be
-        collapsed. Huawei dated the part to the fourth quarter of 2026 and said in June
-        2026 that it would reach Huawei Cloud in August; no Huawei statement read here
-        announces volume production. Because the 950DT and the 950PR share one compute die,
-        the compute figure recorded here is a figure for the 950 die rather than anything
-        measured on a 950DT.
+        The part that turns DeepSeek's December 2026 disclosure into a join. DeepSeek's
+        change log of 14 December 2026 says DeepSeek-V4.1-Flash "was jointly trained on
+        NVIDIA and Ascend 950DT GPUs", a frontier developer naming the domestic SKU behind
+        a training run. Huawei's architecture whitepaper now gives three 950DT variants and
+        their precision-by-precision maxima, replacing the roadmap-only specification this
+        entry originally carried. The whitepaper still does not say which variant DeepSeek
+        used, and no Huawei statement read here gives a day-precise volume-production date.
+        The use is attested by the customer; the configuration is not.
       performance_claims: >-
         Huawei said in September 2025 that "[t]he Ascend 950 series will provide 1 PFLOPS in
         FP8 and 2 PFLOPS in FP4" and that the 2 TB/s interconnect is "2.5 times higher than
@@ -457,6 +433,9 @@ accelerators:
         These are Huawei's claims about its own product. Epoch AI, reading the same FP8
         figure, put it at about half an Nvidia H100's.
     sources:
+      - url: "https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%B6%E6%9E%84%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf"
+        title: "昇腾950 NPU架构白皮书"
+        date: "2026-11-27"
       - url: "https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech"
         title: "Groundbreaking SuperPoD Interconnect: Leading a New Paradigm for AI Infrastructure (Eric Xu keynote, Huawei Connect 2025)"
         date: "2025-09-18"
@@ -470,6 +449,91 @@ accelerators:
       - url: "https://api-docs.deepseek.com/updates"
         title: "Change Log, DeepSeek API Docs"
         date: "2026-12-14"
+
+  - id: ascend-950pr
+    name_en: "Ascend 950PR"
+    name_zh: "昇腾950PR"
+    name_pinyin: "Shēngténg 950PR"
+    maker_id: hisilicon
+    maker_external: null
+    maker_name_en: "HiSilicon"
+    origin: "Domestic"
+    generation: "Ascend 950 series, prefill-and-recommendation variant; shares the Ascend 950 compute die with the 950DT"
+    announced_date: "2025-09-18"
+    mass_production_date:
+      value: null
+      evidence_grade: "press"
+      note: >-
+        Huawei announced the Atlas 350 card using this processor as officially launched
+        (正式上市) on 20 March 2026. That is a product-launch date, not a volume-production
+        date for the chip. Epoch AI separately writes that the 950PR was in mass production
+        in Q1 2026. A quarter is not a day-precise date, so no value is entered.
+    specs:
+      peak_flops_p: 1.784
+      precision: "MXFP4"
+      qualifier: "up to"
+      sparsity_enabled: false
+      memory_gb: 128
+      memory_qualifier: "up to"
+      memory_type: "HiBL 1.0 HBM"
+      interconnect: "UnifiedBus 2.0, up to 2 TB/s total interconnect bandwidth; PCIe 5.0 x16"
+      power_w: null
+      evidence_grade: "operator"
+      claimant: "Huawei"
+      note: >-
+        Maxima from Huawei's Ascend 950 NPU architecture whitepaper. Its specification
+        table gives two 950PR configurations: 1,784 or 1,561 TFLOPS MXFP4, 919 or 804
+        TFLOPS HiF8/MXFP8/FP8, 486 or 425 TFLOPS BF16/FP16, and 128 or 112 GB of memory
+        at 1.6 or 1.4 TB/s. The compute figure is not described as structural sparsity.
+        The Atlas 350 card uses the reduced configuration: 1,561 TFLOPS MXFP4, 112 GB
+        at 1.4 TB/s and a maximum 600 W draw. That card power rating is not promoted to
+        the processor entry, and the card's lower figures are not mixed into the maxima
+        above. The whitepaper gives no processor power figure.
+    fabrication:
+      foundry: "SMIC"
+      node: "N+3"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI writes that the compute dies in the Ascend 950 and 960 are fabricated on
+        SMIC's N+3 process, a 5–7 nm-equivalent DUV process. This is an analyst's supply-
+        chain assessment, not a Huawei fabrication disclosure; the whitepaper gives the
+        architecture and variants but no foundry or node.
+    workload: "Inference"
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        The prefill-and-recommendation counterpart to the training-focused 950DT, and the
+        part inside the Atlas 350 card launched in March 2026. Huawei now publishes a real
+        architecture whitepaper with variant tables rather than only a roadmap. Those
+        variants matter: the maximum processor is 128 GB at 1,784 TFLOPS MXFP4, while the
+        Atlas 350 is 112 GB at 1,561 TFLOPS and 600 W. Keeping the two configurations
+        separate prevents one product's power and another's peak from becoming a fictitious
+        single part.
+      performance_claims: >-
+        Huawei says the 950PR's finer 128-byte memory-access granularity and upgraded
+        vector units are designed for recommendation and prefill inference. At the Atlas
+        350 launch it claimed 2.87 times the FP4 compute of Nvidia's H20. That comparison
+        is not like for like: the H20 has no native FP4 pipeline, so the entry records the
+        vendor's MXFP4 figure without treating the ratio as an independently measured
+        general-performance advantage.
+    sources:
+      - url: "https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%B6%E6%9E%84%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf"
+        title: "昇腾950 NPU架构白皮书"
+        date: "2026-11-27"
+      - url: "https://www.hiascend.com/hardware/accelerator-card?tag=350"
+        title: "Atlas 350 加速卡"
+        date: null
+      - url: "https://www.hiascend.com/activities/dynamic-news/20260320-3"
+        title: "技术创新赋能千行万业 昇腾人工智能伙伴峰会2026圆满举办"
+        date: "2026-03-20"
+      - url: "https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech"
+        title: "Groundbreaking SuperPoD Interconnect (Eric Xu keynote, Huawei Connect 2025)"
+        date: "2025-09-18"
+      - url: "https://epoch.ai/publications/huaweis-roadmap-to-2031"
+        title: "Will Huawei catch up to Nvidia by 2030?"
+        author: "Venkat Somala"
+        date: "2026-09-04"
 
   - id: mtt-s4000
     name_en: "MTT S4000"
@@ -534,6 +598,75 @@ accelerators:
       - url: "https://www.qbitai.com/2023/12/107684.html"
         title: "国产千卡千亿模型训练平台落地：70B到130B大模型训练，线性加速比达91%"
         date: "2023-12-20"
+
+  - id: mtt-s5000
+    name_en: "MTT S5000"
+    name_zh: "MTT S5000"
+    name_pinyin: null
+    maker_id: moore-threads
+    maker_external: null
+    maker_name_en: "Moore Threads"
+    origin: "Domestic"
+    generation: "Fourth-generation MUSA, PingHu architecture with the PH100 chip"
+    announced_date: null
+    mass_production_date:
+      value: null
+      evidence_grade: "filing"
+      note: >-
+        Moore Threads' exchange filing of 7 December 2026 says all 20,000 S5000 cards
+        for one customer cluster had been delivered, installed and powered on. Delivery
+        and commissioning establish commercial use, not the date volume production began,
+        so no date is entered.
+    specs:
+      peak_flops_p: 1
+      precision: "FP8"
+      qualifier: "up to"
+      sparsity_enabled: false
+      memory_gb: 80
+      memory_type: null
+      interconnect: "MTLink, 784 GB/s; 1.6 TB/s memory bandwidth"
+      power_w: null
+      evidence_grade: "operator"
+      claimant: "Moore Threads"
+      note: >-
+        Moore Threads said on its investor-interaction platform, reported directly by
+        财联社 on 13 March 2026, that the card provides up to 1,000 TFLOPS of dense FP8
+        compute, 80 GB of memory, 1.6 TB/s of memory bandwidth and 784 GB/s of MTLink
+        interconnect bandwidth. Dense is the company's own qualifier, so this is not a
+        structural-sparsity figure. The product page confirms fourth-generation MUSA,
+        native FP8 through FP64 and air- and liquid-cooled OAM forms. Neither source
+        states memory type or card power.
+    workload: "Both"
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        Moore Threads' flagship training-and-inference card, and the first entry here with
+        a filing attesting delivery at five-figure scale. Its 2026-047 exchange filing says
+        20,000 cards for one customer cluster were delivered, racked and powered on, the
+        company's largest single-cluster batch to that date. The cluster is intended mainly
+        for training and can also serve inference. The filing names neither the customer
+        nor the site, so this evidence joins no factory entry and says nothing about who
+        bought the cards.
+      performance_claims: >-
+        Moore Threads reports more than 60 per cent MFU on Llama3-70B training and more
+        than 40 per cent on DeepSeek-236B, plus at least 4,000 tokens per second of single-
+        card FP8 prefill throughput and at least 1,000 tokens per second of decode under
+        the cluster conditions printed on its product page. These are vendor measurements
+        under the vendor's stated configurations, not independent benchmarks.
+      fabrication_note: >-
+        No foundry or process node is recorded: the official product material, 财联社's
+        specification report and the delivery filing name neither. No power figure is
+        published in those sources either.
+    sources:
+      - url: "https://www.mthreads.com/product/S5000"
+        title: "MTT S5000 | 训推一体全功能GPU智算卡 | 摩尔线程"
+        date: null
+      - url: "https://www.cls.cn/detail/2312126"
+        title: "摩尔线程：MTT S5000单卡AI稠密算力最高可达1000TFLOPS (财联社)"
+        date: "2026-03-13"
+      - url: "https://static.cninfo.com.cn/finalpage/2026-12-07/1225710450.PDF"
+        title: "摩尔线程关于面向大模型训练的20,000卡全功能GPU产品交付及智算集群点亮进展的自愿性披露公告 (2026-047)"
+        date: "2026-12-07"
 
   - id: siyuan-590
     name_en: "Siyuan 590"
@@ -609,6 +742,70 @@ accelerators:
       - url: "https://www.cambricon.com/"
         title: "寒武纪 (official site, product listing)"
         date: null
+
+  - id: siyuan-690
+    name_en: "Siyuan 690"
+    name_zh: "思元690"
+    name_pinyin: "Sīyuán 690"
+    maker_id: cambricon
+    maker_external: null
+    maker_name_en: "Cambricon Technologies"
+    origin: "Domestic"
+    generation: "Reported next-generation Siyuan (思元) cloud accelerator, dual-die package"
+    announced_date: null
+    mass_production_date:
+      value: null
+      evidence_grade: "press"
+      note: >-
+        国海证券 wrote on 3 May 2026 that the 690 entered mass production in early 2026.
+        观察者网's 10 September relay of Reuters instead described the part as not yet
+        formally released. Those statements conflict, and neither supplies a day-precise
+        production date, so no value is entered.
+    specs:
+      peak_flops_p: 0.7
+      precision: "FP16"
+      qualifier: "more than"
+      sparsity_enabled: false
+      memory_gb: 196
+      memory_type: "HBM3"
+      interconnect: "MLU-Link, measured above 890 Gbps"
+      power_w: null
+      evidence_grade: "press"
+      claimant: "国海证券"
+      note: >-
+        Figures from 国海证券's 3 May 2026 company note: dual-die packaging, more than 700
+        TFLOPS FP16, 196 GB HBM3 and measured interconnect bandwidth above 890 Gbps.
+        These are a brokerage's claims, not a Cambricon datasheet. The company gives no
+        peak figure, power or memory-bandwidth number in the operating update read here,
+        and no memory-bandwidth figure is invented from the interconnect number.
+    workload: "Both"
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        A reported part, not a vendor-documented one. 国海证券 gives detailed specifications
+        and an early-2026 production claim; Cambricon's own October 2026 operating update
+        discusses cloud and edge chips, boards, complete machines, processor IP and
+        software in aggregate and names no individual product. Reuters reporting in
+        September still called the 690 unreleased. The page therefore records the
+        brokerage's figures at press grade and keeps the conflict visible rather than
+        turning them into a company announcement.
+      performance_claims: >-
+        国海证券 compares the reported 690 with what it estimates for the 590: above 700
+        against about 345 TFLOPS FP16, and 196 against 96 GB of memory. Those are the
+        broker's comparison and estimates, not independently verified benchmark results.
+      fabrication_note: >-
+        No foundry or process node is entered. The reports in circulation conflict, and
+        Cambricon's operating update names neither a foundry nor a node for this part.
+    sources:
+      - url: "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/831133396021/index.phtml"
+        title: "寒武纪：单季营收/归母净利创新高 思元690量产有望成为新核心引擎 (国海证券, 刘熹)"
+        date: "2026-05-03"
+      - url: "https://pdf.dfcfw.com/pdf/H2_AN202610231830850518_1.pdf"
+        title: "中科寒武纪科技股份有限公司关于公司近期生产经营情况的公告 (2026-042)"
+        date: "2026-10-24"
+      - url: "https://www.guancha.cn/CaiJing/2026_09_10_900130.shtml"
+        title: "华为、寒武纪等被曝对AI芯片涨价 (观察者网, relaying Reuters)"
+        date: "2026-09-10"
 
   - id: kunlunxin-p800
     name_en: "Kunlunxin P800"
@@ -1188,6 +1385,73 @@ accelerators:
       - url: "https://hc32.hotchips.org/assets/program/conference/day2/HotChips2020_ML_Inference_Alibaba_HanguangNPU_final.pdf"
         title: "Hanguang 800 NPU – The Ultimate AI Inference Solution for Data Centers (Hot Chips 32)"
         date: "2020-08-18"
+
+  - id: zhenwu-m890
+    name_en: "Zhenwu M890"
+    name_zh: "真武M890"
+    name_pinyin: "Zhēnwǔ M890"
+    maker_id: t-head
+    maker_external: null
+    maker_name_en: "T-Head Semiconductor"
+    origin: "Domestic"
+    generation: "Second-generation T-Head GPGPU for data-centre training and inference"
+    announced_date: "2026-05-20"
+    mass_production_date:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        Alibaba formally debuted the M890 on 20 May 2026, and Alibaba Cloud's chip table
+        marks it commercially available. Neither statement gives a volume-production date,
+        so the launch is recorded as announced_date and this value stays null.
+    specs:
+      peak_flops_p: null
+      precision: "unspecified"
+      memory_gb: 144
+      memory_qualifier: "up to"
+      memory_type: "HBM"
+      interconnect: "ICN Link, 800 GB/s; PCIe 5.0 x16 at 128 GB/s"
+      power_w: null
+      evidence_grade: "operator"
+      claimant: "T-Head"
+      note: >-
+        T-Head's product sheet gives 144 GB HBM, 800 GB/s of ICN chip-to-chip bandwidth
+        and a PCIe 5.0 x16 host interface at 128 GB/s, with native precision support from
+        FP32 through FP4. It publishes no absolute FLOPS figure at any precision and no
+        power figure, so peak compute stays empty rather than converting the company's
+        relative performance claim into a number. Alibaba Cloud distinguishes the 144 GB
+        M890P from the 96 GB M890L, hence the capacity qualifier.
+    workload: "Both"
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        T-Head's second data-centre AI chip here after the 2019 Hanguang 800, this time
+        covering both training and inference. The architecture has ten compute engines and
+        39 usable compute units, eight 100 GB/s ICN ports and a three-level cache hierarchy.
+        What T-Head still does not publish is an absolute compute rate: its launch claim is
+        relative, three times the Zhenwu 810E, and cannot be turned into PFLOPS without a
+        baseline the sources do not provide.
+      performance_claims: >-
+        Alibaba says the M890 delivers three times the performance of the Zhenwu 810E and
+        that an ICN Switch can connect 64 cards at full bandwidth, with two switch tiers
+        extending the architecture to 1,024 chips. These are the maker's system-design and
+        performance claims, not independent measurements.
+      fabrication_note: >-
+        No foundry or process node is recorded. T-Head describes an independently designed
+        parallel-compute architecture and software stack, but its product sheet and
+        architecture guide name no manufacturing partner or process.
+    sources:
+      - url: "https://thead-marketing-public.oss-cn-hangzhou.aliyuncs.com/1784383481261/be3e07e25506b4eeec10d0d865275ad1.pdf"
+        title: "真武M890产品单页"
+        date: "2026-07-16"
+      - url: "https://developer.t-head.cn/docs_center/doc_detail/index.html?chapterId=768&projectId=48"
+        title: "平头哥真武 M890 架构简介"
+        date: "2026-09-16"
+      - url: "https://www.alibabagroup.com/en-US/document-1994119844504535040"
+        title: "Alibaba Unveils New AI Chip, Flagship Model, and Rebuilt Cloud Stack"
+        date: "2026-05-20"
+      - url: "https://help.aliyun.com/en/document_detail/3175802.html"
+        title: "Chip Models and Instance Specifications — Zhenwu PPU, Alibaba Cloud"
+        date: "2026-11-24"
 
   - id: nvidia-h800
     name_en: "H800"

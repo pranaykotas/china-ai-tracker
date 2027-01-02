@@ -2,6 +2,7 @@ images/cards/accelerators-ascend-910.png	ba999fad83c43e4695b107acb98fd5b0
 images/cards/accelerators-ascend-910b.png	3054f4bbf5ab78ea9215bea820ea3c3e
 images/cards/accelerators-ascend-910c.png	7bd1f14f7d102df2e38476a605fcd924
 images/cards/accelerators-ascend-950dt.png	3e75e8e91aae695ad4c5351759ece5de
+images/cards/accelerators-ascend-950pr.png	8f9ae049e503da04e788d58f205eb7d9
 images/cards/accelerators-biren-br100.png	d4b32df659f60bb365bee6629443b093
 images/cards/accelerators-biren-br104.png	57a5ab4adc8dbd66a0dda239bcf0a05c
 images/cards/accelerators-biren-br166.png	e5cc2ad32ea2959aa432545a5574e052
@@ -10,10 +11,13 @@ images/cards/accelerators-kunlunxin-p800.png	23ac84c634053e6e6899e17f1d331dda
 images/cards/accelerators-metax-c500.png	deb02fc18cab65af46aadaa14aff3e70
 images/cards/accelerators-metax-c600.png	a8caf49e611e54a685ab0a3349765cdd
 images/cards/accelerators-mtt-s4000.png	1ad1217467572135370b89fc88d163ab
+images/cards/accelerators-mtt-s5000.png	523eed3ccad6bc19591080fb82b8d69d
 images/cards/accelerators-nvidia-h20.png	641b21ad7f67c674d938b1142dc56526
 images/cards/accelerators-nvidia-h800.png	a2c2af6969b34538ee730adb024922ae
 images/cards/accelerators-siyuan-590.png	02721248e6f08bef7799e626eafa45cd
-images/cards/accelerators.png	bbddffcb8a0c1d92878041da2b313ded
+images/cards/accelerators-siyuan-690.png	4bb38142d0ec3f465223610b39155e88
+images/cards/accelerators-zhenwu-m890.png	7b82a240b10e09c4c3a2eaef4b705a96
+images/cards/accelerators.png	83db651672a2804e8efb39076caf84cf
 images/cards/applications.png	8a5108384386fc5d0cc5053a11447cc1
 images/cards/energy.png	102944a77a09e84cc299d399a6b3e397
 images/cards/factories-guian-guizhou-hub-centre.png	3138a0efe019c5c29bed14bdbc38baeb
@@ -98,4 +102,4 @@ images/cards/models-telechat3-105b.png	63ea44ff6fd0dae2ec4d879b0ff2d9b7
 images/cards/models-xing4-1-flash.png	05967693c92095f25bc36847bc2bcdb4
 images/cards/models-xing4-1-preview.png	31df9684682b864a84c7dfbfbe0aa6bf
 images/cards/models.png	8eb7cccf1cf4e17140b863051b70037a
-images/cards/site.png	bf572d47f19957cdc99db2a0f4028127
+images/cards/site.png	7b566e8dc93f6ceade7b531c3c16ba98
