@@ -1,7 +1,7 @@
 ---
 title: "Kimi K2"
 subtitle: "Moonshot AI | released July 2025"
-description: "One of four releases in this tracker whose developer named the training part."
+description: "One of five releases in this tracker whose developer named the training part."
 format:
   html:
     open-graph:
@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-One of four releases in this tracker whose developer named the training part. Moonshot's report and Epoch AI's independently compiled row agree on the H800, which is as close to corroboration as this field gets here.
+One of five releases in this tracker whose developer named the training part. Moonshot's report and Epoch AI's independently compiled row agree on the H800, which is as close to corroboration as this field gets here.
 :::
 
 
@@ -65,13 +65,13 @@ These are scores as their claimant published them. This tracker has run none of 
 - GitHub
 - API
 
-Hugging Face says: the platform's own download count for the repository moonshotai/Kimi-K2-Instruct alone was 140,279 in the 30 days to 01 Jan 2027 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository moonshotai/Kimi-K2-Instruct alone was 137,885 in the 30 days to 02 Jan 2027 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 
 Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `Kimi K2`. Epoch rows are independently compiled and cited, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.
 
-> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 01 Jan 2027.
+> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 02 Jan 2027.
 
 Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.
 

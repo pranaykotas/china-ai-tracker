@@ -42,14 +42,11 @@
 #   node, way or relation id; OpenStreetMap data is under the ODbL. Where the
 #   identification of an OSM feature with the address a source gives is this tracker's
 #   rather than the source's, the note says so.
-# Five entries — alibaba-qwen, meituan, baidu, tencent-hunyuan and bytedance-seed — are
-#   teams inside much larger firms that publish no address of their own. Each records the
-#   parent's headquarters and says so in the first line of its precision_note, because
-#   recording the parent openly is honest and promoting it silently to the unit's own is
-#   not. The count read four until 30 December 2026, when the labs map began printing it:
-#   bytedance-seed carries the same first line and the same kind of point, and was missed
-#   because its note reaches the parent's headquarters park by way of a press report
-#   rather than a filing.
+# Several entries — including alibaba-qwen, meituan, baidu, tencent-hunyuan,
+#   bytedance-seed and the new corporate model programmes — are teams inside much larger
+#   firms that publish no address of their own. Each records the parent's headquarters and
+#   says so in the first line of its precision_note, because recording the parent openly
+#   is honest and promoting it silently to the unit's own is not.
 #   Query: sum(grepl("location, not the", load_labs("data/labs.yml")$location_precision_note))
 # Two labs may not share a coordinate: a pin underneath another cannot be clicked at any
 #   zoom. Where two sit in one district the separation comes from a better-sourced point,
@@ -383,9 +380,9 @@ labs:
     last_verified: "2027-01-02"
     narrative:
       significance: >-
-        Z.ai is the one developer in this file whose money can be read off a market price
-        rather than a briefing, because it listed in Hong Kong in January 2026, and the
-        best documented in this file on compute, because it files. Its interim report
+        Z.ai is one of two independent labs in this file whose money can be read in
+        exchange filings rather than a briefing, alongside MiniMax, and the best documented
+        in this file on compute, because it files. Its interim report
         puts inference on a cluster of more than 100,000 domestic chips, the largest
         compute figure any developer here discloses and the only one in an audited
         filing rather than a technical report or a briefing. It names no part, which is
@@ -601,10 +598,9 @@ labs:
         about any run. What is particular to this one is that it names both the part and
         how many of them a training run used, in a technical report: DeepSeek's change-log
         sentence gives no count, and Baidu's 30,000-chip figure counts a cluster, not a
-        run. Twelve labs are on file, so nine are none of those three: of those nine, six
-        disclose nothing about their silicon at all, Moonshot names a foreign SKU, Z.ai
-        names a Huawei training server rather than the part inside it, and Meituan names
-        neither a maker nor a part.
+        run. Three of the 20 labs on file name a domestic SKU that resolves. The other 17
+        either disclose no training silicon or stop at a maker, a server, a generic GPU
+        count or an unattributed domestic cluster.
     last_verified: "2026-12-30"
     narrative:
       significance: >-
@@ -730,11 +726,11 @@ labs:
     last_verified: "2026-12-30"
     narrative:
       significance: >-
-        The one developer here that designs the accelerator as well as the model: Kunlunxin
-        is Baidu's own chip unit, and the Kunlunxin P800 has its own entry in this
-        tracker's accelerator register. Baidu has still published no training hardware for
-        any ERNIE release, so the join that should be easiest to make in this dataset is
-        not made.
+        One of two developers here that designs accelerators as well as models, alongside
+        Huawei: Kunlunxin is Baidu's own chip unit, and the Kunlunxin P800 has its own
+        entry in this tracker's accelerator register. Baidu has still published no training
+        hardware for any ERNIE release, so the join that should be easiest to make in this
+        dataset is not made.
       what_it_builds: >-
         The ERNIE series, most recently the ERNIE 5.5 Flash line released with
         downloadable weights.
@@ -949,8 +945,8 @@ labs:
         The convertible leg is debt until it converts, so the whole sum is not equity
         raised.
         Z.ai did the same thing two months later, a placing and a zero coupon convertible
-        closing within days of each other under a general mandate. Both of the listed
-        developers in this file financed themselves this way in 2026.
+        closing within days of each other under a general mandate. Both Hong Kong-listed
+        independent labs then on file financed themselves this way in 2026.
     valuation:
       usd_million: 9200
       as_of: "2026-01-09"
@@ -996,8 +992,8 @@ labs:
         MiniMax attributes the benchmark figures on its model card to outside leaderboards
         and datasets rather than to its own harness, which is rarer in this file than it
         should be. Its money is readable off a market price: it listed in Hong Kong on
-        9 January 2026, the day after Z.ai, which makes it the second of the two listed
-        developers in this file.
+        9 January 2026, the day after Z.ai, which makes it the second of the two
+        Hong Kong-listed independent foundation-model developers in this file.
         It is also the clearest counter-example here to the build-your-own-cluster story.
         Z.ai's filing describes an All-in-Infra strategy and inference on more than
         100,000 domestic chips; MiniMax's filing, covering an overlapping period, names
@@ -1029,3 +1025,353 @@ labs:
       - url: "https://epoch.ai/data/notable_ai_models.csv"
         title: "Notable AI Models dataset (CSV), Epoch AI"
         date: "2026-12-29"
+
+  - id: xiaomi-mimo
+    name_en: "Xiaomi MiMo"
+    name_zh: "小米 MiMo"
+    name_pinyin: "Xiǎomǐ"
+    category: "Tech-Giant Programme"
+    parent_org: "Xiaomi"
+    location:
+      city: "Beijing"
+      province: "Beijing"
+      lat: 40.0465269
+      lon: 116.3112698
+      precision: "facility"
+      precision_note: >-
+        This is Xiaomi's location, not a separately published MiMo office. Xiaomi's contact
+        page gives 北京市海淀区安宁庄路小米科技园, Xiaomi Campus on Anningzhuang Road in
+        Haidian. The coordinate is OpenStreetMap way 705954631, 小米科技园.
+    compute_disclosed:
+      value: >-
+        Xiaomi reports that reinforcement-learning post-training for MiMo-V2.6-Pro ran
+        across thousands of GPUs in a single run and cost $2.6 million. The companion
+        Flash run cost $0.9 million.
+      accelerators: []
+      evidence_grade: "operator"
+      claimant: "Xiaomi MiMo Team"
+      note: >-
+        The technical report gives the scale and cost of the RL run but names neither a
+        GPU model nor a maker, so no accelerator id is linked. Its infrastructure section
+        discusses HBM, GPU-memory failures and cluster scheduling without narrowing the
+        hardware to a part this register carries.
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        MiMo-V2.6-Pro pairs a detailed account of post-training economics with no SKU
+        disclosure: the report prices the RL run and says it used thousands of GPUs, but
+        not which GPUs. That is more operational detail than most model cards here give,
+        while still stopping short of the hardware join this tracker needs.
+      what_it_builds: >-
+        The MiMo series, most recently the omni-modal MiMo-V2.6-Pro-RL and its Flash
+        companion, with downloadable weights and a public reinforcement-learning stack.
+    sources:
+      - url: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+        title: "XiaomiMiMo/MiMo-V2.6-Pro-RL model card, Hugging Face"
+      - url: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf"
+        title: "MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement"
+        date: "2026-10-08"
+      - url: "https://mimo.xiaomi.com/mimo-v2-6/article"
+        title: "Introducing MiMo-V2.6 series"
+        date: "2026-09-22"
+      - url: "https://www.mi.com/about/contact"
+        title: "小米公司联系方式"
+        date: "2027-01-02"
+
+  - id: ant-inclusionai
+    name_en: "Ant Group inclusionAI"
+    name_zh: "蚂蚁集团 inclusionAI"
+    name_pinyin: "Mǎyǐ Jítuán"
+    category: "Tech-Giant Programme"
+    parent_org: "Ant Group"
+    location:
+      city: "Hangzhou"
+      province: "Zhejiang"
+      lat: 30.2643391
+      lon: 120.0988444
+      precision: "facility"
+      precision_note: >-
+        This is Ant Group's headquarters, not a separately published inclusionAI office.
+        Ant's offices page gives A Space, No. 569 Xixi Road, Hangzhou. The coordinate is
+        OpenStreetMap node 12715217501, 蚂蚁集团A空间 at that number on 西溪路.
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        inclusionAI publishes a hybrid-linear mixture-of-experts architecture and detailed
+        inference recipes, but the Ling-3.3 card's hardware names belong to serving. It
+        gives no training part, so the release joins the model register without joining
+        the accelerator register.
+      what_it_builds: >-
+        The Ling, Ring and LLaDA model families under Ant Group's AGI initiative, most
+        recently the natively multimodal Ling-3.3-flash.
+    sources:
+      - url: "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+        title: "inclusionAI/Ling-3.3-flash model card, Hugging Face"
+      - url: "https://www.antgroup.com/en/news-media/press-releases/1798263000000"
+        title: "Ant Group Open-Sources Ling-3.3-flash"
+        date: "2026-12-26"
+      - url: "https://www.antgroup.com/en/about/our-offices"
+        title: "Ant Group — Our Offices"
+        date: "2027-01-02"
+
+  - id: huawei-openpangu
+    name_en: "Huawei openPangu"
+    name_zh: "华为开源盘古"
+    name_pinyin: "Huáwéi Kāiyuán Pángǔ"
+    category: "Tech-Giant Programme"
+    parent_org: "Huawei"
+    location:
+      city: "Shenzhen"
+      province: "Guangdong"
+      lat: 22.6572033
+      lon: 114.0559014
+      precision: "facility"
+      precision_note: >-
+        This is Huawei's headquarters, not a separately published openPangu office.
+        Huawei's contact page gives Huawei Base, Bantian, Longgang District, Shenzhen.
+        The coordinate is OpenStreetMap node 1878562007, 华为基地 in Bantian.
+    compute_disclosed:
+      value: >-
+        Huawei reports that openPangu-2.0 was trained on Ascend NPUs using CloudMatrix
+        384 supernode affinity groups, with heavy tensor, context and expert-parallel
+        traffic confined within each supernode.
+      accelerators: []
+      evidence_grade: "operator"
+      claimant: "openPangu Team"
+      note: >-
+        The training-infrastructure section names Ascend NPUs and CloudMatrix 384, not an
+        accelerator SKU, so no part is linked. The report does name Ascend 910C, but in
+        section 6's inference results: openPangu-2.0-Pro reaches 9.55 ms TPOT and 1,326
+        tokens per second per NPU at 128K context. Treating that inference part as the
+        training SKU would state something the report does not.
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        The fullest Ascend-native training account in this file, and also a warning about
+        reading hardware names too quickly. Huawei describes the supernode topology,
+        custom AscendC kernels and 512K-context training in detail. Its only 910C label
+        belongs to inference benchmarks, so the domestic origin is documented while the
+        exact training part remains unresolved.
+      what_it_builds: >-
+        The openPangu model family and its training and inference frameworks, including
+        the 505B Pro and 92B Flash variants.
+    sources:
+      - url: "https://huggingface.co/openpangu/openPangu-2.0-Pro"
+        title: "openpangu/openPangu-2.0-Pro model card, Hugging Face"
+      - url: "https://huggingface.co/openpangu/openPangu-2.0-Pro/blob/main/openPangu-2.0%20Tech%20Report.pdf"
+        title: "openPangu-2.0: Towards Reliable and Efficient Agentic Reasoning"
+      - url: "https://www.huawei.com/cn/news/2026/7/openpangu"
+        title: "openPangu-2.0-Pro模型及技术报告正式开源上线"
+        date: "2026-07-31"
+      - url: "https://www.huawei.com/en/contact-us"
+        title: "Huawei — Contact Us"
+        date: "2027-01-02"
+
+  - id: rednote-dots
+    name_en: "RedNote dots studio"
+    name_zh: "小红书点点模型工作室"
+    name_pinyin: "Xiǎohóngshū Diǎndiǎn Móxíng Gōngzuòshì"
+    category: "Tech-Giant Programme"
+    parent_org: "Xiaohongshu"
+    location:
+      city: "Shanghai"
+      province: "Shanghai"
+      lat: 31.2171094
+      lon: 121.4697773
+      precision: "facility"
+      precision_note: >-
+        This is Xiaohongshu's headquarters, not a dots studio address: the studio
+        advertises roles in Beijing, Shanghai and Hangzhou. Xiaohongshu's contact page
+        gives SOHO Fuxing Plaza C, 388 Madang Road, Huangpu, Shanghai. The coordinate is
+        OpenStreetMap way 897198900, SOHO复兴广场.
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        Dots studio says Xiaohongshu formed it from the company's internal large-model
+        team in early 2025. Its first dots3 open-weight release takes text, image, video
+        and audio input, but its hardware examples are for inference and disclose nothing
+        about the training fleet.
+      what_it_builds: >-
+        The dots model family and Dots applications, beginning with the omni-modal
+        dots3-note Preview.
+    sources:
+      - url: "https://studio.dots.ai/"
+        title: "Dots Studio — about the studio"
+        date: "2027-01-02"
+      - url: "https://huggingface.co/dots-studio/dots3-note-prev"
+        title: "dots-studio/dots3-note-prev model card, Hugging Face"
+      - url: "https://studio.dots.ai/dots/dots3-en.html"
+        title: "dots3-note Preview: A Small but Mighty Step Toward Long-Horizon Agency in Real Life"
+      - url: "https://www.xiaohongshu.com/contact"
+        title: "小红书 — 关于我们 and office addresses"
+        date: "2027-01-02"
+
+  - id: shanghai-ai-lab
+    name_en: "Shanghai AI Laboratory"
+    name_zh: "上海人工智能实验室"
+    name_pinyin: "Shànghǎi Réngōng Zhìnéng Shíyànshì"
+    category: "Academic/Institute"
+    location:
+      city: "Shanghai"
+      province: "Shanghai"
+      lat: 31.1621449
+      lon: 121.4440205
+      precision: "street"
+      precision_note: >-
+        The laboratory's own site gives 201 Yunwang Road, Xuhui District. 文汇报's report
+        on its permanent base places the plot east of Longwu Road and north of Longqi
+        Road. The coordinate is OpenStreetMap way 1475449219, 龙启路（在建） near 龙吴路:
+        the road the report names, not the laboratory's footprint.
+    compute_disclosed:
+      value: >-
+        Shanghai AI Laboratory says Intern-S2 has been optimised with the Ascend computing
+        ecosystem across computation, communication and memory.
+      accelerators: []
+      evidence_grade: "operator"
+      claimant: "Shanghai AI Laboratory"
+      note: >-
+        The announcement describes ecosystem optimisation and does not name a chip or say
+        that a particular Ascend SKU trained Intern-S2. No accelerator id is linked.
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        A state-backed research institute rather than a company lab, publishing the Intern
+        series for scientific intelligence and long-horizon agents. Its S2 announcement
+        explicitly connects model development to Ascend-ecosystem optimisation, but not to
+        a named training part.
+      what_it_builds: >-
+        The InternLM and Intern-S series, OpenCompass evaluation tools and scientific
+        multimodal models, most recently Intern-S2-397B.
+    sources:
+      - url: "https://huggingface.co/internlm/Intern-S2-397B"
+        title: "internlm/Intern-S2-397B model card, Hugging Face"
+      - url: "https://www.shlab.org.cn/news/5444298"
+        title: "最懂科学的开源基础大模型『书生-S2』发布"
+        date: "2026-09-21"
+      - url: "https://www.shlab.org.cn/aboutus"
+        title: "上海人工智能实验室 — 关于我们"
+        date: "2027-01-02"
+      - url: "https://www.archcy.com/news/hotnews/b71b2de2b4ebfcb9"
+        title: "上海人工智能实验室永久基地预计于6月竣工 (文汇报, via 建筑畅言网)"
+        date: "2026-02-24"
+
+  - id: iflytek-spark
+    name_en: "iFlytek Spark"
+    name_zh: "科大讯飞星火"
+    name_pinyin: "Kēdà Xùnfēi Xīnghuǒ"
+    category: "Tech-Giant Programme"
+    parent_org: "iFlytek"
+    location:
+      city: "Hefei"
+      province: "Anhui"
+      lat: 31.8332316
+      lon: 117.1388246
+      precision: "facility"
+      precision_note: >-
+        iFlytek's contact page gives No. 666 West Wangjiang Road, Hefei, Anhui. The
+        coordinate is OpenStreetMap node 6622147979, 科大讯飞 at 666 望江西路.
+    compute_disclosed:
+      value: >-
+        iFlytek says Spark-X2.6 was trained on domestic computing power, and its product
+        site describes a ten-thousand-card domestic cluster supporting training and
+        inference optimisation.
+      accelerators: []
+      evidence_grade: "operator"
+      claimant: "iFlytek"
+      note: >-
+        Neither the launch announcement nor the product documentation names a chip maker
+        or SKU, so the domestic origin is recorded without an accelerator id. The claim is
+        about the cloud Spark-X2.6 model, not merely inference support for the separate
+        open-weight 4B and 1.7B releases.
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        Spark-X2.6 is a domestic-trained model whose hardware disclosure stops at the
+        cluster's origin and approximate card scale. iFlytek also separates the 293B cloud
+        flagship from the Apache-licensed 4B and 1.7B on-device models; treating the whole
+        family as open-weight would be wrong.
+      what_it_builds: >-
+        The Spark general and speech model families, including the Spark-X2.6 cloud model
+        and its smaller on-device companions.
+    sources:
+      - url: "https://iflytekresearch.iflytek.com/news/news_lkSOLo0pVBAXbQOZI5"
+        title: "全国产AI再进阶，科大讯飞发布端云一体星火X2.6及系列产品"
+        date: "2026-10-23"
+      - url: "https://maas.xfyun.cn/doc/guide/2%E3%80%81%E6%A8%A1%E5%9E%8B%E4%BB%8B%E7%BB%8D/2.1.1%20Spark-X2.6.html"
+        title: "Spark-X2.6 model introduction, iFlytek MaaS documentation"
+      - url: "https://tokenspark.xunfei.cn/"
+        title: "Spark X2.6 — cloud and open on-device models"
+      - url: "https://www.iflytek.com/en/about-us/contact-us.html"
+        title: "Contact Us — iFLYTEK"
+        date: "2027-01-02"
+
+  - id: kuaishou-kwaikat
+    name_en: "Kuaishou KwaiKAT"
+    name_zh: "快手 KwaiKAT"
+    name_pinyin: "Kuàishǒu"
+    category: "Tech-Giant Programme"
+    parent_org: "Kuaishou"
+    location:
+      city: "Beijing"
+      province: "Beijing"
+      lat: 40.0491765
+      lon: 116.3107265
+      precision: "facility"
+      precision_note: >-
+        This is Kuaishou's office, not a separately published KwaiKAT address. Kuaishou's
+        contact page gives Yuan Center, 29 Xierqi Middle Road, Haidian, Beijing. The
+        coordinate is OpenStreetMap node 13337645380, 快手 on 西二旗中路.
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        KwaiKAT publishes agentic coding research alongside Kuaishou's separate Kling
+        video work. KAT-Coder-V2.5-Dev is explicitly a text-only, post-trained derivative
+        of Qwen3.6-35B-A3B, not the flagship V2.5 served model and not a new foundation
+        model trained from scratch.
+      what_it_builds: >-
+        The KAT agentic coding line under KwaiKAT, including the open-weight
+        KAT-Coder-V2.5-Dev; Kuaishou also develops the Kling video models.
+    sources:
+      - url: "https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev"
+        title: "Kwaipilot/KAT-Coder-V2.5-Dev model card, Hugging Face"
+      - url: "https://arxiv.org/abs/2607.05471"
+        title: "KAT-Coder-V2.5 Technical Report"
+        date: "2026-07-06"
+      - url: "https://www.kuaishou.com/about/contact"
+        title: "快手 — 联系我们"
+        date: "2027-01-02"
+
+  - id: sensetime-sensenova
+    name_en: "SenseTime SenseNova"
+    name_zh: "商汤日日新"
+    name_pinyin: "Shāngtāng Rìrìxīn"
+    category: "Industry Incumbent"
+    parent_org: "SenseTime"
+    location:
+      city: "Shanghai"
+      province: "Shanghai"
+      lat: 31.1699993
+      lon: 121.3952308
+      precision: "facility"
+      precision_note: >-
+        SenseTime's investor page gives 1900 Hongmei Road, Xuhui, Shanghai as its China
+        headquarters. The coordinate is OpenStreetMap way 1436212139, 商汤科技 in Xuhui.
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        SenseNova-Decision-4B is built for structured decisions rather than long-form
+        generation: one forward pass returns choices, boxes or temporal boundaries. Its
+        card documents local inference on CPUs, Apple MPS and Nvidia GPUs but names no
+        training hardware.
+      what_it_builds: >-
+        The SenseNova model family and SenseCore infrastructure, including the Loop,
+        unified multimodal and Decision open-weight lines.
+    sources:
+      - url: "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+        title: "sensenova/SenseNova-Decision-4B model card, Hugging Face"
+      - url: "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515"
+        title: "SenseTime Open-Sources SenseNova Decision 4B"
+        date: "2026-12-23"
+      - url: "https://www.sensetime.com/cn/investor"
+        title: "商汤投资者关系 — address and stock information"
+        date: "2027-01-02"

@@ -47,7 +47,7 @@ A 285-billion-parameter mixture-of-experts model with 17 billion parameters acti
 
 Xingchen AGI Lab says: <a href="../accelerators/ascend-910c.html">Ascend 910C</a> <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
-<strong>Tracker's note:</strong> The repository README states "8,192 Ascend 910C chips + MindSpore training framework", and the technical report puts the figure at 8,192 Ascend 910C cards with pretraining infrastructure built on MindSpore HyperParallel. From its release on 23 November 2026 until DeepSeek's change log named the Ascend 950DT on 14 December 2026, three weeks later, it was the only developer disclosure of a domestic SKU in this dataset; it is now one of two, DeepSeek's having joined once the register grew to carry that part. This one remains the fuller of the two, naming a chip count and a framework in a technical report, where DeepSeek's is a single change-log sentence with no count. TeleChat3's 910B link, from the same lab, is not a third: that part was named by two reporters and never by TeleAI.
+<strong>Tracker's note:</strong> The repository README states "8,192 Ascend 910C chips + MindSpore training framework", and the technical report puts the figure at 8,192 Ascend 910C cards with pretraining infrastructure built on MindSpore HyperParallel. From its release on 23 November 2026 until DeepSeek's change log named the Ascend 950DT on 14 December 2026, three weeks later, it was the only developer disclosure of a domestic SKU in this dataset; it is now one of three, with DeepSeek's 950DT and its own Xing4.1-Flash successor having joined it. This one remains fuller than DeepSeek's, naming a chip count and a framework in a technical report, where DeepSeek's is a single change-log sentence with no count. TeleChat3's 910B link, from the same lab, is not a third: that part was named by two reporters and never by TeleAI.
 
 ## Claimed Benchmark Scores
 
@@ -65,7 +65,7 @@ These are scores as their claimant published them. This tracker has run none of 
 - ModelScope
 - GitHub
 
-Hugging Face says: the platform's own download count for the repository XingChen-AGI/Xing4.1-Preview alone was 6,102 in the 30 days to 01 Jan 2027 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository XingChen-AGI/Xing4.1-Preview alone was 4,468 in the 30 days to 02 Jan 2027 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 

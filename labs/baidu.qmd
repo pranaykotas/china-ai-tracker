@@ -1,7 +1,7 @@
 ---
 title: "Baidu ERNIE · 文心大模型"
 subtitle: "Tech-Giant Programme | 1 release tracked"
-description: "The one developer here that designs the accelerator as well as the model: Kunlunxin is Baidu's own chip unit, and the Kunlunxin P800 has its own entry in t…"
+description: "One of two developers here that designs accelerators as well as models, alongside Huawei: Kunlunxin is Baidu's own chip unit, and the Kunlunxin P800 has it…"
 format:
   html:
     open-graph:
@@ -15,7 +15,7 @@ format:
 
 ::: {.callout-tip}
 ## Why This Matters
-The one developer here that designs the accelerator as well as the model: Kunlunxin is Baidu's own chip unit, and the Kunlunxin P800 has its own entry in this tracker's accelerator register. Baidu has still published no training hardware for any ERNIE release, so the join that should be easiest to make in this dataset is not made.
+One of two developers here that designs accelerators as well as models, alongside Huawei: Kunlunxin is Baidu's own chip unit, and the Kunlunxin P800 has its own entry in this tracker's accelerator register. Baidu has still published no training hardware for any ERNIE release, so the join that should be easiest to make in this dataset is not made.
 :::
 
 **Chinese name:** 文心大模型 (Wénxīn Dà Móxíng)

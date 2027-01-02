@@ -6,7 +6,8 @@
 #
 # What counts as a release. An entry records a model its developer published as a release
 #   in its own right and distributed under its own name, normally as its own weights
-#   repository — every entry here has one except TeleChat3-105B. It does not record every
+#   repository. Every open-weight entry has one except TeleChat3-105B; the closed
+#   Spark-X2.6 is API-only. The file does not record every
 #   artefact a lab uploads. Three kinds of thing go inside the parent entry rather than
 #   beside it:
 #     (a) a compact companion shipped with and under the parent's announcement, sharing
@@ -15,8 +16,8 @@
 #         GLM-5.4-BF16;
 #     (c) a re-dated build of the same model in the same repository: DeepSeek's -1017 and
 #         -1214, where Epoch AI's contrary split is recorded inside the entry.
-#   A release is not a companion merely because its name ends in Flash or Preview. Six
-#   entries here are so named, among them DeepSeek-V4.1-Flash beside DeepSeek-V4-Pro and
+#   A release is not a companion merely because its name ends in Flash or Preview.
+#   Several entries here are so named, among them DeepSeek-V4.1-Flash beside DeepSeek-V4-Pro and
 #   GLM-5.3-Flash beside GLM-5.3: each is a distinct model with its own parameter count,
 #   architecture, modality or licence, not a smaller cut of its neighbour.
 #
@@ -31,8 +32,8 @@
 #
 # trained_on is the export-controls-relevant field and the one most often empty. It holds
 #   accelerator SKU ids only where a document names the SKU. Most name none: of the
-#   thirty releases here, five carry a SKU, and four of those five were named by
-#   the developer itself. One of the five joins on one part out of two — DeepSeek-V4.1-
+#   forty-three releases here, six carry a SKU, and five of those six were named by
+#   the developer itself. One of the six joins on one part out of two — DeepSeek-V4.1-
 #   Flash, where DeepSeek names the Ascend 950DT and writes "NVIDIA" without a SKU, so
 #   only the domestic half resolves and the Nvidia half is recorded in the note.
 #   A block that states nothing here — an unnamed SKU list, an unpublished parameter
@@ -136,7 +137,7 @@ models:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        One of four releases in this tracker whose developer named the part it was trained
+        One of five releases in this tracker whose developer named the part it was trained
         on and whose part resolves to an entry in accelerators.yml, and the only one whose
         report also gives the GPU-hour cost. DeepSeek has since named the silicon behind
         DeepSeek-V4.1-Flash as well, in an API change log rather than a report, and the
@@ -382,7 +383,7 @@ models:
     last_verified: "2026-12-28"
     narrative:
       significance: >-
-        One of four releases in this tracker whose developer named the training part.
+        One of five releases in this tracker whose developer named the training part.
         Moonshot's report and Epoch AI's independently compiled row agree on the H800, which
         is as close to corroboration as this field gets here.
       what_it_is: >-
@@ -1524,10 +1525,8 @@ models:
         parameter models" at about 754 billion stored parameters, and the stored total
         barely moves from GLM-5's. Whether that comparison holds cannot be checked here:
         Z.ai publishes no benchmark table for GLM-5.4 and no third party has, so this
-        entry is one of seven of the thirty here that carry no benchmark claim at
-        all. The other six are GLM-Image, Qwen3-235B-A22B, MiniCPM4-8B, MiniMax-M3,
-        Step-5-Preview and TeleChat3-105B. What
-        can be checked is the licence, and it tightened: the revenue at which Z.AI's
+        entry is one of several here that carry no benchmark claim at all. What can be
+        checked is the licence, and it tightened: the revenue at which Z.AI's
         security review bites fell tenfold between GLM-5.3 and this release.
       what_it_is: >-
         A mixture-of-experts model that Z.ai calls its first Loop Transformer. Its
@@ -1591,9 +1590,9 @@ models:
         pretraining infrastructure built on MindSpore HyperParallel. From its release on
         23 November 2026 until DeepSeek's change log named the Ascend 950DT on 14 December
         2026, three weeks later, it was the only developer disclosure of a domestic SKU in
-        this dataset; it is now one of two, DeepSeek's having joined once the register grew
-        to carry that part. This one remains the fuller of the two, naming a chip count and
-        a framework in a technical report, where DeepSeek's is a single change-log sentence
+        this dataset; it is now one of three, with DeepSeek's 950DT and its own Xing4.1-Flash
+        successor having joined it. This one remains fuller than DeepSeek's, naming a chip count
+        and a framework in a technical report, where DeepSeek's is a single change-log sentence
         with no count. TeleChat3's 910B link, from the same lab, is not a third: that part
         was named by two reporters and never by TeleAI.
     benchmark_claims:
@@ -1802,10 +1801,10 @@ models:
         Half of a two-part disclosure, and only half resolves. DeepSeek's change log entry
         of 14 December 2026 opens "DeepSeek V4.1 Flash was jointly trained on NVIDIA and
         Ascend 950DT GPUs" — one of the few times any developer in this register has said a
-        frontier run used domestic parts alongside Nvidia ones. Only one other release
-        here has a developer-named domestic part at all — Xing4.1-Preview, at 285 billion
-        parameters against this one's 552 billion backbone — so this is the largest such
-        run on file. TeleChat3's Ascend 910B is not a third: two reporters named that part
+        frontier run used domestic parts alongside Nvidia ones. The Xing4.1 Preview and
+        Flash releases are the only others with a developer-named domestic part, each at
+        285 billion parameters against this one's 552 billion backbone — so this is the
+        largest such run on file. TeleChat3's Ascend 910B is not a third: two reporters named that part
         and its developer never did. The Ascend 950DT is now in
         accelerators.yml, so that half joins. "NVIDIA" names no SKU at all, so the Nvidia
         half cannot be joined and no Nvidia id is listed: a guess at H800 or H20 would be
@@ -3198,3 +3197,630 @@ models:
         world's first native full-duplex omni-modal agent model", meaning it is built to
         listen and speak at the same time rather than taking turns. That is the
         developer's framing and nobody independent has tested the priority claim.
+
+  - id: mimo-v2-6-pro
+    name_en: "MiMo-V2.6-Pro-RL"
+    developer_id: xiaomi-mimo
+    release_date:
+      value: "2026-09-22"
+      evidence_grade: "press"
+      claimant: "Epoch AI"
+      note: >-
+        Epoch AI's row, named "MiMo-V2.6 Pro", dates the release 22 September 2026, the
+        same date as Xiaomi's announcement. The Hugging Face API gives the weights
+        repository a createdAt of 2026-09-21T15:39:33Z, one day earlier.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "Xiaomi MiMo Team"
+      note: >-
+        The repository metadata declares MIT. The card's use-restrictions notice says
+        expressly that it is informational, does not amend the licence and imposes no
+        additional licence conditions, so it does not change the open classification.
+    params_total:
+      value: 1020
+      evidence_grade: "operator"
+      claimant: "Xiaomi MiMo Team"
+      note: >-
+        The card states "1.02T total / 42B activated parameters". Hugging Face's file
+        metadata gives a different total; the developer's stated architecture figure is
+        the one recorded, not a sum of tensors.
+    params_active:
+      value: 42
+      evidence_grade: "operator"
+      claimant: "Xiaomi MiMo Team"
+    architecture: "MoE"
+    modality: "Omni-modal"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The technical report says RL post-training used thousands of GPUs in one run and
+        cost $2.6 million for Pro, but names no GPU model or maker. Its other hardware
+        detail concerns HBM capacity, memory errors and inference scheduling, none of
+        which identifies the training part.
+    benchmark_claims:
+      - benchmark: "DeepSWE v1.1"
+        score: 71.9
+        evidence_grade: "operator"
+        claimant: "Xiaomi MiMo Team"
+      - benchmark: "Toolathlon-Verified"
+        score: 76.9
+        evidence_grade: "operator"
+        claimant: "Xiaomi MiMo Team"
+      - benchmark: "OSWorld-Verified"
+        score: 82.0
+        evidence_grade: "operator"
+        claimant: "Xiaomi MiMo Team"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "ModelScope"
+        - "API"
+        - "Web app"
+    epoch_model_name: "MiMo-V2.6 Pro"
+    hf_repo: "XiaomiMiMo/MiMo-V2.6-Pro-RL"
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        A trillion-parameter omni-modal release whose technical report is unusually
+        specific about the cost of post-training: $2.6 million across thousands of GPUs,
+        split between rollout, grading and training. It still names no SKU, so the scale
+        of the run is documented without guessing the silicon.
+      what_it_is: >-
+        A sparse mixture-of-experts model with 1.02 trillion total parameters and 42
+        billion active per token, taking text, image, video and audio in a one-million-
+        token context, with separate vision and audio encoders and a five-layer MTP
+        speculative decoder.
+    sources:
+      - url: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+        title: "XiaomiMiMo/MiMo-V2.6-Pro-RL model card, Hugging Face"
+      - url: "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf"
+        title: "MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement"
+        date: "2026-10-08"
+      - url: "https://mimo.xiaomi.com/mimo-v2-6/article"
+        title: "Introducing MiMo-V2.6 series"
+        date: "2026-09-22"
+      - url: "https://epoch.ai/data/all_ai_models.csv"
+        title: "All AI Models dataset (CSV), Epoch AI"
+        date: "2027-01-02"
+
+  - id: ling-3-3-flash
+    name_en: "Ling-3.3-flash"
+    developer_id: ant-inclusionai
+    release_date:
+      value: "2026-12-24"
+      evidence_grade: "operator"
+      claimant: "Hugging Face"
+      note: >-
+        The Hugging Face API gives the weights repository a createdAt of
+        2026-12-24T06:30:25Z. Ant Group's announcement is dated 26 December. The earlier
+        date records when the weights appeared; Epoch AI carries no Ling-3.3 row.
+    weights:
+      value: "Open"
+      licence: "MIT"
+      evidence_grade: "operator"
+      claimant: "inclusionAI"
+    params_total:
+      value: 560
+      evidence_grade: "operator"
+      claimant: "inclusionAI"
+      note: >-
+        The card states 560B total and 25B active. Hugging Face's tensor metadata sums to
+        about 564B; the developer's architecture total is used rather than that file sum.
+    params_active:
+      value: 25
+      evidence_grade: "operator"
+      claimant: "inclusionAI"
+    architecture: "Hybrid"
+    modality: "Vision-Language"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The card names GB300, B300, B200, H200 and H20-3e only in SGLang and vLLM serving
+        recipes. Those are deployment configurations, not a statement about what trained
+        the model, and no training part is named.
+    benchmark_claims:
+      - benchmark: "Artificial Analysis Intelligence Index v5.1.1"
+        score: 41
+        evidence_grade: "operator"
+        claimant: "inclusionAI"
+      - benchmark: "Terminal-Bench-Science 0.1"
+        score: 39.0
+        evidence_grade: "operator"
+        claimant: "inclusionAI"
+      - benchmark: "AutomationBench-AA"
+        score: 78.7
+        evidence_grade: "operator"
+        claimant: "inclusionAI"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "ModelScope"
+        - "API"
+        - "Web app"
+    epoch_model_name: null
+    hf_repo: "inclusionAI/Ling-3.3-flash"
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        A hybrid-linear MoE whose card separates a constant 560B scale from gains in
+        agentic execution and throughput. Its detailed foreign-GPU serving matrix is easy
+        to misread as training evidence; it is kept strictly as inference information.
+      what_it_is: >-
+        A natively multimodal mixture-of-experts model with 560 billion total parameters
+        and 25 billion active, taking text, image and video input over a one-million-token
+        context, with 63 KDA and nine CSA attention layers.
+    sources:
+      - url: "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+        title: "inclusionAI/Ling-3.3-flash model card, Hugging Face"
+      - url: "https://www.antgroup.com/en/news-media/press-releases/1798263000000"
+        title: "Ant Group Open-Sources Ling-3.3-flash"
+        date: "2026-12-26"
+      - url: "https://epoch.ai/data/all_ai_models.csv"
+        title: "All AI Models dataset (CSV), Epoch AI"
+        date: "2027-01-02"
+
+  - id: openpangu-2-0-pro
+    name_en: "openPangu-2.0-Pro"
+    developer_id: huawei-openpangu
+    release_date:
+      value: "2026-07-31"
+      evidence_grade: "operator"
+      claimant: "Huawei"
+      note: >-
+        Huawei announced the weights, basic inference code and technical report on 31 July
+        2026. The Hugging Face API gives the repository a createdAt of
+        2026-07-30T09:51:34Z, one day before the announcement.
+    weights:
+      value: "Open-with-restrictions"
+      licence: "OpenPangu Model License Agreement 2.0"
+      licence_url: "https://huggingface.co/openpangu/openPangu-2.0-Pro/blob/main/LICENSE"
+      evidence_grade: "operator"
+      claimant: "Huawei"
+      note: >-
+        Section 3.1 of the licence prohibits accessing, downloading, installing, running,
+        deploying, integrating, modifying or otherwise using the model, directly or
+        indirectly, within the European Union. That geographic restriction makes the
+        weights open with restrictions rather than permissively open.
+    params_total:
+      value: 505
+      evidence_grade: "operator"
+      claimant: "openPangu Team"
+      note: >-
+        The model card and technical report state 505B total parameters. Hugging Face's
+        tensor panel reports about 541B; the developer's architecture figure is recorded.
+    params_active:
+      value: 18
+      evidence_grade: "operator"
+      claimant: "openPangu Team"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value: null
+      unresolved_origins:
+        - "Domestic"
+      evidence_grade: "operator"
+      note: >-
+        The model card says trained on Ascend, and the report's training section names
+        Ascend NPUs and CloudMatrix 384 supernodes. Neither names a training SKU. Ascend
+        910C appears later, in the inference section's 128K latency and throughput results;
+        linking it here would turn an inference disclosure into a training one. The list is
+        therefore empty while the disclosed domestic origin is retained.
+    benchmark_claims:
+      - benchmark: "AIME 2026"
+        metric: "Avg@16"
+        score: 95.4
+        evidence_grade: "operator"
+        claimant: "openPangu Team"
+      - benchmark: "GPQA-Diamond"
+        metric: "Avg@4"
+        score: 87.9
+        evidence_grade: "operator"
+        claimant: "openPangu Team"
+      - benchmark: "SWE-bench Verified"
+        metric: "Avg@3"
+        score: 68.5
+        evidence_grade: "operator"
+        claimant: "openPangu Team"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "API"
+        - "Web app"
+    epoch_model_name: null
+    hf_repo: "openpangu/openPangu-2.0-Pro"
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        The report joins model architecture to Ascend-native training infrastructure in
+        unusual detail, including CloudMatrix 384 topology and custom AscendC kernels. It
+        does not make Ascend 910C the training SKU: that label belongs to the inference
+        benchmarks. The licence is restrictive too, banning use in the EU.
+      what_it_is: >-
+        A 505-billion-parameter mixture-of-experts language model with 18 billion active
+        per token, 34 trillion pre-training tokens and a 512K context, combining DSA and
+        SWA attention, four-stream mHC residuals and three MTP heads.
+    sources:
+      - url: "https://huggingface.co/openpangu/openPangu-2.0-Pro"
+        title: "openpangu/openPangu-2.0-Pro model card, Hugging Face"
+      - url: "https://huggingface.co/openpangu/openPangu-2.0-Pro/blob/main/openPangu-2.0%20Tech%20Report.pdf"
+        title: "openPangu-2.0: Towards Reliable and Efficient Agentic Reasoning"
+      - url: "https://www.huawei.com/cn/news/2026/7/openpangu"
+        title: "openPangu-2.0-Pro模型及技术报告正式开源上线"
+        date: "2026-07-31"
+      - url: "https://epoch.ai/data/all_ai_models.csv"
+        title: "All AI Models dataset (CSV), Epoch AI"
+        date: "2027-01-02"
+
+  - id: dots3-note-prev
+    name_en: "dots3-note-prev"
+    developer_id: rednote-dots
+    release_date:
+      value: "2026-08-09"
+      evidence_grade: "operator"
+      claimant: "Hugging Face"
+      note: >-
+        The Hugging Face API gives the weights repository a createdAt of
+        2026-08-09T07:33:17Z. The developer's announcement page does not print a date in
+        its text, so the repository publication date is recorded. Epoch AI carries no
+        dots3 row.
+    weights:
+      value: "Open"
+      licence: "Apache 2.0"
+      evidence_grade: "operator"
+      claimant: "dots studio"
+      note: >-
+        The card states that both the model weights and modelling code are licensed under
+        Apache 2.0, with copyright attributed to Xiaohongshu.
+    params_total:
+      value: 280
+      evidence_grade: "operator"
+      claimant: "dots studio"
+      note: >-
+        The model overview states 280B total. Hugging Face's tensor metadata sums to about
+        288B; the developer's architecture figure is used rather than that file sum.
+    params_active:
+      value: 16
+      evidence_grade: "operator"
+      claimant: "dots studio"
+    architecture: "MoE"
+    modality: "Omni-modal"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The card's only named hardware is an eight-H100 example for FP8 inference. That
+        says how the release can be served, not what trained it; no training part or maker
+        is disclosed.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "ModelScope"
+        - "GitHub"
+        - "API"
+    epoch_model_name: null
+    hf_repo: "dots-studio/dots3-note-prev"
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        Dots studio's first open-weight dots3 model handles four input modalities and
+        long-horizon agent tasks. Its benchmark results are images rather than text, so no
+        scores are transcribed here; the eight-H100 serving example is not treated as a
+        training disclosure.
+      what_it_is: >-
+        A multimodal mixture-of-experts model with 280 billion total parameters and 16
+        billion active, taking text, image, video and audio and producing text over a 512K
+        context, with 256 routed experts and separate vision and audio encoders.
+    sources:
+      - url: "https://huggingface.co/dots-studio/dots3-note-prev"
+        title: "dots-studio/dots3-note-prev model card, Hugging Face"
+      - url: "https://studio.dots.ai/dots/dots3-en.html"
+        title: "dots3-note Preview: A Small but Mighty Step Toward Long-Horizon Agency in Real Life"
+      - url: "https://github.com/studio-dots-ai/dots3-note-prev"
+        title: "studio-dots-ai/dots3-note-prev GitHub repository"
+      - url: "https://epoch.ai/data/all_ai_models.csv"
+        title: "All AI Models dataset (CSV), Epoch AI"
+        date: "2027-01-02"
+
+  - id: intern-s2-397b
+    name_en: "Intern-S2-397B"
+    developer_id: shanghai-ai-lab
+    release_date:
+      value: "2026-09-13"
+      evidence_grade: "operator"
+      claimant: "Shanghai AI Laboratory"
+      note: >-
+        The laboratory says it released Intern-S2 at the Pujiang Innovation Forum on 13
+        September 2026. The Hugging Face API gives the repository a createdAt of
+        2026-09-13T03:20:35Z, the same day. Epoch AI carries no Intern-S2 row.
+    weights:
+      value: "Open"
+      licence: "Apache 2.0"
+      evidence_grade: "operator"
+      claimant: "Shanghai AI Laboratory"
+    params_total:
+      value: 397
+      evidence_grade: "operator"
+      claimant: "Shanghai AI Laboratory"
+      note: >-
+        The developer names the release Intern-S2-397B. Hugging Face's tensor metadata
+        sums to about 403B, which is a platform calculation over the files rather than the
+        developer's stated total.
+    params_active:
+      value: 17
+      evidence_grade: "press"
+      claimant: "vLLM"
+      note: >-
+        vLLM's deployment recipe states 397B total and 17B active. The model card itself
+        does not state an active-parameter total in text, so the third-party figure is used
+        instead of deriving one from the configuration.
+    architecture: "Hybrid"
+    modality: "Vision-Language"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The laboratory's announcement says Intern-S2 has been optimised with the Ascend
+        ecosystem across computation, communication and memory. It does not name a chip or
+        identify the training hardware, and the card's deployment frameworks add no such
+        statement.
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "ModelScope"
+        - "GitHub"
+        - "API"
+        - "Web app"
+    epoch_model_name: null
+    hf_repo: "internlm/Intern-S2-397B"
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        A scientific multimodal model trained with visual pre-training over raw scientific
+        pages and reinforcement learning across more than 20 domains. The card's benchmark
+        table is an image, so no score is transcribed. Its active-parameter count comes
+        from vLLM rather than an invented sum of configuration fields.
+      what_it_is: >-
+        A 397-billion-parameter hybrid linear-and-full-attention MoE with 512 experts and
+        ten routed per token, a 262,144-token context and a vision encoder, intended for
+        scientific reasoning and long-horizon agents.
+    sources:
+      - url: "https://huggingface.co/internlm/Intern-S2-397B"
+        title: "internlm/Intern-S2-397B model card, Hugging Face"
+      - url: "https://www.shlab.org.cn/news/5444298"
+        title: "最懂科学的开源基础大模型『书生-S2』发布"
+        date: "2026-09-21"
+      - url: "https://recipes.vllm.ai/internlm/Intern-S2-397B"
+        title: "internlm/Intern-S2-397B — vLLM Recipes"
+      - url: "https://epoch.ai/data/all_ai_models.csv"
+        title: "All AI Models dataset (CSV), Epoch AI"
+        date: "2027-01-02"
+
+  - id: spark-x2-6
+    name_en: "Spark-X2.6"
+    developer_id: iflytek-spark
+    release_date:
+      value: "2026-10-22"
+      evidence_grade: "operator"
+      claimant: "iFlytek"
+      note: >-
+        iFlytek launched Spark-X2.6 at its developer festival on 22 October 2026. Its MaaS
+        documentation separately lists the API model as available from 20 October; the
+        launch date is recorded here. Epoch AI carries no Spark-X2.6 row.
+    weights:
+      value: "Closed"
+      evidence_grade: "operator"
+      claimant: "iFlytek"
+      note: >-
+        iFlytek offers this 293B model through its MaaS API. Its product page lists the
+        cloud model separately from the open-source 4B and 1.7B on-device models, whose
+        Apache licence does not cover this flagship checkpoint.
+    params_total:
+      value: 293
+      evidence_grade: "operator"
+      claimant: "iFlytek"
+      note: >-
+        The MaaS documentation states a 293B-A30B MoE architecture. A marketing page
+        rounds the same cloud model to 300B; the precise product-document figure is used.
+    params_active:
+      value: 30
+      evidence_grade: "operator"
+      claimant: "iFlytek"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value: null
+      unresolved_origins:
+        - "Domestic"
+      evidence_grade: "operator"
+      note: >-
+        iFlytek says Spark-X2.6 was trained on domestic computing power and describes a
+        ten-thousand-card domestic cluster. It names no chip maker or SKU, so no id is
+        listed; the disclosed domestic origin is retained separately.
+    benchmark_claims:
+      - benchmark: "SWE Multilingual"
+        score: 95.0
+        evidence_grade: "operator"
+        claimant: "iFlytek"
+      - benchmark: "SWE Verified"
+        score: 95.4
+        evidence_grade: "operator"
+        claimant: "iFlytek"
+      - benchmark: "Terminal-Bench 2.1"
+        score: 83.2
+        evidence_grade: "operator"
+        claimant: "iFlytek"
+    distribution:
+      channels:
+        - "API"
+        - "Web app"
+    epoch_model_name: null
+    hf_repo: null
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        The first closed release in this register, included because iFlytek publishes both
+        its architecture and a domestic-training claim. The entry deliberately does not
+        borrow the Apache licence or downloadable repository of the separate Spark-X2.6-4B
+        companion.
+      what_it_is: >-
+        A 293-billion-parameter mixture-of-experts cloud model with 30 billion active per
+        token and a one-million-token context, offered for coding, research and agent tasks
+        through iFlytek's API.
+    sources:
+      - url: "https://iflytekresearch.iflytek.com/news/news_lkSOLo0pVBAXbQOZI5"
+        title: "全国产AI再进阶，科大讯飞发布端云一体星火X2.6及系列产品"
+        date: "2026-10-23"
+      - url: "https://maas.xfyun.cn/doc/guide/2%E3%80%81%E6%A8%A1%E5%9E%8B%E4%BB%8B%E7%BB%8D/2.1.1%20Spark-X2.6.html"
+        title: "Spark-X2.6 model introduction, iFlytek MaaS documentation"
+      - url: "https://xhtoken.ai/?report=293b"
+        title: "Introducing Spark-X2.6"
+      - url: "https://epoch.ai/data/all_ai_models.csv"
+        title: "All AI Models dataset (CSV), Epoch AI"
+        date: "2027-01-02"
+
+  - id: kat-coder-v2-5-dev
+    name_en: "KAT-Coder-V2.5-Dev"
+    developer_id: kuaishou-kwaikat
+    release_date:
+      value: "2026-07-23"
+      evidence_grade: "operator"
+      claimant: "Hugging Face"
+      note: >-
+        The Hugging Face API gives the weights repository a createdAt of
+        2026-07-23T09:54:08Z. The card places the open-weight release after the July V2.5
+        launch but gives no exact announcement date. Epoch AI carries no KAT-Coder row.
+    weights:
+      value: "Open"
+      licence: "Apache 2.0"
+      evidence_grade: "operator"
+      claimant: "KwaiKAT Team"
+    params_total:
+      value: 35
+      evidence_grade: "operator"
+      claimant: "KwaiKAT Team"
+    params_active:
+      value: 3
+      evidence_grade: "operator"
+      claimant: "KwaiKAT Team"
+    architecture: "MoE"
+    modality: "Text"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The card names Qwen3.6-35B-A3B as the base for post-training and gives SFT and RL
+        detail, but no training hardware. The technical report discusses training
+        infrastructure without naming an accelerator SKU.
+    benchmark_claims:
+      - benchmark: "SWE-bench Verified"
+        score: 69.40
+        evidence_grade: "operator"
+        claimant: "KwaiKAT Team"
+      - benchmark: "SWE-bench Multilingual"
+        score: 63.00
+        evidence_grade: "operator"
+        claimant: "KwaiKAT Team"
+      - benchmark: "SWE-bench Pro"
+        score: 45.96
+        evidence_grade: "operator"
+        claimant: "KwaiKAT Team"
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "API"
+    epoch_model_name: null
+    hf_repo: "Kwaipilot/KAT-Coder-V2.5-Dev"
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        This is the open-weight development variant, not the proprietary KAT-Coder-V2.5
+        flagship. It ships only language-model weights and is text-only; the card warns
+        that vision components are absent and must not be inferred from the base
+        architecture. Benchmark results are KwaiKAT's own in-house reruns.
+      what_it_is: >-
+        A 35-billion-parameter MoE with 3 billion active, post-trained from
+        Qwen3.6-35B-A3B on 127,000 SFT examples followed by RL for agentic coding, with a
+        262,144-token context.
+    sources:
+      - url: "https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev"
+        title: "Kwaipilot/KAT-Coder-V2.5-Dev model card, Hugging Face"
+      - url: "https://arxiv.org/abs/2607.05471"
+        title: "KAT-Coder-V2.5 Technical Report"
+        date: "2026-07-06"
+      - url: "https://epoch.ai/data/all_ai_models.csv"
+        title: "All AI Models dataset (CSV), Epoch AI"
+        date: "2027-01-02"
+
+  - id: sensenova-decision-4b
+    name_en: "SenseNova-Decision-4B"
+    developer_id: sensetime-sensenova
+    release_date:
+      value: "2026-12-23"
+      evidence_grade: "operator"
+      claimant: "SenseTime"
+      note: >-
+        SenseTime announced the release on 23 December 2026, and the model card carries the
+        same date. The Hugging Face API gives the repository an earlier createdAt of
+        2026-12-21T12:38:31Z. Epoch AI carries no SenseNova-Decision row.
+    weights:
+      value: "Open"
+      licence: "Apache 2.0"
+      evidence_grade: "operator"
+      claimant: "SenseTime"
+      note: >-
+        The card licenses the weights, documentation and SenseNova inference code under
+        Apache 2.0. Quantised GGUF variants are companions, not separate releases here.
+    params_total:
+      value: 4
+      evidence_grade: "operator"
+      claimant: "SenseTime"
+    architecture: "Hybrid"
+    modality: "Vision-Language"
+    trained_on:
+      value: null
+      evidence_grade: "operator"
+      note: >-
+        The card documents inference on CPU, Apple MPS and Nvidia CUDA hardware but says
+        nothing about the training cluster or an accelerator SKU.
+    benchmark_claims:
+      - benchmark: "Decision Index 0.4.1 Vision Public"
+        score: 79.02
+        evidence_grade: "operator"
+        claimant: "SenseTime"
+        note: "Aggregate over 11 benchmarks, published by the developer."
+      - benchmark: "Decision Index 0.4.1 Text Public"
+        score: 75.80
+        evidence_grade: "operator"
+        claimant: "SenseTime"
+        note: "Aggregate over 37 benchmarks, published by the developer."
+    distribution:
+      channels:
+        - "Hugging Face"
+        - "GitHub"
+        - "API"
+    epoch_model_name: null
+    hf_repo: "sensenova/SenseNova-Decision-4B"
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        A decision model rather than a conversational one: task-specific heads return a
+        probability distribution, bounding boxes or temporal boundaries without
+        autoregressive decoding. It extends a Qwen3.5 vision-language backbone and mixes
+        linear and full attention in a compact four-billion-parameter package.
+      what_it_is: >-
+        A four-billion-parameter multimodal model accepting text, images and video over a
+        256K context, built for structured prediction, spatial grounding and temporal
+        grounding.
+    sources:
+      - url: "https://huggingface.co/sensenova/SenseNova-Decision-4B"
+        title: "sensenova/SenseNova-Decision-4B model card, Hugging Face"
+      - url: "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515"
+        title: "SenseTime Open-Sources SenseNova Decision 4B"
+        date: "2026-12-23"
+      - url: "https://epoch.ai/data/all_ai_models.csv"
+        title: "All AI Models dataset (CSV), Epoch AI"
+        date: "2027-01-02"

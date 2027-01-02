@@ -73,13 +73,13 @@ These are scores as their claimant published them. This tracker has run none of 
 - API
 - Web app
 
-Hugging Face says: the platform's own download count for the repository zai-org/GLM-4.7 alone was 31,312 in the 30 days to 01 Jan 2027 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository zai-org/GLM-4.7 alone was 30,767 in the 30 days to 02 Jan 2027 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 
 Joined to Epoch AI's [Notable AI Models dataset](https://epoch.ai/data/notable_ai_models.csv) on the model string `GLM-4.7`. Epoch rows are independently compiled and cited, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and are graded press. Where Epoch and a figure entered here disagree, the figure entered here stands and the difference is reported.
 
-> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 01 Jan 2027.
+> Epoch AI, 'Data on AI models'. Published online at epoch.ai. Retrieved from 'https://epoch.ai/data/ai-models' [online resource]. Accessed 02 Jan 2027.
 
 Changes made: the rows are filtered to Chinese organisations and selected columns, and joined to this tracker's model entries; parameter counts are converted to billions where the model pages show them.
 

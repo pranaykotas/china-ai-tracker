@@ -74,7 +74,7 @@ These are scores as their claimant published them. This tracker has run none of 
 - API
 - Web app
 
-Hugging Face says: the platform's own download count for the repository zai-org/GLM-5.2 alone was 880,087 in the 30 days to 01 Jan 2027 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
+Hugging Face says: the platform's own download count for the repository zai-org/GLM-5.2 alone was 886,048 in the 30 days to 02 Jan 2027 <span class="status-badge badge-approved evidence-operator" title="The operator or developer stating a fact about itself">operator</span>
 
 ## Epoch AI
 

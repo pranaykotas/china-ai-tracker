@@ -195,7 +195,8 @@ candidates:
   first_seen: '2027-01-02'
   last_seen: '2027-01-02'
   sources: []
-  status: open
+  status: closed
+  closed_reason: 'Verified Kuaishou into data/labs.yml as kuaishou-kwaikat and entered KAT-Coder-V2.5-Dev. The separate Kling spin-out funding figures were not entered because they were not verified at source.'
 - dataset: factories
   name_zh: 乌兰察布智算集群
   name_en: Ulanqab intelligent computing cluster
@@ -223,7 +224,8 @@ candidates:
   first_seen: '2027-01-02'
   last_seen: '2027-01-02'
   sources: []
-  status: open
+  status: closed
+  closed_reason: 'Verified into data/labs.yml as xiaomi-mimo and data/models.yml as mimo-v2-6-pro against the model card, technical report and Epoch AI.'
 - dataset: labs
   name_zh: 蚂蚁集团 inclusionAI
   name_en: Ant Group (inclusionAI)
@@ -233,7 +235,8 @@ candidates:
   first_seen: '2027-01-02'
   last_seen: '2027-01-02'
   sources: []
-  status: open
+  status: closed
+  closed_reason: 'Verified into data/labs.yml as ant-inclusionai and data/models.yml as ling-3-3-flash against the model card and Ant announcement.'
 - dataset: labs
   name_zh: 华为 openPangu
   name_en: Huawei (openPangu)
@@ -246,7 +249,8 @@ candidates:
   first_seen: '2027-01-02'
   last_seen: '2027-01-02'
   sources: []
-  status: open
+  status: closed
+  closed_reason: 'Verified into data/labs.yml as huawei-openpangu and data/models.yml as openpangu-2-0-pro. The proposed SKU join was rejected: the report names Ascend 910C only for inference, not training.'
 - dataset: labs
   name_zh: 小红书
   name_en: RedNote (dots)
@@ -256,7 +260,8 @@ candidates:
   first_seen: '2027-01-02'
   last_seen: '2027-01-02'
   sources: []
-  status: open
+  status: closed
+  closed_reason: 'Verified into data/labs.yml as rednote-dots and data/models.yml as dots3-note-prev against the model card and Dots Studio announcement.'
 - dataset: labs
   name_zh: 上海人工智能实验室
   name_en: Shanghai AI Laboratory (InternLM)
@@ -267,7 +272,8 @@ candidates:
   first_seen: '2027-01-02'
   last_seen: '2027-01-02'
   sources: []
-  status: open
+  status: closed
+  closed_reason: 'Verified into data/labs.yml as shanghai-ai-lab and data/models.yml as intern-s2-397b against the model card and laboratory announcement.'
 - dataset: labs
   name_zh: 科大讯飞
   name_en: iFlytek (Spark)
@@ -280,4 +286,5 @@ candidates:
   first_seen: '2027-01-02'
   last_seen: '2027-01-02'
   sources: []
-  status: open
+  status: closed
+  closed_reason: 'Verified the parent iFlytek into data/labs.yml as iflytek-spark and entered the 293B cloud Spark-X2.6, separately from the open 4B companion, against iFlytek documentation.'
