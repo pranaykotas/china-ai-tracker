@@ -976,8 +976,8 @@ def validate_lab_entry(lab: dict) -> None:
     # A lab is a point on the same map as a factory, so it is held to the same three
     # rules: the coordinate has to be numeric and inside mainland China, it has to say
     # what it is and where it came from, and no two labs may share it. The last is the
-    # live risk in this layer rather than a theoretical one — seven of the twelve labs
-    # sit in Beijing and five of those in Haidian, so the next hand edit that reaches
+    # live risk in this layer rather than a theoretical one — the labs cluster in
+    # Beijing and Shanghai, so the next hand edit that reaches
     # for a district centroid stacks two pins without the check.
     check_plain_keys(label, "location", lab.get("location"))
     check_coords(label, lab.get("location"))

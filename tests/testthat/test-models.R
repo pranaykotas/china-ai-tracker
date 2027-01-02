@@ -88,7 +88,8 @@ test_that("a disclosure naming both origins shades as both when only one resolve
 # ---- The seed datasets ----
 
 test_that("the lab seed data loads with the expected grades", {
-  expect_equal(nrow(seed_labs), 12)
+  # A lower bound, not a fixed count: entering a lab must not break a test about grades.
+  expect_gte(nrow(seed_labs), 12)
   grades <- setNames(seed_labs$entry_grade, seed_labs$id)
   # An entry grade is the weakest of the entry's key facts, never the strongest and never
   # hard-coded. DeepSeek is the case that proves it: its compute_disclosed is `operator`,

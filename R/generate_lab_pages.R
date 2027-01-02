@@ -168,7 +168,7 @@ for (i in seq_len(nrow(labs))) {
   # Beijing and Shanghai are municipalities under the central government, so the city
   # and the province-level unit are the same name. Printing both gives "Beijing,
   # Beijing", which reads as a bug rather than as a fact about Chinese administration;
-  # nine of the twelve labs are in one of those two.
+  # many of the labs are in one of those two.
   based_parts <- na.omit(c(l$city, l$province))
   based <- paste(unique(based_parts), collapse = ", ")
 

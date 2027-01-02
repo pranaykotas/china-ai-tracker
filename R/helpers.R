@@ -615,7 +615,7 @@ location_point_text <- function(precision) {
 # factories.qmd, labs.qmd and hubs.qmd each draw a map, and their marks mean
 # different things: a factory circle encodes claimed compute in its radius and
 # reported status in its colour; a lab pin encodes neither, because nothing about a
-# developer is a quantity this tracker has for all twelve; a cluster pin encodes its
+# developer is a quantity this tracker has for every lab; a cluster pin encodes its
 # hub in its colour and nothing in its radius. energy.qmd draws no map at all: its
 # entries are generation projects, and dispersed wind and solar has no honest point.
 # Forcing one function
