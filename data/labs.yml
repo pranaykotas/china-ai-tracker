@@ -266,9 +266,11 @@ labs:
         approximately in front of 4.50% moves the answer by about a billion dollars
         either way, so it is stated here and not entered as a value. A placing price and
         a first-morning price are both prices in any case, not audited figures.
-        Two other labs here carry a valuation: MiniMax, which listed in Hong Kong the day
-        after Z.ai, and DeepSeek, whose first external round surfaced in a listed
-        investor's filing in July 2026. Nine of the twelve carry none at all.
+        Two labs here carry a valuation, and this is no longer one of them: MiniMax, which
+        listed in Hong Kong the day after Z.ai, and DeepSeek, whose first external round
+        surfaced in a listed investor's filing in July 2026. Ten of the twelve carry none
+        at all, this entry included — which is the honest position for a company whose
+        last published mark is a year old and six times out of date.
     compute_disclosed:
       value: >-
         Z.ai reports running inference at scale on domestic silicon: "It has achieved
@@ -780,6 +782,32 @@ labs:
         carries the public-security filing 沪公网安备31010402337149号 for
         上海稀宇科技有限公司, whose 310104 segment is the same district. The coordinate is
         OpenStreetMap relation 1278188, the Xuhui District centroid.
+    funding:
+      value: >-
+        MiniMax raised about HK$16.0 billion in July 2026 in two simultaneous
+        transactions: a placing of 35,600,000 new Class A Shares at HK$268.00 each,
+        completed on 14 July, for gross proceeds of approximately HK$9,540.80 million;
+        and HK$6,500 million of zero coupon guaranteed convertible bonds due 2027, issued
+        on 16 July.
+      usd_million: 2046
+      round: "Placing of new Class A Shares and convertible bond issue, July 2026"
+      as_of: "2026-07-16"
+      evidence_grade: "filing"
+      claimant: "MiniMax"
+      note: >-
+        From the company's own completion announcement to the Hong Kong exchange. Net
+        proceeds from the placing were approximately HK$9,443.71 million. The placing
+        shares were about 10.19% of the enlarged issued share capital and went to not
+        fewer than six placees.
+        The dollar figure converts the combined HK$16,040.80 million at 7.8419, the rate
+        Z.ai's September announcement implies; MiniMax's own announcement states no
+        dollar equivalent, so the conversion is this tracker's and the Hong Kong dollar
+        figures are the ones the company published.
+        The convertible leg is debt until it converts, so the whole sum is not equity
+        raised.
+        Z.ai did the same thing two months later, a placing and a zero coupon convertible
+        closing within days of each other under a general mandate. Both of the listed
+        developers in this file financed themselves this way in 2026.
     valuation:
       usd_million: 9200
       as_of: "2026-01-09"
@@ -793,19 +821,57 @@ labs:
         A debut-day market capitalisation is a price, not an audited figure. The listing
         is the second of the two Hong Kong AI debuts in the same week: Z.ai on 8 January
         2026 and MiniMax on 9 January.
-    last_verified: "2026-12-30"
+        The debut figure is kept because it has not gone badly stale, unlike Z.ai's. The
+        July placing was priced at HK$268.00 against a HK$165 offer price, and on the
+        announcement's own "approximately 10.19% of the enlarged issued share capital"
+        it implies an equity value near HK$94 billion, roughly US$12 billion. That
+        arithmetic is this tracker's rather than a published figure, so it is noted and
+        not entered.
+    compute_disclosed:
+      value: null
+      accelerators: []
+      evidence_grade: "filing"
+      note: >-
+        MiniMax discloses no hardware, and this is the strongest evidence available for
+        that absence rather than a failed search: its 2026 interim results announcement
+        to the Hong Kong exchange names no chip, no vendor, no cluster and no card count
+        anywhere in the document.
+        What the filing does say is how the compute is obtained. Research and development
+        expenses rose 138.8%, from US$124.3 million to US$296.9 million for the six months
+        to 30 June 2026, "mainly attributable to an increase in cloud services expenses
+        related to training activities". Gross margin improved from 12.1% to 17.9%
+        "primarily driven by improving infrastructure efficiency", and the company
+        describes "full-stack co-design across models, infrastructure, systems and
+        products" without saying whose silicon sits under it.
+        So the absence is structural rather than a gap in disclosure: MiniMax rents its
+        training compute, and a renter has no cluster to name. Half-year research and
+        development spending ran to two and a half times half-year revenue of US$116.6
+        million, against a cash balance of US$1,322.8 million at the period end.
+    last_verified: "2027-01-02"
     narrative:
       significance: >-
         MiniMax attributes the benchmark figures on its model card to outside leaderboards
         and datasets rather than to its own harness, which is rarer in this file than it
-        should be. It publishes nothing about training hardware. Its money, by contrast,
-        is now readable off a market price: it listed in Hong Kong on 9 January 2026, the
-        day after Z.ai, which makes it the second of the two listed developers in this
-        file.
+        should be. Its money is readable off a market price: it listed in Hong Kong on
+        9 January 2026, the day after Z.ai, which makes it the second of the two listed
+        developers in this file.
+        It is also the clearest counter-example here to the build-your-own-cluster story.
+        Z.ai's filing describes an All-in-Infra strategy and inference on more than
+        100,000 domestic chips; MiniMax's filing, covering an overlapping period, names
+        no hardware at all and attributes its research and development growth to cloud
+        services bought for training. Two listed Chinese model developers, one week apart
+        on the same exchange, and opposite answers to where the compute comes from. The
+        register can show that contrast only because both of them file.
       what_it_builds: >-
         The MiniMax M series of mixture-of-experts models, most recently the natively
         multimodal MiniMax-M3.1-Flash.
     sources:
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600680.pdf"
+        title: "MiniMax Group Inc. interim results announcement for the six months ended 30 June 2026 (0100.HK)"
+        date: "2026-08-26"
+      - url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0716/2026071601147.pdf"
+        title: "MiniMax completion of placing of new Class A Shares and issue of convertible bonds"
+        date: "2026-07-16"
       - url: "https://huggingface.co/MiniMaxAI/MiniMax-M3"
         title: "MiniMaxAI/MiniMax-M3 · Hugging Face"
       - url: "https://tech.huanqiu.com/article/4NLAC5IVdCA"
