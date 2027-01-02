@@ -191,22 +191,41 @@ exposed.
 
 ---
 
-## 5. Task B — accelerators
+## 5. Task B — COMPLETED: four named accelerators
 
-Targets, none verified: **Ascend 950PR / Atlas 350** (reported on sale March
-2026), **Cambricon Siyuan 690**, **Moore Threads MTT S5000**, **T-Head Zhenwu
-M890**. Nothing at all is tracked from **Enflame, Iluvatar, Hygon, Loongson,
-Tencent, or AMD**.
+Completed on 2027-01-02. The register now has **19 accelerator SKUs**, adding
+`ascend-950pr`, `mtt-s5000`, `siyuan-690` and `zhenwu-m890`.
 
-**Nvidia H200 is blocked** — the only route found was an SEC 10-Q, and sec.gov
-refuses automated tools without a contact address we will not publish. Leave it
-out rather than sourcing it from a summary.
+- **Ascend 950PR:** Huawei's architecture whitepaper supplies the processor's
+  two variants, up to 1,784 TFLOPS MXFP4 and 128 GB. The Atlas 350 is the lower
+  1,561/112 GB/600 W card configuration; its figures are kept separate. Official
+  launch 2026-03-20, with no fabricated production date. SMIC N+3 remains Epoch
+  AI's press-grade assessment.
+- **MTT S5000:** up to 1,000 dense FP8 TFLOPS, 80 GB and 784 GB/s MTLink, stated
+  by Moore Threads on its investor-interaction platform. Its exchange filing
+  attests 20,000 cards delivered and powered on for one unnamed customer cluster,
+  the company's largest single-cluster batch. That is a delivery, not a production
+  date or a factory join.
+- **Siyuan 690:** 国海证券's >700 FP16 TFLOPS, 196 GB HBM3 and >890 Gbps figures
+  are press grade. Its early-2026 production claim conflicts with September
+  Reuters reporting that the part was unreleased; both are recorded. Cambricon's
+  own operating update names no individual product, so nothing is promoted to
+  operator or filing evidence.
+- **Zhenwu M890:** T-Head gives 144 GB HBM, 800 GB/s ICN and FP32 through FP4,
+  but no absolute compute rate. Alibaba Cloud distinguishes the 144 GB M890P from
+  the 96 GB M890L. The three-times-810E claim is not converted into PFLOPS.
 
-Rules: exactly one of `maker_id` (must resolve in china-semicon's
-`downloads/design-firms.json`) or `maker_external` (`Nvidia`, `AMD`). Where
-reporting gives only a month or quarter, **`value` is null and the note records
-what was reported** — a fabricated day-precise date reads as a filing-grade
-fact.
+The same Huawei whitepaper falsified the old 950DT roadmap-only prose. That entry
+now carries the published maximum 1,034 FP8 TFLOPS and its three variants, with
+`as_announced` removed. `MXFP4` was added to the validator's precision enum.
+
+Verification after regeneration and full Quarto render: **278 Python tests,
+1,349 R tests, FAIL 0**, and offline validation reports no errors.
+
+**Still untracked:** Enflame, Iluvatar, Hygon, Loongson, Tencent and AMD. These
+are broader gaps, not part of the four-target batch. **Nvidia H200 remains
+excluded** because the only route found was an SEC 10-Q and sec.gov refuses
+automated tools without a contact address we will not publish.
 
 ---
 
