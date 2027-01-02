@@ -16,6 +16,11 @@ project:
     - "data/boundaries/*"
     - "images/cards/*"
     - "llms.txt"
+    # Icons the document root must serve: browsers request /favicon.ico and iOS
+    # /apple-touch-icon.png before reading any markup, so these cannot live
+    # under images/ the way favicon.png does.
+    - "favicon.ico"
+    - "apple-touch-icon.png"
   # Stamp the footer with the date the data last changed (writes _variables.yml)
   pre-render: Rscript R/write_data_date.R
 
@@ -95,3 +100,8 @@ format:
     toc-depth: 2
     mainfont: "Inter"
     monofont: "Roboto Mono"
+    # Absolute URL per page. Shares that arrive with tracking parameters
+    # appended otherwise read as separate URLs to Facebook and LinkedIn, which
+    # splits the share count and can re-scrape a stale card.
+    canonical-url: true
+    include-in-header: head-icons.html
