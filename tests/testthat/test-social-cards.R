@@ -12,6 +12,14 @@
 # These read the rendered site rather than the .qmd front matter on purpose: the
 # front matter is the input to the bug, not the bug. What a scraper sees is the
 # only thing that settles it.
+#
+# They therefore SKIP in CI, which runs the tests before `quarto render` so that
+# they see the committed generated pages. That is the same limitation the
+# rendered-payload test in test-index-map.R carries, and it matters more here:
+# CI renders on a newer Quarto than this checkout, and pinning it is not
+# available (see the comment in .github/workflows/deploy.yml). A local pass
+# proves the local render is correct, not the deployed one. After a Quarto
+# upgrade, check the deployed page itself.
 
 source(testthat::test_path("../../R/helpers.R"))
 

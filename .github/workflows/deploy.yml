@@ -65,16 +65,20 @@ jobs:
             any::ragg
             any::testthat
 
-      # Pinned to the version this repo is developed against. Unpinned, the action
-      # installs the latest Quarto, and the two disagreed on where a page with no
-      # `image:` of its own gets its card from: newer Quarto prefers the page's
-      # first rendered figure over `website: image:`, so the deployed front page
-      # advertised a ggplot panel as its social card and a local render looked
-      # fine. Raise this deliberately, with a render and the card tests, not by
-      # leaving it to whenever a build happens to run.
+      # Deliberately unpinned, after trying the opposite. The runner image ships a
+      # newer Quarto than this checkout's 1.5.57, and the action installs through
+      # apt, which refuses a downgrade without --allow-downgrades: pinning here
+      # fails the build outright ("Packages were downgraded and -y was used").
+      #
+      # So local and CI render on different Quarto versions, and that is load
+      # bearing to understand. The two disagree on where a page with no `image:`
+      # of its own gets its social card: newer Quarto prefers the page's first
+      # rendered figure over `website: image:`. That shipped a ggplot panel as the
+      # front page's card while a local render looked correct. The fix is in
+      # index.qmd, which now states its image the way every other page does, and
+      # is correct on either version. Do not rely on a local render to catch a
+      # card regression — check the deployed page.
       - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2
-        with:
-          version: 1.5.57
 
       # Before the generators, so that the tests see the committed files
       - name: Run R tests
