@@ -183,3 +183,101 @@ candidates:
   sources:
   - http://static.cninfo.com.cn/finalpage/2026-08-14/1225472621.PDF
   status: open
+- dataset: labs
+  name_zh: 快手可灵AI
+  name_en: Kuaishou / Kling AI
+  why: 'Kuaishou develops Kling and is absent from labs.yml, though its deployment is
+    already tracked in applications.yml as kuaishou-kling-video. An audit on 2027-01-02
+    reported a Kling AI spin-out raise carried in an HKEX filing (figures unverified
+    by this repo: RMB19,801.84m, pre-money USD15.00bn). Filing-grade if it holds.
+    Added by hand from that audit, not by the digest, and not yet opened at source.'
+  evidence_grade: filing
+  first_seen: '2027-01-02'
+  last_seen: '2027-01-02'
+  sources: []
+  status: open
+- dataset: factories
+  name_zh: 乌兰察布智算集群
+  name_en: Ulanqab intelligent computing cluster
+  why: 'No Ulanqab site is in factories.yml at all, which is the largest single absence
+    in that file: it is one of the national hub nodes and an audit on 2027-01-02 put
+    roughly 190,000 P deployed there per 科技日报. Named sites to verify: CICC Data
+    Ulanqab (with a 源网荷储 project, reported 300 MW plus 45 MW storage), Envision
+    Xinghe base (reported 120 MW delivered of 3 GW planned). The reporting agent
+    warned its quotes came through an extraction model and that it verified no
+    coordinates, so every figure here needs the source reopened.'
+  evidence_grade: press
+  first_seen: '2027-01-02'
+  last_seen: '2027-01-02'
+  sources: []
+  status: open
+- dataset: labs
+  name_zh: 小米
+  name_en: Xiaomi (MiMo)
+  why: 'Untracked model developer. MiMo-V2.6-Pro reported at 1.02T total / 42B active,
+    MIT, Hugging Face 2026-09-21. Unlike the five releases entered on 2027-01-02,
+    Epoch AI does carry a row for this one ("MiMo-V2.6 Pro"), so it is checkable
+    against an independent dataset. Needs a labs.yml entry first, since models.yml
+    developer_id is a foreign key.'
+  evidence_grade: press
+  first_seen: '2027-01-02'
+  last_seen: '2027-01-02'
+  sources: []
+  status: open
+- dataset: labs
+  name_zh: 蚂蚁集团 inclusionAI
+  name_en: Ant Group (inclusionAI)
+  why: Untracked model developer. Ling-3.3-flash reported at 560B total / 25B active,
+    MIT, Hugging Face 2026-12-24. Needs a labs.yml entry before any model entry.
+  evidence_grade: press
+  first_seen: '2027-01-02'
+  last_seen: '2027-01-02'
+  sources: []
+  status: open
+- dataset: labs
+  name_zh: 华为 openPangu
+  name_en: Huawei (openPangu)
+  why: 'Untracked model developer, and the most valuable of these for this tracker''s
+    cross-layer purpose: openPangu-2.0-Pro is reported as Ascend-trained, which would
+    resolve trained_on to an accelerator id as Xing4.1-Flash does. Reported at 505B
+    total / ~18B active, 512k context, ~34T tokens, 2026-07-30. Huawei already appears
+    throughout accelerators.yml but has no labs.yml entry.'
+  evidence_grade: press
+  first_seen: '2027-01-02'
+  last_seen: '2027-01-02'
+  sources: []
+  status: open
+- dataset: labs
+  name_zh: 小红书
+  name_en: RedNote (dots)
+  why: Untracked model developer. dots3-note-prev reported at 280B total / 16B active,
+    Apache-2.0, Hugging Face 2026-08-09.
+  evidence_grade: press
+  first_seen: '2027-01-02'
+  last_seen: '2027-01-02'
+  sources: []
+  status: open
+- dataset: labs
+  name_zh: 上海人工智能实验室
+  name_en: Shanghai AI Laboratory (InternLM)
+  why: Untracked model developer, and the only state-backed laboratory among these
+    rather than a company. Intern-S2-397B reported as Apache-2.0, Hugging Face
+    2026-09-13.
+  evidence_grade: press
+  first_seen: '2027-01-02'
+  last_seen: '2027-01-02'
+  sources: []
+  status: open
+- dataset: labs
+  name_zh: 科大讯飞
+  name_en: iFlytek (Spark)
+  why: 'Untracked model developer, though iFlytek is already tracked twice in
+    applications.yml (iflytek-healthcare-cdss and iflytek-adaptive-teaching). Spark
+    X2.6 reported but not verified. Note the corporate split already recorded in those
+    entries: 讯飞医疗 is separately listed from the Shenzhen-listed parent 002230.SZ,
+    and a labs entry needs to say which one builds the model.'
+  evidence_grade: press
+  first_seen: '2027-01-02'
+  last_seen: '2027-01-02'
+  sources: []
+  status: open
