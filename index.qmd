@@ -3,6 +3,19 @@ title: "China AI Tracker"
 subtitle: "A sourced reference map of China's AI sector above the silicon layer"
 description: "Where China's AI compute, models, labs, power and deployments are, and how good the evidence is for each figure."
 toc: false
+# Stated here rather than inherited from `website: image:` in _quarto.yml, which
+# every other page also overrides. The site-level value is a fallback, and newer
+# Quarto resolves that fallback to the page's first rendered figure instead —
+# which on this page is the release-cadence chart, so shares of the front page
+# carried a bare ggplot panel as their card while every layer and profile page
+# was correct. The local build and CI disagreed on it, because CI installs the
+# latest Quarto and this checkout is on 1.5.57, so the bug was invisible here.
+format:
+  html:
+    open-graph:
+      image: "images/cards/site.png"
+    twitter-card:
+      image: "images/cards/site.png"
 ---
 
 ```{r setup, include=FALSE}
