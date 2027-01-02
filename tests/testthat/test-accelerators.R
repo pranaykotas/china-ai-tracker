@@ -29,14 +29,14 @@ test_that("the index never puts a sparsity figure in the dense column", {
 test_that("the Ascend 950DT carries operator specs over a press foundry and no date", {
   chips <- real_chips()
   dt <- chips[chips$id == "ascend-950dt", ]
-  # Huawei published the compute, memory and interconnect itself at Huawei Connect
-  # 2025, so specs are operator. The foundry and node are Epoch AI's reading of
+  # Huawei's architecture whitepaper publishes the compute, memory and interconnect,
+  # so specs are operator. The foundry and node are Epoch AI's reading of
   # Huawei's supply chain, not Huawei's, so fabrication is press. No source read for
   # the entry states a volume-production date: an availability quarter, a cloud
   # launch month and an analyst's expectation are three other things. So only two of
   # the three key facts contribute a grade here, the null block being skipped, and
   # the weaker of those two sets the badge.
-  expect_equal(dt$peak_flops_p, 1)
+  expect_equal(dt$peak_flops_p, 1.034)
   expect_equal(dt$precision, "FP8")
   expect_false(dt$sparsity_enabled)
   expect_equal(dt$memory_gb, 144)
@@ -94,10 +94,11 @@ test_that("generated accelerator pages voice claims and keep notes outside them"
   expect_match(dt, "DeepSeek says: [DeepSeek-V4.1-Flash](../models/deepseek-v4-1-flash.html)",
                fixed = TRUE)
   expect_match(dt, "## Mass Production\n\nNo date recorded.", fixed = TRUE)
-  # The capacity carries its hedge, because Huawei lists a 96 GB configuration too,
-  # and every specs cell says the figures are announcements rather than a datasheet
-  expect_match(dt, "Huawei says: up to 144 GB of HiZQ 2.0 HBM, as announced", fixed = TRUE)
-  expect_match(dt, "Huawei says: 1 PFLOPS (FP8), as announced", fixed = TRUE)
+  # The capacity carries its hedge because Huawei lists a 96 GB configuration too.
+  # The architecture whitepaper replaced the old roadmap-only, as-announced specs.
+  expect_match(dt, "Huawei says: up to 144 GB of HiZQ 2.0 HBM", fixed = TRUE)
+  expect_match(dt, "Huawei says: up to 1.034 PFLOPS (FP8)", fixed = TRUE)
+  expect_false(grepl("as announced", dt, fixed = TRUE))
   expect_match(dt, "Epoch AI reported: SMIC", fixed = TRUE)
 
   h800 <- pages[["nvidia-h800"]]

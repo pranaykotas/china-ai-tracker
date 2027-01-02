@@ -45,7 +45,7 @@ FACTORY_TYPE = {"Intelligent Computing Centre", "Hyperscale Cloud AI", "National
                 "Enterprise Captive", "Research"}
 FACTORY_CATEGORY = {"State-Backed", "Private", "JV", "Foreign-Invested"}
 UTILISATION_STATE = {"Reported operating", "Reported idle", "Unknown"}
-PRECISION = {"FP64", "FP32", "FP16", "BF16", "FP8", "INT8", "INT4", "unspecified"}
+PRECISION = {"FP64", "FP32", "FP16", "BF16", "FP8", "MXFP4", "INT8", "INT4", "unspecified"}
 # What a map point is. A reader takes a dot over a city for the building, so the
 # entry has to say which of these it is, and `precision_note` has to say what the
 # sources gave and where the coordinate came from. One enum serves factories.yml,
