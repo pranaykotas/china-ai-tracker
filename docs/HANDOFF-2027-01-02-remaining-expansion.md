@@ -155,30 +155,39 @@ unattributable numbers. This nearly put a wrong wattage into the Biren entry.
 
 ---
 
-## 4. Task A — eight labs, then their models
+## 4. Task A — COMPLETED: eight labs and eight models
 
-`labs.yml` entries must land **before** the models: `developer_id` is a foreign
-key into it. All eight are already in `candidates.yml` as `status: open`, added
-in commit `80a902a`, each marked as coming from the audit and **not yet opened
-at source**.
+Completed on 2027-01-02 after opening the model cards, technical reports and
+developer announcements. The register now has **20 labs and 43 models**. New
+developers: `xiaomi-mimo`, `ant-inclusionai`, `huawei-openpangu`, `rednote-dots`,
+`shanghai-ai-lab`, `iflytek-spark`, `kuaishou-kwaikat` and
+`sensetime-sensenova`. New releases: `mimo-v2-6-pro`, `ling-3-3-flash`,
+`openpangu-2-0-pro`, `dots3-note-prev`, `intern-s2-397b`, `spark-x2-6`,
+`kat-coder-v2-5-dev` and `sensenova-decision-4b`.
 
-| Lab | Model lead | Specs as claimed (UNVERIFIED) |
-|---|---|---|
-| Xiaomi | MiMo-V2.6-Pro | 1.02T total / 42B active, MIT, 2026-09-21. **Epoch AI carries a row "MiMo-V2.6 Pro"** — note the space |
-| Ant Group (inclusionAI) | Ling-3.3-flash | 560B / 25B, MIT, 2026-12-24 |
-| Huawei | openPangu-2.0-Pro | 505B / ~18B, 512k context, ~34T tokens, **Ascend-trained** — would resolve `trained_on` to a real accelerator id |
-| RedNote | dots3-note-prev | 280B / 16B, Apache-2.0 |
-| Shanghai AI Lab | Intern-S2-397B | Apache-2.0 |
-| iFlytek | Spark X2.6 | — |
-| Kuaishou | KAT-Coder | `ir.kuaishou.com` is 403; try HKEX (1024.HK) instead |
-| SenseTime | — | — |
+Corrections to the provisional leads, now reflected in the data:
 
-Huawei's openPangu is the most valuable of these: an Ascend-trained model with
-a published card would link the model layer to the accelerator layer, which is
-the cross-connection this tracker exists for.
+- **Huawei does not support a 910C training join.** Its training section names
+  Ascend NPUs and CloudMatrix 384, while Ascend 910C appears in the inference
+  results. `trained_on` is empty with `unresolved_origins: [Domestic]`.
+- openPangu's licence prohibits use in the EU, so its weights are
+  `Open-with-restrictions`, not permissively open.
+- iFlytek's entry is the **293B/30B closed cloud Spark-X2.6**, not the separate
+  Apache-licensed 4B on-device companion. It is the register's first closed
+  release and also carries a domestic, unresolved training origin.
+- SenseTime's selected release is SenseNova-Decision-4B, announced 2026-12-23.
+- Only seven of the eight lab leads were actually in `candidates.yml`; SenseTime
+  was absent. All seven candidate rows are now closed with reasons.
+- Empty `trained_on` blocks take **no claimant**, including where
+  `unresolved_origins` is present. The validator rejected the first attempt to
+  attach one.
 
-Watch: `modality` enum rejects `Multimodal`; an empty `trained_on: []` still
-demands a claimant; a benchmark claim with no score fails validation.
+Verification after regeneration and a full Quarto render: **278 Python tests,
+1,348 R tests, FAIL 0**, and the offline data validator reports no errors. The
+hard-coded lab count in `tests/testthat/test-models.R` is now a lower bound.
+Stale release/lab counts and hardware superlatives in both YAML files were
+updated, including the older Xing4.1 and GLM-5.4 prose that the additions
+exposed.
 
 ---
 
