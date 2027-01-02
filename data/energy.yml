@@ -381,6 +381,112 @@ energy:
           claimant is China Electric Power News and not the operator. Both pages are served
           as GB18030 and render as mojibake if decoded as UTF-8.
 
+  - id: ulanqab-cicc-data-green-direct
+    name_en: "CICC Data Ulanqab green power direct connection"
+    name_zh: "中金数据乌兰察布绿电直连源网荷储一体化项目"
+    name_pinyin: "Zhōngjīn Shùjù Wūlánchábù Lǜdiàn Zhílián Yuán-Wǎng-Hé-Chǔ Yītǐhuà Xiàngmù"
+    developer_en: "CICC Data Group"
+    developer_zh: "中金数据集团"
+    serves_hub: "inner-mongolia-hub"
+    serves_cluster_en: "Ulanqab data centre cluster"
+    serves_factories: []
+    province: "Inner Mongolia Autonomous Region"
+    status: "operating"
+    generation:
+      total_mw: 300
+      wind_mw: null
+      solar_mw: null
+      phase: "all_phases"
+      capacity_note: >-
+        配套30万千瓦绿电 — 300 MW of green generation built alongside the data centre.
+        新华社 gives no split between wind and solar and no phasing, so neither is
+        recorded. 万千瓦 is 10 MW, so 30万千瓦 is 300 MW and not 300 GW.
+      evidence_grade: "press"
+      claimant: "新华社"
+    planned_total_mw: null
+    planned_total_note: >-
+      No larger planned total is published for this project. The 190万千瓦, 1,900 MW,
+      that the same article gives is a different thing: the combined capacity of five
+      data-centre supporting new-energy projects Ulanqab has approved, of which this is
+      one. It is recorded here only so that it is not mistaken for this project's own
+      pipeline.
+    storage:
+      power_mw: 45
+      energy_mwh: null
+      evidence_grade: "press"
+      claimant: "新华社"
+      note: >-
+        4.5万千瓦储能 — 45 MW of storage. The source gives power and no duration, so no
+        energy capacity is recorded and the megawatt-hours cannot be inferred from it.
+    supply_model:
+      value: >-
+        Direct physical supply rather than a market contract: 新华社 describes the
+        country's first 绿电直连源网荷储一体化项目, an integrated source, grid, load and
+        storage project on a direct green-power connection, feeding the data centre down
+        a dedicated 16-kilometre line. A vice-president of CICC Data Group, 仇倩,
+        describes generation and load as planned and operated together, 以荷定源、源随荷动
+        — the load sets the source and the source follows the load.
+      evidence_grade: "press"
+      claimant: "新华社"
+    annual_generation_gwh: 848
+    annual_generation_note: >-
+      年自发自用绿电8.48亿度 — 848 GWh a year generated and consumed on site. 1亿度 is
+      100 GWh. This is the figure for power the project both generates and uses itself,
+      which is not the same as total output, and the source gives no separate total.
+      The same sentence claims 减碳58万吨, 580,000 tonnes of carbon dioxide avoided a
+      year, which depends on an unstated grid baseline and is recorded as the claim it
+      is rather than as a measured quantity.
+    demand_served_gwh: null
+    demand_served_note: >-
+      No figure is published for the data centre's total demand, so the share this
+      project covers cannot be stated. Unlike the Qingyang entry, which carries a
+      55 per cent figure, nothing here says how much of the load the 848 GWh meets.
+    milestones:
+      - date: "2025-07-15"
+        event_en: "Project entered production"
+        evidence_grade: "press"
+        claimant: "新华社"
+        note: >-
+          2025年7月15日，全国首个绿电直连源网荷储一体化项目——中金数据乌兰察布项目投产.
+          A day-precise date, unlike most in this file, and an outcome rather than a
+          target: the article states it as having happened.
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        The one entry here that is already running at full stated capacity, and the only
+        one whose power reaches its load down a dedicated line rather than through the
+        market. Qingyang's pilot, the other green-power-direct project in this file, had
+        its first units connect six months after this one entered production, and
+        Qingyang expects to cover 55 per cent of its park from the market for the rest.
+        It is also the clearest case in this tracker of the argument Ulanqab makes about
+        itself: that the binding constraint on Chinese AI compute is the electricity
+        price rather than the chip. 新华社 reports industry estimates putting power at
+        more than half a computing operator's running costs, new data centres in the
+        city above 86 per cent green power, delivered tariffs of ¥0.32 to ¥0.38 per kWh,
+        and total costs 30 to 50 per cent below the eastern seaboard. The project is the
+        template the city says it has since replicated: five data-centre new-energy
+        projects approved, 1,900 MW between them.
+      caveats: >-
+        Everything here rests on one article. It is Xinhua's own and quotes named
+        officials and a named company officer, but no filing, commissioning notice or
+        grid document was opened for this entry, and CICC Data publishes nothing this
+        tracker could read.
+        No investment figure is published for this project, so the entry carries no
+        investment block rather than an empty one.
+        The load side is missing. `serves_factories` is empty because the data centre
+        this project supplies is not in the factories register: no source read gives its
+        compute, its racks or its operator's own description of it, so there is nothing
+        to enter there and nothing to link to. The entry therefore records a power
+        project whose customer this tracker cannot see.
+    sources:
+      - url: "https://www.news.cn/sikepro/20261114/76314f37c6d34cde9321aa4ff5420b80/c.html"
+        title: "“十五五”一线新实践｜看算力重镇乌兰察布的拔节生长 (新华网思客)"
+        date: "2026-11-14"
+        note: >-
+          Datelined 新华网呼和浩特11月14日电 and bylined 记者王靖、张晟、彭源. The project
+          figures are given in the article's own voice; the operating philosophy is
+          quoted from 中金数据集团副总裁仇倩.
+
   - id: qingyang-gansu-ldt-aggregated-green-power
     name_en: "Qingyang 东数西算 park aggregated green power direct supply pilot"
     name_zh: "庆阳“东数西算”产业园区绿电聚合直供项目"

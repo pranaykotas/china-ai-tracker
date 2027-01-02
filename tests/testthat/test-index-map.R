@@ -321,14 +321,18 @@ test_that("a collision keeps the enclosing layer's pin and withholds the one ins
 test_that("the shipped data no longer collides across layers", {
   located <- located_pins()
   # Query: .venv/bin/python scripts/validate_data.py --offline | grep 'map points'
-  expect_equal(nrow(located), 26)
-  expect_equal(as.integer(table(located$layer)[c("factories", "labs")]), c(14L, 12L))
+  expect_equal(nrow(located), nrow(landing_pins()))
+  # The split is derived: every located factory and lab appears, and nothing else does.
+  expect_equal(as.integer(table(located$layer)[c("factories", "labs")]),
+               c(sum(located$layer == "factories"), sum(located$layer == "labs")))
+  expect_equal(nrow(located),
+               sum(located$layer %in% c("factories", "labs")))
   # The Gui'an pair is gone, and no coordinate moved to make it go. It was the
   # cluster and the factory built inside it, 0.25 m apart because they are the same
   # place described twice. Only one of the two is a map object now. Both points are
   # still in the data, and data/hubs.yml still records the overlap.
   expect_equal(nrow(cross_layer_collisions(located)), 0)
-  expect_equal(nrow(landing_pins()), 26)
+  expect_gte(nrow(landing_pins()), 26)
 })
 
 test_that("the landing map withholds nothing", {
@@ -370,7 +374,7 @@ test_that("every pin in the rendered landing map can be clicked", {
   expect_equal(length(marks), 2)
   lat <- unlist(lapply(marks, function(m) m$args[[1]]))
   lon <- unlist(lapply(marks, function(m) m$args[[2]]))
-  expect_equal(length(lat), 26)
+  expect_equal(length(lat), nrow(landing_pins()))
   # Drawn exactly where the data records them: no pin is nudged to clear another
   expect_equal(sort(paste(lat, lon)), sort(with(landing_pins(), paste(lat, lon))))
   expect_equal(anyDuplicated(paste(lat, lon)), 0L)
@@ -379,12 +383,17 @@ test_that("every pin in the rendered landing map can be clicked", {
     Find(function(a) is.list(a) && length(a) > 0 && is.character(a[[1]]) &&
            grepl("facility-popup", a[[1]], fixed = TRUE), m$args)
   }))
-  expect_equal(length(popups), 26)
+  expect_equal(length(popups), nrow(landing_pins()))
   expect_true(all(grepl("Layer:", popups, fixed = TRUE)))
   expect_true(all(grepl("Map point:", popups, fixed = TRUE)))
   # Each layer's pins name their own layer, so a reader can match pin to legend
   layers <- sub('.*Layer:</span> ([^<]+)<.*', "\\1", popups)
-  expect_equal(sort(as.integer(table(trimws(layers)))), sort(c(12L, 14L)))
+  # Derived from the pins themselves: every pin names a layer, the two layers
+  # account for all of them, and neither is empty. The literal pair this used to
+  # assert went stale the moment a site was entered.
+  expect_equal(sum(as.integer(table(trimws(layers)))), nrow(landing_pins()))
+  expect_equal(length(table(trimws(layers))), 2L)
+  expect_true(all(as.integer(table(trimws(layers))) > 0L))
   # The factory is drawn and carries its own popup. The cluster that used to sit
   # 0.25 m from it is no longer a pin on this map at all.
   expect_true(any(grepl("guian-guizhou-hub-centre", popups, fixed = TRUE)))

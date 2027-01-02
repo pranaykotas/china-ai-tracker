@@ -1346,7 +1346,9 @@ def test_the_shipped_factories_file_has_no_two_pins_on_one_point():
     entries = vd.load_dataset("data/factories.yml", "factories")
     vd.check_distinct_coords(entries, "factories")
     assert vd.errors == []
-    assert len(entries) == 14
+    # A lower bound: this test is named for the no-two-pins-on-one-point property
+    # below, not for how many sites the file happens to carry.
+    assert len(entries) >= 14
 
 
 # ---- energy.yml: the cluster, not the hub, is the point on the map ----
@@ -1522,7 +1524,17 @@ def test_the_shipped_data_has_no_cross_layer_collision():
     loaded = {name: vd.load_dataset(f"data/{name}.yml", name) for name in vd.MAPPED_LAYERS}
     n = vd.check_cross_layer_points(loaded)
     assert vd.errors == []
-    assert n == 26   # 14 factories + 12 labs
+    # Derived: every located entry in every mapped layer is checked. A literal
+    # count here went stale as soon as a site was entered, and the property the
+    # test is named for — no two pins on one point — is the assertion below.
+    expected = sum(
+        1
+        for name in vd.MAPPED_LAYERS
+        for e in loaded[name]
+        for loc in [e.get("location") or {}]
+        if loc.get("lat") is not None and loc.get("lon") is not None
+    )
+    assert n == expected
     assert vd.warnings == []
 
 

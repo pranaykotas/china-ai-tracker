@@ -15,7 +15,7 @@ images/cards/accelerators-nvidia-h800.png	a2c2af6969b34538ee730adb024922ae
 images/cards/accelerators-siyuan-590.png	02721248e6f08bef7799e626eafa45cd
 images/cards/accelerators.png	bbddffcb8a0c1d92878041da2b313ded
 images/cards/applications.png	8a5108384386fc5d0cc5053a11447cc1
-images/cards/energy.png	889c987f9838af9e7bfc7c930aaf75d8
+images/cards/energy.png	102944a77a09e84cc299d399a6b3e397
 images/cards/factories-guian-guizhou-hub-centre.png	3138a0efe019c5c29bed14bdbc38baeb
 images/cards/factories-hohhot-cmcc-aidc.png	41306d3140320d5824ffe2ba90b1f1be
 images/cards/factories-huailai-heyin-park.png	965ceb9ae24749ddce34915ff4b4b741
@@ -24,13 +24,14 @@ images/cards/factories-qingyang-cmcc-dc.png	f14cdc240b04df2e90da6750ac00f789
 images/cards/factories-qingyang-unicom-aidc.png	99186c68cf4e942d660fa5e4d967660d
 images/cards/factories-shaoguan-ct-gba-aicc.png	5df921a7b9a507958f9462ddf3679e1f
 images/cards/factories-shenzhen-pengcheng-cloudbrain-3.png	212ba29a9afa725ca090ffc16e782119
+images/cards/factories-ulanqab-envision-xinghe.png	22401109ca558579c25764b3d4cf2450
 images/cards/factories-wuhan-aicc.png	d9c1bc372f5b473e01b2df5c30ffc958
 images/cards/factories-wuhan-cmcc-aidc.png	d4bfac2a12bad71ef07487cc094f9776
 images/cards/factories-wuhan-guanggu-aidc.png	8684e1568d94d89c537f3fe4f5571ec0
 images/cards/factories-yangquan-baidu-aicc.png	15f1ad2c7426cedcb2558086bcb31abb
 images/cards/factories-zhengzhou-sugon-8000.png	1e839824791b6f5044d9efd73918e3bf
 images/cards/factories-zhongwei-cmcc-dc.png	504259e4afeacedbdef993ec683dd69d
-images/cards/factories.png	e1be7cede1e7b2189ff4d4ec77993c23
+images/cards/factories.png	d72ae6138645b654d2d9aa1eaf130db2
 images/cards/hubs.png	06d2216f4dee204ff6b8cf102886fce7
 images/cards/labs-alibaba-qwen.png	e869757f264f60cd70bb02c653086bf0
 images/cards/labs-baidu.png	7c15eb0f7b6d0c654188c73cb2d96cb6
@@ -81,4 +82,4 @@ images/cards/models-telechat3-105b.png	63ea44ff6fd0dae2ec4d879b0ff2d9b7
 images/cards/models-xing4-1-flash.png	05967693c92095f25bc36847bc2bcdb4
 images/cards/models-xing4-1-preview.png	31df9684682b864a84c7dfbfbe0aa6bf
 images/cards/models.png	0fe0f0454d3a2325b9fd5c2e56837c76
-images/cards/site.png	720ebcdff189266990d65b1fd4fc57c8
+images/cards/site.png	a440367d152dbc79babc333bdcaab548

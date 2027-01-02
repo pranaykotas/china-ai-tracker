@@ -318,6 +318,95 @@ factories:
       - url: "http://hb.people.com.cn/n2/2023/1227/c192237-40693552.html"
         title: "中国移动全国首批智算中心武汉节点投产（人民网湖北频道，图/文 王政、刘长红）"
         date: "2023-12-27"
+  - id: ulanqab-envision-xinghe
+    name_en: "Envision Ulanqab Xinghe Base"
+    name_zh: "远景乌兰察布星河基地"
+    name_pinyin: "Yuǎnjǐng Wūlánchábù Xīnghé Jīdì"
+    operator_en: "Envision Group"
+    operator_zh: "远景科技集团"
+    partners: []
+    location:
+      city: "Ulanqab"
+      province: "Inner Mongolia Autonomous Region"
+      lat: 40.9902685
+      lon: 113.1315646
+      precision: "city"
+      precision_note: >-
+        The coarsest point in this file, and deliberately so. 新华网 places Ulanqab's
+        computing industry in 察哈尔高新技术开发区 and names no address for this base.
+        OpenStreetMap carries no feature for that zone: a search for the name returns a
+        similarly named development zone in Harbin, 1,500 km away in Heilongjiang, which
+        is not this place and is not used. The coordinate is therefore the centroid of
+        OpenStreetMap relation 2752977, 乌兰察布市 itself, and the precision is city. It
+        marks the city the source names and not the site.
+    type: "Intelligent Computing Centre"
+    category: "Private"
+    hub: inner-mongolia-hub
+    status:
+      value: "Operational"
+      evidence_grade: "press"
+      claimant: "新华社"
+    compute:
+      claimed_flops_p: null
+      qualifier: null
+      precision: "unspecified"
+      evidence_grade: "press"
+      note: >-
+        No installed compute figure is published for this site and the figure that
+        circulates is not one. 新华社 reports that Envision announced the base entered
+        production in August 2026, 园区总规划容量2GW，以百万卡、百万P算力规模 — a park with
+        2 GW of total planned capacity, at a scale of a million cards and a million P.
+        That is the planned scale of a 2 GW park, not a count of what is installed in it,
+        and this file does not promote a design figure to installed compute. Nor is it
+        carrying capacity, which is what a source publishes of halls already built
+        (承载规模); this is the park as planned.
+        For scale, a million P would be about forty-five times the 22万P that the same
+        article reports for the whole of Ulanqab in operation in November 2026, three
+        months after this base was said to have entered production. The two numbers
+        cannot both describe the present, which is the clearest possible sign that the
+        larger one describes an end state.
+    utilisation:
+      state: "Reported operating"
+      evidence_grade: "press"
+      claimant: "新华社"
+    last_verified: "2027-01-02"
+    narrative:
+      significance: >-
+        The first Ulanqab site in this register, and Ulanqab was the largest single
+        absence in it: a national hub node the file did not carry at all, in the same
+        Inner Mongolia hub as the Hohhot entry.
+        The city is the better story than the site, and the entry is honest that the
+        site figures are thin. 新华社 reports Ulanqab running 22万P in November 2026, up
+        85 per cent year on year, with intelligent compute more than 90 per cent of it,
+        and says a Goldman Sachs report ranks the city among the fastest-growing AI
+        compute clusters in the Asia-Pacific. That is a city total and belongs to no
+        entry here, in the same way the 21.1万P city figure in the Hohhot entry's
+        sources belongs to Hohhot rather than to China Mobile's centre.
+        What the city has contracted is larger again and almost entirely unbuilt: 109
+        computing-centre projects signed, more than 7 million racks and over 25 GW of IT
+        load. Signed is not built, and this file records sites rather than signatures.
+      what_it_runs: >-
+        No accelerator is named for this base, by Envision or anyone else, so nothing
+        links to the accelerator register. Envision is a wind-turbine and energy company
+        rather than a cloud operator, which is the unusual part: the same article
+        describes the city pulling generation, storage and computing into one business,
+        with new data centres there running above 86 per cent green power at delivered
+        tariffs of ¥0.32 to ¥0.38 per kWh and total costs 30 to 50 per cent below the
+        eastern seaboard.
+        Other operators the same article names at Ulanqab, none of them yet in this
+        file: Huawei Cloud, whose data centre it says has been there more than ten years
+        and carries close to 20,000 servers; UCloud (优刻得); and BDx (博大数据). A local
+        technical manager puts PUE at the city's data centres stably below 1.2.
+    sources:
+      - url: "https://www.news.cn/sikepro/20261114/76314f37c6d34cde9321aa4ff5420b80/c.html"
+        title: "“十五五”一线新实践｜看算力重镇乌兰察布的拔节生长 (新华网思客)"
+        date: "2026-11-14"
+        note: >-
+          Xinhua's own 思客 channel, datelined 新华网呼和浩特11月14日电 and bylined 记者王靖、
+          张晟、彭源, so the claimant is 新华社 rather than a portal. Most of its figures are
+          attributed to named officials of the Ulanqab development and reform commission
+          and big-data bureau.
+
   - id: hohhot-cmcc-aidc
     name_en: "China Mobile Intelligent Computing Centre (Hohhot)"
     name_zh: "中国移动智算中心（呼和浩特）"

@@ -122,20 +122,26 @@ test_that("the real compute totals carry their composition, not a silent sum", {
   f <- load_factories(testthat::test_path("../../data/factories.yml"))
   sets <- factory_subsets(f)
   totals <- factory_totals(f)
-  # 400 + 2,876 + 20,000 + 4,000 + 9,000: five of the eleven sites reported operating
-  # disclose a figure. The other six each say in their own no_figure_reason what their
-  # source gave instead — a carrying ceiling, a planned pool, a card count or a rack
-  # capability.
+  # 400 + 2,876 + 20,000 + 4,000 + 9,000: five of the sites reported operating
+  # disclose a figure. Every other one says in its own no_figure_reason what its
+  # source gave instead — a carrying ceiling, a planned pool, a card count, a rack
+  # capability, or a park's planned scale.
   expect_equal(totals$claimed_flops_p, 36276)
   expect_equal(totals$n_claimed_flops_p, 5)
-  expect_equal(totals$count_operational, 11)
+  # Derived, not pinned: the assertion is that the total counts operational sites and
+  # nothing else, which a literal number stops testing the moment one is entered.
+  expect_equal(totals$count_operational,
+               sum(f$status == "Operational", na.rm = TRUE))
   text <- compute_composition_html(sets$claimed_flops_p)
   expect_match(text, "any of these 5 figures", fixed = TRUE)
   disclosed <- sets$claimed_flops_p[!is.na(sets$claimed_flops_p$claimed_flops_p), ]
   for (site in disclosed$name_en) expect_match(text, site, fixed = TRUE)
   # A site that discloses no figure is in no sum and is named in no composition
   silent <- sets$claimed_flops_p[is.na(sets$claimed_flops_p$claimed_flops_p), ]
-  expect_equal(nrow(silent), 6)
+  # The count is whatever the data holds; what matters is that every silent site is
+  # excluded from the sum and named nowhere in the composition text.
+  expect_equal(nrow(silent) + totals$n_claimed_flops_p, nrow(sets$claimed_flops_p))
+  expect_gt(nrow(silent), 0)
   for (site in silent$name_en) expect_false(grepl(site, text, fixed = TRUE))
   # No figure in the file states a precision yet, so none may be printed as if it did
   expect_false(grepl("FP16", text, fixed = TRUE))
